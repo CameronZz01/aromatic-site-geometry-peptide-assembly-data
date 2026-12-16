@@ -1,0 +1,351 @@
+{
+ "schema": "hetero-reader-registration-v2",
+ "status": "FINAL",
+ "science_lock_sha256": "22de5ed89e884de56236d3d9af779168f46fa56ca3f50bff5ddd0eef1ca3b026",
+ "UTC": "2026-11-14T12:31:29.525849+00:00",
+ "registered_by": "manuscript and execution line (Claude); independent review by ROOT is separate",
+ "pack": "C: WFD|WDF hetero test (X = WFD, Y = WDF), 24 AA + 6 matched CG",
+ "design_sha256": "0a0d225d984ed99471100eb9e90b8242b084424c818bf387f18ceb54d7c2d99b",
+ "design_file": "HETERO_WFDWDF_DESIGN_20261113/DESIGN_C_v0.3.1_2026-11-14.md",
+ "design_status_when_assembled": "draft v0.3.1 (v0.3 with the facts of 2026-11-14 added; sections 1-5 unchanged), not frozen: the freeze is ROOT's SCIENCE_LOCK.json. The run lists of both packs name the draft v0.3 as a label only",
+ "package_manifest_sha256": "7a4612b776d5062a2b298a413302d325a03ffb2ed62f00026d9dec795cb9a86b",
+ "package_manifest_rule": "sha256 of the sorted MANIFEST.sha256 digests of the two packs joined by a newline (hetero_tables.plan)",
+ "packages": {
+  "AA": {
+   "folder": "PARATERA_CLUSTER_20261023/HETERO_WFDWDF_AA24_20261114/package",
+   "manifest_sha256": "3e5153f7bf447fbb529c7f3760d20162abeeae87096d806ef7a06fff1b59a77b"
+  },
+  "CG": {
+   "folder": "PARATERA_CLUSTER_20261023/HETERO_WFDWDF_CG6_20261114/package",
+   "manifest_sha256": "f452d0afa9720f61304b6d9218cd5a0ed3d8ec1501a253d37fca290b269dd591"
+  }
+ },
+ "run_lists": {
+  "AA": {
+   "file": "HETERO_WFDWDF_AA24_20261114/package/contract/RUNS.json",
+   "sha256": "08c5ad4c51f89ee9956a41323a3c62fb093c4ce3a9f3430699b9cd988582377c",
+   "planned": 24
+  },
+  "CG": {
+   "file": "HETERO_WFDWDF_CG6_20261114/package/contract/RUNS.json",
+   "sha256": "fcef554d06749faefda125f3776f28de4c95e5f56fa19dbae768d5193d0f4ba8",
+   "planned": 6
+  }
+ },
+ "reading_chain": {
+  "CG": {
+   "files_sha256": {
+    "read_hetcg.py": "8eae1e658fb1fc8ad4936b4e0c9cb2d909bd13f0407d1ed18c1641c019c6d01e",
+    "frozen_math.py": "84303d0b313c6169ebf549a344c2e1220455059acaf1d8190b98f489f992793c",
+    "pbc_adapter.py": "b38e99c5683c718ab30f6c3758cb1513d3cfdf7e04cfc7046e0de0e8acca030b",
+    "reader_frozen.py": "41f58efe4af6180a52e3ea27df4b35b3f61c359a5e35bd48ee5ffe9a14d64939",
+    "species_map.py": "ce30e04675803d5207cdbc075daa65e469976a6e13b25ed3dd373fc6df0b027c",
+    "e11_reader.py": "253db2639e09149563a57ee34289681a28de6ededeb2c16b6379f6a7231a2724",
+    "run_hetcg.py": "ebb29ec7aeaa0788b29041e9f759a49e10406e24adcc727018c1fd99573e79ae"
+   },
+   "where": "HETERO_WFDWDF_CG6_20261114/package/cg (read on the node by the CG job after each run)",
+   "outputs": [
+    "SCIENCE/SITE_KEYS.npz",
+    "SCIENCE/PEPTIDE_FRAMES.npz"
+   ],
+   "contact_definition": "signed E11 reader (unique minimum image, whole-chain consistency); every molecule read with its own species; site bead counts 5 (Trp) and 3 (Phe)"
+  },
+  "AA": {
+   "files_sha256": {
+    "read_hetaa.py": "bc210c8307d169829e6c821e6f0afcb0a4aee17110faed732b124c4fb70e06f9",
+    "hetero_adapter.py": "ffb9f815eb019f38e21f93b292d0107a54c0ea29abad89dda8c9134c01f45213",
+    "SOURCE_LOCK.json": "bcf9f1dfed8723e381c885c136cfc16eb3e44d20c1f216680ba187e030c9abee"
+   },
+   "where": "HETERO_WFDWDF_AA24_20261114/reader_c/aa (run on the finished trajectories after the MD; see disclosed)",
+   "frozen_sources": "reader_c/aa/frozen (pinned by SOURCE_LOCK.json, 100 files)",
+   "outputs": [
+    "SCIENCE/SITE_FRAMES_100PS.npz",
+    "SCIENCE/BOX_10PS.npz",
+    "SCIENCE/IDENTITY.json"
+   ],
+   "contact_definition": "signed E12 read: M3 projection per molecule (G6 mapping), 0.60 nm, frozen kernel; keys on the 0.1 ns grid"
+  }
+ },
+ "downstream_sha256": {
+  "hetero_tables.py": "e902cfbee083a5875c8e75e00c9ba19daeef30116f2bb1cae266329758e6f87c",
+  "hetero_readout.py": "6d0baec223e7e7eef360d7f09cb12ac47370216e8ece692365a582674fb94505",
+  "KNOWN_INPUTS.json": "f3ccd6938fd97e4b8fac65548653c7f3fed04170cc9be82f5c33601a7ec62d6c"
+ },
+ "downstream_entry": "hetero_tables.py (per-run counts) then hetero_readout.py (Delta', landing split, unit and configuration labels, joint table); gate() and gate_tables() run before any array or table is opened",
+ "known_inputs": {
+  "file": "KNOWN_INPUTS.json",
+  "signed_pure_AA_files": 0,
+  "fixtures": 0,
+  "row3_baseline_sha256": "067b5c6a181c187ba5233f4b8aa7b8af9b91c162f14b282505ab454a1eac8ecd"
+ },
+ "tools_sha256": {
+  "make_cg_result_lock.py": "1a47f3f7ed523e29002b2da224982e6c7d0bf093339465151fa5f83448eb61fa",
+  "make_registration.py": "46c4b21c11c8c9b0ecc23c1a629a5887ec105ad0108827ceb6638020cd5983f7",
+  "test_downstream.py": "953729139c93dae8f81db2af2d851ce3cb05f166826fb18e35c13ea4626b964e"
+ },
+ "downstream_configuration": {
+  "arms": {
+   "AA": {
+    "first_ps": 10000.0,
+    "step_ps": 100.0,
+    "frames": 5901,
+    "n_t": 2891,
+    "windows": {
+     "main": {
+      "static": [
+       10000.0,
+       299000.0
+      ],
+      "pairs": [
+       10000.0,
+       300000.0
+      ]
+     },
+     "main_shift300": {
+      "static": [
+       310000.0,
+       599000.0
+      ],
+      "pairs": [
+       310000.0,
+       600000.0
+      ]
+     }
+    },
+    "lags": {
+     "tau1000ps": 10,
+     "tau10000ps": 100
+    },
+    "static_points": 2891,
+    "pair_counts": {
+     "tau1000ps": 2891,
+     "tau10000ps": 2801
+    }
+   },
+   "CG": {
+    "first_ps": 500.0,
+    "step_ps": 1000.0,
+    "frames": 600,
+    "n_t": 300,
+    "windows": {
+     "main": {
+      "static": [
+       500.0,
+       299500.0
+      ],
+      "pairs": [
+       500.0,
+       299500.0
+      ]
+     },
+     "late": {
+      "static": [
+       300500.0,
+       599500.0
+      ],
+      "pairs": [
+       300500.0,
+       599500.0
+      ]
+     }
+    },
+    "lags": {
+     "tau1000ps": 1,
+     "tau10000ps": 10
+    },
+    "static_points": 300,
+    "pair_counts": {
+     "tau1000ps": 299,
+     "tau10000ps": 290
+    }
+   }
+  },
+  "pair_types": [
+   "X>X",
+   "X>Y",
+   "Y>X",
+   "Y>Y"
+  ],
+  "species_code": {
+   "WFD": 0,
+   "WDF": 1
+  },
+  "classes": {
+   "E1": [
+    1,
+    2,
+    4,
+    8
+   ],
+   "FOCAL2": [
+    5,
+    10
+   ],
+   "PARTNER2": [
+    3,
+    12
+   ],
+   "SAME": [
+    9
+   ],
+   "CROSS": [
+    6
+   ],
+   "E3": [
+    7,
+    11,
+    13,
+    14
+   ],
+   "E4": [
+    15
+   ]
+  },
+  "role_swap_of_mask": [
+   0,
+   1,
+   4,
+   5,
+   2,
+   3,
+   6,
+   7,
+   8,
+   9,
+   12,
+   13,
+   10,
+   11,
+   14,
+   15
+  ],
+  "rules": {
+   "1": "arrangement class",
+   "2": "pure-system inter-site distance",
+   "3": "pure-system two-site use"
+  },
+  "rule_sign": {
+   "AA_C": {
+    "1": 1,
+    "2": -1,
+    "3": -1
+   },
+   "AA_F": {
+    "1": 1,
+    "2": -1,
+    "3": 1
+   }
+  },
+  "cg_expectation": 1,
+  "planned_packings_per_unit": 3,
+  "primary_window": "main",
+  "labelled_reading": "delta_prime only; every other reading is listed with values and raw signs"
+ },
+ "replays_passed": {
+  "AA_reader_full_length_on_signed_pure_runs": [
+   {
+    "run": "e12aa__WDF__AA_F__N32__A__p1",
+    "signed_archive": "E12_WDF_SCIENCE_CENTER_MIC.tar",
+    "sampled_times": 2901,
+    "first_ps": 10000,
+    "last_ps": 300000,
+    "contact_keys": 194467,
+    "keys_identical_in_value_and_order": true,
+    "max_abs_difference": {
+     "M3_geometry": 2.998490344907623e-11,
+     "chemical": 8.943124019111792e-12,
+     "M3_r0p60_sites": 0.0
+    }
+   },
+   {
+    "run": "e12aa__WFD__AA_C__N32__A__p1",
+    "signed_archive": "E12_WFD_SCIENCE.tar",
+    "sampled_times": 2901,
+    "first_ps": 10000,
+    "last_ps": 300000,
+    "contact_keys": 442990,
+    "keys_identical_in_value_and_order": true,
+    "max_abs_difference": {
+     "M3_geometry": 7.603517815368832e-11,
+     "chemical": 2.20751195101343e-12,
+     "M3_r0p60_sites": 0.0
+    }
+   }
+  ],
+  "AA_reader_single_frames_on_signed_pure_runs": {
+   "frames": 32,
+   "contact_keys": 1090,
+   "identical": true,
+   "EQUIV_PURE.json": "9d4e0edc02beb67002b1531cb59a9af56e8ec849a39708096e756fbdb892a129"
+  },
+  "AA_reader_on_the_24_built_mixed_boxes": {
+   "boxes_read": 24,
+   "wrong_species_lists_refused": 48,
+   "MIXED_INPUTS.json": "e73fa627e9524d14fb6755d8e335a80074bf7096c9570997fe691341f30d80fd",
+   "note": "initial structures only: species assignment and site layout, no statistic"
+  },
+  "CG_reader_full_length_on_signed_pure_runs": [
+   {
+    "run": "M3-A_WDF_B2",
+    "frames": 600,
+    "peptides": 32,
+    "integer_fields_identical": true,
+    "max_abs_difference_floats": 5.684341886080802e-14,
+    "contact_keys_saved": 130619
+   },
+   {
+    "run": "M3-A_WFD_A1",
+    "frames": 600,
+    "peptides": 32,
+    "integer_fields_identical": true,
+    "max_abs_difference_floats": 2.842170943040401e-14,
+    "contact_keys_saved": 107105
+   }
+  ],
+  "CG_local_end_to_end": {
+   "E2E_LOCAL_20261114.json": "86caf3b0868ef095597dc20c86b4b88a2fcfe6087dd7595c871d357eef1de229",
+   "run_id": "hetcg__X24Y08__M3A__N32__HIGH__p2",
+   "what": "one real mixed input through run_hetcg.py (prepare, 3 ns production on a CPU build), read_hetcg.py (full) and the count tables of hetero_tables.py: states, topology identity, NPT concentration in tolerance, reader integers equal the per-peptide file; engineering output, no proportion formed",
+   "npt_peptide_concentration_M": 0.2997939784807889
+  },
+  "local_downstream": {
+   "TEST_RESULTS.json": "c2591405ff671372792f944333893717b7ccde156114889fed7a757bb6bd9549",
+   "checks": 6,
+   "first_pack_tables_reproduced_arrays": 144,
+   "first_pack_readings_reproduced_values": 420,
+   "first_pack_unit_labels_reproduced": 20,
+   "label_rules": "every branch of the unit, configuration and joint-table rules on constructed inputs; replay of design C 5.4",
+   "baseline_B_prime": {
+    "AA_C": -0.0842,
+    "AA_F": 0.0967
+   }
+  }
+ },
+ "lock_gate": {
+  "class_of_an_input": "from the sha256 of the file, never from the run id: listed in KNOWN_INPUTS.json = the pure-system read used as numerical reference (no lock); any other file = new hetero array",
+  "new_hetero_array": "run id is a production row of the run list of its pack (file listed in the pack manifest); READ_TECHNICAL.json of the run is a full-length receipt that carries the sha256 of the array; the reader sha256 named by the receipt (CG) or by IDENTITY.json (AA) are the registered reading chain; read only from the collected layout <run id>/READ_TECHNICAL.json + <run id>/SCIENCE/",
+  "locks": "SCIENCE_LOCK.json: JSON fields status = FROZEN, design_sha256, package_manifest_sha256 (the identity of the two packs above). READER_REGISTRATION.json: status FINAL, the current sha256 of the downstream files, the same identity, and the sha256 of that SCIENCE_LOCK.json. Fields are compared; nothing is searched as text",
+  "cg_submission": "submit.sh cg of the CG pack additionally requires that SCIENCE_LOCK.json, READER_REGISTRATION.json and AUTHORIZATION_CG.json each contain the sha256 of the CG pack manifest as text (it is written in this registration under packages.CG)",
+  "arm_finished": "every planned run of the arm is READ_COMPLETE or carries TERMINAL_DECLARATION.json (schema hetero-terminal-declaration-v1: run_id, reason, decided_by); otherwise nothing of the arm is read. Applied to the CG arm (6) and to the AA arm (24, batches A and B together)",
+  "hetaa": "the same, plus CG_RESULT_LOCK.json (schema hetero-cg-result-lock-v2) made under this registration and this science lock, accounting for all six planned matched CG runs, with every CG result file unchanged",
+  "readout": "takes every planned run that was read and no other; units come from the run lists, so a unit without runs still has its rows (PLAN_INCOMPLETE); never more than three packings in a unit; windows, lags, n_t, classes come from the registered program; the AA readout needs the pinned pure-system read (--row3)",
+  "checked": "before numpy is imported and before any array or table is opened"
+ },
+ "disclosed": [
+  "Order of events. The 24 AA runs were submitted on 2026-11-14 09:12Z (jobs 1811133-1811140) on the author's instruction, before the design was frozen and before this registration. The predictions and the three rules were locked on 2026-11-10/11 (candidate predictions 7cb703a9 and the row-3 supplement). The reader in the AA pack on the cluster is a placeholder that exits 42, so no science array of a new run is formed on the node; the registered AA reader is run on the finished trajectories.",
+  "This registration was assembled after the first hetero pack (KWW|WKW) had been unblinded. The programs are the first-pack programs with the pair, its sources and the labelled reading replaced; no statistic of any new WFD|WDF hetero run existed when it was assembled.",
+  "AA reader: hetero_adapter.py is new code (a per-molecule version of the G6 adapter). It is checked by two full-length replays on signed pure runs (WFD in AA-C, WDF in AA-F; 2901 sampled times from 10 to 300 ns each) and by 32 single frames covering both sequences and both force fields. WFD in AA-F and WDF in AA-C are covered by single frames only. The signed E12 pure runs are 300 ns long: the replays cover their whole stored length, and no pure-system run exists for 310-600 ns.",
+  "AA reader stores site keys on the 0.1 ns grid, M3 projection, 0.60 nm only. The 10 ps grid, the M2 projection and the 0.55 / 0.65 nm cut-offs are not stored; trajectories stay on the node.",
+  "CG reader: replayed over the full length of two signed E11 runs (one per sequence). The signed E11 files hold per-peptide scalars, not site keys, so the downstream cannot be replayed on signed CG keys; the key-to-integer identity is checked on every frame of every run by hetero_tables.load_inputs.",
+  "Downstream: the count program is checked against the first-pack tables (same counting code, other labels); the label rules on constructed inputs. No WFD|WDF mixed trajectory existed locally except the 3 ns engineering run above, which is not a science input and is not listed in KNOWN_INPUTS.json.",
+  "CG inputs: packing, solvation, water selection and ion placement were done on this machine with GROMACS 2026.2 (E11 did them on the node with 2026.0); the node starts from energy minimisation. Water count 1387 before / 1317 after ion placement = the calibrated count the signed E11 runs were produced with (E11 calibration of 2026-10-25, pinned by sha256 in the builder). A first build of this pack used the uncalibrated estimate 1437 / 1367; the local end-to-end run stopped it at the NPT concentration check (0.290 M), it was rebuilt before anything was uploaded.",
+  "NVT of all six CG runs uses -nstlist 20 (design C section 6; the automatic 50-step pair list made one first-pack run diverge in its first picosecond).",
+  "CG_RESULT_LOCK.json is written by the executing line when the matched CG readout is filed (make_cg_result_lock.py); ROOT acceptance of it is a separate file.",
+  "Receipt field names of the AA reader are those of the first-pack reader (checked there against a real receipt); the C reader has not yet produced a receipt on the node."
+ ],
+ "not_covered": [
+  "execution parameters and budget (AUTHORIZATION_AA.json, EXECUTION_PARAMS.json, AUTHORIZATION_CG.json)",
+  "the job that runs the registered AA reader on the finished trajectories (CPU only; written when the MD is finished, it may not change a registered file)",
+  "report-only six-run table of design C 5.5 beyond what hetero_readout.py already lists"
+ ]
+}

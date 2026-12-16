@@ -1,0 +1,73 @@
+; MARTINI (martini21) Coarse Grained topology file for "PEP_A"
+; Created by py version 2.6 
+; Using the following options:  -f aa_WDF.pdb -x cg_mono.pdb -o topol.top -ff martini21 -name PEP -ss EEE -p backbone -pf 1000
+; Sequence:
+; WDF
+; Secondary Structure:
+; EEE
+
+[ moleculetype ]
+; Name         Exclusions
+PEP_A             1
+
+[ atoms ]
+    1    Qd     1   TRP    BB     1  1.0000 ; E
+    2   SC4     1   TRP   SC1     2  0.0000 ; E
+    3   SP1     1   TRP   SC2     3  0.0000 ; E
+    4   SC4     1   TRP   SC3     4  0.0000 ; E
+    5   SC4     1   TRP   SC4     5  0.0000 ; E
+    6   Nda     2   ASP    BB     6  0.0000 ; E
+    7    Qa     2   ASP   SC1     7 -1.0000 ; E
+    8    Qa     3   PHE    BB     8 -1.0000 ; E
+    9   SC4     3   PHE   SC1     9  0.0000 ; E
+   10   SC4     3   PHE   SC2    10  0.0000 ; E
+   11   SC4     3   PHE   SC3    11  0.0000 ; E
+
+[ bonds ]
+; Backbone bonds
+    1     6      1   0.35000  1250 ; TRP(E)-ASP(E)
+    6     8      1   0.35000  1250 ; ASP(E)-PHE(E)
+; Sidechain bonds
+    1     2      1   0.30000  5000 ; TRP
+    6     7      1   0.32000  7500 ; ASP
+    8     9      1   0.31000  7500 ; PHE
+
+[ constraints ]
+    2     3      1   0.27000 ; TRP
+    2     4      1   0.27000 ; TRP
+    3     4      1   0.27000 ; TRP
+    3     5      1   0.27000 ; TRP
+    4     5      1   0.27000 ; TRP
+    9    10      1   0.27000 ; PHE
+    9    11      1   0.27000 ; PHE
+   10    11      1   0.27000 ; PHE
+
+[ angles ]
+; Backbone angles
+    1     6     8      2    134    25 ; TRP(E)-ASP(E)-PHE(E)
+; Backbone-sidechain angles
+    2     1     6      2    100    25 ; TRP(E)-ASP(E) SBB
+    1     6     7      2    100    25 ; TRP(E)-ASP(E) SBB
+    6     8     9      2    100    25 ; ASP(E)-PHE(E) SBB
+; Sidechain angles
+    1     2     3      2    210    50 ; TRP
+    1     2     4      2     90    50 ; TRP
+    8     9    10      2    150    50 ; PHE
+    8     9    11      2    150    50 ; PHE
+
+[ dihedrals ]
+; Backbone dihedrals
+; Sidechain improper dihedrals
+    1     3     4     2      2      0    50 ; TRP
+    2     3     5     4      2      0   200 ; TRP
+    8    10    11     9      2      0    50 ; PHE
+
+#ifdef POSRES
+#ifndef POSRES_FC
+#define POSRES_FC 1000.00
+#endif
+ [ position_restraints ]
+      1    1    POSRES_FC    POSRES_FC    POSRES_FC
+      6    1    POSRES_FC    POSRES_FC    POSRES_FC
+      8    1    POSRES_FC    POSRES_FC    POSRES_FC
+#endif

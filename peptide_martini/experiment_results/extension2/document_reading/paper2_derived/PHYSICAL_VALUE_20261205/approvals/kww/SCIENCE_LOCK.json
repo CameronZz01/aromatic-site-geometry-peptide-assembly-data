@@ -1,0 +1,39 @@
+{
+  "schema": "physical-science-v1",
+  "branch": "kww",
+  "status": "FIXED",
+  "stages": ["score"],
+  "reviewer": "Codex AI <node-root>/custodian_cross_new, independent project-internal pre-read scientific reviewer; not an external human",
+  "fixed_plan_sha256": "4a467b86476d228945b00b89d4707a10e691c16cbb3d71e8383d75a69b553c93",
+  "review_bundle_sha256": "fc63d12fcef501c913f0c55dfeb5dbc84d0bebf4c74ed8a6c6928640d82b7e12",
+  "calculation": {
+    "cohort": "N32_KWW_pure_only",
+    "configurations": ["AA-C", "AA-F", "M3-A", "M3-OFF"],
+    "d_grid_nm": [0, 3, 0.1],
+    "fold": "train A/test B and reverse",
+    "grid_ps": [10500, 299500, 1000],
+    "min_retained": 0.5,
+    "min_test_boxes": 2,
+    "min_times": 10,
+    "min_train_boxes": 2,
+    "well_center_deg": [-170.8, -163.5],
+    "well_halfwidth_deg": 30
+  },
+  "interpretation": "numerical_outputs_only",
+  "interpretation_decisions": {
+    "min_mean_brier_gain": 0.0025,
+    "parent_uncertainty": "Report individual packing values, each batch, every physical-parent deletion; pair CG A/OFF, never pair AA labels. Sensitivity ranges only, not confidence limits.",
+    "support_and_precision": "Both native folds and all deletion refits scorable; positive gains both folds and pooled AA-C/AA-F, full and minimum deletion pooled gains >=0.0025 and full/deletion span <=0.0025 for stable improvement over binned predictor. Unsupported is not an effect estimate. Report every contrary arm.",
+    "deletion_sensitivity": "All 18 physical-parent omissions must remain scorable and retain pooled AA-C and AA-F positive direction for stable secondary result; otherwise report instability. Fixed geometry conjunction across contrasts, batches and all deletions remains independent."
+  },
+  "budgets_by_stage": {
+    "score": {
+      "wall_seconds": 2400,
+      "cpu_seconds": 1200,
+      "output_bytes": 16777216,
+      "min_free_bytes": 1073741824,
+      "threads": 1,
+      "gpu_hours": 0
+    }
+  }
+}

@@ -1,0 +1,505 @@
+{
+ "files": {
+  "frozen/center_mic/G4_AA_BRIDGE_PREPARATION_20261019/WHOLE_CENTER_GUARD_CONTRACT.json": {
+   "bytes": 1385,
+   "origin": "SIX_GPU_20261025/ANALYSIS_RECOVERY_20261026/derived/source_tree/G4_AA_BRIDGE_PREPARATION_20261019/WHOLE_CENTER_GUARD_CONTRACT.json",
+   "sha256": "f1043feb1633963b5b56962892ca60098a4c39254445c7a353057bb9b4d463eb",
+   "signed_pin": true
+  },
+  "frozen/center_mic/G4_AA_BRIDGE_PREPARATION_20261019/aa_bridge_read.py": {
+   "bytes": 5940,
+   "origin": "SIX_GPU_20261025/ANALYSIS_RECOVERY_20261026/derived/source_tree/G4_AA_BRIDGE_PREPARATION_20261019/aa_bridge_read.py",
+   "sha256": "166e3cd01757326470b800e35b2b0cbf291b1c80c8316da4eeab30552da1bb9f",
+   "signed_pin": true
+  },
+  "frozen/kernels/neighbor_events.py": {
+   "bytes": 11498,
+   "origin": "G4_AA24_CONT600_20261102/analysis/frozen/neighbor_events.py",
+   "sha256": "4ef0ee5ef0a86d688401be97b18afb8e99061017d27d58f977d1967e788f3d08",
+   "signed_pin": true
+  },
+  "frozen/kernels/science_successor.py": {
+   "bytes": 29375,
+   "origin": "G4_AA24_CONT600_20261102/analysis/frozen/science_successor.py",
+   "sha256": "4c0c8453f5bfd8d0a1fde2b8b202dd92e8b86b36b07c1be9b9c779e449f54680",
+   "signed_pin": true
+  },
+  "frozen/peptide_itp/AA-C__KWW.itp": {
+   "bytes": 20686,
+   "origin": "AA_REMAINING_20261025/package/inputs/e10aa__KWW__AA_C__N32__HIGH__A__p1/peptide.itp",
+   "sha256": "e5b035f14f8a697e780c3dd92de4de7ed48da1253dfa9e57e8755b2876c8236d",
+   "signed_pin": true
+  },
+  "frozen/peptide_itp/AA-C__WKW.itp": {
+   "bytes": 20686,
+   "origin": "AA_REMAINING_20261025/package/inputs/e10aa__WKW__AA_C__N32__HIGH__A__p1/peptide.itp",
+   "sha256": "4c29b91bc09e0b3aa362325a115aaf71be6ba33ad454f20340f28f48352ea917",
+   "signed_pin": true
+  },
+  "frozen/peptide_itp/AA-F__KWW.itp": {
+   "bytes": 21244,
+   "origin": "AA_REMAINING_20261025/package/inputs/e10aa__KWW__AA_F__N32__HIGH__A__p1/peptide.itp",
+   "sha256": "787a7ec6f7adaa3e70dc3efe3d527dbddce457ce6949ddcbab659d15aa3b388b",
+   "signed_pin": true
+  },
+  "frozen/peptide_itp/AA-F__WKW.itp": {
+   "bytes": 21244,
+   "origin": "AA_REMAINING_20261025/package/inputs/e10aa__WKW__AA_F__N32__HIGH__A__p1/peptide.itp",
+   "sha256": "0451aaf6b33df34a6c901aa21c5f6460184d94e985cf420d4359e6525bfbb453",
+   "signed_pin": true
+  },
+  "frozen/source_tree/AAF_SCIENCE_READ_20261017/TERMINAL_ALIAS_RECOVERY/terminal_resname_alias.py": {
+   "bytes": 3073,
+   "origin": "AA_REMAINING_20261025/package/source_tree/AAF_SCIENCE_READ_20261017/TERMINAL_ALIAS_RECOVERY/terminal_resname_alias.py",
+   "sha256": "be12102ca3351783fe543fa3a29224d74c92b08eefa4b77cf485be3c07e9358c",
+   "signed_pin": false
+  },
+  "frozen/source_tree/G4_AA_BRIDGE_PREPARATION_20261019/aa_bridge_read.py": {
+   "bytes": 21144,
+   "origin": "AA_REMAINING_20261025/package/source_tree/G4_AA_BRIDGE_PREPARATION_20261019/aa_bridge_read.py",
+   "sha256": "c98fdd9d5643cd7c131c0ffca945f65db1066be060d778c85b2970d59a387509",
+   "signed_pin": true
+  },
+  "frozen/source_tree/G4_AA_BRIDGE_PREPARATION_20261019/build_inputs.py": {
+   "bytes": 12642,
+   "origin": "AA_REMAINING_20261025/package/source_tree/G4_AA_BRIDGE_PREPARATION_20261019/build_inputs.py",
+   "sha256": "ab20c49c391756dc47f74ef3e4980b6dedb96aee8a39c72dbf592c37ef0a6456",
+   "signed_pin": true
+  },
+  "frozen/source_tree/G4_AA_BRIDGE_PREPARATION_20261019/check_multipeptide_mapping.py": {
+   "bytes": 9276,
+   "origin": "AA_REMAINING_20261025/package/source_tree/G4_AA_BRIDGE_PREPARATION_20261019/check_multipeptide_mapping.py",
+   "sha256": "5b6d13280157433b2f59e75e0772c2062a72c041b328227fa4e0c55e8b624197",
+   "signed_pin": true
+  },
+  "frozen/source_tree/MONO_AA_CG/default_capture_v0_1_20261005/AA-C_KFF_s1/peptide.gro": {
+   "bytes": 2997,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/default_capture_v0_1_20261005/AA-C_KFF_s1/peptide.gro",
+   "sha256": "e94d545bf1e7c16be1221e90bd0ed957b270de62c03daf8d7af823f632919b0f",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/default_capture_v0_1_20261005/AA-C_KFF_s1/topol.top": {
+   "bytes": 19859,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/default_capture_v0_1_20261005/AA-C_KFF_s1/topol.top",
+   "sha256": "698443b4f780a464fd67d078ae7827f6dd9699b1df89046944d9da4862a7474b",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/default_capture_v0_1_20261005/library/charmm36-feb2026.ff/aminoacids.c.tdb": {
+   "bytes": 2373,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/default_capture_v0_1_20261005/library/charmm36-feb2026.ff/aminoacids.c.tdb",
+   "sha256": "0a36938913eef28ae6accac9054c64d6a7d0fb1e34b0007d06d47ac56ef80e1d",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/default_capture_v0_1_20261005/library/charmm36-feb2026.ff/aminoacids.n.tdb": {
+   "bytes": 2088,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/default_capture_v0_1_20261005/library/charmm36-feb2026.ff/aminoacids.n.tdb",
+   "sha256": "c49aa12a377060408711438a90e850e98acf1167dc6096d184b50ec7c57b447c",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/default_capture_v0_1_20261005/library/charmm36-feb2026.ff/aminoacids.rtp": {
+   "bytes": 662180,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/default_capture_v0_1_20261005/library/charmm36-feb2026.ff/aminoacids.rtp",
+   "sha256": "bf55ed8b166650be672c6ba7c7b6151cb4e2c74eec62981b23fd8ff628616e55",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/mapping_source_v0_1/MANIFEST.json": {
+   "bytes": 8665,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mapping_source_v0_1/MANIFEST.json",
+   "sha256": "9c1adfbce3b84c18f23b80a5422698072cded9d42c1e4c65b3b742fa0f073001",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/mapping_source_v0_1/m2/martinize_v_2_6_py3.py": {
+   "bytes": 249506,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mapping_source_v0_1/m2/martinize_v_2_6_py3.py",
+   "sha256": "08edca505618009779d0f238d3bd8274282eb4010e56f0118044589ad7a7660f",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/martinize2": {
+   "bytes": 43779,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/martinize2",
+   "sha256": "f53ddea2991ea26a7218b85584e926bbb2b1b75109ee849274041d78466272f9",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/data/force_fields/amber/aminoacids.rtp": {
+   "bytes": 32515,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/data/force_fields/amber/aminoacids.rtp",
+   "sha256": "06b71c812664da1378c062f35540e221be62ac105460e55e27d5ed3dfbe37074",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/data/force_fields/amber/modifications.ff": {
+   "bytes": 2568,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/data/force_fields/amber/modifications.ff",
+   "sha256": "d5656f5e028bcffe7b2f8a7a677ec628f9a3bdbdd6b21e64416133d881152dbc",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/data/force_fields/charmm/aminoacids.rtp": {
+   "bytes": 17278,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/data/force_fields/charmm/aminoacids.rtp",
+   "sha256": "de55f268823b22ea911e58cf386ea0e79c6f0738e632bc5577e4e8cde96295c3",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/data/force_fields/charmm/modifications.ff": {
+   "bytes": 3907,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/data/force_fields/charmm/modifications.ff",
+   "sha256": "73226a15f13724f95497999f49a198524fb93bbdf0d688e347630726ce9463b2",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/data/force_fields/martini3001/aminoacids.ff": {
+   "bytes": 36293,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/data/force_fields/martini3001/aminoacids.ff",
+   "sha256": "56a72d33997d66befee70cfaef82ee7a17d3abbb170176ef4aca43e5cca47c8a",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/data/force_fields/martini3001/general.ff": {
+   "bytes": 694,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/data/force_fields/martini3001/general.ff",
+   "sha256": "9fa63da3e647cfdfeac7d522b53006c5dab3708c2bf2dd6bca5a67c7547a1ebf",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/data/mappings/martini3001/lys.amber.map": {
+   "bytes": 1267,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/data/mappings/martini3001/lys.amber.map",
+   "sha256": "8964c375f4737937eb6e9718f64ee7edbab9508c68f14795ff3cd7b9a73dc663",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/data/mappings/martini3001/lys.charmm36.map": {
+   "bytes": 1216,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/data/mappings/martini3001/lys.charmm36.map",
+   "sha256": "5e0fe5f80ba0472111af6beccf776d36ff7752b122267cdb06bd45d8ef72e8c0",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/data/mappings/martini3001/modifications.amber.mapping": {
+   "bytes": 4170,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/data/mappings/martini3001/modifications.amber.mapping",
+   "sha256": "426922e35e55f633dbfa59f4b2aa7e563d2b4818bd345ad3feb0343b292562c9",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/data/mappings/martini3001/modifications.charmm36.mapping": {
+   "bytes": 4295,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/data/mappings/martini3001/modifications.charmm36.mapping",
+   "sha256": "8afa7270a85615754434487d5d11cb40606b4fc0432f8af7e6828ce85d006182",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/data/mappings/martini3001/phe.amber.map": {
+   "bytes": 1544,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/data/mappings/martini3001/phe.amber.map",
+   "sha256": "c848872babb712b2844bd053b5c1507ed00e9150029d723fc3481fb97da32376",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/data/mappings/martini3001/phe.charmm36.map": {
+   "bytes": 1547,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/data/mappings/martini3001/phe.charmm36.map",
+   "sha256": "11f31522451443ff10ae4b36bf428de033cbf58925c602e7fc7a97129b1bb18b",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/data/mappings/martini3001/trp.amber.map": {
+   "bytes": 1114,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/data/mappings/martini3001/trp.amber.map",
+   "sha256": "4fd0ee4db246a95f2747f7adc23a660ac2a31409fe30032c38a886d25b929338",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/data/mappings/martini3001/trp.charmm36.map": {
+   "bytes": 1117,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/data/mappings/martini3001/trp.charmm36.map",
+   "sha256": "ff237c1a473715849aa026f77cc1faf5b5b574372abd5ce74d3bfe55bad8a00c",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/graph_utils.py": {
+   "bytes": 13301,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/graph_utils.py",
+   "sha256": "902d7c01b034359ea1d9c79352275998c89c2cb5dc82338a70a3fd9b9fbc8462",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/map_input.py": {
+   "bytes": 20658,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/map_input.py",
+   "sha256": "68e0839c705110517c48f7db3de89d17bb2f637ab01a18b7c46bd8b8b7bc549f",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/map_parser.py": {
+   "bytes": 32807,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/map_parser.py",
+   "sha256": "7a407c402e0d4d3f64241ca0d71bddcd97de1ee3472f27cbb5c1d0c9c6c6b87c",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/processors/attach_mass.py": {
+   "bytes": 1956,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/processors/attach_mass.py",
+   "sha256": "5040f074e65bd49f90141f6d17545746a92fbc2e8be7e3af7ecded6d14595bee",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/processors/average_beads.py": {
+   "bytes": 4927,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/processors/average_beads.py",
+   "sha256": "046d9354627dc0dad788c01e86b5ad47deb69674e1deec9203124c0432a99ce0",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/processors/canonicalize_modifications.py": {
+   "bytes": 16058,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/processors/canonicalize_modifications.py",
+   "sha256": "317473b789294709695d1ed03d8591c16456a1ee8e72e238588c0a136e3f40c8",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/processors/do_mapping.py": {
+   "bytes": 38446,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/processors/do_mapping.py",
+   "sha256": "c41f2502bbbcb66c3adb9963b73e75e9504562229316feb3eb3ea897bdd35225",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/processors/repair_graph.py": {
+   "bytes": 23112,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/processors/repair_graph.py",
+   "sha256": "6158b48c8915d9424ec0e4bc73b7abf319b9e7e403d58387562d5a5c9b642575",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/utils.py": {
+   "bytes": 5830,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mapping_source_v0_1/m3/vermouth/utils.py",
+   "sha256": "82b5605a2ece9790feb76d3aa3b4d3fcc5f21573ac8dc4f78e1031c7ea658a89",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/mono_aa_cg_mapping.py": {
+   "bytes": 18897,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mono_aa_cg_mapping.py",
+   "sha256": "6e7bdcfa84c02be916caa695c9ababbad04492a62cb989c09f53eb1d9b1eda94",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/mono_bin_contract.py": {
+   "bytes": 10133,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mono_bin_contract.py",
+   "sha256": "3498379738871f0ffa443ae3f87f2f63a919a2ea14607172688e6af897ce978f",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/mono_start_prepare.py": {
+   "bytes": 17714,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mono_start_prepare.py",
+   "sha256": "137f30133807e4089a15f7aa53c4ed355e4b4c04fba3d8bf02c258904f2971b9",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/native_identity/mono_aa_native_identity_v0_1.py": {
+   "bytes": 24902,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/native_identity/mono_aa_native_identity_v0_1.py",
+   "sha256": "833f1fd667ef22ac331a2093afb498306242f58f54c718ea815f0e4ae18da5bc",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/native_identity/native_identity_contract_v0_1.json": {
+   "bytes": 37710,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/native_identity/native_identity_contract_v0_1.json",
+   "sha256": "afbc6b2daa69937e05bf97aa73572e843f8dd60d04332da681295d4faeb70015",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/production_candidate_v0_1_20261007/mono_read_before_v2_consumer_v0_1.py": {
+   "bytes": 14471,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/production_candidate_v0_1_20261007/mono_read_before_v2_consumer_v0_1.py",
+   "sha256": "67ef9d702cfccfc96b9957811321fde38b72b2e736c89d6e4c5714ebb4a5dddc",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/readiness_v0_1_20261007/mono_native_projection_v0_1.py": {
+   "bytes": 7654,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/readiness_v0_1_20261007/mono_native_projection_v0_1.py",
+   "sha256": "74ff5123d1edbd065b5ab5a967cf1f03bd1dc748db815d3d9e501a39dce5c23a",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/readiness_v0_1_20261007/mono_physical_pbc_v0_1.py": {
+   "bytes": 6562,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/readiness_v0_1_20261007/mono_physical_pbc_v0_1.py",
+   "sha256": "c15ef52be910f08fa058b52e0404ac16209f0533d028a04f12b6ecd26899b201",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-C_FFK_s1/peptide.gro": {
+   "bytes": 3005,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-C_FFK_s1/peptide.gro",
+   "sha256": "ceff391411840ecf2250cea68eb7b168384ace46113db01d64205721e4ea0735",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-C_FFK_s1/topol.top": {
+   "bytes": 19879,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-C_FFK_s1/topol.top",
+   "sha256": "fce1dd2652e3d69c8e10ee89594f02903af54de32f37bac89425cde8478e13c6",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-C_FKF_s1/peptide.gro": {
+   "bytes": 3005,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-C_FKF_s1/peptide.gro",
+   "sha256": "e0e0e934b77a209103b112fa64d19b1709fffc6f07a20bb10ee07bee461efa84",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-C_FKF_s1/topol.top": {
+   "bytes": 19879,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-C_FKF_s1/topol.top",
+   "sha256": "15fa9007d660630aef33224b6bf72cbd32acc5e79b6bd2c77929a1cc985a459f",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-C_KWW_s1/peptide.gro": {
+   "bytes": 3369,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-C_KWW_s1/peptide.gro",
+   "sha256": "2f542ecc800fb854439429577b82df4a943e1317ea96c4225511c2abe78c4aa8",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-C_KWW_s1/topol.top": {
+   "bytes": 22473,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-C_KWW_s1/topol.top",
+   "sha256": "a2dc6add10cb5473acdf5ca9adeb308d4a4e7d4f9fb7729829c4f9d9411b59fe",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-C_WKW_s1/peptide.gro": {
+   "bytes": 3360,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-C_WKW_s1/peptide.gro",
+   "sha256": "181fff9668ab1db39cbd6cc433bf44ce3abf12cce329a200b2595ff35b7cd8ab",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-C_WKW_s1/topol.top": {
+   "bytes": 22473,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-C_WKW_s1/topol.top",
+   "sha256": "938b3a3b8bf49128b8ef7455c2a3661461103ec829ebf151192d2c8d4cc645c7",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-C_WWK_s1/peptide.gro": {
+   "bytes": 3341,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-C_WWK_s1/peptide.gro",
+   "sha256": "c46d6671975c31aeb34435c06d22a30f5ad2eb369d5fbcf4d4c57660a15894a5",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-C_WWK_s1/topol.top": {
+   "bytes": 22473,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-C_WWK_s1/topol.top",
+   "sha256": "8f5db8c2ea35fa14b37538f052cd4f349928109c530a4d667cd1555f3c41b380",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-F_FFK_s1/peptide.gro": {
+   "bytes": 3009,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-F_FFK_s1/peptide.gro",
+   "sha256": "ab1c24993ea4279e05602fa45a0ddb7a21ca96554cb7d8852b4884bec9efee49",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-F_FFK_s1/topol.top": {
+   "bytes": 19719,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-F_FFK_s1/topol.top",
+   "sha256": "48b1515c91d4f82cbcbc9a01ac052f4d8abc21d04d43c70cf4538077e9849cc6",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-F_FKF_s1/peptide.gro": {
+   "bytes": 3005,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-F_FKF_s1/peptide.gro",
+   "sha256": "7005dda85c856ce309a85ee21c13aaddf57b55dcdd93f2b7ee1d1f25f98a525a",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-F_FKF_s1/topol.top": {
+   "bytes": 19719,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-F_FKF_s1/topol.top",
+   "sha256": "16ce927477c52ca7073d8fa7ca8d0f0966cfe09c95b1dbf3ce467e944c8b7394",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-F_KFF_s1/peptide.gro": {
+   "bytes": 3005,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-F_KFF_s1/peptide.gro",
+   "sha256": "5e575761ff6661d65d7609d577aa2f8c678b607650d7ab616b578f4506c8dd56",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-F_KFF_s1/topol.top": {
+   "bytes": 19719,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-F_KFF_s1/topol.top",
+   "sha256": "6a4a1a016b788930b0b10fcb7ad4037932ae13ac06ffe0b47521240f70d84d44",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-F_KWW_s1/peptide.gro": {
+   "bytes": 3369,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-F_KWW_s1/peptide.gro",
+   "sha256": "2b01298efeef4dd2e4e0574ab41cf9c271ca619b6ecfbcdeafa2d360a83ad62d",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-F_KWW_s1/topol.top": {
+   "bytes": 22499,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-F_KWW_s1/topol.top",
+   "sha256": "14f2ba5a94f88cef2d093de43a96cf3d81131211f03ffa7a08396a3cf32775b4",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-F_WKW_s1/peptide.gro": {
+   "bytes": 3360,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-F_WKW_s1/peptide.gro",
+   "sha256": "10c045a8363426076f660e9ff73e48e26227ceff853fca1d56eb79204761e5d6",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-F_WKW_s1/topol.top": {
+   "bytes": 22499,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-F_WKW_s1/topol.top",
+   "sha256": "a1ba0dcb4b158d9565e1b54d94ae19a35be3f0feb11462620945506e909c7112",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-F_WWK_s1/peptide.gro": {
+   "bytes": 3341,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-F_WWK_s1/peptide.gro",
+   "sha256": "b53d72b4341b7dbe08214b2a45894bb6d93187fd20bafae4980a59b02b13f6bd",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-F_WWK_s1/topol.top": {
+   "bytes": 22499,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-F_WWK_s1/topol.top",
+   "sha256": "46be229b90245de29d73e1efb2469bd583b408bd8976ba8cfd3032dfaa45d054",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/library/amber19sb.ff/aminoacids.rtp": {
+   "bytes": 94708,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/library/amber19sb.ff/aminoacids.rtp",
+   "sha256": "ece03322c6df812c1467bfdb67240e694230ea28ba675d86cccb8a4823e9a419",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/library/charmm36-feb2026.ff/aminoacids.c.tdb": {
+   "bytes": 2373,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/library/charmm36-feb2026.ff/aminoacids.c.tdb",
+   "sha256": "0a36938913eef28ae6accac9054c64d6a7d0fb1e34b0007d06d47ac56ef80e1d",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/library/charmm36-feb2026.ff/aminoacids.n.tdb": {
+   "bytes": 2088,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/library/charmm36-feb2026.ff/aminoacids.n.tdb",
+   "sha256": "c49aa12a377060408711438a90e850e98acf1167dc6096d184b50ec7c57b447c",
+   "signed_pin": false
+  },
+  "frozen/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/library/charmm36-feb2026.ff/aminoacids.rtp": {
+   "bytes": 662180,
+   "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/library/charmm36-feb2026.ff/aminoacids.rtp",
+   "sha256": "bf55ed8b166650be672c6ba7c7b6151cb4e2c74eec62981b23fd8ff628616e55",
+   "signed_pin": false
+  },
+  "frozen/source_tree/SMALLBOX_CG32_20261017/SCIENCE_READ_20261018/BUNDLE/frozen_math.py": {
+   "bytes": 10783,
+   "origin": "AA_REMAINING_20261025/package/source_tree/SMALLBOX_CG32_20261017/SCIENCE_READ_20261018/BUNDLE/frozen_math.py",
+   "sha256": "84303d0b313c6169ebf549a344c2e1220455059acaf1d8190b98f489f992793c",
+   "signed_pin": true
+  },
+  "frozen/source_tree/SMALLBOX_CG32_20261017/SCIENCE_READ_20261018/BUNDLE/reader.py": {
+   "bytes": 10166,
+   "origin": "AA_REMAINING_20261025/package/source_tree/SMALLBOX_CG32_20261017/SCIENCE_READ_20261018/BUNDLE/reader.py",
+   "sha256": "41f58efe4af6180a52e3ea27df4b35b3f61c359a5e35bd48ee5ffe9a14d64939",
+   "signed_pin": false
+  },
+  "frozen/source_tree/SMALLBOX_CG32_20261017/inputs/M2/KWW.itp": {
+   "bytes": 2696,
+   "origin": "AA_REMAINING_20261025/package/source_tree/SMALLBOX_CG32_20261017/inputs/M2/KWW.itp",
+   "sha256": "2dbae7d8f7d256f997b5471851617d36150da95c0346cd486f3376d4f8d6dfc8",
+   "signed_pin": false
+  },
+  "frozen/source_tree/SMALLBOX_CG32_20261017/inputs/M2/WKW.itp": {
+   "bytes": 2696,
+   "origin": "AA_REMAINING_20261025/package/source_tree/SMALLBOX_CG32_20261017/inputs/M2/WKW.itp",
+   "sha256": "d2d99db49bc2b9e07cdf52592c8a3cfd6ba903095475b32c97463a95d20a62be",
+   "signed_pin": false
+  },
+  "frozen/source_tree/SMALLBOX_CG32_20261017/inputs/M3/KWW.itp": {
+   "bytes": 3092,
+   "origin": "AA_REMAINING_20261025/package/source_tree/SMALLBOX_CG32_20261017/inputs/M3/KWW.itp",
+   "sha256": "81836f95040b5d0ffe9b4f21ee9b061ab0c5a2f0d72b2c3155d877114c4f84c9",
+   "signed_pin": false
+  },
+  "frozen/source_tree/SMALLBOX_CG32_20261017/inputs/M3/WKW.itp": {
+   "bytes": 3093,
+   "origin": "AA_REMAINING_20261025/package/source_tree/SMALLBOX_CG32_20261017/inputs/M3/WKW.itp",
+   "sha256": "f306e87cbc76274790fd566dfe14c9677d444b07c021ef8b394fa0f6010bb3d5",
+   "signed_pin": false
+  }
+ },
+ "origin_root": "PARATERA_CLUSTER_20261023 (paths below are relative to it)",
+ "rule": "byte-identical copies; read_hetaa refuses to run when any sha256 differs",
+ "schema": "hetaa-reader-frozen-sources-v1"
+}

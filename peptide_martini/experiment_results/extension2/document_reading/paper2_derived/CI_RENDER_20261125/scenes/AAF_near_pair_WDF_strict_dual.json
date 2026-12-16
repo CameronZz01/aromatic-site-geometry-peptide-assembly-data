@@ -1,0 +1,25 @@
+{
+ "label": "AA-F near",
+ "run": "ciaa__X24Y08__AA_F__NEAR__A__p1",
+ "time_ns": 160.0,
+ "layout": "WDF_strict_dual",
+ "registered_mask": 12,
+ "WFD_molecule": 2,
+ "WDF_molecule": 28,
+ "edges_WFDsite_WDFsite": [
+  [
+   1,
+   0
+  ],
+  [
+   1,
+   1
+  ]
+ ],
+ "WFD_ring_distance_nm": 0.5255750854379067,
+ "WDF_ring_distance_nm": 0.46289561562434045,
+ "edge_ring_centre_distances_nm": [
+  0.591245220502333,
+  0.5537014573405478
+ ]
+}

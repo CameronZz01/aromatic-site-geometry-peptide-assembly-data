@@ -1,0 +1,95 @@
+{
+  "evidence_class": "TECHNICAL_ONLY; single-frame illustration, no population estimate",
+  "frame_time_ps": 160000.0,
+  "model": "AA-F",
+  "start": "A/p1",
+  "composition": "24 WFD + 8 WDF",
+  "cache_catalog_sha256": "e0e28f6624e2107cfbcea8ae2a0d9106896310a2999439bb8f28c1e520662746",
+  "conformer_selection": "Lowest common WFD index in the near (<=0.60 nm) and separated (0.70–0.95 nm) bands at 160 ns.",
+  "conformer_camera": "N-terminal N,C-alpha,C registration; common orthographic camera and zoom. Both d vectors lie in image plane.",
+  "conformer_topology": {
+    "file": "peptide_martini/experiment_results/extension2/document_reading/paper2_derived/CONF_INTERVENTION_WFDWDF_20261119/production/package/aa/inputs/ciaa__X24Y08__AA_F__NEAR__A__p1/peptide_WFD.itp",
+    "sha256": "defe4d1a6fbd31816a6ca46c19bad6f6d848ae1fd0f97ded25b4756e62ce9c7c",
+    "heavy_atoms": 34,
+    "heavy_bonds": 36
+  },
+  "conformers": {
+    "separated": {
+      "run": "ciaa__X24Y08__AA_F__FAR__A__p1",
+      "coordinate_sha256": "af540aa585a34a76e47c953e433a51db5fd1010a402c778e4ffcba0394399c3d",
+      "manifest_sha256": "a3ab303380572f696ed936980d32dca6ecbe518833364a2801a8aeba3f7f1b06",
+      "molecule_number": 2,
+      "ring_center_distance_nm": 0.7942700400234767
+    },
+    "near": {
+      "run": "ciaa__X24Y08__AA_F__NEAR__A__p1",
+      "coordinate_sha256": "4cd5d11c77be5b91282466b639716ed80d2dbe12f8ee26a00873ae63678722fa",
+      "manifest_sha256": "beefa0344a27c2a39d96f94b3b661567b8347646c97cceccb7cf6b18a57d89f7",
+      "molecule_number": 2,
+      "ring_center_distance_nm": 0.5255750854379067
+    }
+  },
+  "pair_selection": "Original CI_RENDER_20261125 first pair by molecule index for each registered class; both in the same separated-arm frame.",
+  "definition_edges": "Any mapped SC bead pair <= 0.60 nm with minimum image; render connector between ring centers for legibility.",
+  "pairs": [
+    {
+      "label": "AA-F separated",
+      "run": "ciaa__X24Y08__AA_F__FAR__A__p1",
+      "time_ns": 160.0,
+      "layout": "WDF_strict_dual",
+      "registered_mask": 12,
+      "WFD_molecule": 16,
+      "WDF_molecule": 28,
+      "edges_WFDsite_WDFsite": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "WFD_ring_distance_nm": 0.9463611496693162,
+      "WDF_ring_distance_nm": 0.5561182074490284,
+      "edge_ring_centre_distances_nm": [
+        0.5426653415462266,
+        0.6384606703686933
+      ],
+      "scene_sha256": "5691f5add7439bf973d1a3b4584ca92fbae2b7615dcf4c3525a450e471c949a1",
+      "rendered_png_sha256": "f38d4ea9c0cfd54e9cee90f58077e5053439305274a60b885ec6b8b0731e78fb"
+    },
+    {
+      "label": "AA-F separated",
+      "run": "ciaa__X24Y08__AA_F__FAR__A__p1",
+      "time_ns": 160.0,
+      "layout": "both_two_site",
+      "registered_mask": 14,
+      "WFD_molecule": 23,
+      "WDF_molecule": 29,
+      "edges_WFDsite_WDFsite": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "WFD_ring_distance_nm": 0.7965396509960906,
+      "WDF_ring_distance_nm": 1.2166080396787697,
+      "edge_ring_centre_distances_nm": [
+        0.587341262058988,
+        0.7177298385551939,
+        0.6847375053744124
+      ],
+      "scene_sha256": "a946529ecfb288139f79ac5ab4288dc4b32d812902842e0f279aca392b2f944e",
+      "rendered_png_sha256": "57a993547640b39713beda7ea90c9d334829848ad2990de4b9617b0ca21e139f"
+    }
+  ]
+}

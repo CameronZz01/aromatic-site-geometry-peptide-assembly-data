@@ -1,0 +1,71 @@
+{
+  "schema": "root-ci-scientific-acceptance-v1",
+  "status": "ACCEPTED_WITH_STATED_SCOPE",
+  "accepted_by": "ROOT",
+  "review_completed_UTC_minute": "2026-11-24T09:34Z",
+  "planned_runs": 24,
+  "accepted_scientific_samples": 24,
+  "missing_runs": [],
+  "production_and_recovery_acceptance": "../../production/DEPLOY/FINAL_TECH_20261124/ROOT_TECHNICAL_ACCEPTANCE.json",
+  "scope": [
+    "Frozen primary tau and H/J conclusions on all planned runs, with geometry scope retained",
+    "Registered shifted-window and half-window numerical reporting without new primary labels",
+    "Report-only Gamma with independent interval arithmetic",
+    "Distance-resolved and conditional-prediction reporting with configuration-specific support and coverage",
+    "Six-block time diagnostics and two exact layout bookkeepings without new labels or causal fractions"
+  ],
+  "locks_sha256": {
+    "SCIENCE_LOCK.json": "5321f415f90b36066365876a942680af1963802abbe3eea05ff5612b1ddb7767",
+    "READER_REGISTRATION.json": "9951531bb92902d40b888a65f5446722a613fad8d6a4f8adc96a607163cc74fa",
+    "package_manifest": "ac8af01004ccc61b6aace7546c265abc6692f49803d1f62020772ce63df9e796"
+  },
+  "result_sha256": {
+    "geometry/GEOMETRY_GATE.json": "436d328898def6f740ef59e87fe52b2fb692201ebde411e21a7d5aaf6334b7f6",
+    "geometry/GEOMETRY_FIXED.json": "e183ff56a7301d28b4d65b1d0570f95d716ee802cf136cab5762a41496571440",
+    "direction/PER_RUN.json": "9ec834778ef241b5d919ecca9c7207dfacfa5f4ef53112a729a743795551d67c",
+    "direction/VALUES.json": "b746227efc6bbf296e8e0d49bce01bcb9ef9a67d393fa27c85db48c4f706f621",
+    "direction/RESULTS.json": "f3d1bf2b088a2696d519427f9a9a6bd2192266e0f869348d5bb2845f99963604",
+    "direction/DISTANCE_RESOLVED.json": "1aa0d6c73cc0e36839e8ea7ce3954fde3a8853d1a6f74abb3056e1eb5b0770c8",
+    "gamma/GAMMA.json": "0489d3d3103c422a14c99cea4471a41d47783726ccc8f2c90641e7e2a71ecffe",
+    "time/TIME_BLOCKS_INTERVENTION.json": "01cf90a6605375044eaf89187a8d8d928584279a780f4b96723302421a1b606c",
+    "time/SIDES_TWO_BOOKKEEPINGS.txt": "612af4e68d013b94a82cb3bbf4ff9f0c99a81a32750aeb8f55e57513f64c4893"
+  },
+  "audit_sha256": {
+    "GEOMETRY_RECOUNT.json": "c0c5f4097d784ea25fe5eaf3f730d5de2ee14ec73eb1b7d6c730fc66915f0e08",
+    "geometry_internal_review.json": "b92bdf875bee67fd993dc7e13e4284e209449769a6ad41234f756afe06c9e9e4",
+    "recount/RECOUNT.json": "0e23cae7007231a114c3795fbed9c80d548318dd50a2fd09a8b38b3df5f5deec",
+    "gamma_recount/GAMMA_RECOUNT.json": "18ae1a262e71632e7fb9693de449da4a4d7e52eff3e0988ffcda4819b15208ce",
+    "DISTANCE_REPORT_RECOUNT.json": "8e2277b32bf2da58bf24841e3c313840df541a1529c068f8a6c916dd1d3705a4",
+    "time/CHECK_TIME_REPORT.json": "74aae182f4205b7587e8ba74f17170683bf18674f4aabccc3d42b424684527f4"
+  },
+  "primary_conclusions": {
+    "AA-C_tau": "SUPPORTED; six of six negative",
+    "AA-F_tau": "SUPPORTED; six of six negative",
+    "near_gap": "ABSOLUTE_GAP_REDUCED; COMPARABLE WFD distance populations",
+    "far_gap": "NOT_SHOWN_REDUCED; NOT_COMPARABLE WFD distance populations; positive G interval excludes zero"
+  },
+  "important_reporting_constraints": [
+    "Intervention is applied to all WFD molecules in the specified N32 mixture; not a single-molecule direct effect",
+    "Primary intervals are individual registered intervals, not simultaneous study-wide confidence bounds",
+    "No equality or equivalence claim follows from a gap interval containing zero",
+    "Far-arm geometry non-comparability is retained, not repaired by statistical reweighting",
+    "Strict-dual decrease does not imply a decrease of total two-site use; both windows and all seven classes remain visible",
+    "Conditional predictions use post-intervention contact populations and their own reference support; LOO ranges are not thresholds",
+    "Block diagnostics show finite-time sensitivity, not equilibrium, independent blocks or sampling sufficiency"
+  ],
+  "not_independently_recomputed": [
+    "Original trajectory-to-mapped-geometry extraction and NPZ geometry quantities",
+    "Raw frame-to-distance-cell assignment and raw frame-to-six-block assignment",
+    "Same-species tables, successor tables and global species_O outside the scoped primary recount",
+    "All WDF companion tables from an independent coordinate-level reader"
+  ],
+  "outside_acceptance": [
+    "Physical accuracy of either whole force-field configuration",
+    "Natural-population mediation fraction or a specific intermolecular cause",
+    "AA organization/material consequences or sequence-wide generality",
+    "Journal acceptance or achievement of a JACS contribution threshold"
+  ],
+  "shape_acceptance": "../../../ORGANIZATION_INTEGRATION_20261111/analysis_shape_followup_20261123/RUN_SHAPE_MATCHED_v0.3.1/ROOT_ACCEPTANCE_SHAPE_MATCHED_20261124.json",
+  "manuscript_changed": false,
+  "new_MD_submitted": false
+}

@@ -1,0 +1,6469 @@
+{
+  "C_WFD_minus_WDF": [
+    {
+      "arithmetic_envelope": [
+        0.00024540202125966637,
+        0.010154012684020775
+      ],
+      "batch": "A",
+      "configuration": "M2",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.006509839258692918,
+      "quantity": "O",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.23517269115506226,
+        -0.22315500954475825
+      ],
+      "batch": "A",
+      "configuration": "M3-A",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.22894656708719544,
+      "quantity": "O",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.009360471021305605,
+        0.016642993528616423
+      ],
+      "batch": "A",
+      "configuration": "M3-OFF",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.012982081535722723,
+      "quantity": "O",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.04703491651307112,
+        -0.029714998066816656
+      ],
+      "batch": "A",
+      "configuration": "M2",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.03940202154571659,
+      "quantity": "d",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.5028571432157044,
+        0.5111735221451678
+      ],
+      "batch": "A",
+      "configuration": "M3-A",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.5062475414174841,
+      "quantity": "d",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.030927111909713756,
+        -0.023713564914280005
+      ],
+      "batch": "A",
+      "configuration": "M3-OFF",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.02746621158534357,
+      "quantity": "d",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.605833333333333,
+        0.9262499999999996
+      ],
+      "batch": "A",
+      "configuration": "M2",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.7740972222222222,
+      "quantity": "A",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -3.747083333333334,
+        -2.9241666666666664
+      ],
+      "batch": "A",
+      "configuration": "M3-A",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -3.247847222222221,
+      "quantity": "A",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.06583333333333385,
+        0.3579166666666662
+      ],
+      "batch": "A",
+      "configuration": "M3-OFF",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.22916666666666785,
+      "quantity": "A",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.31270833333333403,
+        0.4762500000000003
+      ],
+      "batch": "A",
+      "configuration": "M2",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.39638888888888957,
+      "quantity": "U",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.2616666666666667,
+        0.8727083333333328
+      ],
+      "batch": "A",
+      "configuration": "M3-A",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.6238888888888896,
+      "quantity": "U",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.11687500000000028,
+        0.0952083333333329
+      ],
+      "batch": "A",
+      "configuration": "M3-OFF",
+      "descriptive_state": "UNRESOLVED",
+      "difference": -0.005208333333333037,
+      "quantity": "U",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.03531249999999986,
+        0.05781249999999982
+      ],
+      "batch": "A",
+      "configuration": "M2",
+      "descriptive_state": "UNRESOLVED",
+      "difference": 0.010451388888888857,
+      "quantity": "n1",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.7704166666666667,
+        -0.28010416666666593
+      ],
+      "batch": "A",
+      "configuration": "M3-A",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.45374999999999943,
+      "quantity": "n1",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.04520833333333307,
+        0.09135416666666618
+      ],
+      "batch": "A",
+      "configuration": "M3-OFF",
+      "descriptive_state": "UNRESOLVED",
+      "difference": 0.030590277777778674,
+      "quantity": "n1",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.5078125,
+        0.6356250000000001
+      ],
+      "batch": "A",
+      "configuration": "M2",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.5712847222222219,
+      "quantity": "n2",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.41322916666666654,
+        -0.20979166666666682
+      ],
+      "batch": "A",
+      "configuration": "M3-A",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.3246180555555558,
+      "quantity": "n2",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.0015625000000003553,
+        0.11062500000000064
+      ],
+      "batch": "A",
+      "configuration": "M3-OFF",
+      "descriptive_state": "UNRESOLVED",
+      "difference": 0.054895833333333144,
+      "quantity": "n2",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.14020833333333327,
+        0.22083333333333321
+      ],
+      "batch": "A",
+      "configuration": "M2",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.1853472222222221,
+      "quantity": "I_site",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -1.4486458333333334,
+        -1.3531249999999997
+      ],
+      "batch": "A",
+      "configuration": "M3-A",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -1.4022569444444444,
+      "quantity": "I_site",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.07010416666666686,
+        0.11072916666666632
+      ],
+      "batch": "A",
+      "configuration": "M3-OFF",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.09069444444444441,
+      "quantity": "I_site",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.0037730326025089272,
+        0.006634444351445903
+      ],
+      "batch": "A",
+      "configuration": "M2",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.005208433842063376,
+      "quantity": "random_E_Jaccard",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.020901488699210075,
+        -0.015852316722896095
+      ],
+      "batch": "A",
+      "configuration": "M3-A",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.018345694672543753,
+      "quantity": "random_E_Jaccard",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.0003386134820307085,
+        0.0021943101305739593
+      ],
+      "batch": "A",
+      "configuration": "M3-OFF",
+      "descriptive_state": "UNRESOLVED",
+      "difference": 0.0008539730625983233,
+      "quantity": "random_E_Jaccard",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.006145833333333295,
+        0.015625
+      ],
+      "batch": "A",
+      "configuration": "M2",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.009999999999999898,
+      "quantity": "coverage",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.005312499999999942,
+        0.006041666666666612
+      ],
+      "batch": "A",
+      "configuration": "M3-A",
+      "descriptive_state": "UNRESOLVED",
+      "difference": -0.0010416666666666075,
+      "quantity": "coverage",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.0006249999999999867,
+        0.004270833333333335
+      ],
+      "batch": "A",
+      "configuration": "M3-OFF",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.002083333333333437,
+      "quantity": "coverage",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.05082159999432179,
+        0.1639073764167449
+      ],
+      "batch": "A",
+      "configuration": "M2",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.11766954559686837,
+      "quantity": "concentration_mM",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.20133417951757338,
+        -0.08609234638069552
+      ],
+      "batch": "A",
+      "configuration": "M3-A",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.15217773371546173,
+      "quantity": "concentration_mM",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.07074543455183857,
+        0.014517946453423747
+      ],
+      "batch": "A",
+      "configuration": "M3-OFF",
+      "descriptive_state": "UNRESOLVED",
+      "difference": -0.036939349285603384,
+      "quantity": "concentration_mM",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.002678381698846155,
+        0.01583377427695204
+      ],
+      "batch": "A",
+      "configuration": "M2",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.009786479319752017,
+      "quantity": "O",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.22263668549302643,
+        -0.20563490916620258
+      ],
+      "batch": "A",
+      "configuration": "M3-A",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.21568968786293324,
+      "quantity": "O",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.010673106745854921,
+        0.01828345663512282
+      ],
+      "batch": "A",
+      "configuration": "M3-OFF",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.013524118431733345,
+      "quantity": "O",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.039688031422806525,
+        -0.02956453437579576
+      ],
+      "batch": "A",
+      "configuration": "M2",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.03382881544567384,
+      "quantity": "d",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.5030187817068624,
+        0.5106989765761232
+      ],
+      "batch": "A",
+      "configuration": "M3-A",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.5064569831169676,
+      "quantity": "d",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.03207662121008803,
+        -0.02586903918643413
+      ],
+      "batch": "A",
+      "configuration": "M3-OFF",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.028418746413045315,
+      "quantity": "d",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.2939583333333342,
+        0.7002083333333324
+      ],
+      "batch": "A",
+      "configuration": "M2",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.5101388888888891,
+      "quantity": "A",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -3.625208333333333,
+        -3.512291666666666
+      ],
+      "batch": "A",
+      "configuration": "M3-A",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -3.5739583333333336,
+      "quantity": "A",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.17208333333333314,
+        0.26187499999999986
+      ],
+      "batch": "A",
+      "configuration": "M3-OFF",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.20847222222222328,
+      "quantity": "A",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.15604166666666597,
+        0.3029166666666665
+      ],
+      "batch": "A",
+      "configuration": "M2",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.23569444444444443,
+      "quantity": "U",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.3512500000000003,
+        0.48062500000000075
+      ],
+      "batch": "A",
+      "configuration": "M3-A",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.4077083333333338,
+      "quantity": "U",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.07500000000000018,
+        -0.016041666666666288
+      ],
+      "batch": "A",
+      "configuration": "M3-OFF",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.044236111111109366,
+      "quantity": "U",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.23562500000000064,
+        0.018124999999999503
+      ],
+      "batch": "A",
+      "configuration": "M2",
+      "descriptive_state": "UNRESOLVED",
+      "difference": -0.09732638888888889,
+      "quantity": "n1",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.7202083333333329,
+        -0.4006249999999998
+      ],
+      "batch": "A",
+      "configuration": "M3-A",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.6039930555555557,
+      "quantity": "n1",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.0011458333333331794,
+        0.06510416666666696
+      ],
+      "batch": "A",
+      "configuration": "M3-OFF",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.035208333333333286,
+      "quantity": "n1",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.39218750000000036,
+        0.5600000000000005
+      ],
+      "batch": "A",
+      "configuration": "M2",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.4676736111111124,
+      "quantity": "n2",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.5976041666666667,
+        -0.3040624999999997
+      ],
+      "batch": "A",
+      "configuration": "M3-A",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.4321527777777776,
+      "quantity": "n2",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.03843750000000057,
+        0.048958333333333215
+      ],
+      "batch": "A",
+      "configuration": "M3-OFF",
+      "descriptive_state": "UNRESOLVED",
+      "difference": 0.010729166666666679,
+      "quantity": "n2",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.05916666666666659,
+        0.2046874999999999
+      ],
+      "batch": "A",
+      "configuration": "M2",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.13465277777777773,
+      "quantity": "I_site",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -1.4866666666666664,
+        -1.375520833333333
+      ],
+      "batch": "A",
+      "configuration": "M3-A",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -1.443854166666666,
+      "quantity": "I_site",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.06833333333333336,
+        0.11677083333333371
+      ],
+      "batch": "A",
+      "configuration": "M3-OFF",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.09017361111111111,
+      "quantity": "I_site",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.0015658930233655999,
+        0.005763585489243314
+      ],
+      "batch": "A",
+      "configuration": "M2",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.003726484323361978,
+      "quantity": "random_E_Jaccard",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.021423252390468037,
+        -0.01949828490411741
+      ],
+      "batch": "A",
+      "configuration": "M3-A",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.020172319914956535,
+      "quantity": "random_E_Jaccard",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.0002735292125538996,
+        0.0008153149182354019
+      ],
+      "batch": "A",
+      "configuration": "M3-OFF",
+      "descriptive_state": "UNRESOLVED",
+      "difference": 0.0003093477473635753,
+      "quantity": "random_E_Jaccard",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.001979166666666643,
+        0.0048958333333333215
+      ],
+      "batch": "A",
+      "configuration": "M2",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.003576388888888893,
+      "quantity": "coverage",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.00666666666666671,
+        -0.0024999999999999467
+      ],
+      "batch": "A",
+      "configuration": "M3-A",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.004687500000000067,
+      "quantity": "coverage",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.0013541666666666563,
+        0.0024999999999999467
+      ],
+      "batch": "A",
+      "configuration": "M3-OFF",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.002083333333333437,
+      "quantity": "coverage",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.047388332569965996,
+        0.17943941901694416
+      ],
+      "batch": "A",
+      "configuration": "M2",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.1031027514165146,
+      "quantity": "concentration_mM",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.13799246771051799,
+        -0.022368565547367325
+      ],
+      "batch": "A",
+      "configuration": "M3-A",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.0790492227777122,
+      "quantity": "concentration_mM",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.040298303473662145,
+        0.05645331018780553
+      ],
+      "batch": "A",
+      "configuration": "M3-OFF",
+      "descriptive_state": "UNRESOLVED",
+      "difference": 0.01136761302279865,
+      "quantity": "concentration_mM",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.007190648018794155,
+        0.02155824363562464
+      ],
+      "batch": "B",
+      "configuration": "M2",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.014119071656425397,
+      "quantity": "O",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.24498735892629198,
+        -0.18800602425189622
+      ],
+      "batch": "B",
+      "configuration": "M3-A",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.22486980928807082,
+      "quantity": "O",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.016245282350067003,
+        0.0190648751419778
+      ],
+      "batch": "B",
+      "configuration": "M3-OFF",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.017874890718824643,
+      "quantity": "O",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.045559860562006116,
+        -0.03711731343009972
+      ],
+      "batch": "B",
+      "configuration": "M2",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.04049603591978057,
+      "quantity": "d",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.5005393683930542,
+        0.5401786526887978
+      ],
+      "batch": "B",
+      "configuration": "M3-A",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.5154620562376937,
+      "quantity": "d",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.029460109387690836,
+        -0.025688600674068418
+      ],
+      "batch": "B",
+      "configuration": "M3-OFF",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.027114572912390722,
+      "quantity": "d",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.011250000000000426,
+        0.9579166666666659
+      ],
+      "batch": "B",
+      "configuration": "M2",
+      "descriptive_state": "UNRESOLVED",
+      "difference": 0.4907638888888872,
+      "quantity": "A",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -3.677291666666667,
+        -2.671875
+      ],
+      "batch": "B",
+      "configuration": "M3-A",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -3.086388888888889,
+      "quantity": "A",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.08604166666666657,
+        0.20458333333333378
+      ],
+      "batch": "B",
+      "configuration": "M3-OFF",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.14416666666666877,
+      "quantity": "A",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.15916666666666668,
+        0.4933333333333332
+      ],
+      "batch": "B",
+      "configuration": "M2",
+      "descriptive_state": "UNRESOLVED",
+      "difference": 0.18416666666666615,
+      "quantity": "U",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.2843749999999998,
+        0.956458333333333
+      ],
+      "batch": "B",
+      "configuration": "M3-A",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.7020138888888887,
+      "quantity": "U",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.1349999999999998,
+        -0.03750000000000053
+      ],
+      "batch": "B",
+      "configuration": "M3-OFF",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.09326388888888903,
+      "quantity": "U",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.35708333333333364,
+        0.0748958333333336
+      ],
+      "batch": "B",
+      "configuration": "M2",
+      "descriptive_state": "UNRESOLVED",
+      "difference": -0.1398611111111112,
+      "quantity": "n1",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.7202083333333338,
+        -0.36031250000000004
+      ],
+      "batch": "B",
+      "configuration": "M3-A",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.511354166666667,
+      "quantity": "n1",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.04385416666666675,
+        -0.0068749999999999645
+      ],
+      "batch": "B",
+      "configuration": "M3-OFF",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.022326388888889603,
+      "quantity": "n1",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.2678125000000007,
+        0.6465624999999999
+      ],
+      "batch": "B",
+      "configuration": "M2",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.47006944444444443,
+      "quantity": "n2",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.513020833333333,
+        0.30843750000000014
+      ],
+      "batch": "B",
+      "configuration": "M3-A",
+      "descriptive_state": "UNRESOLVED",
+      "difference": -0.09177083333333336,
+      "quantity": "n2",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.0486458333333335,
+        0.07781250000000028
+      ],
+      "batch": "B",
+      "configuration": "M3-OFF",
+      "descriptive_state": "UNRESOLVED",
+      "difference": 0.018576388888888573,
+      "quantity": "n2",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.06989583333333327,
+        0.22312500000000002
+      ],
+      "batch": "B",
+      "configuration": "M2",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.14604166666666663,
+      "quantity": "I_site",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -1.5176041666666669,
+        -1.0094791666666667
+      ],
+      "batch": "B",
+      "configuration": "M3-A",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -1.3051388888888893,
+      "quantity": "I_site",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.07947916666666677,
+        0.09906250000000005
+      ],
+      "batch": "B",
+      "configuration": "M3-OFF",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.08951388888888934,
+      "quantity": "I_site",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.0011234634587108938,
+        0.006779868791231811
+      ],
+      "batch": "B",
+      "configuration": "M2",
+      "descriptive_state": "UNRESOLVED",
+      "difference": 0.002734755711035791,
+      "quantity": "random_E_Jaccard",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.024476641966504994,
+        -0.004265037486037723
+      ],
+      "batch": "B",
+      "configuration": "M3-A",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.014619073408180763,
+      "quantity": "random_E_Jaccard",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.0006739428151003174,
+        0.000629300510901945
+      ],
+      "batch": "B",
+      "configuration": "M3-OFF",
+      "descriptive_state": "UNRESOLVED",
+      "difference": -3.789535110371167e-05,
+      "quantity": "random_E_Jaccard",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.0034374999999999822,
+        0.013645833333333357
+      ],
+      "batch": "B",
+      "configuration": "M2",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.008402777777777648,
+      "quantity": "coverage",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.005208333333333259,
+        0.003645833333333237
+      ],
+      "batch": "B",
+      "configuration": "M3-A",
+      "descriptive_state": "UNRESOLVED",
+      "difference": -0.0017361111111111605,
+      "quantity": "coverage",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.0005208333333333037,
+        0.003541666666666665
+      ],
+      "batch": "B",
+      "configuration": "M3-OFF",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.0020486111111110983,
+      "quantity": "coverage",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.028916713820194673,
+        0.151101516605479
+      ],
+      "batch": "B",
+      "configuration": "M2",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.07839658831130691,
+      "quantity": "concentration_mM",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.17874809158854532,
+        -0.05231651051639119
+      ],
+      "batch": "B",
+      "configuration": "M3-A",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.12172430465790285,
+      "quantity": "concentration_mM",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.056275740219660975,
+        0.014730625964830324
+      ],
+      "batch": "B",
+      "configuration": "M3-OFF",
+      "descriptive_state": "UNRESOLVED",
+      "difference": -0.021755256802009626,
+      "quantity": "concentration_mM",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.003983163877924967,
+        0.017906995845896778
+      ],
+      "batch": "B",
+      "configuration": "M2",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.010801375890013898,
+      "quantity": "O",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.22090969027343407,
+        -0.16270909286226676
+      ],
+      "batch": "B",
+      "configuration": "M3-A",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.1977045905501628,
+      "quantity": "O",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.012158086232972098,
+        0.015163913302737142
+      ],
+      "batch": "B",
+      "configuration": "M3-OFF",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.013531964264687613,
+      "quantity": "O",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.044823431587701634,
+        -0.030305901629560816
+      ],
+      "batch": "B",
+      "configuration": "M2",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.036919527678020536,
+      "quantity": "d",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.5039264897454762,
+        0.5395433997947463
+      ],
+      "batch": "B",
+      "configuration": "M3-A",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.5174344835860784,
+      "quantity": "d",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.027782238841637663,
+        -0.023116116235343154
+      ],
+      "batch": "B",
+      "configuration": "M3-OFF",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.025404618111051436,
+      "quantity": "d",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.4029166666666679,
+        0.6520833333333336
+      ],
+      "batch": "B",
+      "configuration": "M2",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.5163888888888906,
+      "quantity": "A",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -3.673541666666667,
+        -3.1808333333333323
+      ],
+      "batch": "B",
+      "configuration": "M3-A",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -3.3747916666666686,
+      "quantity": "A",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.0756250000000005,
+        0.12624999999999886
+      ],
+      "batch": "B",
+      "configuration": "M3-OFF",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.10756944444444372,
+      "quantity": "A",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.1139583333333336,
+        0.3458333333333332
+      ],
+      "batch": "B",
+      "configuration": "M2",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.22611111111111004,
+      "quantity": "U",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.3502083333333328,
+        0.6131249999999993
+      ],
+      "batch": "B",
+      "configuration": "M3-A",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.5056250000000002,
+      "quantity": "U",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.10895833333333282,
+        -0.07020833333333343
+      ],
+      "batch": "B",
+      "configuration": "M3-OFF",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.08673611111111068,
+      "quantity": "U",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.15249999999999986,
+        -0.007500000000000284
+      ],
+      "batch": "B",
+      "configuration": "M2",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.09659722222222289,
+      "quantity": "n1",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.6336458333333335,
+        -0.5070833333333331
+      ],
+      "batch": "B",
+      "configuration": "M3-A",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.5747569444444443,
+      "quantity": "n1",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.03718750000000082,
+        0.007916666666666572
+      ],
+      "batch": "B",
+      "configuration": "M3-OFF",
+      "descriptive_state": "UNRESOLVED",
+      "difference": -0.013263888888888076,
+      "quantity": "n1",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.42729166666666707,
+        0.5178124999999998
+      ],
+      "batch": "B",
+      "configuration": "M2",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.46795138888888843,
+      "quantity": "n2",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.5566666666666666,
+        0.1818749999999998
+      ],
+      "batch": "B",
+      "configuration": "M3-A",
+      "descriptive_state": "UNRESOLVED",
+      "difference": -0.2016666666666671,
+      "quantity": "n2",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.04552083333333368,
+        0.034583333333333854
+      ],
+      "batch": "B",
+      "configuration": "M3-OFF",
+      "descriptive_state": "UNRESOLVED",
+      "difference": -0.0030902777777779278,
+      "quantity": "n2",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.10093750000000012,
+        0.17395833333333321
+      ],
+      "batch": "B",
+      "configuration": "M2",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.1452430555555555,
+      "quantity": "I_site",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -1.5041666666666667,
+        -0.9936458333333336
+      ],
+      "batch": "B",
+      "configuration": "M3-A",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -1.282048611111111,
+      "quantity": "I_site",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.058229166666667,
+        0.08510416666666654
+      ],
+      "batch": "B",
+      "configuration": "M3-OFF",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.07038194444444512,
+      "quantity": "I_site",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.0032494484535528917,
+        0.0038452712918138066
+      ],
+      "batch": "B",
+      "configuration": "M2",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.0035788686717543733,
+      "quantity": "random_E_Jaccard",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.022435419435516454,
+        -0.007029536500962566
+      ],
+      "batch": "B",
+      "configuration": "M3-A",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.01561963734580199,
+      "quantity": "random_E_Jaccard",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.0004553553312457853,
+        0.00029552045401573523
+      ],
+      "batch": "B",
+      "configuration": "M3-OFF",
+      "descriptive_state": "UNRESOLVED",
+      "difference": -0.00015039210446997353,
+      "quantity": "random_E_Jaccard",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.0005208333333334147,
+        0.010104166666666692
+      ],
+      "batch": "B",
+      "configuration": "M2",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.003958333333333508,
+      "quantity": "coverage",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.006979166666666647,
+        -0.0011458333333332904
+      ],
+      "batch": "B",
+      "configuration": "M3-A",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.003159722222222161,
+      "quantity": "coverage",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.00010416666666668295,
+        0.00031250000000004885
+      ],
+      "batch": "B",
+      "configuration": "M3-OFF",
+      "descriptive_state": "UNRESOLVED",
+      "difference": 0.00010416666666668295,
+      "quantity": "coverage",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.047545866465156905,
+        0.10343700200871808
+      ],
+      "batch": "B",
+      "configuration": "M2",
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.07871774144336996,
+      "quantity": "concentration_mM",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.21681176226420007,
+        -0.09052653845532177
+      ],
+      "batch": "B",
+      "configuration": "M3-A",
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.1567314228708483,
+      "quantity": "concentration_mM",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.08802759387285164,
+        0.007811348823992148
+      ],
+      "batch": "B",
+      "configuration": "M3-OFF",
+      "descriptive_state": "UNRESOLVED",
+      "difference": -0.028571086079097086,
+      "quantity": "concentration_mM",
+      "window": "late"
+    }
+  ],
+  "groups": [
+    {
+      "batch": "A",
+      "configuration": "M2",
+      "global_run_ids": [
+        "E3::M2_WDF_A1",
+        "E3::M2_WDF_A2",
+        "E3::M2_WDF_A3"
+      ],
+      "sequence": "WDF",
+      "stats": {
+        "A": {
+          "max": 11.898333333333333,
+          "mean": 11.828402777777777,
+          "min": 11.75,
+          "values": [
+            11.836875,
+            11.75,
+            11.898333333333333
+          ]
+        },
+        "Cl_mM": {
+          "max": 179.08239052016572,
+          "mean": 179.02400436279854,
+          "min": 178.98257384759432,
+          "values": [
+            179.08239052016572,
+            178.98257384759432,
+            179.00704872063548
+          ]
+        },
+        "I_site": {
+          "max": 2.392708333333333,
+          "mean": 2.367048611111111,
+          "min": 2.343125,
+          "values": [
+            2.3653125,
+            2.343125,
+            2.392708333333333
+          ]
+        },
+        "Na_mM": {
+          "max": 326.0217878700453,
+          "mean": 325.9154951220178,
+          "min": 325.8400703379281,
+          "values": [
+            326.0217878700453,
+            325.8400703379281,
+            325.88462715808
+          ]
+        },
+        "O": {
+          "max": 0.3531849296332255,
+          "mean": 0.34911086243491374,
+          "min": 0.34695107440315287,
+          "values": [
+            0.34695107440315287,
+            0.3471965832683629,
+            0.3531849296332255
+          ]
+        },
+        "U": {
+          "max": 7.135208333333333,
+          "mean": 7.1113888888888885,
+          "min": 7.085208333333333,
+          "values": [
+            7.135208333333333,
+            7.085208333333333,
+            7.11375
+          ]
+        },
+        "added_salt_pairs_mM": {
+          "max": 179.08239052016572,
+          "mean": 179.02400436279854,
+          "min": 178.98257384759432,
+          "values": [
+            179.08239052016572,
+            178.98257384759432,
+            179.00704872063548
+          ]
+        },
+        "concentration_mM": {
+          "max": 146.93939734987956,
+          "mean": 146.8914907592193,
+          "min": 146.8574964903338,
+          "values": [
+            146.93939734987956,
+            146.8574964903338,
+            146.8775784374445
+          ]
+        },
+        "coverage": {
+          "max": 0.9908333333333333,
+          "mean": 0.9879513888888889,
+          "min": 0.9829166666666667,
+          "values": [
+            0.9908333333333333,
+            0.9901041666666667,
+            0.9829166666666667
+          ]
+        },
+        "d": {
+          "max": 0.7115138335431067,
+          "mean": 0.7053747300281632,
+          "min": 0.6967229504921484,
+          "values": [
+            0.7078874060492347,
+            0.7115138335431067,
+            0.6967229504921484
+          ]
+        },
+        "n1": {
+          "max": 4.581979166666667,
+          "mean": 4.567951388888889,
+          "min": 4.5477083333333335,
+          "values": [
+            4.574166666666667,
+            4.5477083333333335,
+            4.581979166666667
+          ]
+        },
+        "n2": {
+          "max": 4.926354166666667,
+          "mean": 4.910486111111111,
+          "min": 4.880625,
+          "values": [
+            4.926354166666667,
+            4.880625,
+            4.924479166666667
+          ]
+        },
+        "random_E_Jaccard": {
+          "max": 0.08515470692905475,
+          "mean": 0.08444704913697015,
+          "min": 0.08347199864929984,
+          "values": [
+            0.08471444183255586,
+            0.08347199864929984,
+            0.08515470692905475
+          ]
+        }
+      },
+      "window": "primary"
+    },
+    {
+      "batch": "A",
+      "configuration": "M2",
+      "global_run_ids": [
+        "E3::M2_WDF_A1",
+        "E3::M2_WDF_A2",
+        "E3::M2_WDF_A3"
+      ],
+      "sequence": "WDF",
+      "stats": {
+        "A": {
+          "max": 12.461666666666666,
+          "mean": 12.364166666666668,
+          "min": 12.245416666666667,
+          "values": [
+            12.385416666666666,
+            12.461666666666666,
+            12.245416666666667
+          ]
+        },
+        "Cl_mM": {
+          "max": 179.09038274130697,
+          "mean": 179.04887422791288,
+          "min": 178.98850753096423,
+          "values": [
+            179.06773241146746,
+            179.09038274130697,
+            178.98850753096423
+          ]
+        },
+        "I_site": {
+          "max": 2.4827083333333335,
+          "mean": 2.4495138888888888,
+          "min": 2.4067708333333333,
+          "values": [
+            2.4590625,
+            2.4827083333333335,
+            2.4067708333333333
+          ]
+        },
+        "Na_mM": {
+          "max": 326.03633781109727,
+          "mean": 325.96077103030296,
+          "min": 325.8508726845759,
+          "values": [
+            325.99510259523566,
+            326.03633781109727,
+            325.8508726845759
+          ]
+        },
+        "O": {
+          "max": 0.3433068595656633,
+          "mean": 0.33940135379900055,
+          "min": 0.33554761543899647,
+          "values": [
+            0.3393495863923417,
+            0.3433068595656633,
+            0.33554761543899647
+          ]
+        },
+        "U": {
+          "max": 7.500625,
+          "mean": 7.474722222222223,
+          "min": 7.438125,
+          "values": [
+            7.485416666666667,
+            7.500625,
+            7.438125
+          ]
+        },
+        "added_salt_pairs_mM": {
+          "max": 179.09038274130697,
+          "mean": 179.04887422791288,
+          "min": 178.98850753096423,
+          "values": [
+            179.06773241146746,
+            179.09038274130697,
+            178.98850753096423
+          ]
+        },
+        "concentration_mM": {
+          "max": 146.94595506979033,
+          "mean": 146.91189680239006,
+          "min": 146.86236515361168,
+          "values": [
+            146.92737018376818,
+            146.94595506979033,
+            146.86236515361168
+          ]
+        },
+        "coverage": {
+          "max": 0.9970833333333333,
+          "mean": 0.9960763888888889,
+          "min": 0.9951041666666667,
+          "values": [
+            0.9951041666666667,
+            0.9960416666666667,
+            0.9970833333333333
+          ]
+        },
+        "d": {
+          "max": 0.7049628842099024,
+          "mean": 0.7007353449867052,
+          "min": 0.6976188982171156,
+          "values": [
+            0.6996242525330973,
+            0.6976188982171156,
+            0.7049628842099024
+          ]
+        },
+        "n1": {
+          "max": 4.834479166666667,
+          "mean": 4.783298611111111,
+          "min": 4.7565625,
+          "values": [
+            4.758854166666667,
+            4.834479166666667,
+            4.7565625
+          ]
+        },
+        "n2": {
+          "max": 5.185625,
+          "mean": 5.1409375,
+          "min": 5.088333333333333,
+          "values": [
+            5.185625,
+            5.148854166666666,
+            5.088333333333333
+          ]
+        },
+        "random_E_Jaccard": {
+          "max": 0.08851709958245745,
+          "mean": 0.08776008458587554,
+          "min": 0.08653972631411935,
+          "values": [
+            0.08822342786104985,
+            0.08851709958245745,
+            0.08653972631411935
+          ]
+        }
+      },
+      "window": "late"
+    },
+    {
+      "batch": "B",
+      "configuration": "M2",
+      "global_run_ids": [
+        "E3::M2_WDF_B1",
+        "E3::M2_WDF_B2",
+        "E3::M2_WDF_B3"
+      ],
+      "sequence": "WDF",
+      "stats": {
+        "A": {
+          "max": 11.958125,
+          "mean": 11.720555555555556,
+          "min": 11.435208333333334,
+          "values": [
+            11.435208333333334,
+            11.768333333333333,
+            11.958125
+          ]
+        },
+        "Cl_mM": {
+          "max": 179.06467374902752,
+          "mean": 179.0430561388091,
+          "min": 179.01194214858737,
+          "values": [
+            179.06467374902752,
+            179.05255251881246,
+            179.01194214858737
+          ]
+        },
+        "I_site": {
+          "max": 2.3741666666666665,
+          "mean": 2.3353819444444444,
+          "min": 2.2855208333333334,
+          "values": [
+            2.2855208333333334,
+            2.3464583333333335,
+            2.3741666666666665
+          ]
+        },
+        "Na_mM": {
+          "max": 325.9895342610501,
+          "mean": 325.9501791244986,
+          "min": 325.89353570640264,
+          "values": [
+            325.9895342610501,
+            325.96746740604317,
+            325.89353570640264
+          ]
+        },
+        "O": {
+          "max": 0.3501974160516163,
+          "mean": 0.34604365380138297,
+          "min": 0.343838955257473,
+          "values": [
+            0.3501974160516163,
+            0.34409459009505966,
+            0.343838955257473
+          ]
+        },
+        "U": {
+          "max": 7.220625,
+          "mean": 7.063680555555556,
+          "min": 6.880833333333333,
+          "values": [
+            6.880833333333333,
+            7.089583333333334,
+            7.220625
+          ]
+        },
+        "added_salt_pairs_mM": {
+          "max": 179.06467374902752,
+          "mean": 179.0430561388091,
+          "min": 179.01194214858737,
+          "values": [
+            179.06467374902752,
+            179.05255251881246,
+            179.01194214858737
+          ]
+        },
+        "concentration_mM": {
+          "max": 146.92486051202258,
+          "mean": 146.90712298568954,
+          "min": 146.88159355781528,
+          "values": [
+            146.92486051202258,
+            146.91491488723074,
+            146.88159355781528
+          ]
+        },
+        "coverage": {
+          "max": 0.9913541666666666,
+          "mean": 0.9878125,
+          "min": 0.9833333333333333,
+          "values": [
+            0.9913541666666666,
+            0.9833333333333333,
+            0.98875
+          ]
+        },
+        "d": {
+          "max": 0.7102043856418452,
+          "mean": 0.7074511167102249,
+          "min": 0.705826740660403,
+          "values": [
+            0.7102043856418452,
+            0.7063222238284265,
+            0.705826740660403
+          ]
+        },
+        "n1": {
+          "max": 4.633541666666667,
+          "mean": 4.5529166666666665,
+          "min": 4.450625,
+          "values": [
+            4.450625,
+            4.574583333333333,
+            4.633541666666667
+          ]
+        },
+        "n2": {
+          "max": 4.96125,
+          "mean": 4.846145833333334,
+          "min": 4.715729166666667,
+          "values": [
+            4.715729166666667,
+            4.861458333333333,
+            4.96125
+          ]
+        },
+        "random_E_Jaccard": {
+          "max": 0.08531309485006199,
+          "mean": 0.08369915785500466,
+          "min": 0.08132387143247412,
+          "values": [
+            0.08132387143247412,
+            0.08446050728247788,
+            0.08531309485006199
+          ]
+        }
+      },
+      "window": "primary"
+    },
+    {
+      "batch": "B",
+      "configuration": "M2",
+      "global_run_ids": [
+        "E3::M2_WDF_B1",
+        "E3::M2_WDF_B2",
+        "E3::M2_WDF_B3"
+      ],
+      "sequence": "WDF",
+      "stats": {
+        "A": {
+          "max": 12.448125,
+          "mean": 12.376388888888888,
+          "min": 12.269375,
+          "values": [
+            12.448125,
+            12.411666666666667,
+            12.269375
+          ]
+        },
+        "Cl_mM": {
+          "max": 179.07502444928676,
+          "mean": 179.04760593888284,
+          "min": 179.02945845504473,
+          "values": [
+            179.07502444928676,
+            179.03833491231703,
+            179.02945845504473
+          ]
+        },
+        "I_site": {
+          "max": 2.481875,
+          "mean": 2.4538541666666664,
+          "min": 2.4364583333333334,
+          "values": [
+            2.481875,
+            2.443229166666667,
+            2.4364583333333334
+          ]
+        },
+        "Na_mM": {
+          "max": 326.0083778435733,
+          "mean": 325.9584620938636,
+          "min": 325.9254243668763,
+          "values": [
+            326.0083778435733,
+            325.9415840711412,
+            325.9254243668763
+          ]
+        },
+        "O": {
+          "max": 0.34251767802211047,
+          "mean": 0.34020505565712317,
+          "min": 0.33622517708732425,
+          "values": [
+            0.34251767802211047,
+            0.33622517708732425,
+            0.3418723118619348
+          ]
+        },
+        "U": {
+          "max": 7.5375,
+          "mean": 7.473472222222223,
+          "min": 7.401666666666666,
+          "values": [
+            7.48125,
+            7.5375,
+            7.401666666666666
+          ]
+        },
+        "added_salt_pairs_mM": {
+          "max": 179.07502444928676,
+          "mean": 179.04760593888284,
+          "min": 179.02945845504473,
+          "values": [
+            179.07502444928676,
+            179.03833491231703,
+            179.02945845504473
+          ]
+        },
+        "concentration_mM": {
+          "max": 146.93335339428657,
+          "mean": 146.9108561549808,
+          "min": 146.89596591183158,
+          "values": [
+            146.93335339428657,
+            146.90324915882422,
+            146.89596591183158
+          ]
+        },
+        "coverage": {
+          "max": 0.9990625,
+          "mean": 0.9958333333333332,
+          "min": 0.9898958333333333,
+          "values": [
+            0.9985416666666667,
+            0.9990625,
+            0.9898958333333333
+          ]
+        },
+        "d": {
+          "max": 0.7063403681943725,
+          "mean": 0.7004733368075446,
+          "min": 0.6963426216036684,
+          "values": [
+            0.6963426216036684,
+            0.7063403681943725,
+            0.6987370206245929
+          ]
+        },
+        "n1": {
+          "max": 4.8377083333333335,
+          "mean": 4.796180555555556,
+          "min": 4.723333333333334,
+          "values": [
+            4.8275,
+            4.8377083333333335,
+            4.723333333333334
+          ]
+        },
+        "n2": {
+          "max": 5.143020833333333,
+          "mean": 5.131145833333334,
+          "min": 5.114791666666667,
+          "values": [
+            5.135625,
+            5.143020833333333,
+            5.114791666666667
+          ]
+        },
+        "random_E_Jaccard": {
+          "max": 0.08814162050425017,
+          "mean": 0.08796922306298195,
+          "min": 0.08779053167626143,
+          "values": [
+            0.08797551700843428,
+            0.08814162050425017,
+            0.08779053167626143
+          ]
+        }
+      },
+      "window": "late"
+    },
+    {
+      "batch": "A",
+      "configuration": "M2",
+      "global_run_ids": [
+        "E3::M2_WFD_A1",
+        "E3::M2_WFD_A2",
+        "E3::M2_WFD_A3"
+      ],
+      "sequence": "WFD",
+      "stats": {
+        "A": {
+          "max": 12.67625,
+          "mean": 12.6025,
+          "min": 12.504166666666666,
+          "values": [
+            12.627083333333333,
+            12.67625,
+            12.504166666666666
+          ]
+        },
+        "Cl_mM": {
+          "max": 179.18233596260222,
+          "mean": 179.16741412149472,
+          "min": 179.14432934515878,
+          "values": [
+            179.18233596260222,
+            179.17557705672306,
+            179.14432934515878
+          ]
+        },
+        "I_site": {
+          "max": 2.5639583333333333,
+          "mean": 2.552395833333333,
+          "min": 2.5329166666666665,
+          "values": [
+            2.5639583333333333,
+            2.5603125,
+            2.5329166666666665
+          ]
+        },
+        "Na_mM": {
+          "max": 326.2037398293528,
+          "mean": 326.1765744263109,
+          "min": 326.1345482950327,
+          "values": [
+            326.2037398293528,
+            326.1914351545471,
+            326.1345482950327
+          ]
+        },
+        "O": {
+          "max": 0.35710508708717364,
+          "mean": 0.35562070169360666,
+          "min": 0.3534303316544852,
+          "values": [
+            0.35710508708717364,
+            0.3534303316544852,
+            0.35632668633916115
+          ]
+        },
+        "U": {
+          "max": 7.561458333333333,
+          "mean": 7.507777777777778,
+          "min": 7.447916666666667,
+          "values": [
+            7.513958333333333,
+            7.561458333333333,
+            7.447916666666667
+          ]
+        },
+        "added_salt_pairs_mM": {
+          "max": 179.18233596260222,
+          "mean": 179.16741412149472,
+          "min": 179.14432934515878,
+          "values": [
+            179.18233596260222,
+            179.17557705672306,
+            179.14432934515878
+          ]
+        },
+        "concentration_mM": {
+          "max": 147.02140386675055,
+          "mean": 147.00916030481616,
+          "min": 146.99021894987388,
+          "values": [
+            147.02140386675055,
+            147.01585809782404,
+            146.99021894987388
+          ]
+        },
+        "coverage": {
+          "max": 0.9985416666666667,
+          "mean": 0.9979513888888888,
+          "min": 0.9969791666666666,
+          "values": [
+            0.9983333333333333,
+            0.9985416666666667,
+            0.9969791666666666
+          ]
+        },
+        "d": {
+          "max": 0.6670079524253317,
+          "mean": 0.6659727084824466,
+          "min": 0.6644789170300356,
+          "values": [
+            0.6644789170300356,
+            0.6670079524253317,
+            0.6664312559919724
+          ]
+        },
+        "n1": {
+          "max": 4.605520833333333,
+          "mean": 4.578402777777778,
+          "min": 4.546666666666667,
+          "values": [
+            4.583020833333333,
+            4.605520833333333,
+            4.546666666666667
+          ]
+        },
+        "n2": {
+          "max": 5.51625,
+          "mean": 5.481770833333333,
+          "min": 5.434166666666667,
+          "values": [
+            5.4948958333333335,
+            5.51625,
+            5.434166666666667
+          ]
+        },
+        "random_E_Jaccard": {
+          "max": 0.09010644300074575,
+          "mean": 0.08965548297903353,
+          "min": 0.08892773953156367,
+          "values": [
+            0.08993226640479116,
+            0.09010644300074575,
+            0.08892773953156367
+          ]
+        }
+      },
+      "window": "primary"
+    },
+    {
+      "batch": "A",
+      "configuration": "M2",
+      "global_run_ids": [
+        "E3::M2_WFD_A1",
+        "E3::M2_WFD_A2",
+        "E3::M2_WFD_A3"
+      ],
+      "sequence": "WFD",
+      "stats": {
+        "A": {
+          "max": 12.945625,
+          "mean": 12.874305555555557,
+          "min": 12.755625,
+          "values": [
+            12.921666666666667,
+            12.945625,
+            12.755625
+          ]
+        },
+        "Cl_mM": {
+          "max": 179.20719932289114,
+          "mean": 179.1745307062018,
+          "min": 179.1481372716266,
+          "values": [
+            179.16825552408758,
+            179.1481372716266,
+            179.20719932289114
+          ]
+        },
+        "I_site": {
+          "max": 2.611458333333333,
+          "mean": 2.5841666666666665,
+          "min": 2.541875,
+          "values": [
+            2.5991666666666666,
+            2.611458333333333,
+            2.541875
+          ]
+        },
+        "Na_mM": {
+          "max": 326.24900389551976,
+          "mean": 326.1895302600083,
+          "min": 326.1414806739869,
+          "values": [
+            326.1781062105184,
+            326.1414806739869,
+            326.24900389551976
+          ]
+        },
+        "O": {
+          "max": 0.3513813897159485,
+          "mean": 0.34918783311875257,
+          "min": 0.34598524126450947,
+          "values": [
+            0.3513813897159485,
+            0.3501968683757998,
+            0.34598524126450947
+          ]
+        },
+        "U": {
+          "max": 7.741041666666667,
+          "mean": 7.710416666666667,
+          "min": 7.656666666666666,
+          "values": [
+            7.7335416666666665,
+            7.741041666666667,
+            7.656666666666666
+          ]
+        },
+        "added_salt_pairs_mM": {
+          "max": 179.20719932289114,
+          "mean": 179.1745307062018,
+          "min": 179.1481372716266,
+          "values": [
+            179.16825552408758,
+            179.1481372716266,
+            179.20719932289114
+          ]
+        },
+        "concentration_mM": {
+          "max": 147.04180457262862,
+          "mean": 147.01499955380658,
+          "min": 146.9933434023603,
+          "values": [
+            147.00985068643084,
+            146.9933434023603,
+            147.04180457262862
+          ]
+        },
+        "coverage": {
+          "max": 1.0,
+          "mean": 0.9996527777777778,
+          "min": 0.9990625,
+          "values": [
+            1.0,
+            0.9990625,
+            0.9998958333333333
+          ]
+        },
+        "d": {
+          "max": 0.6680543638413199,
+          "mean": 0.6669065295410314,
+          "min": 0.6652748527870959,
+          "values": [
+            0.6673903719946782,
+            0.6652748527870959,
+            0.6680543638413199
+          ]
+        },
+        "n1": {
+          "max": 4.7746875,
+          "mean": 4.685972222222222,
+          "min": 4.5988541666666665,
+          "values": [
+            4.684375,
+            4.7746875,
+            4.5988541666666665
+          ]
+        },
+        "n2": {
+          "max": 5.648333333333333,
+          "mean": 5.608611111111112,
+          "min": 5.5778125,
+          "values": [
+            5.648333333333333,
+            5.5778125,
+            5.5996875
+          ]
+        },
+        "random_E_Jaccard": {
+          "max": 0.09230331180336267,
+          "mean": 0.09148656890923752,
+          "min": 0.09008299260582305,
+          "values": [
+            0.09207340231852688,
+            0.09230331180336267,
+            0.09008299260582305
+          ]
+        }
+      },
+      "window": "late"
+    },
+    {
+      "batch": "B",
+      "configuration": "M2",
+      "global_run_ids": [
+        "E3::M2_WFD_B1",
+        "E3::M2_WFD_B2",
+        "E3::M2_WFD_B3"
+      ],
+      "sequence": "WFD",
+      "stats": {
+        "A": {
+          "max": 12.393125,
+          "mean": 12.211319444444444,
+          "min": 11.946875,
+          "values": [
+            11.946875,
+            12.293958333333334,
+            12.393125
+          ]
+        },
+        "Cl_mM": {
+          "max": 179.1960971219503,
+          "mean": 179.13860198081355,
+          "min": 179.09991599399586,
+          "values": [
+            179.09991599399586,
+            179.1197928264945,
+            179.1960971219503
+          ]
+        },
+        "I_site": {
+          "max": 2.5086458333333335,
+          "mean": 2.481423611111111,
+          "min": 2.4440625,
+          "values": [
+            2.4440625,
+            2.4915625,
+            2.5086458333333335
+          ]
+        },
+        "Na_mM": {
+          "max": 326.22879219637105,
+          "mean": 326.1241215548144,
+          "min": 326.05369321983864,
+          "values": [
+            326.05369321983864,
+            326.08987924823356,
+            326.22879219637105
+          ]
+        },
+        "O": {
+          "max": 0.36539719889309763,
+          "mean": 0.36016272545780836,
+          "min": 0.35738806407041046,
+          "values": [
+            0.36539719889309763,
+            0.3577029134099171,
+            0.35738806407041046
+          ]
+        },
+        "U": {
+          "max": 7.3741666666666665,
+          "mean": 7.247847222222222,
+          "min": 7.061458333333333,
+          "values": [
+            7.061458333333333,
+            7.307916666666666,
+            7.3741666666666665
+          ]
+        },
+        "added_salt_pairs_mM": {
+          "max": 179.1960971219503,
+          "mean": 179.13860198081355,
+          "min": 179.09991599399586,
+          "values": [
+            179.09991599399586,
+            179.1197928264945,
+            179.1960971219503
+          ]
+        },
+        "concentration_mM": {
+          "max": 147.03269507442076,
+          "mean": 146.98551957400085,
+          "min": 146.95377722584277,
+          "values": [
+            146.95377722584277,
+            146.97008642173907,
+            147.03269507442076
+          ]
+        },
+        "coverage": {
+          "max": 0.9969791666666666,
+          "mean": 0.9962152777777776,
+          "min": 0.9947916666666666,
+          "values": [
+            0.9947916666666666,
+            0.996875,
+            0.9969791666666666
+          ]
+        },
+        "d": {
+          "max": 0.6687094272303032,
+          "mean": 0.6669550807904443,
+          "min": 0.6646445250798391,
+          "values": [
+            0.6675112900611905,
+            0.6687094272303032,
+            0.6646445250798391
+          ]
+        },
+        "n1": {
+          "max": 4.525520833333333,
+          "mean": 4.413055555555555,
+          "min": 4.276458333333333,
+          "values": [
+            4.276458333333333,
+            4.4371875,
+            4.525520833333333
+          ]
+        },
+        "n2": {
+          "max": 5.362291666666667,
+          "mean": 5.316215277777778,
+          "min": 5.2290625,
+          "values": [
+            5.2290625,
+            5.362291666666667,
+            5.357291666666667
+          ]
+        },
+        "random_E_Jaccard": {
+          "max": 0.08810374022370593,
+          "mean": 0.08643391356604045,
+          "min": 0.08418963139135109,
+          "values": [
+            0.08418963139135109,
+            0.08700836908306434,
+            0.08810374022370593
+          ]
+        }
+      },
+      "window": "primary"
+    },
+    {
+      "batch": "B",
+      "configuration": "M2",
+      "global_run_ids": [
+        "E3::M2_WFD_B1",
+        "E3::M2_WFD_B2",
+        "E3::M2_WFD_B3"
+      ],
+      "sequence": "WFD",
+      "stats": {
+        "A": {
+          "max": 12.921458333333334,
+          "mean": 12.892777777777779,
+          "min": 12.851041666666667,
+          "values": [
+            12.851041666666667,
+            12.905833333333334,
+            12.921458333333334
+          ]
+        },
+        "Cl_mM": {
+          "max": 179.15552230124285,
+          "mean": 179.14354318626692,
+          "min": 179.13297097404117,
+          "values": [
+            179.14213628351678,
+            179.15552230124285,
+            179.13297097404117
+          ]
+        },
+        "I_site": {
+          "max": 2.6104166666666666,
+          "mean": 2.599097222222222,
+          "min": 2.5828125,
+          "values": [
+            2.6040625,
+            2.5828125,
+            2.6104166666666666
+          ]
+        },
+        "Na_mM": {
+          "max": 326.15492521508315,
+          "mean": 326.13311708269106,
+          "min": 326.1138702347929,
+          "values": [
+            326.1305557981972,
+            326.15492521508315,
+            326.1138702347929
+          ]
+        },
+        "O": {
+          "max": 0.354132172933221,
+          "mean": 0.35100643154713707,
+          "min": 0.34650084190003544,
+          "values": [
+            0.354132172933221,
+            0.34650084190003544,
+            0.35238627980815485
+          ]
+        },
+        "U": {
+          "max": 7.7475,
+          "mean": 7.699583333333333,
+          "min": 7.651458333333333,
+          "values": [
+            7.651458333333333,
+            7.7475,
+            7.699791666666667
+          ]
+        },
+        "added_salt_pairs_mM": {
+          "max": 179.15552230124285,
+          "mean": 179.14354318626692,
+          "min": 179.13297097404117,
+          "values": [
+            179.14213628351678,
+            179.15552230124285,
+            179.13297097404117
+          ]
+        },
+        "concentration_mM": {
+          "max": 146.9994029138403,
+          "mean": 146.98957389642416,
+          "min": 146.98089926075173,
+          "values": [
+            146.98841951468043,
+            146.9994029138403,
+            146.98089926075173
+          ]
+        },
+        "coverage": {
+          "max": 1.0,
+          "mean": 0.9997916666666667,
+          "min": 0.9995833333333334,
+          "values": [
+            0.9995833333333334,
+            0.9997916666666666,
+            1.0
+          ]
+        },
+        "d": {
+          "max": 0.6660367199741076,
+          "mean": 0.6635538091295241,
+          "min": 0.6615169366066709,
+          "values": [
+            0.6615169366066709,
+            0.6660367199741076,
+            0.6631077708077939
+          ]
+        },
+        "n1": {
+          "max": 4.715833333333333,
+          "mean": 4.699583333333333,
+          "min": 4.685208333333334,
+          "values": [
+            4.685208333333334,
+            4.697708333333333,
+            4.715833333333333
+          ]
+        },
+        "n2": {
+          "max": 5.632604166666667,
+          "mean": 5.599097222222222,
+          "min": 5.5703125,
+          "values": [
+            5.5703125,
+            5.632604166666667,
+            5.594375
+          ]
+        },
+        "random_E_Jaccard": {
+          "max": 0.09163580296807523,
+          "mean": 0.09154809173473633,
+          "min": 0.09139106895780306,
+          "values": [
+            0.09139106895780306,
+            0.09161740327833068,
+            0.09163580296807523
+          ]
+        }
+      },
+      "window": "late"
+    },
+    {
+      "batch": "A",
+      "configuration": "M3-A",
+      "global_run_ids": [
+        "E3::M3-A_WDF_A1",
+        "E3::M3-A_WDF_A2",
+        "E3::M3-A_WDF_A3"
+      ],
+      "sequence": "WDF",
+      "stats": {
+        "A": {
+          "max": 13.433541666666667,
+          "mean": 13.244930555555555,
+          "min": 13.13375,
+          "values": [
+            13.433541666666667,
+            13.13375,
+            13.1675
+          ]
+        },
+        "Cl_mM": {
+          "max": 178.61165507907174,
+          "mean": 178.57597711059807,
+          "min": 178.53295704227048,
+          "values": [
+            178.5833192104521,
+            178.61165507907174,
+            178.53295704227048
+          ]
+        },
+        "I_site": {
+          "max": 2.8354166666666667,
+          "mean": 2.8058680555555555,
+          "min": 2.7863541666666665,
+          "values": [
+            2.8354166666666667,
+            2.7958333333333334,
+            2.7863541666666665
+          ]
+        },
+        "Na_mM": {
+          "max": 325.16480796446393,
+          "mean": 325.0998557654478,
+          "min": 325.021537179518,
+          "values": [
+            325.11322215236146,
+            325.16480796446393,
+            325.021537179518
+          ]
+        },
+        "O": {
+          "max": 0.40106285525283275,
+          "mean": 0.3976380946903259,
+          "min": 0.39490724928728144,
+          "values": [
+            0.39490724928728144,
+            0.40106285525283275,
+            0.3969441795308634
+          ]
+        },
+        "U": {
+          "max": 7.5910416666666665,
+          "mean": 7.462083333333333,
+          "min": 7.368333333333333,
+          "values": [
+            7.5910416666666665,
+            7.368333333333333,
+            7.426875
+          ]
+        },
+        "added_salt_pairs_mM": {
+          "max": 178.61165507907174,
+          "mean": 178.57597711059807,
+          "min": 178.53295704227048,
+          "values": [
+            178.5833192104521,
+            178.61165507907174,
+            178.53295704227048
+          ]
+        },
+        "concentration_mM": {
+          "max": 146.5531528853922,
+          "mean": 146.5238786548497,
+          "min": 146.48858013724757,
+          "values": [
+            146.5299029419094,
+            146.5531528853922,
+            146.48858013724757
+          ]
+        },
+        "coverage": {
+          "max": 0.9983333333333333,
+          "mean": 0.9957291666666667,
+          "min": 0.9910416666666667,
+          "values": [
+            0.9983333333333333,
+            0.9978125,
+            0.9910416666666667
+          ]
+        },
+        "d": {
+          "max": 0.5948948657794443,
+          "mean": 0.5937392589613122,
+          "min": 0.5929280245510659,
+          "values": [
+            0.5933948865534265,
+            0.5948948657794443,
+            0.5929280245510659
+          ]
+        },
+        "n1": {
+          "max": 5.845625,
+          "mean": 5.737638888888888,
+          "min": 5.673229166666666,
+          "values": [
+            5.845625,
+            5.673229166666666,
+            5.6940625
+          ]
+        },
+        "n2": {
+          "max": 4.5808333333333335,
+          "mean": 4.5303125,
+          "min": 4.4909375,
+          "values": [
+            4.5808333333333335,
+            4.4909375,
+            4.519166666666667
+          ]
+        },
+        "random_E_Jaccard": {
+          "max": 0.09343414679846905,
+          "mean": 0.09233900404984167,
+          "min": 0.09123087244707105,
+          "values": [
+            0.09343414679846905,
+            0.09123087244707105,
+            0.09235199290398494
+          ]
+        }
+      },
+      "window": "primary"
+    },
+    {
+      "batch": "A",
+      "configuration": "M3-A",
+      "global_run_ids": [
+        "E3::M3-A_WDF_A1",
+        "E3::M3-A_WDF_A2",
+        "E3::M3-A_WDF_A3"
+      ],
+      "sequence": "WDF",
+      "stats": {
+        "A": {
+          "max": 13.740208333333333,
+          "mean": 13.733194444444445,
+          "min": 13.721666666666666,
+          "values": [
+            13.740208333333333,
+            13.721666666666666,
+            13.737708333333334
+          ]
+        },
+        "Cl_mM": {
+          "max": 178.54152297816395,
+          "mean": 178.49112928755426,
+          "min": 178.44917391670737,
+          "values": [
+            178.44917391670737,
+            178.48269096779143,
+            178.54152297816395
+          ]
+        },
+        "I_site": {
+          "max": 2.886458333333333,
+          "mean": 2.8785763888888884,
+          "min": 2.8722916666666665,
+          "values": [
+            2.8722916666666665,
+            2.886458333333333,
+            2.8769791666666666
+          ]
+        },
+        "Na_mM": {
+          "max": 325.0371315756318,
+          "mean": 324.9453892158039,
+          "min": 324.8690089252878,
+          "values": [
+            324.8690089252878,
+            324.9300271464921,
+            325.0371315756318
+          ]
+        },
+        "O": {
+          "max": 0.3882192895186921,
+          "mean": 0.38560941164012547,
+          "min": 0.3836280170078424,
+          "values": [
+            0.3836280170078424,
+            0.3882192895186921,
+            0.38498092839384196
+          ]
+        },
+        "U": {
+          "max": 7.8185416666666665,
+          "mean": 7.80875,
+          "min": 7.790208333333333,
+          "values": [
+            7.8185416666666665,
+            7.790208333333333,
+            7.8175
+          ]
+        },
+        "added_salt_pairs_mM": {
+          "max": 178.54152297816395,
+          "mean": 178.49112928755426,
+          "min": 178.44917391670737,
+          "values": [
+            178.44917391670737,
+            178.48269096779143,
+            178.54152297816395
+          ]
+        },
+        "concentration_mM": {
+          "max": 146.49560859746785,
+          "mean": 146.45425992824963,
+          "min": 146.4198350085804,
+          "values": [
+            146.4198350085804,
+            146.44733617870065,
+            146.49560859746785
+          ]
+        },
+        "coverage": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "d": {
+          "max": 0.5948908513405916,
+          "mean": 0.5941873867057108,
+          "min": 0.5935860763770346,
+          "values": [
+            0.5935860763770346,
+            0.5940852323995061,
+            0.5948908513405916
+          ]
+        },
+        "n1": {
+          "max": 5.985729166666666,
+          "mean": 5.972847222222222,
+          "min": 5.957395833333333,
+          "values": [
+            5.985729166666666,
+            5.957395833333333,
+            5.975416666666667
+          ]
+        },
+        "n2": {
+          "max": 4.719270833333334,
+          "mean": 4.714479166666667,
+          "min": 4.705104166666667,
+          "values": [
+            4.705104166666667,
+            4.719270833333334,
+            4.7190625
+          ]
+        },
+        "random_E_Jaccard": {
+          "max": 0.0957810879042209,
+          "mean": 0.0957544055696603,
+          "min": 0.09571735687369734,
+          "values": [
+            0.0957810879042209,
+            0.09576477193106267,
+            0.09571735687369734
+          ]
+        }
+      },
+      "window": "late"
+    },
+    {
+      "batch": "B",
+      "configuration": "M3-A",
+      "global_run_ids": [
+        "E3::M3-A_WDF_B1",
+        "E3::M3-A_WDF_B2",
+        "E3::M3-A_WDF_B3"
+      ],
+      "sequence": "WDF",
+      "stats": {
+        "A": {
+          "max": 13.233958333333334,
+          "mean": 12.906875,
+          "min": 12.688333333333333,
+          "values": [
+            13.233958333333334,
+            12.688333333333333,
+            12.798333333333334
+          ]
+        },
+        "Cl_mM": {
+          "max": 178.5872760330003,
+          "mean": 178.55569997861565,
+          "min": 178.49690329765903,
+          "values": [
+            178.49690329765903,
+            178.5872760330003,
+            178.5829206051876
+          ]
+        },
+        "I_site": {
+          "max": 2.801041666666667,
+          "mean": 2.753680555555556,
+          "min": 2.721041666666667,
+          "values": [
+            2.801041666666667,
+            2.721041666666667,
+            2.738958333333333
+          ]
+        },
+        "Na_mM": {
+          "max": 325.120425598539,
+          "mean": 325.06294098671054,
+          "min": 324.9559008752254,
+          "values": [
+            324.9559008752254,
+            325.120425598539,
+            325.11249648636715
+          ]
+        },
+        "O": {
+          "max": 0.40818468375985334,
+          "mean": 0.40358882189946726,
+          "min": 0.39720668644080237,
+          "values": [
+            0.39720668644080237,
+            0.40818468375985334,
+            0.40537509549774614
+          ]
+        },
+        "U": {
+          "max": 7.4714583333333335,
+          "mean": 7.221319444444444,
+          "min": 7.06375,
+          "values": [
+            7.4714583333333335,
+            7.06375,
+            7.12875
+          ]
+        },
+        "added_salt_pairs_mM": {
+          "max": 178.5872760330003,
+          "mean": 178.55569997861565,
+          "min": 178.49690329765903,
+          "values": [
+            178.49690329765903,
+            178.5872760330003,
+            178.5829206051876
+          ]
+        },
+        "concentration_mM": {
+          "max": 146.5331495655387,
+          "mean": 146.5072410080949,
+          "min": 146.45899757756638,
+          "values": [
+            146.45899757756638,
+            146.5331495655387,
+            146.52957588117957
+          ]
+        },
+        "coverage": {
+          "max": 0.9976041666666666,
+          "mean": 0.9952777777777778,
+          "min": 0.9917708333333334,
+          "values": [
+            0.9917708333333334,
+            0.9976041666666666,
+            0.9964583333333333
+          ]
+        },
+        "d": {
+          "max": 0.595910897239965,
+          "mean": 0.5935332335882937,
+          "min": 0.592339810920885,
+          "values": [
+            0.595910897239965,
+            0.592339810920885,
+            0.5923489926040311
+          ]
+        },
+        "n1": {
+          "max": 5.754479166666667,
+          "mean": 5.601493055555555,
+          "min": 5.492083333333333,
+          "values": [
+            5.754479166666667,
+            5.492083333333333,
+            5.557916666666666
+          ]
+        },
+        "n2": {
+          "max": 4.518020833333333,
+          "mean": 4.373506944444444,
+          "min": 4.292708333333334,
+          "values": [
+            4.518020833333333,
+            4.292708333333334,
+            4.3097916666666665
+          ]
+        },
+        "random_E_Jaccard": {
+          "max": 0.09278288232729041,
+          "mean": 0.08936731316360029,
+          "min": 0.0873771753286368,
+          "values": [
+            0.09278288232729041,
+            0.0873771753286368,
+            0.08794188183487361
+          ]
+        }
+      },
+      "window": "primary"
+    },
+    {
+      "batch": "B",
+      "configuration": "M3-A",
+      "global_run_ids": [
+        "E3::M3-A_WDF_B1",
+        "E3::M3-A_WDF_B2",
+        "E3::M3-A_WDF_B3"
+      ],
+      "sequence": "WDF",
+      "stats": {
+        "A": {
+          "max": 13.720833333333333,
+          "mean": 13.717500000000001,
+          "min": 13.711875,
+          "values": [
+            13.719791666666667,
+            13.720833333333333,
+            13.711875
+          ]
+        },
+        "Cl_mM": {
+          "max": 178.58028575801129,
+          "mean": 178.5439920781582,
+          "min": 178.49519670442982,
+          "values": [
+            178.49519670442982,
+            178.58028575801129,
+            178.5564937720335
+          ]
+        },
+        "I_site": {
+          "max": 2.8832291666666667,
+          "mean": 2.8778124999999997,
+          "min": 2.8733333333333335,
+          "values": [
+            2.8832291666666667,
+            2.8733333333333335,
+            2.876875
+          ]
+        },
+        "Na_mM": {
+          "max": 325.10769971330257,
+          "mean": 325.04162660382644,
+          "min": 324.9527940003722,
+          "values": [
+            324.9527940003722,
+            325.10769971330257,
+            325.0643860978046
+          ]
+        },
+        "O": {
+          "max": 0.38707187689081074,
+          "mean": 0.3861816178698072,
+          "min": 0.38532286772153496,
+          "values": [
+            0.38707187689081074,
+            0.38532286772153496,
+            0.38615010899707586
+          ]
+        },
+        "U": {
+          "max": 7.812708333333333,
+          "mean": 7.794236111111111,
+          "min": 7.777916666666667,
+          "values": [
+            7.792083333333333,
+            7.812708333333333,
+            7.777916666666667
+          ]
+        },
+        "added_salt_pairs_mM": {
+          "max": 178.58028575801129,
+          "mean": 178.5439920781582,
+          "min": 178.49519670442982,
+          "values": [
+            178.49519670442982,
+            178.58028575801129,
+            178.5564937720335
+          ]
+        },
+        "concentration_mM": {
+          "max": 146.5274139552913,
+          "mean": 146.49763452566825,
+          "min": 146.4575972959424,
+          "values": [
+            146.4575972959424,
+            146.5274139552913,
+            146.50789232577108
+          ]
+        },
+        "coverage": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "d": {
+          "max": 0.5935767249303784,
+          "mean": 0.5932422369891589,
+          "min": 0.5930488996732535,
+          "values": [
+            0.5931010863638447,
+            0.5935767249303784,
+            0.5930488996732535
+          ]
+        },
+        "n1": {
+          "max": 5.983645833333333,
+          "mean": 5.9664930555555555,
+          "min": 5.954479166666666,
+          "values": [
+            5.954479166666666,
+            5.983645833333333,
+            5.961354166666666
+          ]
+        },
+        "n2": {
+          "max": 4.720833333333333,
+          "mean": 4.705555555555556,
+          "min": 4.6934375,
+          "values": [
+            4.720833333333333,
+            4.702395833333333,
+            4.6934375
+          ]
+        },
+        "random_E_Jaccard": {
+          "max": 0.09579868786291101,
+          "mean": 0.09567532776342765,
+          "min": 0.09546138771290012,
+          "values": [
+            0.09576590771447184,
+            0.09579868786291101,
+            0.09546138771290012
+          ]
+        }
+      },
+      "window": "late"
+    },
+    {
+      "batch": "A",
+      "configuration": "M3-A",
+      "global_run_ids": [
+        "E3::M3-A_WFD_A1",
+        "E3::M3-A_WFD_A2",
+        "E3::M3-A_WFD_A3"
+      ],
+      "sequence": "WFD",
+      "stats": {
+        "A": {
+          "max": 10.209583333333333,
+          "mean": 9.997083333333334,
+          "min": 9.686458333333333,
+          "values": [
+            10.209583333333333,
+            9.686458333333333,
+            10.095208333333334
+          ]
+        },
+        "Cl_mM": {
+          "max": 178.428031995119,
+          "mean": 178.39051049763236,
+          "min": 178.3662790477847,
+          "values": [
+            178.3662790477847,
+            178.37722044999342,
+            178.428031995119
+          ]
+        },
+        "I_site": {
+          "max": 1.4332291666666668,
+          "mean": 1.4036111111111111,
+          "min": 1.3867708333333333,
+          "values": [
+            1.4332291666666668,
+            1.3908333333333334,
+            1.3867708333333333
+          ]
+        },
+        "Na_mM": {
+          "max": 324.83051978598587,
+          "mean": 324.76221141876664,
+          "min": 324.7180977536593,
+          "values": [
+            324.7180977536593,
+            324.73801671665467,
+            324.83051978598587
+          ]
+        },
+        "O": {
+          "max": 0.17175223974252318,
+          "mean": 0.16869152760313047,
+          "min": 0.1658901640977705,
+          "values": [
+            0.1684321789690978,
+            0.17175223974252318,
+            0.1658901640977705
+          ]
+        },
+        "U": {
+          "max": 8.241041666666666,
+          "mean": 8.085972222222223,
+          "min": 7.852708333333333,
+          "values": [
+            8.241041666666666,
+            7.852708333333333,
+            8.164166666666667
+          ]
+        },
+        "added_salt_pairs_mM": {
+          "max": 178.428031995119,
+          "mean": 178.39051049763236,
+          "min": 178.3662790477847,
+          "values": [
+            178.3662790477847,
+            178.37722044999342,
+            178.428031995119
+          ]
+        },
+        "concentration_mM": {
+          "max": 146.40248779086687,
+          "mean": 146.37170092113425,
+          "min": 146.35181870587462,
+          "values": [
+            146.35181870587462,
+            146.36079626666125,
+            146.40248779086687
+          ]
+        },
+        "coverage": {
+          "max": 0.9970833333333333,
+          "mean": 0.9946875000000001,
+          "min": 0.9930208333333334,
+          "values": [
+            0.9970833333333333,
+            0.9930208333333334,
+            0.9939583333333334
+          ]
+        },
+        "d": {
+          "max": 1.1041015466962336,
+          "mean": 1.0999868003787963,
+          "min": 1.0977520089951487,
+          "values": [
+            1.098106845445006,
+            1.1041015466962336,
+            1.0977520089951487
+          ]
+        },
+        "n1": {
+          "max": 5.393125,
+          "mean": 5.283888888888889,
+          "min": 5.075208333333333,
+          "values": [
+            5.393125,
+            5.075208333333333,
+            5.383333333333334
+          ]
+        },
+        "n2": {
+          "max": 4.281145833333333,
+          "mean": 4.205694444444444,
+          "min": 4.167604166666667,
+          "values": [
+            4.281145833333333,
+            4.168333333333333,
+            4.167604166666667
+          ]
+        },
+        "random_E_Jaccard": {
+          "max": 0.07537855572417496,
+          "mean": 0.07399330937729792,
+          "min": 0.07253265809925898,
+          "values": [
+            0.07537855572417496,
+            0.07253265809925898,
+            0.07406871430845982
+          ]
+        }
+      },
+      "window": "primary"
+    },
+    {
+      "batch": "A",
+      "configuration": "M3-A",
+      "global_run_ids": [
+        "E3::M3-A_WFD_A1",
+        "E3::M3-A_WFD_A2",
+        "E3::M3-A_WFD_A3"
+      ],
+      "sequence": "WFD",
+      "stats": {
+        "A": {
+          "max": 10.209375,
+          "mean": 10.159236111111111,
+          "min": 10.115,
+          "values": [
+            10.153333333333334,
+            10.115,
+            10.209375
+          ]
+        },
+        "Cl_mM": {
+          "max": 178.4219122274465,
+          "mean": 178.39478804729393,
+          "min": 178.37334465814175,
+          "values": [
+            178.3891072562935,
+            178.37334465814175,
+            178.4219122274465
+          ]
+        },
+        "I_site": {
+          "max": 1.4967708333333334,
+          "mean": 1.4347222222222225,
+          "min": 1.3997916666666668,
+          "values": [
+            1.4967708333333334,
+            1.3997916666666668,
+            1.4076041666666668
+          ]
+        },
+        "Na_mM": {
+          "max": 324.8193786704796,
+          "mean": 324.76999875276584,
+          "min": 324.7309607878991,
+          "values": [
+            324.7596567999189,
+            324.7309607878991,
+            324.8193786704796
+          ]
+        },
+        "O": {
+          "max": 0.1779931078416398,
+          "mean": 0.16991972377719222,
+          "min": 0.1655826040256657,
+          "values": [
+            0.1779931078416398,
+            0.1655826040256657,
+            0.16618345946427118
+          ]
+        },
+        "U": {
+          "max": 8.270833333333334,
+          "mean": 8.216458333333334,
+          "min": 8.169791666666667,
+          "values": [
+            8.169791666666667,
+            8.20875,
+            8.270833333333334
+          ]
+        },
+        "added_salt_pairs_mM": {
+          "max": 178.4219122274465,
+          "mean": 178.39478804729393,
+          "min": 178.37334465814175,
+          "values": [
+            178.3891072562935,
+            178.37334465814175,
+            178.4219122274465
+          ]
+        },
+        "concentration_mM": {
+          "max": 146.39746644303304,
+          "mean": 146.37521070547191,
+          "min": 146.35761612975733,
+          "values": [
+            146.37054954362543,
+            146.35761612975733,
+            146.39746644303304
+          ]
+        },
+        "coverage": {
+          "max": 0.9975,
+          "mean": 0.9953124999999999,
+          "min": 0.9933333333333333,
+          "values": [
+            0.9951041666666667,
+            0.9933333333333333,
+            0.9975
+          ]
+        },
+        "d": {
+          "max": 1.1042850529531578,
+          "mean": 1.1006443698226784,
+          "min": 1.097909633047454,
+          "values": [
+            1.1042850529531578,
+            1.099738423467424,
+            1.097909633047454
+          ]
+        },
+        "n1": {
+          "max": 5.556770833333333,
+          "mean": 5.368854166666666,
+          "min": 5.265520833333333,
+          "values": [
+            5.265520833333333,
+            5.284270833333333,
+            5.556770833333333
+          ]
+        },
+        "n2": {
+          "max": 4.401041666666667,
+          "mean": 4.282326388888889,
+          "min": 4.121666666666667,
+          "values": [
+            4.401041666666667,
+            4.324270833333333,
+            4.121666666666667
+          ]
+        },
+        "random_E_Jaccard": {
+          "max": 0.07621907196957993,
+          "mean": 0.07558208565470377,
+          "min": 0.07435783551375286,
+          "values": [
+            0.07621907196957993,
+            0.07616934948077855,
+            0.07435783551375286
+          ]
+        }
+      },
+      "window": "late"
+    },
+    {
+      "batch": "B",
+      "configuration": "M3-A",
+      "global_run_ids": [
+        "E3::M3-A_WFD_B1",
+        "E3::M3-A_WFD_B2",
+        "E3::M3-A_WFD_B3"
+      ],
+      "sequence": "WFD",
+      "stats": {
+        "A": {
+          "max": 10.016458333333333,
+          "mean": 9.82048611111111,
+          "min": 9.556666666666667,
+          "values": [
+            9.556666666666667,
+            9.888333333333334,
+            10.016458333333333
+          ]
+        },
+        "Cl_mM": {
+          "max": 178.43314255046718,
+          "mean": 178.40734848231384,
+          "min": 178.36942679637676,
+          "values": [
+            178.43314255046718,
+            178.41947610009754,
+            178.36942679637676
+          ]
+        },
+        "I_site": {
+          "max": 1.7115625,
+          "mean": 1.4485416666666666,
+          "min": 1.2834375,
+          "values": [
+            1.2834375,
+            1.350625,
+            1.7115625
+          ]
+        },
+        "Na_mM": {
+          "max": 324.83982361751714,
+          "mean": 324.79286518575077,
+          "min": 324.7238282703269,
+          "values": [
+            324.83982361751714,
+            324.8149436694083,
+            324.7238282703269
+          ]
+        },
+        "O": {
+          "max": 0.20920066218890615,
+          "mean": 0.17871901261139644,
+          "min": 0.16319732483356136,
+          "values": [
+            0.16319732483356136,
+            0.16375905081172185,
+            0.20920066218890615
+          ]
+        },
+        "U": {
+          "max": 8.020208333333333,
+          "mean": 7.923333333333333,
+          "min": 7.755833333333333,
+          "values": [
+            7.755833333333333,
+            8.020208333333333,
+            7.9939583333333335
+          ]
+        },
+        "added_salt_pairs_mM": {
+          "max": 178.43314255046718,
+          "mean": 178.40734848231384,
+          "min": 178.36942679637676,
+          "values": [
+            178.43314255046718,
+            178.41947610009754,
+            178.36942679637676
+          ]
+        },
+        "concentration_mM": {
+          "max": 146.40668106705,
+          "mean": 146.385516703437,
+          "min": 146.35440147395016,
+          "values": [
+            146.40668106705,
+            146.3954675693108,
+            146.35440147395016
+          ]
+        },
+        "coverage": {
+          "max": 0.9954166666666666,
+          "mean": 0.9935416666666667,
+          "min": 0.9923958333333334,
+          "values": [
+            0.9954166666666666,
+            0.9928125,
+            0.9923958333333334
+          ]
+        },
+        "d": {
+          "max": 1.1325184636096828,
+          "mean": 1.1089952898259874,
+          "min": 1.0964502656330193,
+          "values": [
+            1.0964502656330193,
+            1.0980171402352603,
+            1.1325184636096828
+          ]
+        },
+        "n1": {
+          "max": 5.131770833333333,
+          "mean": 5.090138888888888,
+          "min": 5.034270833333333,
+          "values": [
+            5.034270833333333,
+            5.131770833333333,
+            5.104375
+          ]
+        },
+        "n2": {
+          "max": 4.601145833333334,
+          "mean": 4.281736111111111,
+          "min": 4.005,
+          "values": [
+            4.005,
+            4.2390625,
+            4.601145833333334
+          ]
+        },
+        "random_E_Jaccard": {
+          "max": 0.08311213784259908,
+          "mean": 0.07474823975541953,
+          "min": 0.06830624036078542,
+          "values": [
+            0.06830624036078542,
+            0.07282634106287408,
+            0.08311213784259908
+          ]
+        }
+      },
+      "window": "primary"
+    },
+    {
+      "batch": "B",
+      "configuration": "M3-A",
+      "global_run_ids": [
+        "E3::M3-A_WFD_B1",
+        "E3::M3-A_WFD_B2",
+        "E3::M3-A_WFD_B3"
+      ],
+      "sequence": "WFD",
+      "stats": {
+        "A": {
+          "max": 10.531041666666667,
+          "mean": 10.342708333333333,
+          "min": 10.047291666666666,
+          "values": [
+            10.047291666666666,
+            10.449791666666666,
+            10.531041666666667
+          ]
+        },
+        "Cl_mM": {
+          "max": 178.38486748568738,
+          "mean": 178.3529756565343,
+          "min": 178.31604642275178,
+          "values": [
+            178.31604642275178,
+            178.38486748568738,
+            178.3580130611638
+          ]
+        },
+        "I_site": {
+          "max": 1.8796875,
+          "mean": 1.5957638888888888,
+          "min": 1.3790625,
+          "values": [
+            1.3790625,
+            1.5285416666666667,
+            1.8796875
+          ]
+        },
+        "Na_mM": {
+          "max": 324.7519382431745,
+          "mean": 324.6938787593317,
+          "min": 324.6266486157789,
+          "values": [
+            324.6266486157789,
+            324.7519382431745,
+            324.7030494190418
+          ]
+        },
+        "O": {
+          "max": 0.2226137748592682,
+          "mean": 0.1884770273196444,
+          "min": 0.16616218661737667,
+          "values": [
+            0.16616218661737667,
+            0.1766551204822883,
+            0.2226137748592682
+          ]
+        },
+        "U": {
+          "max": 8.391041666666666,
+          "mean": 8.299861111111111,
+          "min": 8.162916666666666,
+          "values": [
+            8.162916666666666,
+            8.391041666666666,
+            8.345625
+          ]
+        },
+        "added_salt_pairs_mM": {
+          "max": 178.38486748568738,
+          "mean": 178.3529756565343,
+          "min": 178.31604642275178,
+          "values": [
+            178.31604642275178,
+            178.38486748568738,
+            178.3580130611638
+          ]
+        },
+        "concentration_mM": {
+          "max": 146.36707075748708,
+          "mean": 146.3409031027974,
+          "min": 146.3106021930271,
+          "values": [
+            146.3106021930271,
+            146.36707075748708,
+            146.345036357878
+          ]
+        },
+        "coverage": {
+          "max": 0.9988541666666667,
+          "mean": 0.9968402777777778,
+          "min": 0.9930208333333334,
+          "values": [
+            0.9930208333333334,
+            0.9988541666666667,
+            0.9986458333333333
+          ]
+        },
+        "d": {
+          "max": 1.1325922994679998,
+          "mean": 1.1106767205752373,
+          "min": 1.0975032146758545,
+          "values": [
+            1.1019346475818577,
+            1.0975032146758545,
+            1.1325922994679998
+          ]
+        },
+        "n1": {
+          "max": 5.447395833333333,
+          "mean": 5.391736111111111,
+          "min": 5.35,
+          "values": [
+            5.3778125,
+            5.447395833333333,
+            5.35
+          ]
+        },
+        "n2": {
+          "max": 4.8753125,
+          "mean": 4.503888888888889,
+          "min": 4.164166666666667,
+          "values": [
+            4.164166666666667,
+            4.4721875,
+            4.8753125
+          ]
+        },
+        "random_E_Jaccard": {
+          "max": 0.08843185121193756,
+          "mean": 0.08005569041762566,
+          "min": 0.07336326842739456,
+          "values": [
+            0.07336326842739456,
+            0.07837195161354484,
+            0.08843185121193756
+          ]
+        }
+      },
+      "window": "late"
+    },
+    {
+      "batch": "A",
+      "configuration": "M3-OFF",
+      "global_run_ids": [
+        "E3::M3-OFF_WDF_A1",
+        "E3::M3-OFF_WDF_A2",
+        "E3::M3-OFF_WDF_A3"
+      ],
+      "sequence": "WDF",
+      "stats": {
+        "A": {
+          "max": 13.233125,
+          "mean": 13.177430555555555,
+          "min": 13.143958333333334,
+          "values": [
+            13.143958333333334,
+            13.155208333333333,
+            13.233125
+          ]
+        },
+        "Cl_mM": {
+          "max": 178.5788113736011,
+          "mean": 178.55868836750486,
+          "min": 178.52255284245422,
+          "values": [
+            178.57470088645925,
+            178.5788113736011,
+            178.52255284245422
+          ]
+        },
+        "I_site": {
+          "max": 2.738958333333333,
+          "mean": 2.734166666666667,
+          "min": 2.729791666666667,
+          "values": [
+            2.73375,
+            2.729791666666667,
+            2.738958333333333
+          ]
+        },
+        "Na_mM": {
+          "max": 325.1050155775815,
+          "mean": 325.068381386996,
+          "min": 325.00259620036536,
+          "values": [
+            325.0975323830412,
+            325.1050155775815,
+            325.00259620036536
+          ]
+        },
+        "O": {
+          "max": 0.37898042091506134,
+          "mean": 0.37701148829597986,
+          "min": 0.3750097322432349,
+          "values": [
+            0.37898042091506134,
+            0.3770443117296433,
+            0.3750097322432349
+          ]
+        },
+        "U": {
+          "max": 7.661666666666667,
+          "mean": 7.6123611111111105,
+          "min": 7.567916666666667,
+          "values": [
+            7.567916666666667,
+            7.6075,
+            7.661666666666667
+          ]
+        },
+        "added_salt_pairs_mM": {
+          "max": 178.5788113736011,
+          "mean": 178.55868836750486,
+          "min": 178.52255284245422,
+          "values": [
+            178.57470088645925,
+            178.5788113736011,
+            178.52255284245422
+          ]
+        },
+        "concentration_mM": {
+          "max": 146.5262042039804,
+          "mean": 146.50969301949115,
+          "min": 146.48004335791114,
+          "values": [
+            146.52283149658194,
+            146.5262042039804,
+            146.48004335791114
+          ]
+        },
+        "coverage": {
+          "max": 0.995625,
+          "mean": 0.9947916666666666,
+          "min": 0.99375,
+          "values": [
+            0.995625,
+            0.99375,
+            0.995
+          ]
+        },
+        "d": {
+          "max": 0.6349731947486509,
+          "mean": 0.6324229771179088,
+          "min": 0.6296163643117485,
+          "values": [
+            0.6296163643117485,
+            0.6326793722933273,
+            0.6349731947486509
+          ]
+        },
+        "n1": {
+          "max": 5.796145833333333,
+          "mean": 5.756805555555555,
+          "min": 5.733958333333334,
+          "values": [
+            5.733958333333334,
+            5.7403125,
+            5.796145833333333
+          ]
+        },
+        "n2": {
+          "max": 4.604479166666667,
+          "mean": 4.589722222222222,
+          "min": 4.567708333333333,
+          "values": [
+            4.567708333333333,
+            4.596979166666666,
+            4.604479166666667
+          ]
+        },
+        "random_E_Jaccard": {
+          "max": 0.09300463678762518,
+          "mean": 0.092642297560609,
+          "min": 0.09202407327823979,
+          "values": [
+            0.09202407327823979,
+            0.09289818261596205,
+            0.09300463678762518
+          ]
+        }
+      },
+      "window": "primary"
+    },
+    {
+      "batch": "A",
+      "configuration": "M3-OFF",
+      "global_run_ids": [
+        "E3::M3-OFF_WDF_A1",
+        "E3::M3-OFF_WDF_A2",
+        "E3::M3-OFF_WDF_A3"
+      ],
+      "sequence": "WDF",
+      "stats": {
+        "A": {
+          "max": 13.564583333333333,
+          "mean": 13.553611111111111,
+          "min": 13.543958333333334,
+          "values": [
+            13.552291666666667,
+            13.543958333333334,
+            13.564583333333333
+          ]
+        },
+        "Cl_mM": {
+          "max": 178.53562859610565,
+          "mean": 178.50169001939545,
+          "min": 178.47658021145583,
+          "values": [
+            178.47658021145583,
+            178.49286125062488,
+            178.53562859610565
+          ]
+        },
+        "I_site": {
+          "max": 2.8013541666666666,
+          "mean": 2.7883333333333336,
+          "min": 2.775625,
+          "values": [
+            2.775625,
+            2.7880208333333334,
+            2.8013541666666666
+          ]
+        },
+        "Na_mM": {
+          "max": 325.0264007775257,
+          "mean": 324.9646151635148,
+          "min": 324.9189024362401,
+          "values": [
+            324.9189024362401,
+            324.9485422767786,
+            325.0264007775257
+          ]
+        },
+        "O": {
+          "max": 0.37070090845561815,
+          "mean": 0.36873825102895547,
+          "min": 0.36573042385558696,
+          "values": [
+            0.36573042385558696,
+            0.3697834207756613,
+            0.37070090845561815
+          ]
+        },
+        "U": {
+          "max": 7.91875,
+          "mean": 7.894027777777777,
+          "min": 7.877291666666666,
+          "values": [
+            7.91875,
+            7.877291666666666,
+            7.886041666666666
+          ]
+        },
+        "added_salt_pairs_mM": {
+          "max": 178.53562859610565,
+          "mean": 178.50169001939545,
+          "min": 178.47658021145583,
+          "values": [
+            178.47658021145583,
+            178.49286125062488,
+            178.53562859610565
+          ]
+        },
+        "concentration_mM": {
+          "max": 146.49077218142003,
+          "mean": 146.46292514411934,
+          "min": 146.44232222478428,
+          "values": [
+            146.44232222478428,
+            146.45568102615374,
+            146.49077218142003
+          ]
+        },
+        "coverage": {
+          "max": 0.9985416666666667,
+          "mean": 0.9978472222222222,
+          "min": 0.9975,
+          "values": [
+            0.9985416666666667,
+            0.9975,
+            0.9975
+          ]
+        },
+        "d": {
+          "max": 0.6353648529599253,
+          "mean": 0.6324432074922889,
+          "min": 0.6303350932565761,
+          "values": [
+            0.6353648529599253,
+            0.6303350932565761,
+            0.631629676260365
+          ]
+        },
+        "n1": {
+          "max": 5.937395833333333,
+          "mean": 5.925972222222222,
+          "min": 5.9171875,
+          "values": [
+            5.937395833333333,
+            5.923333333333333,
+            5.9171875
+          ]
+        },
+        "n2": {
+          "max": 4.770208333333334,
+          "mean": 4.756388888888889,
+          "min": 4.741979166666667,
+          "values": [
+            4.7569791666666665,
+            4.741979166666667,
+            4.770208333333334
+          ]
+        },
+        "random_E_Jaccard": {
+          "max": 0.09598070946239488,
+          "mean": 0.09573674468546334,
+          "min": 0.0956106892373106,
+          "values": [
+            0.09561883535668451,
+            0.0956106892373106,
+            0.09598070946239488
+          ]
+        }
+      },
+      "window": "late"
+    },
+    {
+      "batch": "B",
+      "configuration": "M3-OFF",
+      "global_run_ids": [
+        "E3::M3-OFF_WDF_B1",
+        "E3::M3-OFF_WDF_B2",
+        "E3::M3-OFF_WDF_B3"
+      ],
+      "sequence": "WDF",
+      "stats": {
+        "A": {
+          "max": 13.295416666666666,
+          "mean": 13.263819444444444,
+          "min": 13.224583333333333,
+          "values": [
+            13.271458333333333,
+            13.224583333333333,
+            13.295416666666666
+          ]
+        },
+        "Cl_mM": {
+          "max": 178.5511266254639,
+          "mean": 178.52971521728878,
+          "min": 178.498271757198,
+          "values": [
+            178.498271757198,
+            178.5397472692044,
+            178.5511266254639
+          ]
+        },
+        "I_site": {
+          "max": 2.7420833333333334,
+          "mean": 2.737673611111111,
+          "min": 2.733229166666667,
+          "values": [
+            2.7377083333333334,
+            2.733229166666667,
+            2.7420833333333334
+          ]
+        },
+        "Na_mM": {
+          "max": 325.05461513866504,
+          "mean": 325.015635395577,
+          "min": 324.9583921733605,
+          "values": [
+            324.9583921733605,
+            325.03389887470547,
+            325.05461513866504
+          ]
+        },
+        "O": {
+          "max": 0.3739477837296664,
+          "mean": 0.373055498661137,
+          "min": 0.3725259196608206,
+          "values": [
+            0.37269279259292404,
+            0.3739477837296664,
+            0.3725259196608206
+          ]
+        },
+        "U": {
+          "max": 7.72,
+          "mean": 7.694583333333334,
+          "min": 7.655,
+          "values": [
+            7.70875,
+            7.655,
+            7.72
+          ]
+        },
+        "added_salt_pairs_mM": {
+          "max": 178.5511266254639,
+          "mean": 178.52971521728878,
+          "min": 178.498271757198,
+          "values": [
+            178.498271757198,
+            178.5397472692044,
+            178.5511266254639
+          ]
+        },
+        "concentration_mM": {
+          "max": 146.50348851320115,
+          "mean": 146.48592017828824,
+          "min": 146.46012041616248,
+          "values": [
+            146.46012041616248,
+            146.49415160550106,
+            146.50348851320115
+          ]
+        },
+        "coverage": {
+          "max": 0.9972916666666667,
+          "mean": 0.9964583333333333,
+          "min": 0.9958333333333333,
+          "values": [
+            0.9972916666666667,
+            0.99625,
+            0.9958333333333333
+          ]
+        },
+        "d": {
+          "max": 0.6334162769100584,
+          "mean": 0.6323744592717031,
+          "min": 0.6317663985984523,
+          "values": [
+            0.6334162769100584,
+            0.6319407023065986,
+            0.6317663985984523
+          ]
+        },
+        "n1": {
+          "max": 5.820416666666667,
+          "mean": 5.804513888888889,
+          "min": 5.795208333333333,
+          "values": [
+            5.820416666666667,
+            5.797916666666667,
+            5.795208333333333
+          ]
+        },
+        "n2": {
+          "max": 4.666875,
+          "mean": 4.627743055555555,
+          "min": 4.5903125,
+          "values": [
+            4.626041666666667,
+            4.5903125,
+            4.666875
+          ]
+        },
+        "random_E_Jaccard": {
+          "max": 0.09390134412292803,
+          "mean": 0.09343589560347763,
+          "min": 0.09290325033081859,
+          "values": [
+            0.09350309235668627,
+            0.09290325033081859,
+            0.09390134412292803
+          ]
+        }
+      },
+      "window": "primary"
+    },
+    {
+      "batch": "B",
+      "configuration": "M3-OFF",
+      "global_run_ids": [
+        "E3::M3-OFF_WDF_B1",
+        "E3::M3-OFF_WDF_B2",
+        "E3::M3-OFF_WDF_B3"
+      ],
+      "sequence": "WDF",
+      "stats": {
+        "A": {
+          "max": 13.634791666666667,
+          "mean": 13.619097222222223,
+          "min": 13.610833333333334,
+          "values": [
+            13.634791666666667,
+            13.610833333333334,
+            13.611666666666666
+          ]
+        },
+        "Cl_mM": {
+          "max": 178.54795661677883,
+          "mean": 178.5260244708437,
+          "min": 178.51032764193226,
+          "values": [
+            178.51978915382006,
+            178.54795661677883,
+            178.51032764193226
+          ]
+        },
+        "I_site": {
+          "max": 2.8063541666666665,
+          "mean": 2.7978124999999996,
+          "min": 2.7901041666666666,
+          "values": [
+            2.8063541666666665,
+            2.7969791666666666,
+            2.7901041666666666
+          ]
+        },
+        "Na_mM": {
+          "max": 325.04884409721274,
+          "mean": 325.0089163443565,
+          "min": 324.98034006608185,
+          "values": [
+            324.997564869775,
+            325.04884409721274,
+            324.98034006608185
+          ]
+        },
+        "O": {
+          "max": 0.36906605144681814,
+          "mean": 0.3684766470920519,
+          "min": 0.3674690731280434,
+          "values": [
+            0.36906605144681814,
+            0.36889481670129404,
+            0.3674690731280434
+          ]
+        },
+        "U": {
+          "max": 7.932708333333333,
+          "mean": 7.927638888888889,
+          "min": 7.920625,
+          "values": [
+            7.932708333333333,
+            7.920625,
+            7.929583333333333
+          ]
+        },
+        "added_salt_pairs_mM": {
+          "max": 178.54795661677883,
+          "mean": 178.5260244708437,
+          "min": 178.51032764193226,
+          "values": [
+            178.51978915382006,
+            178.54795661677883,
+            178.51032764193226
+          ]
+        },
+        "concentration_mM": {
+          "max": 146.5008874804339,
+          "mean": 146.48289187351278,
+          "min": 146.47001242414956,
+          "values": [
+            146.47777571595492,
+            146.5008874804339,
+            146.47001242414956
+          ]
+        },
+        "coverage": {
+          "max": 1.0,
+          "mean": 0.9998611111111111,
+          "min": 0.9996875,
+          "values": [
+            0.9998958333333333,
+            1.0,
+            0.9996875
+          ]
+        },
+        "d": {
+          "max": 0.6309262575462081,
+          "mean": 0.6303070703625616,
+          "min": 0.6299057416694901,
+          "values": [
+            0.6309262575462081,
+            0.6300892118719865,
+            0.6299057416694901
+          ]
+        },
+        "n1": {
+          "max": 5.97125,
+          "mean": 5.955694444444444,
+          "min": 5.941458333333333,
+          "values": [
+            5.954375,
+            5.97125,
+            5.941458333333333
+          ]
+        },
+        "n2": {
+          "max": 4.7846875,
+          "mean": 4.7697569444444445,
+          "min": 4.746354166666666,
+          "values": [
+            4.7846875,
+            4.746354166666666,
+            4.778229166666667
+          ]
+        },
+        "random_E_Jaccard": {
+          "max": 0.09620193790390158,
+          "mean": 0.09604694121717648,
+          "min": 0.09581124310825741,
+          "values": [
+            0.09612764263937044,
+            0.09581124310825741,
+            0.09620193790390158
+          ]
+        }
+      },
+      "window": "late"
+    },
+    {
+      "batch": "A",
+      "configuration": "M3-OFF",
+      "global_run_ids": [
+        "E3::M3-OFF_WFD_A1",
+        "E3::M3-OFF_WFD_A2",
+        "E3::M3-OFF_WFD_A3"
+      ],
+      "sequence": "WFD",
+      "stats": {
+        "A": {
+          "max": 13.501875,
+          "mean": 13.406597222222222,
+          "min": 13.298958333333333,
+          "values": [
+            13.298958333333333,
+            13.418958333333334,
+            13.501875
+          ]
+        },
+        "Cl_mM": {
+          "max": 178.5402465896943,
+          "mean": 178.51366853556303,
+          "min": 178.49259037524106,
+          "values": [
+            178.49259037524106,
+            178.5081686417537,
+            178.5402465896943
+          ]
+        },
+        "I_site": {
+          "max": 2.840520833333333,
+          "mean": 2.8248611111111113,
+          "min": 2.8090625,
+          "values": [
+            2.8090625,
+            2.825,
+            2.840520833333333
+          ]
+        },
+        "Na_mM": {
+          "max": 325.0348078940589,
+          "mean": 324.9864222057686,
+          "min": 324.9480491446696,
+          "values": [
+            324.9480491446696,
+            324.97640957857726,
+            325.0348078940589
+          ]
+        },
+        "O": {
+          "max": 0.39165272577185134,
+          "mean": 0.3899935698317026,
+          "min": 0.38834089193636695,
+          "values": [
+            0.39165272577185134,
+            0.38998709178688956,
+            0.38834089193636695
+          ]
+        },
+        "U": {
+          "max": 7.663125,
+          "mean": 7.607152777777777,
+          "min": 7.544791666666667,
+          "values": [
+            7.544791666666667,
+            7.613541666666666,
+            7.663125
+          ]
+        },
+        "added_salt_pairs_mM": {
+          "max": 178.5402465896943,
+          "mean": 178.51366853556303,
+          "min": 178.49259037524106,
+          "values": [
+            178.49259037524106,
+            178.5081686417537,
+            178.5402465896943
+          ]
+        },
+        "concentration_mM": {
+          "max": 146.49456130436457,
+          "mean": 146.47275367020555,
+          "min": 146.45545876942856,
+          "values": [
+            146.45545876942856,
+            146.46824093682355,
+            146.49456130436457
+          ]
+        },
+        "coverage": {
+          "max": 0.9980208333333334,
+          "mean": 0.9968750000000001,
+          "min": 0.99625,
+          "values": [
+            0.9963541666666667,
+            0.9980208333333334,
+            0.99625
+          ]
+        },
+        "d": {
+          "max": 0.6059027993974685,
+          "mean": 0.6049567655325653,
+          "min": 0.6040460828389371,
+          "values": [
+            0.6059027993974685,
+            0.6040460828389371,
+            0.60492141436129
+          ]
+        },
+        "n1": {
+          "max": 5.8253125,
+          "mean": 5.787395833333334,
+          "min": 5.7509375,
+          "values": [
+            5.7509375,
+            5.7859375,
+            5.8253125
+          ]
+        },
+        "n2": {
+          "max": 4.678333333333334,
+          "mean": 4.644618055555555,
+          "min": 4.602916666666666,
+          "values": [
+            4.602916666666666,
+            4.652604166666666,
+            4.678333333333334
+          ]
+        },
+        "random_E_Jaccard": {
+          "max": 0.09421838340881375,
+          "mean": 0.09349627062320733,
+          "min": 0.09266602330559447,
+          "values": [
+            0.09266602330559447,
+            0.09360440515521376,
+            0.09421838340881375
+          ]
+        }
+      },
+      "window": "primary"
+    },
+    {
+      "batch": "A",
+      "configuration": "M3-OFF",
+      "global_run_ids": [
+        "E3::M3-OFF_WFD_A1",
+        "E3::M3-OFF_WFD_A2",
+        "E3::M3-OFF_WFD_A3"
+      ],
+      "sequence": "WFD",
+      "stats": {
+        "A": {
+          "max": 13.805833333333334,
+          "mean": 13.762083333333335,
+          "min": 13.736666666666666,
+          "values": [
+            13.736666666666666,
+            13.74375,
+            13.805833333333334
+          ]
+        },
+        "Cl_mM": {
+          "max": 178.54538268324723,
+          "mean": 178.51554429776695,
+          "min": 178.48651503874714,
+          "values": [
+            178.5147351713065,
+            178.48651503874714,
+            178.54538268324723
+          ]
+        },
+        "I_site": {
+          "max": 2.8923958333333335,
+          "mean": 2.8785069444444447,
+          "min": 2.8696875,
+          "values": [
+            2.8696875,
+            2.8734375,
+            2.8923958333333335
+          ]
+        },
+        "Na_mM": {
+          "max": 325.0441582182193,
+          "mean": 324.98983705490906,
+          "min": 324.9369889166935,
+          "values": [
+            324.9883640298144,
+            324.9369889166935,
+            325.0441582182193
+          ]
+        },
+        "O": {
+          "max": 0.3840138804907098,
+          "mean": 0.3822623694606888,
+          "min": 0.38137401520147307,
+          "values": [
+            0.38137401520147307,
+            0.38139921268988364,
+            0.3840138804907098
+          ]
+        },
+        "U": {
+          "max": 7.86125,
+          "mean": 7.849791666666667,
+          "min": 7.84375,
+          "values": [
+            7.844375,
+            7.84375,
+            7.86125
+          ]
+        },
+        "added_salt_pairs_mM": {
+          "max": 178.54538268324723,
+          "mean": 178.51554429776695,
+          "min": 178.48651503874714,
+          "values": [
+            178.5147351713065,
+            178.48651503874714,
+            178.54538268324723
+          ]
+        },
+        "concentration_mM": {
+          "max": 146.49877553497208,
+          "mean": 146.47429275714214,
+          "min": 146.45047387794637,
+          "values": [
+            146.4736288585079,
+            146.45047387794637,
+            146.49877553497208
+          ]
+        },
+        "coverage": {
+          "max": 1.0,
+          "mean": 0.9999305555555557,
+          "min": 0.9998958333333333,
+          "values": [
+            0.9998958333333333,
+            1.0,
+            0.9998958333333333
+          ]
+        },
+        "d": {
+          "max": 0.604466054070142,
+          "mean": 0.6040244610792436,
+          "min": 0.6032882317498373,
+          "values": [
+            0.6043190974177515,
+            0.604466054070142,
+            0.6032882317498373
+          ]
+        },
+        "n1": {
+          "max": 5.982291666666667,
+          "mean": 5.961180555555555,
+          "min": 5.938541666666667,
+          "values": [
+            5.982291666666667,
+            5.938541666666667,
+            5.9627083333333335
+          ]
+        },
+        "n2": {
+          "max": 4.7909375,
+          "mean": 4.767118055555556,
+          "min": 4.731770833333333,
+          "values": [
+            4.731770833333333,
+            4.778645833333333,
+            4.7909375
+          ]
+        },
+        "random_E_Jaccard": {
+          "max": 0.096426004155546,
+          "mean": 0.09604609243282691,
+          "min": 0.09570718024984098,
+          "values": [
+            0.09570718024984098,
+            0.09600509289309374,
+            0.096426004155546
+          ]
+        }
+      },
+      "window": "late"
+    },
+    {
+      "batch": "B",
+      "configuration": "M3-OFF",
+      "global_run_ids": [
+        "E3::M3-OFF_WFD_B1",
+        "E3::M3-OFF_WFD_B2",
+        "E3::M3-OFF_WFD_B3"
+      ],
+      "sequence": "WFD",
+      "stats": {
+        "A": {
+          "max": 13.429166666666667,
+          "mean": 13.407986111111112,
+          "min": 13.381458333333333,
+          "values": [
+            13.413333333333334,
+            13.429166666666667,
+            13.381458333333333
+          ]
+        },
+        "Cl_mM": {
+          "max": 178.51622470759267,
+          "mean": 178.50320099806132,
+          "min": 178.4825405670712,
+          "values": [
+            178.5108377195201,
+            178.51622470759267,
+            178.4825405670712
+          ]
+        },
+        "I_site": {
+          "max": 2.832291666666667,
+          "mean": 2.8271875000000004,
+          "min": 2.8215625,
+          "values": [
+            2.8277083333333333,
+            2.832291666666667,
+            2.8215625
+          ]
+        },
+        "Na_mM": {
+          "max": 324.99107574972,
+          "mean": 324.96736591954755,
+          "min": 324.9297533400527,
+          "values": [
+            324.9812686688699,
+            324.99107574972,
+            324.9297533400527
+          ]
+        },
+        "O": {
+          "max": 0.3915907948027984,
+          "mean": 0.39093038937996166,
+          "min": 0.3901930660797334,
+          "values": [
+            0.3910073072573532,
+            0.3901930660797334,
+            0.3915907948027984
+          ]
+        },
+        "U": {
+          "max": 7.6175,
+          "mean": 7.601319444444445,
+          "min": 7.585,
+          "values": [
+            7.601458333333333,
+            7.6175,
+            7.585
+          ]
+        },
+        "added_salt_pairs_mM": {
+          "max": 178.51622470759267,
+          "mean": 178.50320099806132,
+          "min": 178.4825405670712,
+          "values": [
+            178.5108377195201,
+            178.51622470759267,
+            178.4825405670712
+          ]
+        },
+        "concentration_mM": {
+          "max": 146.4748510421273,
+          "mean": 146.46416492148623,
+          "min": 146.4472127729815,
+          "values": [
+            146.47043094934983,
+            146.4748510421273,
+            146.4472127729815
+          ]
+        },
+        "coverage": {
+          "max": 0.999375,
+          "mean": 0.9985069444444444,
+          "min": 0.9978125,
+          "values": [
+            0.999375,
+            0.9983333333333333,
+            0.9978125
+          ]
+        },
+        "d": {
+          "max": 0.6060777979243839,
+          "mean": 0.6052598863593124,
+          "min": 0.6039561675223676,
+          "values": [
+            0.6060777979243839,
+            0.6057456936311857,
+            0.6039561675223676
+          ]
+        },
+        "n1": {
+          "max": 5.788333333333333,
+          "mean": 5.782187499999999,
+          "min": 5.7765625,
+          "values": [
+            5.7765625,
+            5.781666666666666,
+            5.788333333333333
+          ]
+        },
+        "n2": {
+          "max": 4.668125,
+          "mean": 4.646319444444444,
+          "min": 4.618229166666667,
+          "values": [
+            4.652604166666666,
+            4.668125,
+            4.618229166666667
+          ]
+        },
+        "random_E_Jaccard": {
+          "max": 0.09353255084172053,
+          "mean": 0.09339800025237392,
+          "min": 0.09322740130782771,
+          "values": [
+            0.09343404860757351,
+            0.09353255084172053,
+            0.09322740130782771
+          ]
+        }
+      },
+      "window": "primary"
+    },
+    {
+      "batch": "B",
+      "configuration": "M3-OFF",
+      "global_run_ids": [
+        "E3::M3-OFF_WFD_B1",
+        "E3::M3-OFF_WFD_B2",
+        "E3::M3-OFF_WFD_B3"
+      ],
+      "sequence": "WFD",
+      "stats": {
+        "A": {
+          "max": 13.737083333333333,
+          "mean": 13.726666666666667,
+          "min": 13.710416666666667,
+          "values": [
+            13.7325,
+            13.737083333333333,
+            13.710416666666667
+          ]
+        },
+        "Cl_mM": {
+          "max": 178.51984772331153,
+          "mean": 178.4912034596848,
+          "min": 178.44067298674628,
+          "values": [
+            178.44067298674628,
+            178.51984772331153,
+            178.51308966899663
+          ]
+        },
+        "I_site": {
+          "max": 2.875208333333333,
+          "mean": 2.8681944444444447,
+          "min": 2.8645833333333335,
+          "values": [
+            2.875208333333333,
+            2.8645833333333335,
+            2.8647916666666666
+          ]
+        },
+        "Na_mM": {
+          "max": 324.9976714962851,
+          "mean": 324.9455242471185,
+          "min": 324.85353287330736,
+          "values": [
+            324.85353287330736,
+            324.9976714962851,
+            324.98536837176306
+          ]
+        },
+        "O": {
+          "max": 0.38263298643078053,
+          "mean": 0.3820086113567395,
+          "min": 0.38122413767979024,
+          "values": [
+            0.38263298643078053,
+            0.38122413767979024,
+            0.3821687099596478
+          ]
+        },
+        "U": {
+          "max": 7.850416666666667,
+          "mean": 7.840902777777778,
+          "min": 7.82375,
+          "values": [
+            7.848541666666667,
+            7.850416666666667,
+            7.82375
+          ]
+        },
+        "added_salt_pairs_mM": {
+          "max": 178.51984772331153,
+          "mean": 178.4912034596848,
+          "min": 178.44067298674628,
+          "values": [
+            178.44067298674628,
+            178.51984772331153,
+            178.51308966899663
+          ]
+        },
+        "concentration_mM": {
+          "max": 146.47782377297355,
+          "mean": 146.4543207874337,
+          "min": 146.41285988656105,
+          "values": [
+            146.41285988656105,
+            146.47782377297355,
+            146.47227870276646
+          ]
+        },
+        "coverage": {
+          "max": 1.0,
+          "mean": 0.9999652777777778,
+          "min": 0.9998958333333333,
+          "values": [
+            1.0,
+            1.0,
+            0.9998958333333333
+          ]
+        },
+        "d": {
+          "max": 0.6067896254341469,
+          "mean": 0.6049024522515102,
+          "min": 0.6031440187045705,
+          "values": [
+            0.6067896254341469,
+            0.6047737126158133,
+            0.6031440187045705
+          ]
+        },
+        "n1": {
+          "max": 5.949375,
+          "mean": 5.942430555555556,
+          "min": 5.9340625,
+          "values": [
+            5.943854166666667,
+            5.9340625,
+            5.949375
+          ]
+        },
+        "n2": {
+          "max": 4.7809375,
+          "mean": 4.766666666666667,
+          "min": 4.739166666666667,
+          "values": [
+            4.779895833333334,
+            4.7809375,
+            4.739166666666667
+          ]
+        },
+        "random_E_Jaccard": {
+          "max": 0.09610676356227314,
+          "mean": 0.09589654911270651,
+          "min": 0.0957465825726558,
+          "values": [
+            0.09610676356227314,
+            0.09583630120319059,
+            0.0957465825726558
+          ]
+        }
+      },
+      "window": "late"
+    }
+  ],
+  "member_OFF_minus_A": [
+    {
+      "arithmetic_envelope": [
+        -0.026053123009597834,
+        -0.015926828372220092
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        -0.015926828372220092,
+        -0.02401854352318944,
+        -0.0219344472876285
+      ],
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.020626606394346048,
+      "quantity": "O",
+      "sequence": "WDF",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.21658865219384377,
+        0.22576256167408085
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        0.22322054680275355,
+        0.21823485204436638,
+        0.22245072783859646
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.2213020422285721,
+      "quantity": "O",
+      "sequence": "WFD",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.03472149853230422,
+        0.042045170197585024
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        0.03622147775832196,
+        0.03778450651388299,
+        0.042045170197585024
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.03868371815659666,
+      "quantity": "d",
+      "sequence": "WDF",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.5000554638572965,
+        -0.4918492095976802
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        -0.49220404604753754,
+        -0.5000554638572965,
+        -0.4928305946338587
+      ],
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.495030034846231,
+      "quantity": "d",
+      "sequence": "WFD",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.28958333333333286,
+        0.09937500000000021
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        -0.28958333333333286,
+        0.021458333333333357,
+        0.06562499999999893
+      ],
+      "descriptive_state": "UNRESOLVED",
+      "difference": -0.06750000000000078,
+      "quantity": "A",
+      "sequence": "WDF",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        3.0893750000000004,
+        3.8154166666666676
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        3.0893750000000004,
+        3.7325000000000017,
+        3.4066666666666663
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 3.4095138888888883,
+      "quantity": "A",
+      "sequence": "WFD",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.023124999999999396,
+        0.2933333333333339
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        -0.023124999999999396,
+        0.23916666666666675,
+        0.23479166666666718
+      ],
+      "descriptive_state": "UNRESOLVED",
+      "difference": 0.1502777777777773,
+      "quantity": "U",
+      "sequence": "WDF",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.6962499999999991,
+        -0.18958333333333321
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        -0.6962499999999991,
+        -0.23916666666666675,
+        -0.5010416666666666
+      ],
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.47881944444444535,
+      "quantity": "U",
+      "sequence": "WFD",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.11166666666666636,
+        0.12291666666666679
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        -0.11166666666666636,
+        0.0670833333333336,
+        0.10208333333333286
+      ],
+      "descriptive_state": "UNRESOLVED",
+      "difference": 0.019166666666666998,
+      "quantity": "n1",
+      "sequence": "WDF",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.35781249999999964,
+        0.7501041666666666
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        0.35781249999999964,
+        0.7107291666666669,
+        0.44197916666666615
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.5035069444444451,
+      "quantity": "n1",
+      "sequence": "WFD",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.013125000000000497,
+        0.11354166666666643
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        -0.013125000000000497,
+        0.10604166666666615,
+        0.08531249999999968
+      ],
+      "descriptive_state": "UNRESOLVED",
+      "difference": 0.05940972222222207,
+      "quantity": "n2",
+      "sequence": "WDF",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.3217708333333329,
+        0.5107291666666667
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        0.3217708333333329,
+        0.48427083333333343,
+        0.5107291666666667
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.438923611111111,
+      "quantity": "n2",
+      "sequence": "WFD",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.10562499999999986,
+        -0.047395833333333304
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        -0.10166666666666657,
+        -0.06604166666666655,
+        -0.047395833333333304
+      ],
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.07170138888888866,
+      "quantity": "I_site",
+      "sequence": "WDF",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        1.3758333333333332,
+        1.4537499999999999
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        1.3758333333333332,
+        1.4341666666666668,
+        1.4537499999999999
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 1.4212500000000001,
+      "quantity": "I_site",
+      "sequence": "WFD",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.0014100735202292602,
+        0.0017737643405541237
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        -0.0014100735202292602,
+        0.0016673101688910036,
+        0.0006526438836402387
+      ],
+      "descriptive_state": "UNRESOLVED",
+      "difference": 0.00030329351076732736,
+      "quantity": "random_E_Jaccard",
+      "sequence": "WDF",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.01728746758141951,
+        0.021685725309554774
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        0.01728746758141951,
+        0.021071747055954784,
+        0.02014966910035393
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.019502961245909403,
+      "quantity": "random_E_Jaccard",
+      "sequence": "WFD",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.004583333333333273,
+        0.004583333333333273
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        -0.0027083333333333126,
+        -0.004062499999999969,
+        0.003958333333333286
+      ],
+      "descriptive_state": "UNRESOLVED",
+      "difference": -0.0009375000000000355,
+      "quantity": "coverage",
+      "sequence": "WDF",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.0008333333333333526,
+        0.0050000000000000044
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        -0.0007291666666666696,
+        0.0050000000000000044,
+        0.002291666666666581
+      ],
+      "descriptive_state": "UNRESOLVED",
+      "difference": 0.002187500000000009,
+      "quantity": "coverage",
+      "sequence": "WFD",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.07310952748105137,
+        0.03762406673283181
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        -0.0070714453274547395,
+        -0.026948681411795405,
+        -0.00853677933642416
+      ],
+      "descriptive_state": "UNRESOLVED",
+      "difference": -0.014185635358558102,
+      "quantity": "concentration_mM",
+      "sequence": "WDF",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.05297097856168875,
+        0.14274259848994575
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        0.1036400635539394,
+        0.10744467016229464,
+        0.0920735134976951
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.10105274907130024,
+      "quantity": "concentration_mM",
+      "sequence": "WFD",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.02248886566310515,
+        -0.012927108552224231
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        -0.01789759315225542,
+        -0.018435868743030825,
+        -0.014280019938223809
+      ],
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.01687116061117,
+      "quantity": "O",
+      "sequence": "WDF",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.20338090735983327,
+        0.2184312764650441
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        0.20338090735983327,
+        0.21581660866421795,
+        0.2178304210264386
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.2123426456834966,
+      "quantity": "O",
+      "sequence": "WFD",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.0354442419159845,
+        0.04177877658289064
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        0.04177877658289064,
+        0.03624986085707005,
+        0.03673882491977343
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.038255820786578076,
+      "quantity": "d",
+      "sequence": "WDF",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.5009968212033206,
+        -0.49344357897731206
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        -0.49996595553540635,
+        -0.4952723693972819,
+        -0.4946214012976168
+      ],
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.49661990874343487,
+      "quantity": "d",
+      "sequence": "WFD",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.19624999999999915,
+        -0.15708333333333258
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        -0.1879166666666663,
+        -0.17770833333333158,
+        -0.17312500000000064
+      ],
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.17958333333333343,
+      "quantity": "A",
+      "sequence": "WDF",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        3.5272916666666667,
+        3.690833333333334
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        3.583333333333332,
+        3.62875,
+        3.5964583333333344
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 3.6028472222222234,
+      "quantity": "A",
+      "sequence": "WFD",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.05874999999999986,
+        0.128541666666667
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        0.10020833333333368,
+        0.08708333333333318,
+        0.0685416666666665
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.0852777777777769,
+      "quantity": "U",
+      "sequence": "WDF",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.4270833333333339,
+        -0.3085416666666667
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        -0.32541666666666647,
+        -0.3650000000000002,
+        -0.40958333333333385
+      ],
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.36666666666666625,
+      "quantity": "U",
+      "sequence": "WFD",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.0685416666666665,
+        -0.019999999999999574
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        -0.048333333333332895,
+        -0.03406250000000011,
+        -0.058229166666667
+      ],
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.046875,
+      "quantity": "n1",
+      "sequence": "WDF",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.3817708333333334,
+        0.7167708333333334
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        0.7167708333333334,
+        0.6542708333333334,
+        0.4059375000000003
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.592326388888889,
+      "quantity": "n1",
+      "sequence": "WFD",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.02270833333333311,
+        0.06510416666666696
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        0.05187499999999989,
+        0.02270833333333311,
+        0.05114583333333389
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.041909722222222,
+      "quantity": "n2",
+      "sequence": "WDF",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.3307291666666661,
+        0.669270833333333
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        0.3307291666666661,
+        0.45437499999999975,
+        0.669270833333333
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.4847916666666663,
+      "quantity": "n2",
+      "sequence": "WFD",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.11083333333333334,
+        -0.07093749999999988
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        -0.09666666666666668,
+        -0.09843749999999973,
+        -0.07562500000000005
+      ],
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.0902430555555549,
+      "quantity": "I_site",
+      "sequence": "WDF",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        1.3729166666666666,
+        1.4926041666666667
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        1.3729166666666666,
+        1.4736458333333333,
+        1.4847916666666667
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 1.4437847222222222,
+      "quantity": "I_site",
+      "sequence": "WFD",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.00017039866691029304,
+        0.0002633525886975435
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        -0.00016225254753637897,
+        -0.0001540826937520695,
+        0.0002633525886975435
+      ],
+      "descriptive_state": "UNRESOLVED",
+      "difference": -1.766088419696832e-05,
+      "quantity": "random_E_Jaccard",
+      "sequence": "WDF",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.019488108280261054,
+        0.022068168641793146
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        0.019488108280261054,
+        0.019835743412315185,
+        0.022068168641793146
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.020464006778123142,
+      "quantity": "random_E_Jaccard",
+      "sequence": "WFD",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.0024999999999999467,
+        -0.0014583333333333393
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        -0.0014583333333333393,
+        -0.0024999999999999467,
+        -0.0024999999999999467
+      ],
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.0021527777777777812,
+      "quantity": "coverage",
+      "sequence": "WDF",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.0023958333333332638,
+        0.00666666666666671
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        0.0047916666666666385,
+        0.00666666666666671,
+        0.0023958333333332638
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.004618055555555722,
+      "quantity": "coverage",
+      "sequence": "WFD",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.053286372683572836,
+        0.07093717283962064
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        0.02248721620387073,
+        0.008344847453088278,
+        -0.004836416047822922
+      ],
+      "descriptive_state": "UNRESOLVED",
+      "difference": 0.008665215869712029,
+      "quantity": "concentration_mM",
+      "sequence": "WDF",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.053007434913325824,
+        0.14115940521475068
+      ],
+      "batch": "A",
+      "common_start_differences": [
+        0.10307931488247846,
+        0.09285774818903292,
+        0.10130909193904358
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.09908205167022288,
+      "quantity": "concentration_mM",
+      "sequence": "WFD",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.035658764099032736,
+        -0.023258902711135954
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        -0.024513893847878332,
+        -0.03423690003018692,
+        -0.03284917583692554
+      ],
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.030533323238330246,
+      "quantity": "O",
+      "sequence": "WDF",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.18099240389082727,
+        0.22839346996923704
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        0.22780998242379186,
+        0.22643401526801157,
+        0.18239013261389225
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.21221137676856522,
+      "quantity": "O",
+      "sequence": "WFD",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.03585550135848725,
+        0.04107646598917347
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        0.037505379670093375,
+        0.039600891385713655,
+        0.03941740599442123
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.03884122568340942,
+      "quantity": "d",
+      "sequence": "WDF",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.5285622960873152,
+        -0.4903724677086354
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        -0.4903724677086354,
+        -0.4922714466040746,
+        -0.5285622960873152
+      ],
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.503735403466675,
+      "quantity": "d",
+      "sequence": "WFD",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.009375000000000355,
+        0.6070833333333336
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        0.037499999999999645,
+        0.5362500000000008,
+        0.49708333333333243
+      ],
+      "descriptive_state": "UNRESOLVED",
+      "difference": 0.3569444444444443,
+      "quantity": "A",
+      "sequence": "WDF",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        3.365,
+        3.8725000000000005
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        3.8566666666666674,
+        3.5408333333333335,
+        3.365
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 3.587500000000002,
+      "quantity": "A",
+      "sequence": "WFD",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.18354166666666671,
+        0.65625
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        0.23729166666666668,
+        0.5912500000000005,
+        0.5912499999999996
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.4732638888888898,
+      "quantity": "U",
+      "sequence": "WDF",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.43520833333333275,
+        -0.13833333333333364
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        -0.15437499999999993,
+        -0.402708333333333,
+        -0.40895833333333353
+      ],
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.32201388888888793,
+      "quantity": "U",
+      "sequence": "WFD",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.04072916666666604,
+        0.32833333333333314
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        0.06593749999999954,
+        0.3058333333333332,
+        0.23729166666666668
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.20302083333333343,
+      "quantity": "n1",
+      "sequence": "WDF",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.6447916666666664,
+        0.7540624999999999
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        0.7422916666666666,
+        0.6498958333333329,
+        0.683958333333333
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.6920486111111108,
+      "quantity": "n1",
+      "sequence": "WFD",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.07229166666666664,
+        0.37416666666666654
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        0.10802083333333368,
+        0.297604166666666,
+        0.35708333333333364
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.2542361111111111,
+      "quantity": "n2",
+      "sequence": "WDF",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.017083333333332895,
+        0.663125
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        0.6476041666666665,
+        0.4290624999999997,
+        0.017083333333332895
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.36458333333333304,
+      "quantity": "n2",
+      "sequence": "WFD",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.06781250000000005,
+        0.021041666666666625
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        -0.06333333333333346,
+        0.012187500000000018,
+        0.0031250000000002665
+      ],
+      "descriptive_state": "UNRESOLVED",
+      "difference": -0.016006944444444837,
+      "quantity": "I_site",
+      "sequence": "WDF",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        1.11,
+        1.5488541666666669
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        1.5442708333333333,
+        1.481666666666667,
+        1.11
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 1.3786458333333338,
+      "quantity": "I_site",
+      "sequence": "WFD",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.00012036800352817345,
+        0.006524168794291227
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        0.0007202100293958597,
+        0.005526075002181788,
+        0.005959462288054412
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.004068582439877344,
+      "quantity": "random_E_Jaccard",
+      "sequence": "WDF",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.010115263465228633,
+        0.025226310480935113
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        0.02512780824678809,
+        0.02070620977884645,
+        0.010115263465228633
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.018649760496954396,
+      "quantity": "random_E_Jaccard",
+      "sequence": "WFD",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.001770833333333277,
+        0.005520833333333308
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        0.005520833333333308,
+        -0.0013541666666666563,
+        -0.0006249999999999867
+      ],
+      "descriptive_state": "UNRESOLVED",
+      "difference": 0.001180555555555518,
+      "quantity": "coverage",
+      "sequence": "WDF",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.0023958333333333748,
+        0.006979166666666647
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        0.003958333333333397,
+        0.005520833333333308,
+        0.005416666666666625
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.004965277777777777,
+      "quantity": "coverage",
+      "sequence": "WFD",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.07302914937622518,
+        0.04449093563476936
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        0.0011228385961032927,
+        -0.03899796003764777,
+        -0.026087367978419707
+      ],
+      "descriptive_state": "UNRESOLVED",
+      "difference": -0.02132082980665473,
+      "quantity": "concentration_mM",
+      "sequence": "WDF",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        0.04053170593149957,
+        0.12044956817715047
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        0.06374988229984524,
+        0.07938347281651659,
+        0.09281129903132523
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.0786482180492385,
+      "quantity": "concentration_mM",
+      "sequence": "WFD",
+      "window": "primary"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.01960280376276735,
+        -0.016256816274716812
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        -0.018005825443992596,
+        -0.01642805102024092,
+        -0.01868103586903247
+      ],
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.01770497077775529,
+      "quantity": "O",
+      "sequence": "WDF",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.15861036282052204,
+        0.21647079981340386
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        0.21647079981340386,
+        0.20456901719750195,
+        0.1595549351003796
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.1935315840370951,
+      "quantity": "O",
+      "sequence": "WFD",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.03632901673911171,
+        0.03787735787295465
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        0.03782517118236339,
+        0.036512486941608135,
+        0.03685684199623662
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.03706483337340272,
+      "quantity": "d",
+      "sequence": "WDF",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.5294482807634293,
+        -0.4907135892417076
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        -0.4951450221477107,
+        -0.4927295020600413,
+        -0.5294482807634293
+      ],
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.5057742683237271,
+      "quantity": "d",
+      "sequence": "WFD",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.10999999999999943,
+        -0.0770833333333325
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        -0.08500000000000085,
+        -0.10999999999999943,
+        -0.10020833333333279
+      ],
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.09840277777777828,
+      "quantity": "A",
+      "sequence": "WDF",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        3.1793750000000003,
+        3.6897916666666664
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        3.6852083333333336,
+        3.2872916666666665,
+        3.1793750000000003
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 3.383958333333334,
+      "quantity": "A",
+      "sequence": "WFD",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.1079166666666671,
+        0.15479166666666622
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        0.140625,
+        0.1079166666666671,
+        0.1516666666666664
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.13340277777777754,
+      "quantity": "U",
+      "sequence": "WDF",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.5672916666666659,
+        -0.3124999999999991
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        -0.3143749999999992,
+        -0.5406249999999995,
+        -0.5218749999999996
+      ],
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.45895833333333336,
+      "quantity": "U",
+      "sequence": "WFD",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.04218749999999982,
+        0.016770833333334068
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        -0.00010416666666657193,
+        -0.012395833333332718,
+        -0.019895833333333002
+      ],
+      "descriptive_state": "UNRESOLVED",
+      "difference": -0.010798611111111356,
+      "quantity": "n1",
+      "sequence": "WDF",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.48666666666666636,
+        0.5993750000000002
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        0.566041666666667,
+        0.48666666666666636,
+        0.5993750000000002
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.5506944444444448,
+      "quantity": "n1",
+      "sequence": "WFD",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.025520833333333215,
+        0.0912500000000005
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        0.06385416666666721,
+        0.04395833333333332,
+        0.08479166666666682
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.06420138888888882,
+      "quantity": "n2",
+      "sequence": "WDF",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.13614583333333297,
+        0.6167708333333337
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        0.6157291666666671,
+        0.30874999999999986,
+        -0.13614583333333297
+      ],
+      "descriptive_state": "UNRESOLVED",
+      "difference": 0.262777777777778,
+      "quantity": "n2",
+      "sequence": "WFD",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.09312500000000012,
+        -0.06697916666666703
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        -0.07687500000000025,
+        -0.07635416666666694,
+        -0.08677083333333346
+      ],
+      "descriptive_state": "NEGATIVE_RANGE_SEPARATION",
+      "difference": -0.08000000000000007,
+      "quantity": "I_site",
+      "sequence": "WDF",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.9848958333333335,
+        1.496145833333333
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        1.496145833333333,
+        1.3360416666666668,
+        0.9851041666666667
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 1.272430555555556,
+      "quantity": "I_site",
+      "sequence": "WFD",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        1.2555245346393407e-05,
+        0.0007405501910014572
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        0.0003617349248986046,
+        1.2555245346393407e-05,
+        0.0007405501910014572
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.0003716134537488369,
+      "quantity": "random_E_Jaccard",
+      "sequence": "WDF",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.007314731360718238,
+        0.022743495134878583
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        0.022743495134878583,
+        0.017464349589645753,
+        0.007314731360718238
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.015840858695080853,
+      "quantity": "random_E_Jaccard",
+      "sequence": "WFD",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.00031250000000004885,
+        0.0
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        -0.00010416666666668295,
+        0.0,
+        -0.00031250000000004885
+      ],
+      "descriptive_state": "UNRESOLVED",
+      "difference": -0.0001388888888889106,
+      "quantity": "coverage",
+      "sequence": "WDF",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.0010416666666666075,
+        0.006979166666666647
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        0.006979166666666647,
+        0.0011458333333332904,
+        0.0012499999999999734
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.0031249999999999334,
+      "quantity": "coverage",
+      "sequence": "WFD",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        -0.05740153114174973,
+        0.043290184491496575
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        0.020178420012513243,
+        -0.026526474857405447,
+        -0.03787990162152255
+      ],
+      "descriptive_state": "UNRESOLVED",
+      "difference": -0.01474265215546211,
+      "quantity": "concentration_mM",
+      "sequence": "WDF",
+      "window": "late"
+    },
+    {
+      "arithmetic_envelope": [
+        0.045789129073966706,
+        0.1672215799464425
+      ],
+      "batch": "B",
+      "common_start_differences": [
+        0.10225769353394298,
+        0.11075301548646621,
+        0.1272423448884581
+      ],
+      "descriptive_state": "POSITIVE_RANGE_SEPARATION",
+      "difference": 0.1134176846362891,
+      "quantity": "concentration_mM",
+      "sequence": "WFD",
+      "window": "late"
+    }
+  ],
+  "n_runs": 36,
+  "notes": [
+    "Fixed 600 ns; two independent batches of three packings; primary and late windows disjoint.",
+    "Mean differences and observation envelopes are descriptive, not confidence intervals or independent cross-pair replicates.",
+    "Mappings stay separate. No network/R or sampling PASS is introduced. Random partner expectation is not subtracted."
+  ],
+  "reader_candidate_sha256": [
+    "030fabf5b8af671e29996328619c3814f4d29b3039cea350c1d067dfad7f0254"
+  ],
+  "run_sources": [
+    {
+      "RESULT_sha256": "e33b6902ceaf5b25dbe93fc2d640ea23611e10d7f9b44384873c65dbc0918356",
+      "global_run_id": "E3::M2_WDF_A1",
+      "source_path": "COLLECTED/remote/E3/science/M2_WDF_A1/RESULT.json",
+      "source_sha256": "84dbfdd8a62cca0608e01530f322e30a65f1912e3247f8000e2b92766df23ff0"
+    },
+    {
+      "RESULT_sha256": "d115d3b6885d22cc92b1f14b92c9216e58f910547e2827435f4ae92b1d34a119",
+      "global_run_id": "E3::M2_WDF_A2",
+      "source_path": "COLLECTED/remote/E3/science/M2_WDF_A2/RESULT.json",
+      "source_sha256": "ae205d3d016073e8e693eca99a8016fd1f4c4a88d5f41c6d16ca79dd181b7b23"
+    },
+    {
+      "RESULT_sha256": "11ddb5bc6e34a88c346f46797236c9f0222b133206f7ea257cf17dde8a11028e",
+      "global_run_id": "E3::M2_WDF_A3",
+      "source_path": "COLLECTED/remote/E3/science/M2_WDF_A3/RESULT.json",
+      "source_sha256": "c8047e90313738c03a08eaad7a004dd04f90347b5fb84a48de164f7fafa1b3c2"
+    },
+    {
+      "RESULT_sha256": "cfe7b405eda68730d640a8c0f9ea2164cc342bd3dce8ee55b39101db9b33fce7",
+      "global_run_id": "E3::M2_WDF_B1",
+      "source_path": "COLLECTED/remote/E3/science/M2_WDF_B1/RESULT.json",
+      "source_sha256": "5ed7595dedb35ee7677521873ca47444075dfbf6dcea2e9173e2c7bb694a7c6d"
+    },
+    {
+      "RESULT_sha256": "90e75c4d93066438db62808e79fed8bbd1e01e2f092e1d4ac6c43a9fe0e52ae9",
+      "global_run_id": "E3::M2_WDF_B2",
+      "source_path": "COLLECTED/remote/E3/science/M2_WDF_B2/RESULT.json",
+      "source_sha256": "e03cf14008f042d7552b97a4115a9c430162f8e14e1b1a9636f9d1d6fc1eb51a"
+    },
+    {
+      "RESULT_sha256": "74af95f443890396c6a03a1c67fa5d10f388ddf14576d6711870d064bc967c76",
+      "global_run_id": "E3::M2_WDF_B3",
+      "source_path": "COLLECTED/remote/E3/science/M2_WDF_B3/RESULT.json",
+      "source_sha256": "d276e165530301f1aa2492c8069eed6bafa8c9fc8316088cc0fcc270bf22f074"
+    },
+    {
+      "RESULT_sha256": "9d068f7d7289d8da1f8f70f2aa4fafa7cc2165549a5bc5bd39de42db97ca62f6",
+      "global_run_id": "E3::M2_WFD_A1",
+      "source_path": "COLLECTED/remote/E3/science/M2_WFD_A1/RESULT.json",
+      "source_sha256": "69c99cb3092a4c36fec16d6e520bb472759aa5c9b283dbf76fac7870a81c7e7d"
+    },
+    {
+      "RESULT_sha256": "977ed480fe5a4841d6e223ff8ab4b56beb88136e4b2fd0aaddc3b03c9d6a683b",
+      "global_run_id": "E3::M2_WFD_A2",
+      "source_path": "COLLECTED/remote/E3/science/M2_WFD_A2/RESULT.json",
+      "source_sha256": "44e656f34cac1d1b51a5cef6dcbb79b337b4689041fa571486002ae560f8bb1f"
+    },
+    {
+      "RESULT_sha256": "d71e6cd895280400151d48cfb0f88ad355023350867d2e67675393ed4f3e2dcf",
+      "global_run_id": "E3::M2_WFD_A3",
+      "source_path": "COLLECTED/remote/E3/science/M2_WFD_A3/RESULT.json",
+      "source_sha256": "e72b418f627832aa116073719c3e4e5a71aa7e8ab226b954b4cecf53c7d63ab8"
+    },
+    {
+      "RESULT_sha256": "f840447f53df528959365492b3bd675961c7d0b6db152d300c14be201da1f6ac",
+      "global_run_id": "E3::M2_WFD_B1",
+      "source_path": "COLLECTED/remote/E3/science/M2_WFD_B1/RESULT.json",
+      "source_sha256": "e88fe2dba2515431d708e8b6cb6f5cc1575670511b993ff248f12e7c3260f8e9"
+    },
+    {
+      "RESULT_sha256": "197fbd40526f4088f1b5527a4f8230d43e9ed6e3d3e9b65cf28c4b1fc4028a02",
+      "global_run_id": "E3::M2_WFD_B2",
+      "source_path": "COLLECTED/remote/E3/science/M2_WFD_B2/RESULT.json",
+      "source_sha256": "3e39a46cc12009945a31587de5dc2a6874265f783ab3c294ecc1e3fa2a57f76a"
+    },
+    {
+      "RESULT_sha256": "a4a8631d3b4aeb0a2d19ea92908b19312b1346ecc37aa8f3f75a1e7a766b822e",
+      "global_run_id": "E3::M2_WFD_B3",
+      "source_path": "COLLECTED/remote/E3/science/M2_WFD_B3/RESULT.json",
+      "source_sha256": "4ed0ec66428a242cb9ce6422eb2c1c3bbba4f1dfae58079d54e994ba01c78882"
+    },
+    {
+      "RESULT_sha256": "37c0a96e9c07c58ab7abd38026918ab5daf833cb45074a3ce41889940db5a64c",
+      "global_run_id": "E3::M3-A_WDF_A1",
+      "source_path": "COLLECTED/remote/E3/science/M3-A_WDF_A1/RESULT.json",
+      "source_sha256": "d31186a5519c75dfdc2f4b7c3fd6c8bc56549c260e1227c09e7653eca8be3c4f"
+    },
+    {
+      "RESULT_sha256": "1019fc39b73a179f81f4d310726d1954e6918f5b382840b2afbbee99f1a59635",
+      "global_run_id": "E3::M3-A_WDF_A2",
+      "source_path": "COLLECTED/remote/E3/science/M3-A_WDF_A2/RESULT.json",
+      "source_sha256": "7c36f6e76eef7019c4e1089f94c7630f16df9431162fee60444eebc84300eb2f"
+    },
+    {
+      "RESULT_sha256": "a9370258b5d7273c1ee0b2557ef528f0e5c8c451e2a282e848b04179b16128b1",
+      "global_run_id": "E3::M3-A_WDF_A3",
+      "source_path": "COLLECTED/remote/E3/science/M3-A_WDF_A3/RESULT.json",
+      "source_sha256": "4e15238fd351c361bbfa141f659474300fa6410700d9582e49559e57b6c67039"
+    },
+    {
+      "RESULT_sha256": "5fd412995809b8116669a8917379b121874c3022f96efe590c90efa78d23e375",
+      "global_run_id": "E3::M3-A_WDF_B1",
+      "source_path": "COLLECTED/remote/E3/science/M3-A_WDF_B1/RESULT.json",
+      "source_sha256": "53f0dca31f1118f274d2fbc046abc8906b4f14ac4ce527ed27ad6758ff594faa"
+    },
+    {
+      "RESULT_sha256": "77fc2171babb729bcfdfc0fe8530d0f8f6e707d7631821ae5d6533955bca618a",
+      "global_run_id": "E3::M3-A_WDF_B2",
+      "source_path": "COLLECTED/remote/E3/science/M3-A_WDF_B2/RESULT.json",
+      "source_sha256": "77a5c7129ce9f9e16a19ff78338e03111d03799140ee25a6d26dd8b70329a9cb"
+    },
+    {
+      "RESULT_sha256": "bde520a4e8741a9d86ba40e5ca1dfa65e5eb3b68247e23a9a6b8745ac54483de",
+      "global_run_id": "E3::M3-A_WDF_B3",
+      "source_path": "COLLECTED/remote/E3/science/M3-A_WDF_B3/RESULT.json",
+      "source_sha256": "37be55259a2e0354dc7b84002b6696e1f619984add030d597cee2df2d3024ace"
+    },
+    {
+      "RESULT_sha256": "70133104e016c1321b868c1d0842e3eac978952a76059aee740fb2425465041e",
+      "global_run_id": "E3::M3-A_WFD_A1",
+      "source_path": "COLLECTED/remote/E3/science/M3-A_WFD_A1/RESULT.json",
+      "source_sha256": "2b53601bfd6923787b5f0989219a3d57d23d402ee67530d30314e87781c88a19"
+    },
+    {
+      "RESULT_sha256": "b4d4c382f31369ea3a57cf813be0bd64aa06a490f0683acd4dbe8f1037f9c19d",
+      "global_run_id": "E3::M3-A_WFD_A2",
+      "source_path": "COLLECTED/remote/E3/science/M3-A_WFD_A2/RESULT.json",
+      "source_sha256": "017717916b9d7ca8e6c3ba646b858a1dacbbcb3ee0c2b8449a3e4397c376cf24"
+    },
+    {
+      "RESULT_sha256": "769b56e182b05580f87f233bc5cc71b8722888766f53bc43767342d568a9a5f9",
+      "global_run_id": "E3::M3-A_WFD_A3",
+      "source_path": "COLLECTED/remote/E3/science/M3-A_WFD_A3/RESULT.json",
+      "source_sha256": "5c3c72ac879f1de18dd147bae5959670197d465a50bf6e1fc76a5a22f5c43043"
+    },
+    {
+      "RESULT_sha256": "5b117443e70e60eea346f1fdf2fecd27147b1dccd7027b200ab71e549c8adba2",
+      "global_run_id": "E3::M3-A_WFD_B1",
+      "source_path": "COLLECTED/remote/E3/science/M3-A_WFD_B1/RESULT.json",
+      "source_sha256": "37dbbcf7a6e2d73371d27b0e3d094fc610d0972e333aaf028e71fd2da653434b"
+    },
+    {
+      "RESULT_sha256": "5b22d51d600c240b08affe41e49ab272f51bb022f4231e48688694dc7e389345",
+      "global_run_id": "E3::M3-A_WFD_B2",
+      "source_path": "COLLECTED/remote/E3/science/M3-A_WFD_B2/RESULT.json",
+      "source_sha256": "b49f90474943e440472e0fb5cf64b3b40f28af3c1351aca526d713e88558d789"
+    },
+    {
+      "RESULT_sha256": "388012a33f9b30b13a125ff06d689822209c080684181f73e0c900984ef93998",
+      "global_run_id": "E3::M3-A_WFD_B3",
+      "source_path": "COLLECTED/remote/E3/science/M3-A_WFD_B3/RESULT.json",
+      "source_sha256": "0c175319e8c5d01015f90439b404c4804d8ec347c6aac10a3d99d31ce56237fc"
+    },
+    {
+      "RESULT_sha256": "1e4b445842d1c7c3bf41fbf2c837fcc0c458f331aff14419719780284026addb",
+      "global_run_id": "E3::M3-OFF_WDF_A1",
+      "source_path": "COLLECTED/remote/E3/science/M3-OFF_WDF_A1/RESULT.json",
+      "source_sha256": "886b8930bdc12c7260a430292b2ebc9918828b7f78dffa343ef7d3b03ce78132"
+    },
+    {
+      "RESULT_sha256": "46e2620f929f5210acdf1cf887c646e892b45a1cbf68e7974066486a7106a46f",
+      "global_run_id": "E3::M3-OFF_WDF_A2",
+      "source_path": "COLLECTED/remote/E3/science/M3-OFF_WDF_A2/RESULT.json",
+      "source_sha256": "d0b830cd14dccce3e9b9a017880a2ce29511f5b9add09f7bcc0e3339fe546411"
+    },
+    {
+      "RESULT_sha256": "4302ccdccb37e5c7ab8bf77d3b4a5a597c3b12e46d3e1819c92404b956ec6e67",
+      "global_run_id": "E3::M3-OFF_WDF_A3",
+      "source_path": "COLLECTED/remote/E3/science/M3-OFF_WDF_A3/RESULT.json",
+      "source_sha256": "417ec773c3b04d51bd36e884d1008f8b5401bd387a8ae51f767aece3ad77b426"
+    },
+    {
+      "RESULT_sha256": "88036c5ff2ef3871781f0636ad3b43491fe65d2933f0724c6b984789ae747e02",
+      "global_run_id": "E3::M3-OFF_WDF_B1",
+      "source_path": "COLLECTED/remote/E3/science/M3-OFF_WDF_B1/RESULT.json",
+      "source_sha256": "eb70f5312199fd770873621d1702212c6a69ae8145394b0589a8947ab68fc812"
+    },
+    {
+      "RESULT_sha256": "3d78bfed985c6ada856c87e653d8b1dd065af15619734ac21887b96d53b5013d",
+      "global_run_id": "E3::M3-OFF_WDF_B2",
+      "source_path": "COLLECTED/remote/E3/science/M3-OFF_WDF_B2/RESULT.json",
+      "source_sha256": "a65c11bbc129b177fa7e82007e772ad8e74c0d1a2031df9250749e3381c0dd78"
+    },
+    {
+      "RESULT_sha256": "7aa69ed55006b2ac4244e1ef88e4f8f4d0a0a0ab2b82486cc81998f720e917e8",
+      "global_run_id": "E3::M3-OFF_WDF_B3",
+      "source_path": "COLLECTED/remote/E3/science/M3-OFF_WDF_B3/RESULT.json",
+      "source_sha256": "b66d46d87bd3cabd035701f2de7cf8815708793c5e4e1559b8e02700e99588a7"
+    },
+    {
+      "RESULT_sha256": "356322d5d0c8094f0e3fa265c9e0c393730d0e7b86f9b34dc6bb981495e9dfec",
+      "global_run_id": "E3::M3-OFF_WFD_A1",
+      "source_path": "COLLECTED/remote/E3/science/M3-OFF_WFD_A1/RESULT.json",
+      "source_sha256": "6430950c0e1c85ba38e22ffeffb3889ba41d60ecef3510ff984943a6643a4d74"
+    },
+    {
+      "RESULT_sha256": "c00c7a7162db24c3e5d9f5ed4c3be98c4e27e839f9cad45e6a5facc9359dc42b",
+      "global_run_id": "E3::M3-OFF_WFD_A2",
+      "source_path": "COLLECTED/remote/E3/science/M3-OFF_WFD_A2/RESULT.json",
+      "source_sha256": "89615b83ad3e4312aa5a7b4ab19e2581fb8444444be4c795a53ebe32bea8f9f4"
+    },
+    {
+      "RESULT_sha256": "715edec40d98cca5e9774961a469d6dbaeefb0180fce476ac0cb763cfaf03cb8",
+      "global_run_id": "E3::M3-OFF_WFD_A3",
+      "source_path": "COLLECTED/remote/E3/science/M3-OFF_WFD_A3/RESULT.json",
+      "source_sha256": "de2605186bb4df98c5580f0d9bfb6c114f8f9548991407199d8d8a8ac91f4ef7"
+    },
+    {
+      "RESULT_sha256": "c3501123ec1e2d39b1a9da7c3c709c4e90bce33bf2013badc2e2d2f162281961",
+      "global_run_id": "E3::M3-OFF_WFD_B1",
+      "source_path": "COLLECTED/remote/E3/science/M3-OFF_WFD_B1/RESULT.json",
+      "source_sha256": "ec68bcef9b5be6213daecc2e9f6c20d89e131d38dbff66eb6ab848a7c6403f4b"
+    },
+    {
+      "RESULT_sha256": "95d33f8102a137221eabda0e07630a4a7572ef583f7bbf69e4dc37c03372ab2d",
+      "global_run_id": "E3::M3-OFF_WFD_B2",
+      "source_path": "COLLECTED/remote/E3/science/M3-OFF_WFD_B2/RESULT.json",
+      "source_sha256": "eaf26f64b43141b28e879e8a2a701130560ea0249744f5d2deef5e4bbe6174c0"
+    },
+    {
+      "RESULT_sha256": "ce2cc18458b6a7ff0f5dda6c4955d8b64e28ac57a3ddedf4503fa2e02f849950",
+      "global_run_id": "E3::M3-OFF_WFD_B3",
+      "source_path": "COLLECTED/remote/E3/science/M3-OFF_WFD_B3/RESULT.json",
+      "source_sha256": "1f9cc100ba552dbcc6772a39a5db06b6bb31ed2342043f6a59d4ec0fbb25833f"
+    }
+  ],
+  "scope": "E3",
+  "status": "ARITHMETIC_INTEGRATED_NOT_ROOT_SCIENTIFIC_ACCEPTANCE"
+}

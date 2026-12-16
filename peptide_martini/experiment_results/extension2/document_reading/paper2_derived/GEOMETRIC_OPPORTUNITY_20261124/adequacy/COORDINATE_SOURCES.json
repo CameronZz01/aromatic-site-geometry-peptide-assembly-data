@@ -1,0 +1,80 @@
+{
+  "schema": "geometry-adequacy-input-v1",
+  "evidence_class": "TECHNICAL_ADEQUACY_ONLY",
+  "status": "SIX_SOURCES_COORDINATES_AND_ORIGINAL_MASK_REPLAY_VERIFIED",
+  "created_utc": "2026-11-24T14:08:25.374979+00:00",
+  "source_manifests": [
+    {
+      "id": "hetaa__X24Y08__AA_C__N32__HIGH__A__p1",
+      "path": "coordinates/hetaa__X24Y08__AA_C__N32__HIGH__A__p1/COORDINATE_MANIFEST.json",
+      "sha256": "987ac22082471b402271ac5fbc13700fbef934269dce6e66d883a62af61c85a7",
+      "config": "AA-C",
+      "configuration": "AA-C",
+      "arm": "unrestrained",
+      "run_id": "hetaa__X24Y08__AA_C__N32__HIGH__A__p1"
+    },
+    {
+      "id": "hetaa__X24Y08__AA_F__N32__HIGH__A__p1",
+      "path": "coordinates/hetaa__X24Y08__AA_F__N32__HIGH__A__p1/COORDINATE_MANIFEST.json",
+      "sha256": "8f9a03c236455f3437c9d73178be9e4ab5f08515ffcabd18b6172a35f1dcdfca",
+      "config": "AA-F",
+      "configuration": "AA-F",
+      "arm": "unrestrained",
+      "run_id": "hetaa__X24Y08__AA_F__N32__HIGH__A__p1"
+    },
+    {
+      "id": "ciaa__X24Y08__AA_C__NEAR__A__p1",
+      "path": "coordinates/ciaa__X24Y08__AA_C__NEAR__A__p1/COORDINATE_MANIFEST.json",
+      "sha256": "b71c7be2bd758013febe86650ffbec08d317a1178f01deeb60dfb94f7fda2d1b",
+      "config": "AA-C",
+      "configuration": "AA-C",
+      "arm": "near",
+      "run_id": "ciaa__X24Y08__AA_C__NEAR__A__p1"
+    },
+    {
+      "id": "ciaa__X24Y08__AA_C__FAR__A__p1",
+      "path": "coordinates/ciaa__X24Y08__AA_C__FAR__A__p1/COORDINATE_MANIFEST.json",
+      "sha256": "7b1ad98471808c264d7ba9903a747a1bf291feef64039b1f36f8602c7058e01e",
+      "config": "AA-C",
+      "configuration": "AA-C",
+      "arm": "far",
+      "run_id": "ciaa__X24Y08__AA_C__FAR__A__p1"
+    },
+    {
+      "id": "ciaa__X24Y08__AA_F__NEAR__A__p1",
+      "path": "coordinates/ciaa__X24Y08__AA_F__NEAR__A__p1/COORDINATE_MANIFEST.json",
+      "sha256": "beefa0344a27c2a39d96f94b3b661567b8347646c97cceccb7cf6b18a57d89f7",
+      "config": "AA-F",
+      "configuration": "AA-F",
+      "arm": "near",
+      "run_id": "ciaa__X24Y08__AA_F__NEAR__A__p1"
+    },
+    {
+      "id": "ciaa__X24Y08__AA_F__FAR__A__p1",
+      "path": "coordinates/ciaa__X24Y08__AA_F__FAR__A__p1/COORDINATE_MANIFEST.json",
+      "sha256": "a3ab303380572f696ed936980d32dca6ecbe518833364a2801a8aeba3f7f1b06",
+      "config": "AA-F",
+      "configuration": "AA-F",
+      "arm": "far",
+      "run_id": "ciaa__X24Y08__AA_F__FAR__A__p1"
+    }
+  ],
+  "time_ps": [
+    10000,
+    60000,
+    110000,
+    160000,
+    210000,
+    260000,
+    310000,
+    360000,
+    410000,
+    460000,
+    510000,
+    560000
+  ],
+  "source_manifest_sha256": "8da3992fbfc9ed1963bb2fb9dbcf3098d122a7c8a76e9c76f147b7aaeaaa039a",
+  "extraction_fixed_sha256": "adefc8d91ce1d61a7d5423182849609d376abc37cad4989f64557b54c24372ba",
+  "extractor_sha256": "98677bd33f62a2880f271c3613bc6e69f669eca91f571de48a1cd0604c3829dd",
+  "scientific_population_outputs": false
+}

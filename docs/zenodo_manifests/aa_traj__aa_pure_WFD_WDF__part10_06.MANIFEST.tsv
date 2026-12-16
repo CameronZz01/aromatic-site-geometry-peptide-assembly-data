@@ -1,0 +1,4 @@
+path	bytes	sha256	role	note
+aa_pure_WFD_WDF/AA_REMAINING102_20261025/output/E12/runs/e12aa__WFD__AA_F__N32__B__p3/md.xtc	220100624	d81b3bdc705efcbbd8e1ddaaca2d9339bfe4510bb2e883d9cd10f5738b6ca52a	production trajectory (peptide atoms, 10 ps)	
+aa_pure_WFD_WDF/AA_REMAINING102_20261025/output/E12/runs/e12aa__WFD__AA_F__N32__B__p3/md.gro	1534227	373c509f58e1b27b396bdf31cee8c5445c9462e19c6e9e14123e284df78b6e28	full system at the end of this trajectory	
+aa_pure_WFD_WDF/AA_REMAINING102_20261025/output/E12/runs/e12aa__WFD__AA_F__N32__B__p3/peptide.itp	16993	622ad8d4b08fc8a06f3508c5b4abaace67c4f1260215ef419ee2c060cfc7fe0e	peptide molecule topology (atom order of the trajectory)	

@@ -1,0 +1,84 @@
+{
+  "schema": "paper2_finite_scientific_acceptance_v1",
+  "status": "ROOT_ACCEPTED_ROLE_NORMALIZED_FINITE_ENDPOINT_DIAGNOSIS_WITH_INTERPRETATION_RESTRICTIONS",
+  "accepted_UTC": "2026-11-10T07:49:48.494843+00:00",
+  "decision_owner": "Codex /root",
+  "ROOT_scientific_acceptance": true,
+  "post_hoc": true,
+  "reading_note_sha256": "6c70c0ed7287b66fbc251977a351c2d4d571ab3d195890f155281970e335095c",
+  "scope": {
+    "mixed_sequence_runs": 24,
+    "old_KWW_AOFF_runs": 24,
+    "old_WFD_AOFF_runs": 24,
+    "total_previously_accepted_physical_runs": 72,
+    "new_MD_runs": 0,
+    "tables_16x16": 288,
+    "primary_composition_lag_ns": 1,
+    "composition_origin_frames_per_window": 299,
+    "endpoint_lags_ns": [
+      1,
+      10
+    ],
+    "endpoint_pairs_per_window": [
+      299,
+      290
+    ],
+    "preselected_targets_per_run": 1
+  },
+  "accepted_outputs": [
+    "RESULTS.json",
+    "RESULTS.md",
+    "DERIVED_SUMS.tsv"
+  ],
+  "post_hoc_secondary_outputs": [
+    "DERIVED_SUMS.tsv: multi_edge_share and target_view_shared_share; not the original O"
+  ],
+  "accepted_interpretation": "ROOT_INTERPRETATION.md",
+  "original_interpretation_not_accepted_verbatim": true,
+  "mandatory_interpretation_restrictions": [
+    "Y double contact is a major multiedge motif, not the majority of all contact records; one-edge records dominate.",
+    "No decomposition of original equal-frame O into measurement-definition and physical contributions has been established.",
+    "Background dependence occurs in E3, X-double composition and specified successors with different batch/time resolution, not only E3.",
+    "Role swapping preserves edge count; P1 and P2 are not entirely the same event under relabeling. Endpoint 2-to-3 does not identify a continuous add-one-edge pathway.",
+    "Same-order AA pair direction symmetry is construction-dependent and cannot validate heterotypic chemical directionality."
+  ],
+  "independent_verification": {
+    "review": "ROOT_REVIEW/INDEPENDENT_REVIEW.json",
+    "tables_recomputed": 288,
+    "run_metric_fields": 59904,
+    "summary_rows": 14340,
+    "old_fold_integer_comparisons": 192,
+    "raw_spot_runs": 6,
+    "raw_spot_tables": 24,
+    "post_hoc_derived_rows": 96,
+    "max_numeric_abs_difference": 0,
+    "old_48_runs_raw_keys_rebuilt": false,
+    "original_scripts_imported": false
+  },
+  "sampling_status": "NOT_ASSESSED",
+  "AA_CG_compatibility": "UNKNOWN",
+  "sampling_promoted": false,
+  "MD_counters_unchanged": true,
+  "original_candidates_and_manuscript_unchanged": true,
+  "reviewed_v4_sha256": "cc46094de5444ccf050445c32191ab464697af33e7fb560a814e8521e3340a5a",
+  "reviewed_v4_scope": "Draft identity only; not an executable input pin. Original writing owner will update prose.",
+  "next_steps": {
+    "homotypic_AA": "Endorsed narrow existing-count composition read with all-contact denominator; not executed in this review",
+    "heterotypic_AA": "Design-stage assessment endorsed; no production, budget, size, concentration or duration GO issued",
+    "other_candidates": "No automatic side-chain/sequence/salt/extension expansion"
+  },
+  "source_pin_base": ".",
+  "source_files_sha256": {
+    "READING_NOTE.md": "6c70c0ed7287b66fbc251977a351c2d4d571ab3d195890f155281970e335095c",
+    "LOCK.json": "3d6ad23f123e132bbca8d428fb4d2de3505fae0bf513c359cf0c6f5bd6660a46",
+    "role_pair.py": "98b7c0e5bed4e4bdaccfe36c158ced11402b769a5a5709d2eca3268dc33abc4c",
+    "RESULTS.json": "3cd1608ba7742efb9404888987850c9f7c1981246b5b0adf3f31f8116316f87a",
+    "RESULTS.md": "15725f1789ba5bcdd25e2e2141a473852969f1daec98fdca09da278325fda5e3",
+    "derived_sums.py": "743e71a6d5e234bceda18299391790137a7e04a8c8f16181a26540d78c131fec",
+    "DERIVED_SUMS.tsv": "aa9ecfea544685f6d85f394b8564d4d2449145c0e49b956905adea19ad512453",
+    "INTERPRETATION.md": "99ccfc3c636f95b9e9325e03c5b6f6508adfd64aa40fdd25df44b308086a9f00",
+    "ROOT_INTERPRETATION.md": "96119775107ecd2a63c1968ef7fb825b005a5cb8105b64e9d0972db9a3e76b0e",
+    "ROOT_REVIEW/independent_review.py": "5c1b08de8dfb10f5ead12ead9746ba573a37d6f26328884cb56146947f6991b6",
+    "ROOT_REVIEW/INDEPENDENT_REVIEW.json": "f3757063872b41eb364da87a0f001199ef0e56624a318d38b7bc7d049c9b08ff"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "figure": "S4",
+  "sources": ["tables/chain_context_contrasts_unified.tsv", "tables/spring0_pair_effects.json"],
+  "analysis_window": "Primary; no late-window contrasts displayed.",
+  "scope": "Ordering across sampled model and sequence contexts, and a distinct matched spring operation. No mediation, population model, regression or test across contrasts.",
+  "upper_panels": {
+    "counts": {"adapted_martini_3": 34, "martini_2_1": 34, "repeated_in_detail": 8},
+    "definition": "1,3 minus adjacent; all main-window contrast rows displayed on the two equal-scale axes. Points are contrasts sharing references, not independently sampled replicates.",
+    "exception_definition": "Positive distance difference and positive sharing difference in this dataset. All eight are Martini 2.1 KFF penta- or heptapeptide comparisons. Detail repeats the same points without jitter or regression."
+  },
+  "lower_panels": {
+    "table": "primary",
+    "centers": "SWKWS mean minus SKWWS mean, three starts per sequence in each arm; within sequence, the retained and zero-spring arms share starts.",
+    "range": "Minimum and maximum of the nine cross-sequence start differences in each arm; nine differences are not nine independent replicates or a confidence interval.",
+    "display_units": ["nm", "percentage points", "percentage points"],
+    "centers_retained_then_zero": {
+      "site_separation_nm": [-0.04488183132397446, 0.10196263658184745],
+      "shared_partner_percentage_points": [5.151534202138255, -4.316261928744845],
+      "retained_partner_percentage_points": [-3.4457725266637595, -4.492082201068662]
+    }
+  },
+  "checks": {
+    "data": "Script rederived centers and all raw range endpoints from member starts, checked archived estimates, and validated every row, subgroup and sign.",
+    "preflight": "20 passes, no failures. One accepted warning: TIFF not requested; native editable vector PDF/SVG and 600 dpi PNG supplied.",
+    "alignments": "PASS, seven comparisons; no exemptions, warnings or failures at 1.5 pt tolerance.",
+    "pdf_font": "PASS. Smallest glyph size 7 pt. No subthreshold glyphs or spacing flags.",
+    "pdf_collisions": "PASS. No failures and no warnings.",
+    "visual": "Viewed the final PDF render. The first two axes have matching limits; the eight detail triangles are separately visible. The three lower axes show means and full ranges; the distance and sharing centers switch sides of zero, while the retention centers and their ranges stay below zero. Units, arm labels, zero lines and contrast direction are legible."
+  }
+}

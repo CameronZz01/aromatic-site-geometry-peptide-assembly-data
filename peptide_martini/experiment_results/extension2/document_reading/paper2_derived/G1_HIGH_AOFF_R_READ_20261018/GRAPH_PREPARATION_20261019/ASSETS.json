@@ -1,0 +1,1082 @@
+{
+  "H6_included": false,
+  "N": 1200,
+  "code": [
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/association_contract.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/scripts/association_contract.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/association_contract.py",
+      "sha256": "1fc0a82f67e23d391971ee2062dbec29b6739348a66a53885a71c03747c480d3",
+      "size": 27126
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/association_null_v0_2.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/scripts/association_null_v0_2.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/association_null_v0_2.py",
+      "sha256": "f7fe2f6896c97c156892276366b6e00b5883f6691dd9535affa940e08162ad7f",
+      "size": 25501
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/box_dmol_audit.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/scripts/box_dmol_audit.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/box_dmol_audit.py",
+      "sha256": "c34aa9e5d6ee81b980bf23ffaf1f77ec7eb18ee52204653595236fb8e1fb29e9",
+      "size": 30316
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/gate1_analysis.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/scripts/gate1_analysis.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/gate1_analysis.py",
+      "sha256": "b7251efd0f02a97d3617cae886c19cbebf2f865d5448d0e575e2d979d682d474",
+      "size": 43265
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/gate1b_late_marks_extract.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/scripts/gate1b_late_marks_extract.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/gate1b_late_marks_extract.py",
+      "sha256": "9ad0a072ab053a72f59b9225f3285a77684c479f3b4d207164230a139087cb6c",
+      "size": 17927
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/gate1b_late_marks_reduce.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/scripts/gate1b_late_marks_reduce.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/gate1b_late_marks_reduce.py",
+      "sha256": "e297816bc39a0e7a8f2073b06297f4ec68c67b4b77c2360c0781dc9eb03cc8a6",
+      "size": 33425
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/martini21_mass_map.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/scripts/martini21_mass_map.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/martini21_mass_map.py",
+      "sha256": "f102b7f7ac2290a231ff5b28b22805e8f286653a7ef28353d32c8bdffae5e8f6",
+      "size": 6958
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/morphology_engine_v2.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/scripts/morphology_engine_v2.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/morphology_engine_v2.py",
+      "sha256": "7ffafc3a8761ad746bca1b577be268b9dbab10bd83ac916114a70a51d7271227",
+      "size": 8016
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/morphology_engine_v21.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/scripts/morphology_engine_v21.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/morphology_engine_v21.py",
+      "sha256": "83100a491eddd465569978e8d7b1884c1cdad0c661a9e2e453c77396ac526785",
+      "size": 22007
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/morphology_marks.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/scripts/morphology_marks.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/morphology_marks.py",
+      "sha256": "cc4fed1f1706ec8c9cc2ce4ac0d769b338724b3fe8db174d9f5e14ae8832b5f1",
+      "size": 12957
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/morphology_pairing.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/scripts/morphology_pairing.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/morphology_pairing.py",
+      "sha256": "6f77126aa5e0486d2b0b0362e998fed278f2e9236d7b96ff1f7216ef168f4a2e",
+      "size": 24977
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/morphology_verifier.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/scripts/morphology_verifier.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/morphology_verifier.py",
+      "sha256": "68a82910164aefd75feb05b72a698e404070b15d0f90ebaef7ae8d1ee2a9e504",
+      "size": 25212
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/pairing_A_plan.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/scripts/pairing_A_plan.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/pairing_A_plan.py",
+      "sha256": "691ef9cc0c3a5deaf5bb8313a53bda2169c4bc86fc8d6e8816786fb1a727cfc2",
+      "size": 24732
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/pairing_asset.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/scripts/pairing_asset.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/pairing_asset.py",
+      "sha256": "bc1e91f07c1169fd98cef72bdcec39852c0d8fde34081f97a7d2be2b308e961d",
+      "size": 39820
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/pairing_registry.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/scripts/pairing_registry.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/pairing_registry.py",
+      "sha256": "23a0d9e2f4f00db3bef3c352cf02f93d3aeda6e37140a660b35218e90f1ef5b7",
+      "size": 59177
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/panel114_marks.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/scripts/panel114_marks.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/panel114_marks.py",
+      "sha256": "996eab03f21f319e233a9f1b67a8f8b53ed65e1d845eba2efecc956b34eb4854",
+      "size": 37223
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/panel114_marks_reduce.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/scripts/panel114_marks_reduce.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/panel114_marks_reduce.py",
+      "sha256": "c876491ba3d83fc7bad6ee1aa13bd76dca044c694045816da802c700d1adadf0",
+      "size": 56120
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/test_wp2_m3_reconstruction_pipeline_v0_1.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/test_wp2_m3_reconstruction_pipeline_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/test_wp2_m3_reconstruction_pipeline_v0_1.py",
+      "sha256": "037b0451267ffe0699673a9496eddfe83bedcdc8c1f907aac33714be086efe85",
+      "size": 10347
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_b2_execution_plan.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_b2_execution_plan.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_b2_execution_plan.py",
+      "sha256": "c6093939e06f2f81f48f227e529afd6c2cb93abc29f65dd9ea15d8399286b303",
+      "size": 16980
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_b2_reference_construction_contract_v0_1.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_b2_reference_construction_contract_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_b2_reference_construction_contract_v0_1.py",
+      "sha256": "db4bb82b9c95eaa8ecc7b4de6a18a95b6be9114e53a5ae5d330d93567a47c933",
+      "size": 23321
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_b2_reference_construction_contract_v0_2.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_b2_reference_construction_contract_v0_2.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_b2_reference_construction_contract_v0_2.py",
+      "sha256": "4b5ee2786025c4f5702c8987466387851a41db0f6b04e677f8b98020754bff1f",
+      "size": 14484
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_bundle_functions.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_bundle_functions.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_bundle_functions.py",
+      "sha256": "4d52c03182f06ae740cc57f3cdbea81189eb6b0d73450a95e3c1d8957f5efb66",
+      "size": 13105
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_bundle_reducer.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_bundle_reducer.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_bundle_reducer.py",
+      "sha256": "0f135a9b4c24376f177a18e3cd8033d7a93747874ce694f0613afadf1c7d858a",
+      "size": 33478
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_four_arm_stratified_frame_identity_v0_1.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_four_arm_stratified_frame_identity_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_four_arm_stratified_frame_identity_v0_1.py",
+      "sha256": "1b653172d8435b6eb2b71aef6b41167405252de3b158518920c64c02320314c3",
+      "size": 31086
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_late_arm.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_late_arm.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_late_arm.py",
+      "sha256": "35cb8be5c60fa27e46ff34fab09d594a635316b3d25e21a378d590133bfa3e9d",
+      "size": 10959
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_actual_null_cluster_generator_v0_2.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_m3_actual_null_cluster_generator_v0_2.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_actual_null_cluster_generator_v0_2.py",
+      "sha256": "7b5e3e33da210ac1e73ed2a894e3759b4a3b9f0e7de12c4e158341438c2b3dd2",
+      "size": 52506
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_actual_null_final_evaluator_v0_1.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_m3_actual_null_final_evaluator_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_actual_null_final_evaluator_v0_1.py",
+      "sha256": "e2ed6d704e711e7154df520286e5c8320bbefaf8a39f0f62d1ee4dc92a75aac5",
+      "size": 8002
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_actual_null_stream_runner_v0_1.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_m3_actual_null_stream_runner_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_actual_null_stream_runner_v0_1.py",
+      "sha256": "17afd6e47053cb267bc52acfc201756dbcc75106eeeccf5606f1fb31eb42d942",
+      "size": 36833
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_association_null_verifier_v0_1.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_m3_association_null_verifier_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_association_null_verifier_v0_1.py",
+      "sha256": "30718270ca5e5e7420a561e6f4a11e64dea101ed4eeb267d0474a2b984f4ef10",
+      "size": 17233
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_bundle_plan_v0_1.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_m3_bundle_plan_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_bundle_plan_v0_1.py",
+      "sha256": "60507118744fd895205d841aae2de7c00b0d9da823216e2fbc063b4398fca4e4",
+      "size": 25861
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_component_ruler_v0_1.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_m3_component_ruler_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_component_ruler_v0_1.py",
+      "sha256": "038660e578685f5fbbd1594bd70d8cfa346d9c3812ab9cf7cacd05b9506608a2",
+      "size": 18324
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_deployment_gate_v0_1.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_m3_deployment_gate_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_deployment_gate_v0_1.py",
+      "sha256": "da10d02da8d497f335e60a6f01496dc2ba14e1d0f44bfb2dea9eeee61461e68b",
+      "size": 6160
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_exact38_itp_closure_adapter_v0_1.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_m3_exact38_itp_closure_adapter_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_exact38_itp_closure_adapter_v0_1.py",
+      "sha256": "fb68d389b9fc34a9d39fcb46ce5f8d9302db58a20618d6ca8b184e6ed09afa47",
+      "size": 13224
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_exact38_registry_v0_2.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_m3_exact38_registry_v0_2.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_exact38_registry_v0_2.py",
+      "sha256": "c6a28e3cf95f8d5dfabace80c8a27fb1e9c93908937c531e6cfbf36b0c376609",
+      "size": 21088
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_execution_bundle_v0_1.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_m3_execution_bundle_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_execution_bundle_v0_1.py",
+      "sha256": "1eb2f3eae362b6dc454768782bfa75c3f71ca5e2f7b6909731f229d2a2a54f74",
+      "size": 7143
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_execution_contract_v0_1.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_m3_execution_contract_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_execution_contract_v0_1.py",
+      "sha256": "20633f9c0035f269b44bc066de066ee0449629a9ba87b0cc7609b9b1b2416751",
+      "size": 8969
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_finite_stage_core_v0_1.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_m3_finite_stage_core_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_finite_stage_core_v0_1.py",
+      "sha256": "80e675c6b2fd769fa4c7cf5c5457b5eecc56ea2b7291e2f82110031883d8adc3",
+      "size": 5826
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_graph_ruler_v0_2.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_m3_graph_ruler_v0_2.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_graph_ruler_v0_2.py",
+      "sha256": "259e6ff10e423fd798489f05889093e777e134a6b3dd7a88498d12d7441adf7d",
+      "size": 11480
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_prep_pack_v0_1.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_m3_prep_pack_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_prep_pack_v0_1.py",
+      "sha256": "9174f15c1b995177aabc2bf70da2fff0ba36056c389eba20a80294edeaad9d68",
+      "size": 19009
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_prep_physical_formats_v0_1.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_m3_prep_physical_formats_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_prep_physical_formats_v0_1.py",
+      "sha256": "179ce0d0fd67833632e0d7d14270e193411b2afe0a90f1ed62752f51b442e4b4",
+      "size": 42806
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_prep_runner_v0_1.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_m3_prep_runner_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_prep_runner_v0_1.py",
+      "sha256": "9977272a7704514859dcccbedb53c34af6d4ef168daa36e9fc3cf088592537f2",
+      "size": 175292
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_prep_source_package_v0_1.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_m3_prep_source_package_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_prep_source_package_v0_1.py",
+      "sha256": "909ecec9f1d182a89abcf067b6e9b9915115a6cc9afd1fc0a8196e213f497c6d",
+      "size": 18999
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_reconstruction_gates_v0_1.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_m3_reconstruction_gates_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_reconstruction_gates_v0_1.py",
+      "sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+      "size": 26520
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_reconstruction_pipeline_coordinator_v0_1.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_m3_reconstruction_pipeline_coordinator_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_reconstruction_pipeline_coordinator_v0_1.py",
+      "sha256": "c677a849c234d59e694b5cd836c5e4479d5e105fbdd7e1139797594fc0f90162",
+      "size": 23963
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_reconstruction_producer_v0_1.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_m3_reconstruction_producer_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_reconstruction_producer_v0_1.py",
+      "sha256": "0e892070d8ad733798a427b005f960a5c12f9e8e9e22e67f8a019bf892607088",
+      "size": 5045
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_smoke_manifest_hold_v0_1.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_m3_smoke_manifest_hold_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_smoke_manifest_hold_v0_1.py",
+      "sha256": "2ddbf0bedc0c4fd9c239b0a9d652292cea55d7f42869faa45ebf2fad57ec69ef",
+      "size": 36274
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_smoke_runner_v0_1.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_m3_smoke_runner_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_smoke_runner_v0_1.py",
+      "sha256": "915c3db07b6e32e19c91b07df40cc86877fc56553821e951c2e6fc66f0dfbcc7",
+      "size": 149593
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_smoke_source_package_v0_1.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_m3_smoke_source_package_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_smoke_source_package_v0_1.py",
+      "sha256": "9a92e6a71da0cc2b45e90e93291b31f4a4c03c4114635ae90dcb134fbb980f50",
+      "size": 59982
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_smoke_wrapper_renderer_v0_1.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_m3_smoke_wrapper_renderer_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_smoke_wrapper_renderer_v0_1.py",
+      "sha256": "bdb1ab09e5525c09aa58efdb77f43b16ae89da079c055d70c3aceb6ecb63df28",
+      "size": 35211
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_stable_cuda_jit_v0_1.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_m3_stable_cuda_jit_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_stable_cuda_jit_v0_1.py",
+      "sha256": "71defba4139bdb3f77d18c1ef3c83d8c1acdd22f851fdb1cf73dc96774eb7ce0",
+      "size": 33018
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_stage2_assets_v0_1.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_m3_stage2_assets_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_stage2_assets_v0_1.py",
+      "sha256": "fd6cd629893b0007510a9ce651a642453f7c03158e143398e165056079fd2eeb",
+      "size": 25860
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_tier1_parser_v0_1.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_m3_tier1_parser_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_tier1_parser_v0_1.py",
+      "sha256": "eb3b840a78b3f363d7e5809b7ec434600a9875f0c568f78219162398a3a00b9c",
+      "size": 4674
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_tier2_package_v0_1.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_m3_tier2_package_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_tier2_package_v0_1.py",
+      "sha256": "e92433952054fe6274ad55566a6c7faa84749d20d0d621807f13ab6ead873eb3",
+      "size": 39620
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_topology_adapter_v0_1.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_m3_topology_adapter_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_topology_adapter_v0_1.py",
+      "sha256": "e1a0db95b8a6a862ccb7880047057b86c40b29ea5abfc02ff93f3cc1930b834e",
+      "size": 6500
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_xtc_physical_grid_v0_1.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_m3_xtc_physical_grid_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_xtc_physical_grid_v0_1.py",
+      "sha256": "521420be1e07c4136e92095c59857978171241f6c8a99eeca933ccd6bd9289b3",
+      "size": 18953
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_reducer_functions.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/analysis/morphology/wp2/wp2_reducer_functions.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_reducer_functions.py",
+      "sha256": "9fa96f1e9f9ddc98ec2cf574034a9b6aa583b3fdb580a2e63f8699641b61767f",
+      "size": 7367
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/M2_effective_topology_summary_20260907.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/experiment_results/extension2/document_reading/M2_effective_topology_summary_20260907.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/M2_effective_topology_summary_20260907.py",
+      "sha256": "811ca0ccd66f00061d28e498389867b48e8bbd95c2560966ad19ef8f305893a8",
+      "size": 19017
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/first_paper_future_batch.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/experiment_results/extension2/document_reading/first_paper_future_batch.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/first_paper_future_batch.py",
+      "sha256": "05acf91c5a5cb163ae1f2e88e16cad786f5aadfe73b3ec5e5e95d5c3834970ac",
+      "size": 22862
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/first_paper_future_contacts.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/experiment_results/extension2/document_reading/first_paper_future_contacts.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/first_paper_future_contacts.py",
+      "sha256": "84dacdb3379a9d709af8b74c3630d82f44d843c0b37ab6d1af1f911d68f4f355",
+      "size": 8239
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/first_paper_future_identity.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/experiment_results/extension2/document_reading/first_paper_future_identity.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/first_paper_future_identity.py",
+      "sha256": "2ced6c7999bf0bef0a7202f67886309871bff61285e2392f02ee4b9b7fe24710",
+      "size": 25210
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/first_paper_future_mass.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/experiment_results/extension2/document_reading/first_paper_future_mass.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/first_paper_future_mass.py",
+      "sha256": "ef9025c5376bb8ecfc862fc01614c3dd830c38c1a31a499904be0272d2e629d0",
+      "size": 19085
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/first_paper_future_null.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/experiment_results/extension2/document_reading/first_paper_future_null.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/first_paper_future_null.py",
+      "sha256": "954276d334da67e16fd2de0c8f6817267889c4e09098a42fe6c0212ee0f36c60",
+      "size": 33267
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/first_paper_future_plan.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/experiment_results/extension2/document_reading/first_paper_future_plan.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/first_paper_future_plan.py",
+      "sha256": "e9b80050c5bd8228f4ece8c13c4375d54bc08f95012f86d81ee29b12c1a378b8",
+      "size": 13670
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/first_paper_future_reader.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/experiment_results/extension2/document_reading/first_paper_future_reader.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/first_paper_future_reader.py",
+      "sha256": "23d84835dbac875dc4075741beb64e1d51a5b43347f82314f0dfaf8564ecbb7b",
+      "size": 22235
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/first_paper_m3_mass_correction.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/experiment_results/extension2/document_reading/first_paper_m3_mass_correction.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/first_paper_m3_mass_correction.py",
+      "sha256": "dd60e18f41ed1e5560f0ccca4a8ee076fd35c43ec8787202ddc566b2cb2b40ab",
+      "size": 42216
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/second_paper_m3_xtc_grid_readonly_20260907.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/experiment_results/extension2/document_reading/second_paper_m3_xtc_grid_readonly_20260907.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/second_paper_m3_xtc_grid_readonly_20260907.py",
+      "sha256": "4c45f5d369f43a64f5565a6bb8746ef05665fa5d5e44ce7bede7b0476b61745c",
+      "size": 16624
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_batch.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/experiment_results/extension2/document_reading/test_first_paper_future_batch.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_batch.py",
+      "sha256": "831ccfe699ab6af91a94cb5c700cff29398e737bfc9844de32eabd640d4ae4fe",
+      "size": 8701
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_contacts.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/experiment_results/extension2/document_reading/test_first_paper_future_contacts.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_contacts.py",
+      "sha256": "326cc49da3e13dbb6fb4e411b0fcb6a3e0a641513614844188f9028b8e299b81",
+      "size": 14072
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_identity.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/experiment_results/extension2/document_reading/test_first_paper_future_identity.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_identity.py",
+      "sha256": "8eccf8e44efe478d72e8f5535b5e1548c3336e4ae1bba5e03a528bb80670ba24",
+      "size": 11200
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_mass.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/experiment_results/extension2/document_reading/test_first_paper_future_mass.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_mass.py",
+      "sha256": "125968175eeceaead1e00635a29d3031d1409b2a4928ff43c88155192079fcbd",
+      "size": 13692
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_null.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/experiment_results/extension2/document_reading/test_first_paper_future_null.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_null.py",
+      "sha256": "34c80cd6f9f8fa6f6fe5dab82a43217f4f1cf07f1208f1770d236735efb434f2",
+      "size": 15090
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_plan.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/experiment_results/extension2/document_reading/test_first_paper_future_plan.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_plan.py",
+      "sha256": "9b054e9c0b4f4b7ca1b81935ea07ace6decd029caad010a45c10da1a0426829e",
+      "size": 8030
+    },
+    {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_reader.py",
+      "original_remote_path": "<node>/first_paper_future_analysis_v0_4/experiment_results/extension2/document_reading/test_first_paper_future_reader.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_reader.py",
+      "sha256": "715bec0ab8d4650915b7672e713570a6a36060015cd2c1733982420a0dec6890",
+      "size": 18276
+    }
+  ],
+  "files": {
+    "base/BASELINE18.json": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/G1_HIGH_AOFF_R_READ_20261018/BASELINE18.json",
+      "relpath": "base/BASELINE18.json",
+      "sha256": "5e5a89b88833c46a4261c81e315fe8a92039df86d1591d4d5a49d3a71dd77519",
+      "size": 319304
+    },
+    "base/PACKAGE.json": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/G1_HIGH_AOFF_R_READ_20261018/PACKAGE.json",
+      "relpath": "base/PACKAGE.json",
+      "sha256": "6995a465cf605f5696e5f9ee5a805fe9e8e2e109c357046298d1d3e86af3b64e",
+      "size": 4225
+    },
+    "base/g1_r_read.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/G1_HIGH_AOFF_R_READ_20261018/g1_r_read.py",
+      "relpath": "base/g1_r_read.py",
+      "sha256": "aa0b1cf37fd1c0b1bb6a5a7fb7a91b7b2515b3d3879659c820bc3e3e0580c0f1",
+      "size": 12859
+    },
+    "base/old_g1_reader.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/G1_HIGH_AOFF_R_READ_20261018/old_g1_reader.py",
+      "relpath": "base/old_g1_reader.py",
+      "sha256": "2d887476e8e6585f65a7b24720c8e635e374c41f1d5f106b5c5ce81209799a32",
+      "size": 67121
+    },
+    "base/old_g4_reader.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/G1_HIGH_AOFF_R_READ_20261018/old_g4_reader.py",
+      "relpath": "base/old_g4_reader.py",
+      "sha256": "792d0aebfaaaed016f7c1b11fbe94eecc8dc6b6ea5163e4869d183ac44704e67",
+      "size": 102500
+    },
+    "graph_pkg/analysis/morphology/scripts/association_contract.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/association_contract.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/association_contract.py",
+      "sha256": "1fc0a82f67e23d391971ee2062dbec29b6739348a66a53885a71c03747c480d3",
+      "size": 27126
+    },
+    "graph_pkg/analysis/morphology/scripts/association_null_v0_2.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/association_null_v0_2.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/association_null_v0_2.py",
+      "sha256": "f7fe2f6896c97c156892276366b6e00b5883f6691dd9535affa940e08162ad7f",
+      "size": 25501
+    },
+    "graph_pkg/analysis/morphology/scripts/box_dmol_audit.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/box_dmol_audit.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/box_dmol_audit.py",
+      "sha256": "c34aa9e5d6ee81b980bf23ffaf1f77ec7eb18ee52204653595236fb8e1fb29e9",
+      "size": 30316
+    },
+    "graph_pkg/analysis/morphology/scripts/gate1_analysis.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/gate1_analysis.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/gate1_analysis.py",
+      "sha256": "b7251efd0f02a97d3617cae886c19cbebf2f865d5448d0e575e2d979d682d474",
+      "size": 43265
+    },
+    "graph_pkg/analysis/morphology/scripts/gate1b_late_marks_extract.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/gate1b_late_marks_extract.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/gate1b_late_marks_extract.py",
+      "sha256": "9ad0a072ab053a72f59b9225f3285a77684c479f3b4d207164230a139087cb6c",
+      "size": 17927
+    },
+    "graph_pkg/analysis/morphology/scripts/gate1b_late_marks_reduce.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/gate1b_late_marks_reduce.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/gate1b_late_marks_reduce.py",
+      "sha256": "e297816bc39a0e7a8f2073b06297f4ec68c67b4b77c2360c0781dc9eb03cc8a6",
+      "size": 33425
+    },
+    "graph_pkg/analysis/morphology/scripts/martini21_mass_map.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/martini21_mass_map.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/martini21_mass_map.py",
+      "sha256": "f102b7f7ac2290a231ff5b28b22805e8f286653a7ef28353d32c8bdffae5e8f6",
+      "size": 6958
+    },
+    "graph_pkg/analysis/morphology/scripts/morphology_engine_v2.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/morphology_engine_v2.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/morphology_engine_v2.py",
+      "sha256": "7ffafc3a8761ad746bca1b577be268b9dbab10bd83ac916114a70a51d7271227",
+      "size": 8016
+    },
+    "graph_pkg/analysis/morphology/scripts/morphology_engine_v21.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/morphology_engine_v21.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/morphology_engine_v21.py",
+      "sha256": "83100a491eddd465569978e8d7b1884c1cdad0c661a9e2e453c77396ac526785",
+      "size": 22007
+    },
+    "graph_pkg/analysis/morphology/scripts/morphology_marks.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/morphology_marks.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/morphology_marks.py",
+      "sha256": "cc4fed1f1706ec8c9cc2ce4ac0d769b338724b3fe8db174d9f5e14ae8832b5f1",
+      "size": 12957
+    },
+    "graph_pkg/analysis/morphology/scripts/morphology_pairing.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/morphology_pairing.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/morphology_pairing.py",
+      "sha256": "6f77126aa5e0486d2b0b0362e998fed278f2e9236d7b96ff1f7216ef168f4a2e",
+      "size": 24977
+    },
+    "graph_pkg/analysis/morphology/scripts/morphology_verifier.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/morphology_verifier.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/morphology_verifier.py",
+      "sha256": "68a82910164aefd75feb05b72a698e404070b15d0f90ebaef7ae8d1ee2a9e504",
+      "size": 25212
+    },
+    "graph_pkg/analysis/morphology/scripts/pairing_A_plan.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/pairing_A_plan.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/pairing_A_plan.py",
+      "sha256": "691ef9cc0c3a5deaf5bb8313a53bda2169c4bc86fc8d6e8816786fb1a727cfc2",
+      "size": 24732
+    },
+    "graph_pkg/analysis/morphology/scripts/pairing_asset.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/pairing_asset.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/pairing_asset.py",
+      "sha256": "bc1e91f07c1169fd98cef72bdcec39852c0d8fde34081f97a7d2be2b308e961d",
+      "size": 39820
+    },
+    "graph_pkg/analysis/morphology/scripts/pairing_registry.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/pairing_registry.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/pairing_registry.py",
+      "sha256": "23a0d9e2f4f00db3bef3c352cf02f93d3aeda6e37140a660b35218e90f1ef5b7",
+      "size": 59177
+    },
+    "graph_pkg/analysis/morphology/scripts/panel114_marks.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/panel114_marks.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/panel114_marks.py",
+      "sha256": "996eab03f21f319e233a9f1b67a8f8b53ed65e1d845eba2efecc956b34eb4854",
+      "size": 37223
+    },
+    "graph_pkg/analysis/morphology/scripts/panel114_marks_reduce.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/scripts/panel114_marks_reduce.py",
+      "relpath": "graph_pkg/analysis/morphology/scripts/panel114_marks_reduce.py",
+      "sha256": "c876491ba3d83fc7bad6ee1aa13bd76dca044c694045816da802c700d1adadf0",
+      "size": 56120
+    },
+    "graph_pkg/analysis/morphology/wp2/test_wp2_m3_reconstruction_pipeline_v0_1.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/test_wp2_m3_reconstruction_pipeline_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/test_wp2_m3_reconstruction_pipeline_v0_1.py",
+      "sha256": "037b0451267ffe0699673a9496eddfe83bedcdc8c1f907aac33714be086efe85",
+      "size": 10347
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_b2_execution_plan.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_b2_execution_plan.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_b2_execution_plan.py",
+      "sha256": "c6093939e06f2f81f48f227e529afd6c2cb93abc29f65dd9ea15d8399286b303",
+      "size": 16980
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_b2_reference_construction_contract_v0_1.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_b2_reference_construction_contract_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_b2_reference_construction_contract_v0_1.py",
+      "sha256": "db4bb82b9c95eaa8ecc7b4de6a18a95b6be9114e53a5ae5d330d93567a47c933",
+      "size": 23321
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_b2_reference_construction_contract_v0_2.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_b2_reference_construction_contract_v0_2.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_b2_reference_construction_contract_v0_2.py",
+      "sha256": "4b5ee2786025c4f5702c8987466387851a41db0f6b04e677f8b98020754bff1f",
+      "size": 14484
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_bundle_functions.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_bundle_functions.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_bundle_functions.py",
+      "sha256": "4d52c03182f06ae740cc57f3cdbea81189eb6b0d73450a95e3c1d8957f5efb66",
+      "size": 13105
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_bundle_reducer.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_bundle_reducer.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_bundle_reducer.py",
+      "sha256": "0f135a9b4c24376f177a18e3cd8033d7a93747874ce694f0613afadf1c7d858a",
+      "size": 33478
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_four_arm_stratified_frame_identity_v0_1.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_four_arm_stratified_frame_identity_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_four_arm_stratified_frame_identity_v0_1.py",
+      "sha256": "1b653172d8435b6eb2b71aef6b41167405252de3b158518920c64c02320314c3",
+      "size": 31086
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_late_arm.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_late_arm.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_late_arm.py",
+      "sha256": "35cb8be5c60fa27e46ff34fab09d594a635316b3d25e21a378d590133bfa3e9d",
+      "size": 10959
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_m3_actual_null_cluster_generator_v0_2.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_actual_null_cluster_generator_v0_2.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_actual_null_cluster_generator_v0_2.py",
+      "sha256": "7b5e3e33da210ac1e73ed2a894e3759b4a3b9f0e7de12c4e158341438c2b3dd2",
+      "size": 52506
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_m3_actual_null_final_evaluator_v0_1.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_actual_null_final_evaluator_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_actual_null_final_evaluator_v0_1.py",
+      "sha256": "e2ed6d704e711e7154df520286e5c8320bbefaf8a39f0f62d1ee4dc92a75aac5",
+      "size": 8002
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_m3_actual_null_stream_runner_v0_1.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_actual_null_stream_runner_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_actual_null_stream_runner_v0_1.py",
+      "sha256": "17afd6e47053cb267bc52acfc201756dbcc75106eeeccf5606f1fb31eb42d942",
+      "size": 36833
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_m3_association_null_verifier_v0_1.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_association_null_verifier_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_association_null_verifier_v0_1.py",
+      "sha256": "30718270ca5e5e7420a561e6f4a11e64dea101ed4eeb267d0474a2b984f4ef10",
+      "size": 17233
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_m3_bundle_plan_v0_1.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_bundle_plan_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_bundle_plan_v0_1.py",
+      "sha256": "60507118744fd895205d841aae2de7c00b0d9da823216e2fbc063b4398fca4e4",
+      "size": 25861
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_m3_component_ruler_v0_1.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_component_ruler_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_component_ruler_v0_1.py",
+      "sha256": "038660e578685f5fbbd1594bd70d8cfa346d9c3812ab9cf7cacd05b9506608a2",
+      "size": 18324
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_m3_deployment_gate_v0_1.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_deployment_gate_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_deployment_gate_v0_1.py",
+      "sha256": "da10d02da8d497f335e60a6f01496dc2ba14e1d0f44bfb2dea9eeee61461e68b",
+      "size": 6160
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_m3_exact38_itp_closure_adapter_v0_1.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_exact38_itp_closure_adapter_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_exact38_itp_closure_adapter_v0_1.py",
+      "sha256": "fb68d389b9fc34a9d39fcb46ce5f8d9302db58a20618d6ca8b184e6ed09afa47",
+      "size": 13224
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_m3_exact38_registry_v0_2.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_exact38_registry_v0_2.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_exact38_registry_v0_2.py",
+      "sha256": "c6a28e3cf95f8d5dfabace80c8a27fb1e9c93908937c531e6cfbf36b0c376609",
+      "size": 21088
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_m3_execution_bundle_v0_1.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_execution_bundle_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_execution_bundle_v0_1.py",
+      "sha256": "1eb2f3eae362b6dc454768782bfa75c3f71ca5e2f7b6909731f229d2a2a54f74",
+      "size": 7143
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_m3_execution_contract_v0_1.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_execution_contract_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_execution_contract_v0_1.py",
+      "sha256": "20633f9c0035f269b44bc066de066ee0449629a9ba87b0cc7609b9b1b2416751",
+      "size": 8969
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_m3_finite_stage_core_v0_1.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_finite_stage_core_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_finite_stage_core_v0_1.py",
+      "sha256": "80e675c6b2fd769fa4c7cf5c5457b5eecc56ea2b7291e2f82110031883d8adc3",
+      "size": 5826
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_m3_graph_ruler_v0_2.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_graph_ruler_v0_2.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_graph_ruler_v0_2.py",
+      "sha256": "259e6ff10e423fd798489f05889093e777e134a6b3dd7a88498d12d7441adf7d",
+      "size": 11480
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_m3_prep_pack_v0_1.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_prep_pack_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_prep_pack_v0_1.py",
+      "sha256": "9174f15c1b995177aabc2bf70da2fff0ba36056c389eba20a80294edeaad9d68",
+      "size": 19009
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_m3_prep_physical_formats_v0_1.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_prep_physical_formats_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_prep_physical_formats_v0_1.py",
+      "sha256": "179ce0d0fd67833632e0d7d14270e193411b2afe0a90f1ed62752f51b442e4b4",
+      "size": 42806
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_m3_prep_runner_v0_1.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_prep_runner_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_prep_runner_v0_1.py",
+      "sha256": "9977272a7704514859dcccbedb53c34af6d4ef168daa36e9fc3cf088592537f2",
+      "size": 175292
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_m3_prep_source_package_v0_1.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_prep_source_package_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_prep_source_package_v0_1.py",
+      "sha256": "909ecec9f1d182a89abcf067b6e9b9915115a6cc9afd1fc0a8196e213f497c6d",
+      "size": 18999
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_m3_reconstruction_gates_v0_1.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_reconstruction_gates_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_reconstruction_gates_v0_1.py",
+      "sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+      "size": 26520
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_m3_reconstruction_pipeline_coordinator_v0_1.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_reconstruction_pipeline_coordinator_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_reconstruction_pipeline_coordinator_v0_1.py",
+      "sha256": "c677a849c234d59e694b5cd836c5e4479d5e105fbdd7e1139797594fc0f90162",
+      "size": 23963
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_m3_reconstruction_producer_v0_1.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_reconstruction_producer_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_reconstruction_producer_v0_1.py",
+      "sha256": "0e892070d8ad733798a427b005f960a5c12f9e8e9e22e67f8a019bf892607088",
+      "size": 5045
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_m3_smoke_manifest_hold_v0_1.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_smoke_manifest_hold_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_smoke_manifest_hold_v0_1.py",
+      "sha256": "2ddbf0bedc0c4fd9c239b0a9d652292cea55d7f42869faa45ebf2fad57ec69ef",
+      "size": 36274
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_m3_smoke_runner_v0_1.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_smoke_runner_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_smoke_runner_v0_1.py",
+      "sha256": "915c3db07b6e32e19c91b07df40cc86877fc56553821e951c2e6fc66f0dfbcc7",
+      "size": 149593
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_m3_smoke_source_package_v0_1.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_smoke_source_package_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_smoke_source_package_v0_1.py",
+      "sha256": "9a92e6a71da0cc2b45e90e93291b31f4a4c03c4114635ae90dcb134fbb980f50",
+      "size": 59982
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_m3_smoke_wrapper_renderer_v0_1.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_smoke_wrapper_renderer_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_smoke_wrapper_renderer_v0_1.py",
+      "sha256": "bdb1ab09e5525c09aa58efdb77f43b16ae89da079c055d70c3aceb6ecb63df28",
+      "size": 35211
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_m3_stable_cuda_jit_v0_1.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_stable_cuda_jit_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_stable_cuda_jit_v0_1.py",
+      "sha256": "71defba4139bdb3f77d18c1ef3c83d8c1acdd22f851fdb1cf73dc96774eb7ce0",
+      "size": 33018
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_m3_stage2_assets_v0_1.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_stage2_assets_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_stage2_assets_v0_1.py",
+      "sha256": "fd6cd629893b0007510a9ce651a642453f7c03158e143398e165056079fd2eeb",
+      "size": 25860
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_m3_tier1_parser_v0_1.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_tier1_parser_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_tier1_parser_v0_1.py",
+      "sha256": "eb3b840a78b3f363d7e5809b7ec434600a9875f0c568f78219162398a3a00b9c",
+      "size": 4674
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_m3_tier2_package_v0_1.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_tier2_package_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_tier2_package_v0_1.py",
+      "sha256": "e92433952054fe6274ad55566a6c7faa84749d20d0d621807f13ab6ead873eb3",
+      "size": 39620
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_m3_topology_adapter_v0_1.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_topology_adapter_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_topology_adapter_v0_1.py",
+      "sha256": "e1a0db95b8a6a862ccb7880047057b86c40b29ea5abfc02ff93f3cc1930b834e",
+      "size": 6500
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_m3_xtc_physical_grid_v0_1.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_m3_xtc_physical_grid_v0_1.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_m3_xtc_physical_grid_v0_1.py",
+      "sha256": "521420be1e07c4136e92095c59857978171241f6c8a99eeca933ccd6bd9289b3",
+      "size": 18953
+    },
+    "graph_pkg/analysis/morphology/wp2/wp2_reducer_functions.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/analysis/morphology/wp2/wp2_reducer_functions.py",
+      "relpath": "graph_pkg/analysis/morphology/wp2/wp2_reducer_functions.py",
+      "sha256": "9fa96f1e9f9ddc98ec2cf574034a9b6aa583b3fdb580a2e63f8699641b61767f",
+      "size": 7367
+    },
+    "graph_pkg/experiment_results/extension2/document_reading/M2_effective_topology_summary_20260907.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/M2_effective_topology_summary_20260907.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/M2_effective_topology_summary_20260907.py",
+      "sha256": "811ca0ccd66f00061d28e498389867b48e8bbd95c2560966ad19ef8f305893a8",
+      "size": 19017
+    },
+    "graph_pkg/experiment_results/extension2/document_reading/first_paper_future_batch.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/first_paper_future_batch.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/first_paper_future_batch.py",
+      "sha256": "05acf91c5a5cb163ae1f2e88e16cad786f5aadfe73b3ec5e5e95d5c3834970ac",
+      "size": 22862
+    },
+    "graph_pkg/experiment_results/extension2/document_reading/first_paper_future_contacts.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/first_paper_future_contacts.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/first_paper_future_contacts.py",
+      "sha256": "84dacdb3379a9d709af8b74c3630d82f44d843c0b37ab6d1af1f911d68f4f355",
+      "size": 8239
+    },
+    "graph_pkg/experiment_results/extension2/document_reading/first_paper_future_identity.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/first_paper_future_identity.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/first_paper_future_identity.py",
+      "sha256": "2ced6c7999bf0bef0a7202f67886309871bff61285e2392f02ee4b9b7fe24710",
+      "size": 25210
+    },
+    "graph_pkg/experiment_results/extension2/document_reading/first_paper_future_mass.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/first_paper_future_mass.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/first_paper_future_mass.py",
+      "sha256": "ef9025c5376bb8ecfc862fc01614c3dd830c38c1a31a499904be0272d2e629d0",
+      "size": 19085
+    },
+    "graph_pkg/experiment_results/extension2/document_reading/first_paper_future_null.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/first_paper_future_null.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/first_paper_future_null.py",
+      "sha256": "954276d334da67e16fd2de0c8f6817267889c4e09098a42fe6c0212ee0f36c60",
+      "size": 33267
+    },
+    "graph_pkg/experiment_results/extension2/document_reading/first_paper_future_plan.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/first_paper_future_plan.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/first_paper_future_plan.py",
+      "sha256": "e9b80050c5bd8228f4ece8c13c4375d54bc08f95012f86d81ee29b12c1a378b8",
+      "size": 13670
+    },
+    "graph_pkg/experiment_results/extension2/document_reading/first_paper_future_reader.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/first_paper_future_reader.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/first_paper_future_reader.py",
+      "sha256": "23d84835dbac875dc4075741beb64e1d51a5b43347f82314f0dfaf8564ecbb7b",
+      "size": 22235
+    },
+    "graph_pkg/experiment_results/extension2/document_reading/first_paper_m3_mass_correction.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/first_paper_m3_mass_correction.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/first_paper_m3_mass_correction.py",
+      "sha256": "dd60e18f41ed1e5560f0ccca4a8ee076fd35c43ec8787202ddc566b2cb2b40ab",
+      "size": 42216
+    },
+    "graph_pkg/experiment_results/extension2/document_reading/second_paper_m3_xtc_grid_readonly_20260907.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/second_paper_m3_xtc_grid_readonly_20260907.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/second_paper_m3_xtc_grid_readonly_20260907.py",
+      "sha256": "4c45f5d369f43a64f5565a6bb8746ef05665fa5d5e44ce7bede7b0476b61745c",
+      "size": 16624
+    },
+    "graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_batch.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_batch.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_batch.py",
+      "sha256": "831ccfe699ab6af91a94cb5c700cff29398e737bfc9844de32eabd640d4ae4fe",
+      "size": 8701
+    },
+    "graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_contacts.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_contacts.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_contacts.py",
+      "sha256": "326cc49da3e13dbb6fb4e411b0fcb6a3e0a641513614844188f9028b8e299b81",
+      "size": 14072
+    },
+    "graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_identity.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_identity.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_identity.py",
+      "sha256": "8eccf8e44efe478d72e8f5535b5e1548c3336e4ae1bba5e03a528bb80670ba24",
+      "size": 11200
+    },
+    "graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_mass.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_mass.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_mass.py",
+      "sha256": "125968175eeceaead1e00635a29d3031d1409b2a4928ff43c88155192079fcbd",
+      "size": 13692
+    },
+    "graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_null.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_null.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_null.py",
+      "sha256": "34c80cd6f9f8fa6f6fe5dab82a43217f4f1cf07f1208f1770d236735efb434f2",
+      "size": 15090
+    },
+    "graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_plan.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_plan.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_plan.py",
+      "sha256": "9b054e9c0b4f4b7ca1b81935ea07ace6decd029caad010a45c10da1a0426829e",
+      "size": 8030
+    },
+    "graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_reader.py": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_reader.py",
+      "relpath": "graph_pkg/experiment_results/extension2/document_reading/test_first_paper_future_reader.py",
+      "sha256": "715bec0ab8d4650915b7672e713570a6a36060015cd2c1733982420a0dec6890",
+      "size": 18276
+    },
+    "inputs/FFK_A.itp": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/AZ_scfix_v3_20260930/package_v3b/itp/FFK_A.itp",
+      "relpath": "inputs/FFK_A.itp",
+      "sha256": "5293e882d6349c37d4cb04c46ac3958e803dfa5cda3c5bcf01fc3aca0aea80e7",
+      "size": 2594
+    },
+    "inputs/FFK_OFF.itp": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/OFF_scfix_PREP_v2_20261003/itp/FFK_OFF.itp",
+      "relpath": "inputs/FFK_OFF.itp",
+      "sha256": "4bc69e85b2767e17931b96cd6cfe4952a9a9819ffbbad4daed8536fb77113647",
+      "size": 2592
+    },
+    "inputs/FFK_native.itp": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/OFF_scfix_PREP_v2_20261003/inputs/native_itp/FFK.itp",
+      "relpath": "inputs/FFK_native.itp",
+      "sha256": "9bbffe777aed28a1e25901c5a5b59f5bf422a591d3f8c53879ce23927b3672fc",
+      "size": 2594
+    },
+    "inputs/FKF_A.itp": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/AZ_scfix_v3_20260930/package_v3b/itp/FKF_A.itp",
+      "relpath": "inputs/FKF_A.itp",
+      "sha256": "c9ba3c6add5a911edf5e93456a58dde3729374e77ebc36058b4abccc0c03c844",
+      "size": 2594
+    },
+    "inputs/FKF_OFF.itp": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/OFF_scfix_PREP_v2_20261003/itp/FKF_OFF.itp",
+      "relpath": "inputs/FKF_OFF.itp",
+      "sha256": "04c6160feb162ba5e3125dc34735838625dad63d52ce56211db42486b3ec9512",
+      "size": 2592
+    },
+    "inputs/FKF_native.itp": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/OFF_scfix_PREP_v2_20261003/inputs/native_itp/FKF.itp",
+      "relpath": "inputs/FKF_native.itp",
+      "sha256": "afa1e9ce59113264752210f70d0eb03f8c30f964b80d380dbf9ca08b51f1197e",
+      "size": 2594
+    },
+    "inputs/KFF_A.itp": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/AZ_scfix_v3_20260930/package_v3b/itp/KFF_A.itp",
+      "relpath": "inputs/KFF_A.itp",
+      "sha256": "40f2ee83a5045431d354c2d3cf7265403fb08442aa19320da206981dee412dba",
+      "size": 2593
+    },
+    "inputs/KFF_OFF.itp": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/OFF_scfix_PREP_v2_20261003/itp/KFF_OFF.itp",
+      "relpath": "inputs/KFF_OFF.itp",
+      "sha256": "08beb5af2d1ee31fb37f127f8dbad8f8e7115e16cf5d358837cf64993229727f",
+      "size": 2591
+    },
+    "inputs/KFF_native.itp": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/OFF_scfix_PREP_v2_20261003/inputs/native_itp/KFF.itp",
+      "relpath": "inputs/KFF_native.itp",
+      "sha256": "944aaa36f9c78da633e6b3fd37de1f09cb09ee09632e7f383479a37cfce28692",
+      "size": 2593
+    },
+    "inputs/actual_null_outcome_manifest.jsonl": {
+      "original_path": "original_m3_N1200_common_null",
+      "relpath": "inputs/actual_null_outcome_manifest.jsonl",
+      "sha256": "00b0fabef0cbe41159f8eeab169085eaef0e6013821be13c1a645730054d1cb2",
+      "size": 15670708
+    },
+    "inputs/common_null_formal_receipt.json": {
+      "original_path": "original_m3_N1200_common_null",
+      "relpath": "inputs/common_null_formal_receipt.json",
+      "sha256": "e89ace0952dca9827b7f77a947dd1d6fd9b0073ca00310e0833b818efd28a312",
+      "size": 36408
+    },
+    "inputs/martini_v3.0.0.itp": {
+      "original_path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/SECOND_STAGE_DIRECT_INTERVENTIONS_20261017/G4_H_HPRIME/CURRENT_ACCEPTANCE_20261017/graph_R/graph_pkg/martini3/martini_v3.0.0.itp",
+      "relpath": "inputs/martini_v3.0.0.itp",
+      "sha256": "0ecbf0ff334b2ec21dc5e3151aca42167b977bc2aed41eb2a44bd8c997754894",
+      "size": 16030960
+    },
+    "inputs/registry.json": {
+      "original_path": "original_m3_N1200_common_null",
+      "relpath": "inputs/registry.json",
+      "sha256": "d2400f1e4d9e52a3477a42cb704065d06070aeff593bd204369695ea5de4697b",
+      "size": 101892
+    }
+  },
+  "no_new_MD": true,
+  "no_new_null": true,
+  "old_G4_function_sha256": {
+    "crosslayer_frame": "a126b4bb0d474b9ee85d8a420d9382edd8fbaed36af004c81f978be1803b499d",
+    "graph_frame_edges": "09e3f410270b369cd66222f4dddf1b8272baebb9e5f6fc05c40a7de663ac84fe",
+    "is_sha256": "ca5efe586e7e8a600a64dab450f558a9406a0489166ee9d4be2dea87e35f89a9",
+    "load_frozen_graph_code": "2419d1d43f1bf2d9e82acc14f5f09877268d15b7333a0c9255a1a937bea87a02",
+    "lsummarize": "8a21608de154a3f2c7c7ed0aaf6a69cd22b2fefe8bd0b99c426826655f63a375",
+    "read_bound": "b9e4695d5a55c71cb33561f7614f25c00bf2a421f22902166c5391eb56b8e39d",
+    "xsummarize": "078d258993ff2d284f5bf934451411c365babfef15785f632a5dd08c6bb7ada4"
+  },
+  "schema": "G1-N1200-graph18-small-assets-v1",
+  "sequences": [
+    "KFF",
+    "FKF",
+    "FFK"
+  ]
+}

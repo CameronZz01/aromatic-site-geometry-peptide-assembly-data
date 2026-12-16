@@ -1,0 +1,223 @@
+check	quantity	window	basis	sequence	batch_or_start	value1	value2	flag	extra1	extra2	extra3
+did	M	primary	share	WFD	A	19.279022	3	1	24.817152	16.440336	16.579580
+did	M	primary	share	WFD	B	12.869765	3	1	13.535878	8.063585	17.009830
+did	M	primary	share	KWW	A	14.255467	3	1	18.484189	15.064883	9.217328
+did	M	primary	share	KWW	B	11.896287	3	1	14.894361	13.333822	7.460679
+did	M	primary	per time	WFD	A	1.942029	3	1	2.478261	1.511706	1.836120
+did	M	primary	per time	WFD	B	1.282051	3	1	1.247492	0.949833	1.648829
+did	M	primary	per time	KWW	A	1.173913	3	1	1.759197	1.056856	0.705686
+did	M	primary	per time	KWW	B	1.078038	3	1	1.190635	1.070234	0.973244
+did	M	late	share	WFD	A	25.266907	3	1	24.942009	25.928426	24.930285
+did	M	late	share	WFD	B	14.262722	3	1	14.735685	15.899810	12.152672
+did	M	late	share	KWW	A	17.379492	3	1	17.539052	23.817271	10.782151
+did	M	late	share	KWW	B	12.357399	3	1	12.867240	9.441571	14.763385
+did	M	late	per time	WFD	A	2.576366	3	1	2.404682	3.153846	2.170569
+did	M	late	per time	WFD	B	1.392419	3	1	1.448161	1.625418	1.103679
+did	M	late	per time	KWW	A	1.823857	3	1	1.424749	2.635452	1.411371
+did	M	late	per time	KWW	B	1.256410	3	1	1.076923	0.802676	1.889632
+did	E34	primary	share	WFD	A	8.854159	3	1	13.179197	8.909630	4.473650
+did	E34	primary	share	WFD	B	10.160269	3	1	10.177241	7.458173	12.845395
+did	E34	primary	share	KWW	A	11.516056	3	1	12.771570	11.751668	10.024931
+did	E34	primary	share	KWW	B	8.929007	3	1	13.924934	7.442633	5.419453
+did	E34	primary	per time	WFD	A	1.008919	3	1	1.257525	0.939799	0.829431
+did	E34	primary	per time	WFD	B	0.959866	3	1	0.819398	0.829431	1.230769
+did	E34	primary	per time	KWW	A	0.822742	3	1	0.996656	0.725753	0.745819
+did	E34	primary	per time	KWW	B	0.790412	3	1	1.030100	0.558528	0.782609
+did	E34	late	share	WFD	A	8.444645	3	1	9.511134	6.041972	9.780828
+did	E34	late	share	WFD	B	11.171681	3	1	13.659718	9.238683	10.616643
+did	E34	late	share	KWW	A	10.620332	3	1	10.957665	13.070333	7.832998
+did	E34	late	share	KWW	B	9.554680	3	1	11.400843	7.545256	9.717941
+did	E34	late	per time	WFD	A	0.789298	3	1	0.735786	0.959866	0.672241
+did	E34	late	per time	WFD	B	1.056856	3	1	1.321070	1.026756	0.822742
+did	E34	late	per time	KWW	A	1.065775	3	1	0.702341	1.391304	1.103679
+did	E34	late	per time	KWW	B	0.911929	3	1	0.769231	0.662207	1.304348
+did	DIS	primary	share	WFD	A	10.424863	3	1	11.637955	7.530705	12.105930
+did	DIS	primary	share	WFD	B	2.709495	3	1	3.358638	0.605413	4.164436
+did	DIS	primary	share	KWW	A	2.739411	2	0	5.712619	3.313215	-0.807603
+did	DIS	primary	share	KWW	B	2.967280	3	1	0.969427	5.891189	2.041226
+did	DIS	primary	per time	WFD	A	0.933110	3	1	1.220736	0.571906	1.006689
+did	DIS	primary	per time	WFD	B	0.322185	3	1	0.428094	0.120401	0.418060
+did	DIS	primary	per time	KWW	A	0.351171	2	0	0.762542	0.331104	-0.040134
+did	DIS	primary	per time	KWW	B	0.287625	3	1	0.160535	0.511706	0.190635
+did	DIS	late	share	WFD	A	16.822262	3	1	15.430875	19.886454	15.149457
+did	DIS	late	share	WFD	B	3.091041	3	0	1.075967	6.661127	1.536028
+did	DIS	late	share	KWW	A	6.759160	3	1	6.581388	10.746938	2.949153
+did	DIS	late	share	KWW	B	2.802719	3	1	1.466397	1.896315	5.045444
+did	DIS	late	per time	WFD	A	1.787068	3	1	1.668896	2.193980	1.498328
+did	DIS	late	per time	WFD	B	0.335563	3	0	0.127090	0.598662	0.280936
+did	DIS	late	per time	KWW	A	0.758082	3	1	0.722408	1.244147	0.307692
+did	DIS	late	per time	KWW	B	0.344482	3	1	0.307692	0.140468	0.585284
+ratio	M	primary	share	WFD	A1	0.241075	2.457344				
+ratio	M	primary	share	WFD	A2	0.377028	1.876134				
+ratio	M	primary	share	WFD	A3	0.372653	1.317184				
+ratio	M	primary	share	WFD	B1	0.341552	1.774568				
+ratio	M	primary	share	WFD	B2	0.887797	1.575658				
+ratio	M	primary	share	WFD	B3	0.284381	2.976225				
+ratio	M	primary	share	KWW	A1	0.183637	1.995950				
+ratio	M	primary	share	KWW	A2	0.760110	2.390921				
+ratio	M	primary	share	KWW	A3	1.302308	1.993142				
+ratio	M	primary	share	KWW	B1	0.494151	1.885663				
+ratio	M	primary	share	KWW	B2	0.721686	1.864923				
+ratio	M	primary	share	KWW	B3	0.766554	1.472516				
+ratio	E34	primary	share	WFD	A1	1.337781	3.141163				
+ratio	E34	primary	share	WFD	A2	2.986681	2.505127				
+ratio	E34	primary	share	WFD	A3	1.684918	1.694263				
+ratio	E34	primary	share	WFD	B1	1.574779	2.230247				
+ratio	E34	primary	share	WFD	B2	1.839103	2.020844				
+ratio	E34	primary	share	WFD	B3	1.385480	3.895373				
+ratio	E34	primary	share	KWW	A1	0.824072	2.563626				
+ratio	E34	primary	share	KWW	A2	2.044835	2.940192				
+ratio	E34	primary	share	KWW	A3	2.059925	2.447998				
+ratio	E34	primary	share	KWW	B1	0.958057	2.491767				
+ratio	E34	primary	share	KWW	B2	2.837366	2.241795				
+ratio	E34	primary	share	KWW	B3	2.259240	1.748581				
+ratio	DIS	primary	share	WFD	A1	0.057848	0.361289				
+ratio	DIS	primary	share	WFD	A2	0.120340	0.217878				
+ratio	DIS	primary	share	WFD	A3	0.112204	0.237366				
+ratio	DIS	primary	share	WFD	B1	0.106652	0.218975				
+ratio	DIS	primary	share	WFD	B2	0.302377	0.240100				
+ratio	DIS	primary	share	WFD	B3	0.078368	0.460661				
+ratio	DIS	primary	share	KWW	A1	0.044695	0.315041				
+ratio	DIS	primary	share	KWW	A2	0.257392	0.299464				
+ratio	DIS	primary	share	KWW	A3	0.819104	0.370823				
+ratio	DIS	primary	share	KWW	B1	0.281651	0.242611				
+ratio	DIS	primary	share	KWW	B2	0.190515	0.314772				
+ratio	DIS	primary	share	KWW	B3	0.230718	0.352631				
+neighbour_response	M	primary	share	WFD	A	-5.399294	3	0	target unmodified		
+neighbour_response	M	primary	share	WFD	B	3.209938	2	0	target unmodified		
+neighbour_response	M	primary	share	WFD	A	13.879729	3	1	target modified		
+neighbour_response	M	primary	share	WFD	B	16.079703	3	1	target modified		
+neighbour_response	M	primary	share	KWW	A	2.036022	3	0	target unmodified		
+neighbour_response	M	primary	share	KWW	B	3.928905	3	1	target unmodified		
+neighbour_response	M	primary	share	KWW	A	16.291489	3	1	target modified		
+neighbour_response	M	primary	share	KWW	B	15.825193	3	1	target modified		
+neighbour_response	E34	primary	share	WFD	A	5.626877	3	1	target unmodified		
+neighbour_response	E34	primary	share	WFD	B	6.013515	3	1	target unmodified		
+neighbour_response	E34	primary	share	WFD	A	14.481037	3	1	target modified		
+neighbour_response	E34	primary	share	WFD	B	16.173785	3	1	target modified		
+neighbour_response	E34	primary	share	KWW	A	5.795073	3	1	target unmodified		
+neighbour_response	E34	primary	share	KWW	B	7.502300	3	1	target unmodified		
+neighbour_response	E34	primary	share	KWW	A	17.311129	3	1	target modified		
+neighbour_response	E34	primary	share	KWW	B	16.431307	3	1	target modified		
+neighbour_response	DIS	primary	share	WFD	A	-11.026171	3	1	target unmodified		
+neighbour_response	DIS	primary	share	WFD	B	-2.803577	3	1	target unmodified		
+neighbour_response	DIS	primary	share	WFD	A	-0.601308	3	0	target modified		
+neighbour_response	DIS	primary	share	WFD	B	-0.094081	2	0	target modified		
+neighbour_response	DIS	primary	share	KWW	A	-3.759051	3	1	target unmodified		
+neighbour_response	DIS	primary	share	KWW	B	-3.573395	3	1	target unmodified		
+neighbour_response	DIS	primary	share	KWW	A	-1.019640	2	0	target modified		
+neighbour_response	DIS	primary	share	KWW	B	-0.606114	3	1	target modified		
+same_pair_type_two_media	E34	primary	share	WFD	A	3.898744	3	1			
+same_pair_type_two_media	E34	primary	share	WFD	B	4.919560	3	0			
+same_pair_type_two_media	E34	primary	share	KWW	A	4.092371	3	1			
+same_pair_type_two_media	E34	primary	share	KWW	B	5.401213	3	1			
+same_pair_type_two_media	DIS	primary	share	WFD	A	1.438121	3	1			
+same_pair_type_two_media	DIS	primary	share	WFD	B	1.679086	3	1			
+same_pair_type_two_media	DIS	primary	share	KWW	A	0.570382	2	0			
+same_pair_type_two_media	DIS	primary	share	KWW	B	1.317897	3	1			
+same_pair_type_two_media	M	primary	share	WFD	A	5.336864	3	1			
+same_pair_type_two_media	M	primary	share	WFD	B	6.598646	3	1			
+same_pair_type_two_media	M	primary	share	KWW	A	4.662753	3	1			
+same_pair_type_two_media	M	primary	share	KWW	B	6.719111	3	1			
+did	X2	primary	share	WFD	A	3.812274	3	0	8.577738	0.437395	2.421688
+did	X2	primary	share	WFD	B	0.143921	1	0	-0.101518	-3.365652	3.898932
+did	X2	primary	share	KWW	A	5.522717	3	1	7.957599	5.856760	2.753793
+did	X2	primary	share	KWW	B	-1.028032	3	0	-1.171595	-1.032512	-0.879991
+did	X2	primary	per time	WFD	A	0.678930	3	1	0.993311	0.240803	0.802676
+did	X2	primary	per time	WFD	B	0.127090	2	0	0.153846	-0.020067	0.247492
+did	X2	primary	per time	KWW	A	0.073579	1	0	0.468227	-0.143813	-0.103679
+did	X2	primary	per time	KWW	B	-0.319955	2	0	-0.769231	-0.290970	0.100334
+did	X2	late	share	WFD	A	10.260890	3	1	9.931458	10.573186	10.278026
+did	X2	late	share	WFD	B	1.691631	2	0	2.826546	2.714603	-0.466256
+did	X2	late	share	KWW	A	4.015835	2	0	7.295575	8.222967	-3.471036
+did	X2	late	share	KWW	B	-1.040797	2	0	-4.533208	2.121299	-0.710481
+did	X2	late	per time	WFD	A	0.989967	3	1	0.755853	1.862876	0.351171
+did	X2	late	per time	WFD	B	0.199554	2	0	0.505017	0.364548	-0.270903
+did	X2	late	per time	KWW	A	0.182832	2	0	-0.137124	0.418060	0.267559
+did	X2	late	per time	KWW	B	-0.286511	2	0	-1.083612	-0.321070	0.545151
+did	T21	primary	share	WFD	A	-15.466749	3	1	-16.239414	-16.002941	-14.157892
+did	T21	primary	share	WFD	B	-12.725844	3	1	-13.637396	-11.429237	-13.110898
+did	T21	primary	share	KWW	A	-8.732749	3	1	-10.526590	-9.208123	-6.463535
+did	T21	primary	share	KWW	B	-12.924320	3	1	-16.065956	-14.366334	-8.340670
+did	T21	primary	per time	WFD	A	-1.263099	3	1	-1.484950	-1.270903	-1.033445
+did	T21	primary	per time	WFD	B	-1.154961	3	1	-1.093645	-0.969900	-1.401338
+did	T21	primary	per time	KWW	A	-1.100334	3	1	-1.290970	-1.200669	-0.809365
+did	T21	primary	per time	KWW	B	-1.397993	3	1	-1.959866	-1.361204	-0.872910
+did	T21	late	share	WFD	A	-15.006017	3	1	-15.010551	-15.355239	-14.652259
+did	T21	late	share	WFD	B	-12.571091	3	1	-11.909139	-13.185208	-12.618928
+did	T21	late	share	KWW	A	-13.363656	3	1	-10.243477	-15.594304	-14.253187
+did	T21	late	share	KWW	B	-13.398195	3	1	-17.400448	-7.320271	-15.473866
+did	T21	late	per time	WFD	A	-1.586399	3	1	-1.648829	-1.290970	-1.819398
+did	T21	late	per time	WFD	B	-1.192865	3	1	-0.943144	-1.260870	-1.374582
+did	T21	late	per time	KWW	A	-1.641026	3	1	-1.561873	-2.217391	-1.143813
+did	T21	late	per time	KWW	B	-1.542921	3	1	-2.160535	-1.123746	-1.344482
+did	Y2	primary	share	WFD	A	11.527551	3	1	19.493795	5.211766	9.877092
+did	Y2	primary	share	WFD	B	5.383753	3	1	2.524050	2.378865	11.248344
+did	Y2	primary	share	KWW	A	6.613891	3	1	10.696476	8.478346	0.666852
+did	Y2	primary	share	KWW	B	5.199187	3	1	7.666190	6.244575	1.686796
+did	Y2	primary	per time	WFD	A	1.804905	3	1	2.391304	1.076923	1.946488
+did	Y2	primary	per time	WFD	B	0.957637	3	1	0.501672	0.889632	1.481605
+did	Y2	primary	per time	KWW	A	0.381271	3	0	0.852843	0.234114	0.056856
+did	Y2	primary	per time	KWW	B	0.711260	3	0	0.635452	0.555184	0.943144
+did	Y2	late	share	WFD	A	16.929282	3	1	19.617082	16.897160	14.273604
+did	Y2	late	share	WFD	B	7.231804	3	0	6.475597	8.517998	6.701816
+did	Y2	late	share	KWW	A	9.181460	2	0	12.237418	15.640959	-0.333996
+did	Y2	late	share	KWW	B	3.464668	3	0	5.757434	0.858888	3.777682
+did	Y2	late	per time	WFD	A	2.178372	3	1	2.204013	3.083612	1.247492
+did	Y2	late	per time	WFD	B	0.891862	3	0	1.257525	1.401338	0.016722
+did	Y2	late	per time	KWW	A	1.313266	3	1	0.792642	2.157191	0.989967
+did	Y2	late	per time	KWW	B	0.944259	3	0	0.568562	0.140468	2.123746
+did	P12	primary	share	WFD	A	-7.751471	3	1	-5.323357	-11.228570	-6.702488
+did	P12	primary	share	WFD	B	-7.486012	3	1	-11.011829	-5.684721	-5.761486
+did	P12	primary	share	KWW	A	-7.641576	3	1	-7.787714	-6.586537	-8.550477
+did	P12	primary	share	KWW	B	-6.697100	3	1	-7.228171	-7.089247	-5.773883
+did	P12	primary	per time	WFD	A	-0.137124	2	0	-0.086957	-0.434783	0.110368
+did	P12	primary	per time	WFD	B	-0.324415	3	1	-0.745819	-0.060201	-0.167224
+did	P12	primary	per time	KWW	A	-0.792642	3	1	-0.906355	-0.822742	-0.648829
+did	P12	primary	per time	KWW	B	-0.366778	3	0	-0.555184	-0.515050	-0.030100
+did	P12	late	share	WFD	A	-8.337624	3	1	-5.324927	-9.031265	-10.656681
+did	P12	late	share	WFD	B	-7.030918	3	1	-8.260088	-7.381812	-5.450855
+did	P12	late	share	KWW	A	-8.198031	3	1	-5.301634	-8.176312	-11.116147
+did	P12	late	share	KWW	B	-8.892731	3	1	-7.109806	-8.582683	-10.985703
+did	P12	late	per time	WFD	A	-0.397993	3	1	-0.200669	-0.070234	-0.923077
+did	P12	late	per time	WFD	B	-0.500557	3	1	-0.190635	-0.224080	-1.086957
+did	P12	late	per time	KWW	A	-0.510591	3	1	-0.632107	-0.478261	-0.421405
+did	P12	late	per time	KWW	B	-0.312152	2	0	-0.508361	-0.662207	0.234114
+did_six_start_t95	M	primary	share	WFD	ALL6	16.074394	10.358733	21.790054			
+did_six_start_t95	M	primary	share	KWW	ALL6	13.075877	8.800196	17.351558			
+did_six_start_t95	E34	primary	share	WFD	ALL6	9.507214	6.027634	12.986795			
+did_six_start_t95	E34	primary	share	KWW	ALL6	10.222532	6.793587	13.651476			
+did_six_start_t95	DIS	primary	share	WFD	ALL6	6.567179	1.668900	11.465458			
+did_six_start_t95	DIS	primary	share	KWW	ALL6	2.853345	0.067824	5.638867			
+did_six_start_t95	X2	primary	share	WFD	ALL6	1.978097	-2.289788	6.245982			
+did_six_start_t95	X2	primary	share	KWW	ALL6	2.247343	-1.900736	6.395421			
+did_six_start_t95	T21	primary	share	WFD	ALL6	-14.096296	-16.004241	-12.188352			
+did_six_start_t95	T21	primary	share	KWW	ALL6	-10.828535	-14.695992	-6.961077			
+both_minus_neither	M	primary	share	WFD	A	3.143571	2	0			
+both_minus_neither	M	primary	share	WFD	B	12.690996	3	1			
+both_minus_neither	M	primary	share	KWW	A	13.664758	3	1			
+both_minus_neither	M	primary	share	KWW	B	13.034988	3	1			
+both_minus_neither	E34	primary	share	WFD	A	16.209170	3	1			
+both_minus_neither	E34	primary	share	WFD	B	17.267740	3	1			
+both_minus_neither	E34	primary	share	KWW	A	19.013831	3	1			
+both_minus_neither	E34	primary	share	KWW	B	18.532394	3	1			
+both_minus_neither	DIS	primary	share	WFD	A	-13.065600	3	1			
+both_minus_neither	DIS	primary	share	WFD	B	-4.576744	3	1			
+both_minus_neither	DIS	primary	share	KWW	A	-5.349073	3	1			
+both_minus_neither	DIS	primary	share	KWW	B	-5.497407	3	1			
+both_minus_neither	X2	primary	share	WFD	A	15.665590	3	1			
+both_minus_neither	X2	primary	share	WFD	B	23.305274	3	1			
+both_minus_neither	X2	primary	share	KWW	A	24.441416	3	1			
+both_minus_neither	X2	primary	share	KWW	B	23.942833	3	1			
+both_minus_neither	Y2	primary	share	WFD	A	15.928880	3	1			
+both_minus_neither	Y2	primary	share	WFD	B	24.763144	3	1			
+both_minus_neither	Y2	primary	share	KWW	A	25.723150	3	1			
+both_minus_neither	Y2	primary	share	KWW	B	23.193381	3	1			
+registered_range	target	primary		KWW	A	0.203133			0.143951	0.215010	0.208388
+registered_range	target	primary		KWW	OFF	0.230758			0.234461	0.281684	0.227700
+registered_range	target	primary		WFD	A	0.199339			0.158158	0.211758	0.150134
+registered_range	target	primary		WFD	OFF	0.218741			0.250439	0.210823	0.165868
+registered_range	neighb	primary		KWW	A	-0.088204			-0.023777	-0.113612	-0.102644
+registered_range	neighb	primary		KWW	OFF	-0.066251			-0.062523	-0.098124	-0.043325
+registered_range	neighb	primary		WFD	A	-0.226167			-0.476696	-0.194991	-0.441695
+registered_range	neighb	primary		WFD	OFF	-0.035634			-0.019974	-0.018160	-0.067861

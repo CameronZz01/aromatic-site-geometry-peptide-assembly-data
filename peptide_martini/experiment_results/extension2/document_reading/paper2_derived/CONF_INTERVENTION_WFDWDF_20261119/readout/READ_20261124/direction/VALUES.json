@@ -1,0 +1,653 @@
+{
+ "schema": "ci-values-v1",
+ "runs": [
+  {
+   "run_id": "ciaa__X24Y08__AA_C__FAR__A__p1",
+   "parent_run_id": "hetaa__X24Y08__AA_C__N32__HIGH__A__p1",
+   "configuration": "AA-C",
+   "arm": "far",
+   "batch": "A",
+   "packing": 1,
+   "sites_sha256": "4ee68adc95742d65ff134d0ccbb52d8a854ed481b880012f1cd6ac1507f7f9b1",
+   "windows": {
+    "main": {
+     "delta_prime": 0.041002223156882775,
+     "status": "REPORTABLE"
+    },
+    "main_shift300": {
+     "delta_prime": -0.011987086023745042,
+     "status": "REPORTABLE"
+    },
+    "main_h1": {
+     "delta_prime": 0.07968425425841297,
+     "status": "REPORTABLE"
+    },
+    "main_h2": {
+     "delta_prime": 0.011356399915092352,
+     "status": "REPORTABLE"
+    }
+   }
+  },
+  {
+   "run_id": "ciaa__X24Y08__AA_C__FAR__A__p2",
+   "parent_run_id": "hetaa__X24Y08__AA_C__N32__HIGH__A__p2",
+   "configuration": "AA-C",
+   "arm": "far",
+   "batch": "A",
+   "packing": 2,
+   "sites_sha256": "c0df31d9fd5ad4a54788f14e157867b2110f6c4349033c487d7d259d0ff42322",
+   "windows": {
+    "main": {
+     "delta_prime": 0.06937055122318588,
+     "status": "REPORTABLE"
+    },
+    "main_shift300": {
+     "delta_prime": 0.04252657136486386,
+     "status": "REPORTABLE"
+    },
+    "main_h1": {
+     "delta_prime": 0.06098071571066177,
+     "status": "REPORTABLE"
+    },
+    "main_h2": {
+     "delta_prime": 0.07753517244685187,
+     "status": "REPORTABLE"
+    }
+   }
+  },
+  {
+   "run_id": "ciaa__X24Y08__AA_C__FAR__A__p3",
+   "parent_run_id": "hetaa__X24Y08__AA_C__N32__HIGH__A__p3",
+   "configuration": "AA-C",
+   "arm": "far",
+   "batch": "A",
+   "packing": 3,
+   "sites_sha256": "52231226ac3c9e5437025e7bf9d7fabccb10c74020b8c0c7a7907725240d30e1",
+   "windows": {
+    "main": {
+     "delta_prime": -0.008834266244828429,
+     "status": "REPORTABLE"
+    },
+    "main_shift300": {
+     "delta_prime": 0.03786076752299397,
+     "status": "REPORTABLE"
+    },
+    "main_h1": {
+     "delta_prime": -0.03262586377097729,
+     "status": "REPORTABLE"
+    },
+    "main_h2": {
+     "delta_prime": 0.014306289006240994,
+     "status": "REPORTABLE"
+    }
+   }
+  },
+  {
+   "run_id": "ciaa__X24Y08__AA_C__FAR__B__p1",
+   "parent_run_id": "hetaa__X24Y08__AA_C__N32__HIGH__B__p1",
+   "configuration": "AA-C",
+   "arm": "far",
+   "batch": "B",
+   "packing": 1,
+   "sites_sha256": "ac22af7b1bd2af11722aa32207cc66f55ebe204ec9e62bde97aebace1e919998",
+   "windows": {
+    "main": {
+     "delta_prime": 0.01865375787672663,
+     "status": "REPORTABLE"
+    },
+    "main_shift300": {
+     "delta_prime": 0.041548871483524125,
+     "status": "REPORTABLE"
+    },
+    "main_h1": {
+     "delta_prime": -0.004650192267564912,
+     "status": "REPORTABLE"
+    },
+    "main_h2": {
+     "delta_prime": 0.039043346721610764,
+     "status": "REPORTABLE"
+    }
+   }
+  },
+  {
+   "run_id": "ciaa__X24Y08__AA_C__FAR__B__p2",
+   "parent_run_id": "hetaa__X24Y08__AA_C__N32__HIGH__B__p2",
+   "configuration": "AA-C",
+   "arm": "far",
+   "batch": "B",
+   "packing": 2,
+   "sites_sha256": "9214a0fe4d1afe566baba605d9b5b9b753b2f5c422625468b32a63625e4457ed",
+   "windows": {
+    "main": {
+     "delta_prime": 0.08652933222084762,
+     "status": "REPORTABLE"
+    },
+    "main_shift300": {
+     "delta_prime": 0.03689033679424379,
+     "status": "REPORTABLE"
+    },
+    "main_h1": {
+     "delta_prime": 0.08392041267501843,
+     "status": "REPORTABLE"
+    },
+    "main_h2": {
+     "delta_prime": 0.08901626907190424,
+     "status": "REPORTABLE"
+    }
+   }
+  },
+  {
+   "run_id": "ciaa__X24Y08__AA_C__FAR__B__p3",
+   "parent_run_id": "hetaa__X24Y08__AA_C__N32__HIGH__B__p3",
+   "configuration": "AA-C",
+   "arm": "far",
+   "batch": "B",
+   "packing": 3,
+   "sites_sha256": "39a11b17406a6c28d519c147727f5f201690420fe03744c9530f4ab4788cb60a",
+   "windows": {
+    "main": {
+     "delta_prime": 0.02557667802252099,
+     "status": "REPORTABLE"
+    },
+    "main_shift300": {
+     "delta_prime": 0.10847625714619066,
+     "status": "REPORTABLE"
+    },
+    "main_h1": {
+     "delta_prime": 0.019452104064260886,
+     "status": "REPORTABLE"
+    },
+    "main_h2": {
+     "delta_prime": 0.030269624730145606,
+     "status": "REPORTABLE"
+    }
+   }
+  },
+  {
+   "run_id": "ciaa__X24Y08__AA_C__NEAR__A__p1",
+   "parent_run_id": "hetaa__X24Y08__AA_C__N32__HIGH__A__p1",
+   "configuration": "AA-C",
+   "arm": "near",
+   "batch": "A",
+   "packing": 1,
+   "sites_sha256": "12e47907a7321618587412c258f6b863d20fde8235b0ef384fe3e1e4fe55d589",
+   "windows": {
+    "main": {
+     "delta_prime": -0.08382184920609498,
+     "status": "REPORTABLE"
+    },
+    "main_shift300": {
+     "delta_prime": -0.007181541305713246,
+     "status": "REPORTABLE"
+    },
+    "main_h1": {
+     "delta_prime": -0.10909223940295595,
+     "status": "REPORTABLE"
+    },
+    "main_h2": {
+     "delta_prime": -0.06414176907443636,
+     "status": "REPORTABLE"
+    }
+   }
+  },
+  {
+   "run_id": "ciaa__X24Y08__AA_C__NEAR__A__p2",
+   "parent_run_id": "hetaa__X24Y08__AA_C__N32__HIGH__A__p2",
+   "configuration": "AA-C",
+   "arm": "near",
+   "batch": "A",
+   "packing": 2,
+   "sites_sha256": "fb9872174f1db42b28bbe6515f89e4efc6844868a5f1f6259b21037dbd4ac1cd",
+   "windows": {
+    "main": {
+     "delta_prime": -0.1502008220236771,
+     "status": "REPORTABLE"
+    },
+    "main_shift300": {
+     "delta_prime": -0.08825863437187316,
+     "status": "REPORTABLE"
+    },
+    "main_h1": {
+     "delta_prime": -0.1474304317494768,
+     "status": "REPORTABLE"
+    },
+    "main_h2": {
+     "delta_prime": -0.15249700188452975,
+     "status": "REPORTABLE"
+    }
+   }
+  },
+  {
+   "run_id": "ciaa__X24Y08__AA_C__NEAR__A__p3",
+   "parent_run_id": "hetaa__X24Y08__AA_C__N32__HIGH__A__p3",
+   "configuration": "AA-C",
+   "arm": "near",
+   "batch": "A",
+   "packing": 3,
+   "sites_sha256": "49f458d455151373d487d862864bc10d508816e512244261edd0dac075a415a4",
+   "windows": {
+    "main": {
+     "delta_prime": -0.10621397352251853,
+     "status": "REPORTABLE"
+    },
+    "main_shift300": {
+     "delta_prime": -0.09753772638928435,
+     "status": "REPORTABLE"
+    },
+    "main_h1": {
+     "delta_prime": -0.09049272364630272,
+     "status": "REPORTABLE"
+    },
+    "main_h2": {
+     "delta_prime": -0.12287339526145498,
+     "status": "REPORTABLE"
+    }
+   }
+  },
+  {
+   "run_id": "ciaa__X24Y08__AA_C__NEAR__B__p1",
+   "parent_run_id": "hetaa__X24Y08__AA_C__N32__HIGH__B__p1",
+   "configuration": "AA-C",
+   "arm": "near",
+   "batch": "B",
+   "packing": 1,
+   "sites_sha256": "a88f86d075431f5fe4072f2b7a73804f31c92f25c7aabeb99bdaa000544669ba",
+   "windows": {
+    "main": {
+     "delta_prime": -0.07757712180897325,
+     "status": "REPORTABLE"
+    },
+    "main_shift300": {
+     "delta_prime": -0.10839423133655311,
+     "status": "REPORTABLE"
+    },
+    "main_h1": {
+     "delta_prime": -0.10509590544340551,
+     "status": "REPORTABLE"
+    },
+    "main_h2": {
+     "delta_prime": -0.055283920435603956,
+     "status": "REPORTABLE"
+    }
+   }
+  },
+  {
+   "run_id": "ciaa__X24Y08__AA_C__NEAR__B__p2",
+   "parent_run_id": "hetaa__X24Y08__AA_C__N32__HIGH__B__p2",
+   "configuration": "AA-C",
+   "arm": "near",
+   "batch": "B",
+   "packing": 2,
+   "sites_sha256": "9278cdeb43a010c1678ac47c752011ca101e10c6f4034f0a1b2f159b364006d8",
+   "windows": {
+    "main": {
+     "delta_prime": -0.11742719202616417,
+     "status": "REPORTABLE"
+    },
+    "main_shift300": {
+     "delta_prime": -0.08471350245731657,
+     "status": "REPORTABLE"
+    },
+    "main_h1": {
+     "delta_prime": -0.116072547954365,
+     "status": "REPORTABLE"
+    },
+    "main_h2": {
+     "delta_prime": -0.11876509069897023,
+     "status": "REPORTABLE"
+    }
+   }
+  },
+  {
+   "run_id": "ciaa__X24Y08__AA_C__NEAR__B__p3",
+   "parent_run_id": "hetaa__X24Y08__AA_C__N32__HIGH__B__p3",
+   "configuration": "AA-C",
+   "arm": "near",
+   "batch": "B",
+   "packing": 3,
+   "sites_sha256": "b3bbbf0e25bba2dbf56d27533d4633d6c5dc136738d29ef329cbe5106eda6a74",
+   "windows": {
+    "main": {
+     "delta_prime": -0.039334990980449513,
+     "status": "REPORTABLE"
+    },
+    "main_shift300": {
+     "delta_prime": -0.11828938443631248,
+     "status": "REPORTABLE"
+    },
+    "main_h1": {
+     "delta_prime": -0.040834352493545306,
+     "status": "REPORTABLE"
+    },
+    "main_h2": {
+     "delta_prime": -0.0382014006609476,
+     "status": "REPORTABLE"
+    }
+   }
+  },
+  {
+   "run_id": "ciaa__X24Y08__AA_F__FAR__A__p1",
+   "parent_run_id": "hetaa__X24Y08__AA_F__N32__HIGH__A__p1",
+   "configuration": "AA-F",
+   "arm": "far",
+   "batch": "A",
+   "packing": 1,
+   "sites_sha256": "44c89266fbebeaa3f727bd936f7cd12d7c188b82670183dc6456a6e5490a86f0",
+   "windows": {
+    "main": {
+     "delta_prime": 0.1559842432720981,
+     "status": "REPORTABLE"
+    },
+    "main_shift300": {
+     "delta_prime": 0.18594723213660858,
+     "status": "REPORTABLE"
+    },
+    "main_h1": {
+     "delta_prime": 0.12756245996156312,
+     "status": "REPORTABLE"
+    },
+    "main_h2": {
+     "delta_prime": 0.18017035775127768,
+     "status": "REPORTABLE"
+    }
+   }
+  },
+  {
+   "run_id": "ciaa__X24Y08__AA_F__FAR__A__p2",
+   "parent_run_id": "hetaa__X24Y08__AA_F__N32__HIGH__A__p2",
+   "configuration": "AA-F",
+   "arm": "far",
+   "batch": "A",
+   "packing": 2,
+   "sites_sha256": "17989e005a162d89414a430e42d90b9a1c7a8d5feb1c68986ad8f776b83186db",
+   "windows": {
+    "main": {
+     "delta_prime": 0.16405850091407678,
+     "status": "REPORTABLE"
+    },
+    "main_shift300": {
+     "delta_prime": 0.21913463196000688,
+     "status": "REPORTABLE"
+    },
+    "main_h1": {
+     "delta_prime": 0.19196633511859218,
+     "status": "REPORTABLE"
+    },
+    "main_h2": {
+     "delta_prime": 0.138515406162465,
+     "status": "REPORTABLE"
+    }
+   }
+  },
+  {
+   "run_id": "ciaa__X24Y08__AA_F__FAR__A__p3",
+   "parent_run_id": "hetaa__X24Y08__AA_F__N32__HIGH__A__p3",
+   "configuration": "AA-F",
+   "arm": "far",
+   "batch": "A",
+   "packing": 3,
+   "sites_sha256": "b394e72fc81f6e055e0ea277690624c0fb8da5509cba1e49f0a68986690411bf",
+   "windows": {
+    "main": {
+     "delta_prime": 0.13644574128108936,
+     "status": "REPORTABLE"
+    },
+    "main_shift300": {
+     "delta_prime": 0.1270815424904544,
+     "status": "REPORTABLE"
+    },
+    "main_h1": {
+     "delta_prime": 0.12875383408231686,
+     "status": "REPORTABLE"
+    },
+    "main_h2": {
+     "delta_prime": 0.14374703771413094,
+     "status": "REPORTABLE"
+    }
+   }
+  },
+  {
+   "run_id": "ciaa__X24Y08__AA_F__FAR__B__p1",
+   "parent_run_id": "hetaa__X24Y08__AA_F__N32__HIGH__B__p1",
+   "configuration": "AA-F",
+   "arm": "far",
+   "batch": "B",
+   "packing": 1,
+   "sites_sha256": "4623adc25de5f2a74b623a464d3c7a03fb0868d1b9e8dba5bb933560c384975f",
+   "windows": {
+    "main": {
+     "delta_prime": 0.1281532691034787,
+     "status": "REPORTABLE"
+    },
+    "main_shift300": {
+     "delta_prime": 0.13253187260652477,
+     "status": "REPORTABLE"
+    },
+    "main_h1": {
+     "delta_prime": 0.1192081792473352,
+     "status": "REPORTABLE"
+    },
+    "main_h2": {
+     "delta_prime": 0.1373573080653585,
+     "status": "REPORTABLE"
+    }
+   }
+  },
+  {
+   "run_id": "ciaa__X24Y08__AA_F__FAR__B__p2",
+   "parent_run_id": "hetaa__X24Y08__AA_F__N32__HIGH__B__p2",
+   "configuration": "AA-F",
+   "arm": "far",
+   "batch": "B",
+   "packing": 2,
+   "sites_sha256": "81aa8e81d7bd21fc029e59f396a18c944ff9a2232d4b7727a1b1100bf32d003f",
+   "windows": {
+    "main": {
+     "delta_prime": 0.17480059084194977,
+     "status": "REPORTABLE"
+    },
+    "main_shift300": {
+     "delta_prime": 0.12381809995497522,
+     "status": "REPORTABLE"
+    },
+    "main_h1": {
+     "delta_prime": 0.19141698286013348,
+     "status": "REPORTABLE"
+    },
+    "main_h2": {
+     "delta_prime": 0.16111829347123463,
+     "status": "REPORTABLE"
+    }
+   }
+  },
+  {
+   "run_id": "ciaa__X24Y08__AA_F__FAR__B__p3",
+   "parent_run_id": "hetaa__X24Y08__AA_F__N32__HIGH__B__p3",
+   "configuration": "AA-F",
+   "arm": "far",
+   "batch": "B",
+   "packing": 3,
+   "sites_sha256": "57ab0e85087b2731bdf219478e86165123a9793a488562241231f6dfc01cd599",
+   "windows": {
+    "main": {
+     "delta_prime": 0.17911999463411363,
+     "status": "REPORTABLE"
+    },
+    "main_shift300": {
+     "delta_prime": 0.15663062686453721,
+     "status": "REPORTABLE"
+    },
+    "main_h1": {
+     "delta_prime": 0.14411810654585222,
+     "status": "REPORTABLE"
+    },
+    "main_h2": {
+     "delta_prime": 0.20545369064409968,
+     "status": "REPORTABLE"
+    }
+   }
+  },
+  {
+   "run_id": "ciaa__X24Y08__AA_F__NEAR__A__p1",
+   "parent_run_id": "hetaa__X24Y08__AA_F__N32__HIGH__A__p1",
+   "configuration": "AA-F",
+   "arm": "near",
+   "batch": "A",
+   "packing": 1,
+   "sites_sha256": "d49c319775f87993fd7a87c6f01a3d9eca8d67c5cc4c54f6441eb884727d0190",
+   "windows": {
+    "main": {
+     "delta_prime": -0.009373659811709928,
+     "status": "REPORTABLE"
+    },
+    "main_shift300": {
+     "delta_prime": -0.03382102756039469,
+     "status": "REPORTABLE"
+    },
+    "main_h1": {
+     "delta_prime": -0.0010633584404076413,
+     "status": "REPORTABLE"
+    },
+    "main_h2": {
+     "delta_prime": -0.016479145357426978,
+     "status": "REPORTABLE"
+    }
+   }
+  },
+  {
+   "run_id": "ciaa__X24Y08__AA_F__NEAR__A__p2",
+   "parent_run_id": "hetaa__X24Y08__AA_F__N32__HIGH__A__p2",
+   "configuration": "AA-F",
+   "arm": "near",
+   "batch": "A",
+   "packing": 2,
+   "sites_sha256": "8890f5498b479cd8feba623648b46d636d7de0a656865688abebb624a379426a",
+   "windows": {
+    "main": {
+     "delta_prime": -0.09589257192435865,
+     "status": "REPORTABLE"
+    },
+    "main_shift300": {
+     "delta_prime": -0.1263128193874032,
+     "status": "REPORTABLE"
+    },
+    "main_h1": {
+     "delta_prime": -0.06310784525610547,
+     "status": "REPORTABLE"
+    },
+    "main_h2": {
+     "delta_prime": -0.11473373699736067,
+     "status": "REPORTABLE"
+    }
+   }
+  },
+  {
+   "run_id": "ciaa__X24Y08__AA_F__NEAR__A__p3",
+   "parent_run_id": "hetaa__X24Y08__AA_F__N32__HIGH__A__p3",
+   "configuration": "AA-F",
+   "arm": "near",
+   "batch": "A",
+   "packing": 3,
+   "sites_sha256": "a78c14ceb8a09895166a900ce5f3307d9beb761f0de4f58e02cacb228c711223",
+   "windows": {
+    "main": {
+     "delta_prime": -0.08825868611811756,
+     "status": "REPORTABLE"
+    },
+    "main_shift300": {
+     "delta_prime": -0.06266603940668584,
+     "status": "REPORTABLE"
+    },
+    "main_h1": {
+     "delta_prime": -0.057419556388628556,
+     "status": "REPORTABLE"
+    },
+    "main_h2": {
+     "delta_prime": -0.10588529390757802,
+     "status": "REPORTABLE"
+    }
+   }
+  },
+  {
+   "run_id": "ciaa__X24Y08__AA_F__NEAR__B__p1",
+   "parent_run_id": "hetaa__X24Y08__AA_F__N32__HIGH__B__p1",
+   "configuration": "AA-F",
+   "arm": "near",
+   "batch": "B",
+   "packing": 1,
+   "sites_sha256": "5bd60ec6edf10c8198cf8f5a78494f041537bdd6bce5ec28e78eeca6a109c0bd",
+   "windows": {
+    "main": {
+     "delta_prime": -0.023065627470913813,
+     "status": "REPORTABLE"
+    },
+    "main_shift300": {
+     "delta_prime": -0.07638111710245193,
+     "status": "REPORTABLE"
+    },
+    "main_h1": {
+     "delta_prime": -0.032838813151563756,
+     "status": "REPORTABLE"
+    },
+    "main_h2": {
+     "delta_prime": -0.010452781371280723,
+     "status": "REPORTABLE"
+    }
+   }
+  },
+  {
+   "run_id": "ciaa__X24Y08__AA_F__NEAR__B__p2",
+   "parent_run_id": "hetaa__X24Y08__AA_F__N32__HIGH__B__p2",
+   "configuration": "AA-F",
+   "arm": "near",
+   "batch": "B",
+   "packing": 2,
+   "sites_sha256": "6ed2088cd07bae09baacbe3ac050d04b902020b3824aae876ef1bc8290bd6f08",
+   "windows": {
+    "main": {
+     "delta_prime": -0.07313556572829183,
+     "status": "REPORTABLE"
+    },
+    "main_shift300": {
+     "delta_prime": -0.04825840313858551,
+     "status": "REPORTABLE"
+    },
+    "main_h1": {
+     "delta_prime": -0.10351546642851345,
+     "status": "REPORTABLE"
+    },
+    "main_h2": {
+     "delta_prime": -0.04887851678983535,
+     "status": "REPORTABLE"
+    }
+   }
+  },
+  {
+   "run_id": "ciaa__X24Y08__AA_F__NEAR__B__p3",
+   "parent_run_id": "hetaa__X24Y08__AA_F__N32__HIGH__B__p3",
+   "configuration": "AA-F",
+   "arm": "near",
+   "batch": "B",
+   "packing": 3,
+   "sites_sha256": "2d1d7d2464ee9502e76ec4baa67bf8f2164e965e7298d8fa30004486cd9e7476",
+   "windows": {
+    "main": {
+     "delta_prime": -0.0932419980179773,
+     "status": "REPORTABLE"
+    },
+    "main_shift300": {
+     "delta_prime": -0.015069017276392843,
+     "status": "REPORTABLE"
+    },
+    "main_h1": {
+     "delta_prime": -0.08138261187066412,
+     "status": "REPORTABLE"
+    },
+    "main_h2": {
+     "delta_prime": -0.1021358159912377,
+     "status": "REPORTABLE"
+    }
+   }
+  }
+ ]
+}

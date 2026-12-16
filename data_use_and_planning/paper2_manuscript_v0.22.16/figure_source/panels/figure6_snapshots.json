@@ -1,0 +1,144 @@
+{
+  "evidence_class": "TECHNICAL_ONLY; single-frame illustration, no population estimate",
+  "time_ns": 150.5,
+  "start_index": 2,
+  "renderer": "render_fig6d.py (PyMOL, ray traced)",
+  "renderer_sha256": "a8dda2ec117495e9225bbfda4e0c9388c190b47815304a6c78f6071c0cde4342",
+  "display_scenes_sha256": "485cf6da6e947b061373fba0d23b9139ba31eabe7d43f601cf94d4866f62eb20",
+  "manifest_sha256": "d385bb42c03834a1fab6c2cefd2603ac82a0a3552dfe0d272ce552b7bbbbce85",
+  "picture": "largest component in the colour of its arm, all other peptides grey (shades alternate between components); components that do not span the box are drawn whole; box origin translated periodically; one camera, one scale",
+  "scenes": [
+    {
+      "run": "KWW_slo2_A",
+      "arm": "A",
+      "seq": "KWW",
+      "n": 375,
+      "scene_pdb_sha256": "74b047d1674628c5bde6fc76126b5bafdf4f1cf6bf2d3b5ca963caac2d500ef5",
+      "display_pdb": "scenes_fig6d/KWW_slo2_A_t0150500_display.pdb",
+      "display_pdb_sha256": "27f252af45feb51ce36b002d17c9c9023ac0120915303737a627b5f852813c40",
+      "components_of_two_or_more": 3,
+      "largest_component_spans": false,
+      "box_nm": 18.929,
+      "origin_shift_fraction": [
+        0.25,
+        0.3125,
+        0.625
+      ],
+      "beads_outside_frame": 13,
+      "beads": 9000,
+      "links_cut_by_frame": 0,
+      "png": "cg_KWW_A.png",
+      "png_sha256": "fdcc25ac2601ec49e2b8b4d378a667dbfeba7defc07d3c0b1ff79f16c8211a66"
+    },
+    {
+      "run": "KWW_slo2_H",
+      "arm": "H",
+      "seq": "KWW",
+      "n": 142,
+      "scene_pdb_sha256": "64a3ab0dbc87325be91b283715bb38b36ea768a1bc4f5ee5ad8a8ee1a820fd33",
+      "display_pdb": "scenes_fig6d/KWW_slo2_H_t0150500_display.pdb",
+      "display_pdb_sha256": "8e4b7fdcbd230e279a6c6ee4f787ab03e141ba69aab87dfa88aed533aee39a1f",
+      "components_of_two_or_more": 10,
+      "largest_component_spans": false,
+      "box_nm": 18.921,
+      "origin_shift_fraction": [
+        0.0625,
+        0.0,
+        0.875
+      ],
+      "beads_outside_frame": 7,
+      "beads": 9000,
+      "links_cut_by_frame": 0,
+      "png": "cg_KWW_H.png",
+      "png_sha256": "5c151cad8bc61242877f1544aada8c961b96ebadf7edee0acdbffbe48bc34302"
+    },
+    {
+      "run": "KWW_slo2_OFF",
+      "arm": "OFF",
+      "seq": "KWW",
+      "n": 198,
+      "scene_pdb_sha256": "63c7f68e53c23fcaf86e84ccbe8cd35d7b882c1926fb90ba7d9d54dce66feb3b",
+      "display_pdb": "scenes_fig6d/KWW_slo2_OFF_t0150500_display.pdb",
+      "display_pdb_sha256": "967f065523331857706de2ce3cd3474c2008e740969d8693692e07e97f851f7b",
+      "components_of_two_or_more": 7,
+      "largest_component_spans": false,
+      "box_nm": 18.92,
+      "origin_shift_fraction": [
+        0.625,
+        0.0,
+        0.9375
+      ],
+      "beads_outside_frame": 4,
+      "beads": 9000,
+      "links_cut_by_frame": 0,
+      "png": "cg_KWW_OFF.png",
+      "png_sha256": "c3b9ba8464469dbd442e90ef5f7dbc1893327daa9ebe5ca1ffe5676f761ec6de"
+    },
+    {
+      "run": "WFD_r2_A",
+      "arm": "A",
+      "seq": "WFD",
+      "n": 472,
+      "scene_pdb_sha256": "897759a6a1202c3d41149c6a5365cd0df10d4625d5f32f872905a034f4622274",
+      "display_pdb": "scenes_fig6d/WFD_r2_A_t0150500_display.pdb",
+      "display_pdb_sha256": "27cc3910f62b5dde74d56323f6cabcd7461877d28ccc0581621b9a93f6d387bf",
+      "components_of_two_or_more": 3,
+      "largest_component_spans": true,
+      "box_nm": 18.977,
+      "origin_shift_fraction": [
+        0.5625,
+        0.75,
+        0.9375
+      ],
+      "beads_outside_frame": 43,
+      "beads": 7200,
+      "links_cut_by_frame": 28,
+      "png": "cg_WFD_A.png",
+      "png_sha256": "d5dcf70933a0cf144bf701db531ea3dab3d713bad144da1cb271ccb60affcce8"
+    },
+    {
+      "run": "WFD_r2_H",
+      "arm": "H",
+      "seq": "WFD",
+      "n": 203,
+      "scene_pdb_sha256": "0484d3913b3dbe1a361124efe3d9b301f13443764b106153412b2bb7d3f55123",
+      "display_pdb": "scenes_fig6d/WFD_r2_H_t0150500_display.pdb",
+      "display_pdb_sha256": "47ca55c40bff77fc06807cb65c3a60a4da400e126766b47144c6dce0f66d65a0",
+      "components_of_two_or_more": 6,
+      "largest_component_spans": false,
+      "box_nm": 18.974,
+      "origin_shift_fraction": [
+        0.375,
+        0.4375,
+        0.5
+      ],
+      "beads_outside_frame": 77,
+      "beads": 7200,
+      "links_cut_by_frame": 0,
+      "png": "cg_WFD_H.png",
+      "png_sha256": "022d8e5f282d2336210900a231f71ff921153c9006e9e3a09ec55cd5a51f3b40"
+    },
+    {
+      "run": "WFD_r2_OFF",
+      "arm": "OFF",
+      "seq": "WFD",
+      "n": 333,
+      "scene_pdb_sha256": "e1b191b000b3061db85969b603345ffe3a845898e5ec436a8487dd6b181c3a6f",
+      "display_pdb": "scenes_fig6d/WFD_r2_OFF_t0150500_display.pdb",
+      "display_pdb_sha256": "818e7aa94d1ed5362464d8a51747ddf88a7dcfefe7effeb0401337efb6850e36",
+      "components_of_two_or_more": 5,
+      "largest_component_spans": false,
+      "box_nm": 18.974,
+      "origin_shift_fraction": [
+        0.6875,
+        0.125,
+        0.6875
+      ],
+      "beads_outside_frame": 208,
+      "beads": 7200,
+      "links_cut_by_frame": 0,
+      "png": "cg_WFD_OFF.png",
+      "png_sha256": "436b5aab86b7d553cac9a4a7b560932bc080c6f00fe3da1f1f8ed7cbf22baeb8"
+    }
+  ]
+}

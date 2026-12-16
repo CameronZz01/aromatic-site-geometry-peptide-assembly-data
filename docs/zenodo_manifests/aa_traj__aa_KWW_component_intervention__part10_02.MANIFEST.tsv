@@ -1,0 +1,5 @@
+path	bytes	sha256	role	note
+aa_KWW_component_intervention/KW_PRODUCTION_20261130/work/AA_C__A__p3/short/md.xtc	539598956	9ee4733dd0b297310a66552c077a44a2b4055f1dbca4e9097c3506f004445da3	production trajectory (peptide atoms, 10 ps)	
+aa_KWW_component_intervention/KW_PRODUCTION_20261130/work/AA_C__A__p3/mid/md.xtc	538807016	e156f8222b58df69c4a12e0f682344d7be1614d96bc61f305a679f4303a82801	production trajectory (peptide atoms, 10 ps)	
+aa_KWW_component_intervention/KW_PRODUCTION_20261130/work/AA_C__B__p1/short/md.xtc	539445724	4354cab9b92c43eaa499a67509813487ac269341c83ab56cb66d6462db633b7d	production trajectory (peptide atoms, 10 ps)	
+aa_KWW_component_intervention/KW_PRODUCTION_20261130/work/AA_C__B__p1/mid/md.xtc	538383220	6cdbcd61a6acbfb2590f607074af3bcdfb87f4fa2b1af13574de548054d12d0d	production trajectory (peptide atoms, 10 ps)	

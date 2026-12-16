@@ -1,0 +1,15 @@
+#include "../../forcefields/charmm36-feb2026.ff/forcefield.itp"
+#include "peptide_WFD.itp"
+#include "peptide_WDF.itp"
+#include "../../forcefields/charmm36-feb2026.ff/tip3p.itp"
+#include "../../forcefields/charmm36-feb2026.ff/ions.itp"
+
+[ system ]
+HETERO X24Y08 N32 high concentration in water
+
+[ molecules ]
+Protein_WFD 24
+Protein_WDF 8
+SOL         5074
+SOD              51
+CLA              19

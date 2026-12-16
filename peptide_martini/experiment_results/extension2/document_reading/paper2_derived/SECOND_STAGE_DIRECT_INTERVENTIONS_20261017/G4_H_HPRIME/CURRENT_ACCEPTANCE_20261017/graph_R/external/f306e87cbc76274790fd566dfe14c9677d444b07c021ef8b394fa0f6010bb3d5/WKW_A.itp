@@ -1,0 +1,131 @@
+; This file was generated using the following command:
+; <node-conda>/bin/martinize2 -f <node-gromacs>/m3_exact38_capture_source_v0_4/exact38_aa_pdb/WKW.pdb -x cg_mono.pdb -o topol.top -ff martini3001 -ss E -name PEP -p backbone -pf 1000 -maxwarn 1
+; martinize with vermouth 0.15.0
+; The following sequence of secondary structure 
+; was used for the full system:
+; EEE
+
+; Please cite the following papers:
+; Kroon, P C; Grunewald, F; Barnoud, J; van Tilburg, M; Souza, P C; Wassenaar, T A; Marrink, S J;  elife 2024; 10.7554/elife.90627.2
+; Souza, P C T; Alessandri, R; Barnoud, J; Thallmair, S; Faustino, I; Grünewald, F; Patmanidis, I; Abdizadeh, H; Bruininks, B M H; Wassenaar, T A; Kroon, P C; Melcr, J; Nieto, V; Corradi, V; Khan, H M; Domański, J; Javanainen, M; Martinez-Seara, H; Reuter, N; Best, R B; Vattulainen, I; Monticelli, L; Periole, X; Tieleman, D P; de Vries, A H; Marrink, S J;  Nature Methods 2021; 10.1038/s41592-021-01098-3
+
+#ifndef POSRES_FC
+#define POSRES_FC 1000.0
+#endif
+
+[ moleculetype ]
+PEP_0 1
+
+[ atoms ]
+ 1 Q4   1 TRP BB   1   1     
+ 2 TC4  1 TRP SC1  2 0.0 36.0
+ 3 TN6d 1 TRP SC2  3 0.0 36.0
+ 4 SC4  1 TRP SC3  4 0.0  0.0
+ 5 SC4  1 TRP SC4  5 0.0 36.0
+ 6 SC4  1 TRP SC5  6 0.0 36.0
+ 7 P2   2 LYS BB   7 0.0     
+ 8 SC3  2 LYS SC1  8 0.0     
+ 9 SQ4p 2 LYS SC2  9 1.0     
+10 Q4   3 TRP BB  10  -1     
+11 TC4  3 TRP SC1 11 0.0 36.0
+12 TN6d 3 TRP SC2 12 0.0 36.0
+13 SC4  3 TRP SC3 13 0.0  0.0
+14 SC4  3 TRP SC4 14 0.0 36.0
+15 SC4  3 TRP SC5 15 0.0 36.0
+
+[ position_restraints ]
+#ifdef POSRES
+ 1 1 POSRES_FC POSRES_FC POSRES_FC
+ 7 1 POSRES_FC POSRES_FC POSRES_FC
+10 1 POSRES_FC POSRES_FC POSRES_FC
+#endif
+
+[ bonds ]
+; Backbone bonds
+ 1  7 1 0.350 4000
+ 7 10 1 0.350 4000
+
+; Side chain bonds
+ 1  2 1 0.315 5000
+ 7  8 1 0.330 5000
+ 8  9 1 0.360 5000
+10 11 1 0.315 5000
+
+#ifdef FLEXIBLE
+; Side chain bonds
+ 2  3 1 0.335 1000000
+ 2  5 1 0.404 1000000
+ 3  5 1 0.470 1000000
+ 3  6 1 0.412 1000000
+ 5  6 1 0.293 1000000
+11 12 1 0.335 1000000
+11 14 1 0.404 1000000
+12 14 1 0.470 1000000
+12 15 1 0.412 1000000
+14 15 1 0.293 1000000
+#endif
+
+[ constraints ]
+#ifndef FLEXIBLE
+; Side chain bonds
+ 2  3 1 0.335
+ 2  5 1 0.404
+ 3  5 1 0.470
+ 3  6 1 0.412
+ 5  6 1 0.293
+11 12 1 0.335
+11 14 1 0.404
+12 14 1 0.470
+12 15 1 0.412
+14 15 1 0.293
+#endif
+
+[ angles ]
+; BBB angles
+ 1  7 10 10 134 25
+
+; BBS angles regular martini
+ 1  7  8 2 100 25
+ 7 10 11 2 100 25
+
+; First SBB regular martini
+ 2  1  7 2 100 25
+
+; SC-BB-BB and BB-BB-SC scFix
+ 2  1  7 10 100 15 ; SC-BB-BB
+ 1  7  8 10 100 15 ; BB-BB-SC
+ 8  7 10 10 100 15 ; SC-BB-BB
+ 7 10 11 10 100 15 ; BB-BB-SC
+
+; Side chain angles
+ 1  2  3 2 120.000 60.0
+ 1  2  5 2 130.000 60.0
+ 7  8  9 2 180.000 25.0
+10 11 12 2 120.000 60.0
+10 11 14 2 130.000 60.0
+
+[ dihedrals ]
+; SC-BB-BB-SC scFix
+ 2  1  7  8 1 15.7 75 1 ; SC-BB-BB-SC
+ 8  7 10 11 1 13.1 75 1 ; SC-BB-BB-SC
+
+[ dihedrals ]
+ 6  5  3  2 2 180.0 100.0
+15 14 12 11 2 180.0 100.0
+
+[ virtual_sitesn ]
+ 4 2  6  5  3  2
+13 2 15 14 12 11
+
+[ exclusions ]
+ 1  2  3  4  5  6 
+ 2  3  4  5  6 
+ 3  4  5  6 
+ 4  5  6 
+ 5  6 
+10 11 12 13 14 15 
+11 12 13 14 15 
+12 13 14 15 
+13 14 15 
+14 15 
+

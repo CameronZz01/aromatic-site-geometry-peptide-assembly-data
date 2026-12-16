@@ -1,0 +1,40 @@
+{
+  "schema": "conf-intervention-science-lock-v1",
+  "status": "FROZEN",
+  "frozen_by": "ROOT",
+  "frozen_UTC": "2026-11-21T05:22:38Z",
+  "design_file": "DESIGN_v0.4.1_2026-11-21.md",
+  "design_sha256": "76f18f640781b69c1c6a94c664fb464f9b29b098b2239061e6d922e8ca5c4a43",
+  "package_manifest_sha256": "ac8af01004ccc61b6aace7546c265abc6692f49803d1f62020772ce63df9e796",
+  "contract_sha256": "b19906540a3c3df33b25504fe6eb2224868ba2ac6a611b9fe434593e94cd2e41",
+  "reference_cells_sha256": "7f5f3d33cfe8f7ee223a946d312563f6263da0a1dfee37752c2a3e486a7fd5c7",
+  "scientific_scope": "24 WFD + 8 WDF; AA-C/AA-F x NEAR/FAR x six paired starts; 24 runs x 600 ns; 50000 kJ mol-1 nm-2 flat-bottom distance walls with fixed 0-1 ns ramp; no additional MD.",
+  "unchanged": [
+    "production package and all inputs",
+    "main and shifted windows",
+    "counts and denominators",
+    "geometry gate",
+    "tau/H/J main comparisons",
+    "C reference cell table"
+  ],
+  "reporting_revision": "v0.4.1/r3: LOO residuals descriptive only; conditional prediction contrasts retain their own reference supports and coverage, never substitute full-pool G/tau.",
+  "order": [
+    "technical completion and acceptance of all planned runs",
+    "registered raw post-read",
+    "geometry phase and fixed output digest",
+    "direction and registered statistics"
+  ],
+  "exposure": "No production restrained run exists at freezing; no new restrained-run contact result opened. Old C data and pilot geometry were exposed and are explicitly identified.",
+  "test_evidence": {
+    "file": "readout/TEST_RECORD_20261121_r3.txt",
+    "sha256": "7fe247c154a355edaf28ab0469a1d75663fa60645a6f236a280bf2f523b966e3",
+    "report_semantics": "7/7",
+    "statistics_entry": "44/44",
+    "old_C_standin_CLI": "31/31"
+  },
+  "scope_notes": [
+    "Far-arm geometry gate is interpretive, not a production inclusion gate.",
+    "No automatic extension, added seed or restart from zero.",
+    "Resource authorization is separate and does not certify scientific truth."
+  ]
+}

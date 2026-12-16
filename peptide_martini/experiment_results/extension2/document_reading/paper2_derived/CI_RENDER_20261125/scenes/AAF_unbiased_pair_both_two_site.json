@@ -1,0 +1,30 @@
+{
+ "label": "AA-F unbiased",
+ "run": "hetaa__X24Y08__AA_F__N32__HIGH__A__p1",
+ "time_ns": 160.0,
+ "layout": "both_two_site",
+ "registered_mask": 7,
+ "WFD_molecule": 1,
+ "WDF_molecule": 29,
+ "edges_WFDsite_WDFsite": [
+  [
+   0,
+   0
+  ],
+  [
+   0,
+   1
+  ],
+  [
+   1,
+   0
+  ]
+ ],
+ "WFD_ring_distance_nm": 0.5081010561966378,
+ "WDF_ring_distance_nm": 0.7382408822029946,
+ "edge_ring_centre_distances_nm": [
+  0.5058745326710654,
+  0.6190946880992125,
+  0.7387553616801954
+ ]
+}

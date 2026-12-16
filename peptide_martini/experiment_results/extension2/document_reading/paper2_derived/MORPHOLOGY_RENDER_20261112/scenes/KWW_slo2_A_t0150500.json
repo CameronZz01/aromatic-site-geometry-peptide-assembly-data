@@ -1,0 +1,26 @@
+{
+ "scene": "KWW_slo2_A_t0150500",
+ "run": "KWW_slo2_A",
+ "node": "m3",
+ "time_ns": 150.5,
+ "molecules": 600,
+ "box_nm": [
+  18.928621292114258,
+  18.928621292114258,
+  18.928621292114258
+ ],
+ "links": 2546,
+ "components": 3,
+ "single_molecules": 0,
+ "largest_component": 0.625,
+ "six_largest_sizes": [
+  375,
+  209,
+  16
+ ],
+ "largest_component_spans": false,
+ "spanning_component_ranks": [],
+ "any_component_spans": false,
+ "graph": "qualified association: at least two bead contacts within 0.60 nm that share no bead; rebuilt from coordinates (validate.py)",
+ "chains": "A largest component; B-F next five; G other components; H single molecules"
+}

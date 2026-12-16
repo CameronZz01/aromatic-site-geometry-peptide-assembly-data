@@ -1,0 +1,29 @@
+{
+ "label": "AA-C near",
+ "run": "ciaa__X24Y08__AA_C__NEAR__A__p1",
+ "time_ns": 160.0,
+ "box_nm": [
+  5.510858535766602,
+  5.510858535766602,
+  5.510858535766602
+ ],
+ "pieces_by_display_criterion": 1,
+ "largest_piece_molecules": 32,
+ "piece_sizes": [
+  32
+ ],
+ "a_piece_spans_the_box": true,
+ "registered_pairs_in_contact": {
+  "WFD_WFD": 52,
+  "WFD_WDF": 36,
+  "WDF_WDF": 4
+ },
+ "WFD_ring_distance_nm": {
+  "mean": 0.5077162634478476,
+  "min": 0.4230397693343597,
+  "max": 0.5885065265998545
+ },
+ "WDF_ring_distance_nm": {
+  "mean": 0.789647706349506
+ }
+}

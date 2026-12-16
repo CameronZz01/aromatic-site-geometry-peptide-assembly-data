@@ -1,0 +1,74 @@
+{
+  "status": "INDEPENDENT_AGGREGATE_RECOUNT_PASS",
+  "scope": "M, S, R/arm/paired/t/Welch/primary labels; no independent coordinate decode",
+  "readout_sha256": "11bedb6d796b5d1197d73baafb8af5315d919d01464bceff595bb0621e426c0c",
+  "technical_sha256": "d81743b126d015b91ccbda68170683be6d6f4284eb16c70329a24f89ff2da7df",
+  "input_audit_sha256": "d024bd191019d329d851d4f392e2e18518467346ab18bd454e51d356874c1b17",
+  "verifier_sha256": "62ecc3afc9ca6dc5cfa2ce7dcda7b56b15a0b2f28d17d634c3271570737c9783",
+  "arms": 24,
+  "arm_windows": 48,
+  "summary": {
+    "primary": {
+      "M": {
+        "n_F": 6,
+        "n_C": 6,
+        "F_minus_C": [
+          6.813522789991189,
+          1.7419714608005945,
+          11.885074119181784
+        ],
+        "cross_label": "apart",
+        "D_CI_entirely_above_plus_5p5": false,
+        "D_CI_entirely_below_minus_5p5": false
+      },
+      "S": {
+        "n_F": 6,
+        "n_C": 6,
+        "F_minus_C": [
+          0.5429325685076294,
+          -0.3984848991862644,
+          1.4843500362015232
+        ],
+        "cross_label": "unresolved"
+      },
+      "R": {
+        "n_F": 6,
+        "n_C": 6,
+        "F_minus_C": [
+          0.37980513201157207,
+          -15.312074580436654,
+          16.0716848444598
+        ]
+      }
+    },
+    "shift": {
+      "M": {
+        "n_F": 6,
+        "n_C": 6,
+        "F_minus_C": [
+          7.076753045614033,
+          1.3475860111123064,
+          12.805920080115758
+        ]
+      },
+      "S": {
+        "n_F": 6,
+        "n_C": 6,
+        "F_minus_C": [
+          0.8232865886467584,
+          -0.8216798263701328,
+          2.4682530036636496
+        ]
+      },
+      "R": {
+        "n_F": 6,
+        "n_C": 6,
+        "F_minus_C": [
+          -3.718923481931575,
+          -20.343980765912544,
+          12.906133802049393
+        ]
+      }
+    }
+  }
+}

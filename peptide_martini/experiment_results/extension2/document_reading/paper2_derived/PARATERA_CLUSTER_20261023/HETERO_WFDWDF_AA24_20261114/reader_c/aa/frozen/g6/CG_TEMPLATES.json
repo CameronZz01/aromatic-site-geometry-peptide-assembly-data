@@ -1,0 +1,1054 @@
+{
+  "WDF_M2": {
+    "E_backbone_elastic_bonds": [],
+    "all_bonded_terms_preserved_by_exact_mother_bytes": true,
+    "aromatic_sites": [
+      {
+        "ordered_ids": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "resid": 1,
+        "resname": "TRP",
+        "site_names": [
+          "SC1",
+          "SC2",
+          "SC3",
+          "SC4"
+        ]
+      },
+      {
+        "ordered_ids": [
+          9,
+          10,
+          11
+        ],
+        "resid": 3,
+        "resname": "PHE",
+        "site_names": [
+          "SC1",
+          "SC2",
+          "SC3"
+        ]
+      }
+    ],
+    "atoms": [
+      {
+        "charge": 1.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 1,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "BB",
+        "production_mass_amu": 72.0,
+        "resid": 1,
+        "resname": "TRP",
+        "type": "Qd"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 2,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "SC1",
+        "production_mass_amu": 45.0,
+        "resid": 1,
+        "resname": "TRP",
+        "type": "SC4"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 3,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "SC2",
+        "production_mass_amu": 45.0,
+        "resid": 1,
+        "resname": "TRP",
+        "type": "SP1"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 4,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "SC3",
+        "production_mass_amu": 45.0,
+        "resid": 1,
+        "resname": "TRP",
+        "type": "SC4"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 5,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "SC4",
+        "production_mass_amu": 45.0,
+        "resid": 1,
+        "resname": "TRP",
+        "type": "SC4"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 6,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "BB",
+        "production_mass_amu": 72.0,
+        "resid": 2,
+        "resname": "ASP",
+        "type": "Nda"
+      },
+      {
+        "charge": -1.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 7,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "SC1",
+        "production_mass_amu": 72.0,
+        "resid": 2,
+        "resname": "ASP",
+        "type": "Qa"
+      },
+      {
+        "charge": -1.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 8,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "BB",
+        "production_mass_amu": 72.0,
+        "resid": 3,
+        "resname": "PHE",
+        "type": "Qa"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 9,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "SC1",
+        "production_mass_amu": 45.0,
+        "resid": 3,
+        "resname": "PHE",
+        "type": "SC4"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 10,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "SC2",
+        "production_mass_amu": 45.0,
+        "resid": 3,
+        "resname": "PHE",
+        "type": "SC4"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 11,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "SC3",
+        "production_mass_amu": 45.0,
+        "resid": 3,
+        "resname": "PHE",
+        "type": "SC4"
+      }
+    ],
+    "backbone_bonds": [
+      [
+        "1",
+        "6",
+        "1",
+        "0.35000",
+        "1250"
+      ],
+      [
+        "6",
+        "8",
+        "1",
+        "0.35000",
+        "1250"
+      ]
+    ],
+    "charge": -1.0,
+    "counterion_count": 1,
+    "counterion_to_neutralize": "NA+",
+    "effective_new_TPR_validated": false,
+    "nrexcl": 1,
+    "production_forcefield": {
+      "path": "<project>/peptide_martini/scripts/martini_v2.1.itp",
+      "sha256": "b3528ace6f92ad619d7dae5c11990a88a449c3a39b75649c415c1f69821952c7",
+      "size": 50393
+    },
+    "scFix": [],
+    "sections": {
+      "angles": {
+        "canonical_token_sha256": "8b2440a3eb4d67bb0176bc0f1886ee38f2636b7941c8c05fa621c49cde6101c6",
+        "row_count": 8
+      },
+      "atoms": {
+        "canonical_token_sha256": "7ffe74177731c72220d549c49b980a65276467988d91649c621e23d0c0ffd500",
+        "row_count": 11
+      },
+      "bonds": {
+        "canonical_token_sha256": "78cd5b38da931cf26610665aa81d231745fbb0b1363b6d6d0284ebeb0a1edb3d",
+        "row_count": 5
+      },
+      "constraints": {
+        "canonical_token_sha256": "ba06faa6567dee0d57cd07894982610f772d83d58be4cc05a3e4c0de7f0c1edf",
+        "row_count": 8
+      },
+      "dihedrals": {
+        "canonical_token_sha256": "ad85c72b4e7cd15f62c2037d111aa97b5856129d85f3f16b92200f2df2813235",
+        "row_count": 3
+      }
+    },
+    "virtual_site_rows": {}
+  },
+  "WDF_M3": {
+    "E_backbone_elastic_bonds": [],
+    "all_bonded_terms_preserved_by_exact_mother_bytes": true,
+    "aromatic_sites": [
+      {
+        "ordered_ids": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "resid": 1,
+        "resname": "TRP",
+        "site_names": [
+          "SC1",
+          "SC2",
+          "SC3",
+          "SC4",
+          "SC5"
+        ]
+      },
+      {
+        "ordered_ids": [
+          10,
+          11,
+          12
+        ],
+        "resid": 3,
+        "resname": "PHE",
+        "site_names": [
+          "SC1",
+          "SC2",
+          "SC3"
+        ]
+      }
+    ],
+    "atoms": [
+      {
+        "charge": 1.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 1,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "BB",
+        "production_mass_amu": 72.0,
+        "resid": 1,
+        "resname": "TRP",
+        "type": "Q4"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": 36.0,
+        "historical_P1_reference36_collision": false,
+        "id": 2,
+        "mass_source": "explicit_mother_ITP",
+        "name": "SC1",
+        "production_mass_amu": 36.0,
+        "resid": 1,
+        "resname": "TRP",
+        "type": "TC4"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": 36.0,
+        "historical_P1_reference36_collision": false,
+        "id": 3,
+        "mass_source": "explicit_mother_ITP",
+        "name": "SC2",
+        "production_mass_amu": 36.0,
+        "resid": 1,
+        "resname": "TRP",
+        "type": "TN6d"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": 0.0,
+        "historical_P1_reference36_collision": false,
+        "id": 4,
+        "mass_source": "explicit_mother_ITP",
+        "name": "SC3",
+        "production_mass_amu": 0.0,
+        "resid": 1,
+        "resname": "TRP",
+        "type": "SC4"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": 36.0,
+        "historical_P1_reference36_collision": false,
+        "id": 5,
+        "mass_source": "explicit_mother_ITP",
+        "name": "SC4",
+        "production_mass_amu": 36.0,
+        "resid": 1,
+        "resname": "TRP",
+        "type": "SC4"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": 36.0,
+        "historical_P1_reference36_collision": false,
+        "id": 6,
+        "mass_source": "explicit_mother_ITP",
+        "name": "SC5",
+        "production_mass_amu": 36.0,
+        "resid": 1,
+        "resname": "TRP",
+        "type": "SC4"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 7,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "BB",
+        "production_mass_amu": 72.0,
+        "resid": 2,
+        "resname": "ASP",
+        "type": "P2"
+      },
+      {
+        "charge": -1.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 8,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "SC1",
+        "production_mass_amu": 54.0,
+        "resid": 2,
+        "resname": "ASP",
+        "type": "SQ5n"
+      },
+      {
+        "charge": -1.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 9,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "BB",
+        "production_mass_amu": 72.0,
+        "resid": 3,
+        "resname": "PHE",
+        "type": "Q4"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 10,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "SC1",
+        "production_mass_amu": 54.0,
+        "resid": 3,
+        "resname": "PHE",
+        "type": "SC4"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": true,
+        "id": 11,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "SC2",
+        "production_mass_amu": 54.0,
+        "resid": 3,
+        "resname": "PHE",
+        "type": "SC4"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": true,
+        "id": 12,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "SC3",
+        "production_mass_amu": 54.0,
+        "resid": 3,
+        "resname": "PHE",
+        "type": "SC4"
+      }
+    ],
+    "backbone_bonds": [
+      [
+        "1",
+        "7",
+        "1",
+        "0.350",
+        "4000"
+      ],
+      [
+        "7",
+        "9",
+        "1",
+        "0.350",
+        "4000"
+      ]
+    ],
+    "charge": -1.0,
+    "counterion_count": 1,
+    "counterion_to_neutralize": "NA",
+    "effective_new_TPR_validated": false,
+    "nrexcl": 1,
+    "production_forcefield": {
+      "path": "<project>/peptide_martini/martini3/martini_v3.0.0.itp",
+      "sha256": "0ecbf0ff334b2ec21dc5e3151aca42167b977bc2aed41eb2a44bd8c997754894",
+      "size": 16030960
+    },
+    "scFix": [
+      {
+        "atom_ids": [
+          2,
+          1,
+          7,
+          8
+        ],
+        "function": 1,
+        "k": 75.0,
+        "multiplicity": 1,
+        "phase_deg": 10.8,
+        "residue_pair": [
+          1,
+          2
+        ],
+        "tokens": [
+          "2",
+          "1",
+          "7",
+          "8",
+          "1",
+          "10.8",
+          "75",
+          "1"
+        ]
+      },
+      {
+        "atom_ids": [
+          8,
+          7,
+          9,
+          10
+        ],
+        "function": 1,
+        "k": 75.0,
+        "multiplicity": 1,
+        "phase_deg": 21.8,
+        "residue_pair": [
+          2,
+          3
+        ],
+        "tokens": [
+          "8",
+          "7",
+          "9",
+          "10",
+          "1",
+          "21.8",
+          "75",
+          "1"
+        ]
+      }
+    ],
+    "sections": {
+      "angles": {
+        "canonical_token_sha256": "7248f7d28ab537b8fb6fe6fc14f83dd4338a42e0abe27bd0cac552d5dbccadae",
+        "row_count": 12
+      },
+      "atoms": {
+        "canonical_token_sha256": "3fda05f5cdff8f7cd0ec829ed8e8f6b5e0ed0d214eceb8e103120a91ba6c2442",
+        "row_count": 12
+      },
+      "bonds": {
+        "canonical_token_sha256": "eeedf03895d8ddffcde448efbb5bf7e34a78dec0e62e967e6da94a5b9654134d",
+        "row_count": 13
+      },
+      "constraints": {
+        "canonical_token_sha256": "5990772dd87fe3e3e9b83092bf63f6eb11bb4c5332623ad4e7b923863ba9309f",
+        "row_count": 8
+      },
+      "dihedrals": {
+        "canonical_token_sha256": "1ea64c29a7ee12e93f7368d483a1a897f97c80680cd724ac40e96a0e149cd56a",
+        "row_count": 3
+      },
+      "exclusions": {
+        "canonical_token_sha256": "d136fe6aba56ff73370f5af2caa07b14e31b72db844ce1ca9ae5294d5732ef50",
+        "row_count": 8
+      },
+      "virtual_sitesn": {
+        "canonical_token_sha256": "32d17abeaa77bc667f5603d28eb963875f4d7b3946e71d08b2774d84029cb3f5",
+        "row_count": 1
+      }
+    },
+    "virtual_site_rows": {
+      "virtual_sitesn": [
+        [
+          "4",
+          "2",
+          "6",
+          "5",
+          "3",
+          "2"
+        ]
+      ]
+    }
+  },
+  "WFD_M2": {
+    "E_backbone_elastic_bonds": [],
+    "all_bonded_terms_preserved_by_exact_mother_bytes": true,
+    "aromatic_sites": [
+      {
+        "ordered_ids": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "resid": 1,
+        "resname": "TRP",
+        "site_names": [
+          "SC1",
+          "SC2",
+          "SC3",
+          "SC4"
+        ]
+      },
+      {
+        "ordered_ids": [
+          7,
+          8,
+          9
+        ],
+        "resid": 2,
+        "resname": "PHE",
+        "site_names": [
+          "SC1",
+          "SC2",
+          "SC3"
+        ]
+      }
+    ],
+    "atoms": [
+      {
+        "charge": 1.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 1,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "BB",
+        "production_mass_amu": 72.0,
+        "resid": 1,
+        "resname": "TRP",
+        "type": "Qd"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 2,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "SC1",
+        "production_mass_amu": 45.0,
+        "resid": 1,
+        "resname": "TRP",
+        "type": "SC4"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 3,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "SC2",
+        "production_mass_amu": 45.0,
+        "resid": 1,
+        "resname": "TRP",
+        "type": "SP1"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 4,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "SC3",
+        "production_mass_amu": 45.0,
+        "resid": 1,
+        "resname": "TRP",
+        "type": "SC4"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 5,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "SC4",
+        "production_mass_amu": 45.0,
+        "resid": 1,
+        "resname": "TRP",
+        "type": "SC4"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 6,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "BB",
+        "production_mass_amu": 72.0,
+        "resid": 2,
+        "resname": "PHE",
+        "type": "Nda"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 7,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "SC1",
+        "production_mass_amu": 45.0,
+        "resid": 2,
+        "resname": "PHE",
+        "type": "SC4"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 8,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "SC2",
+        "production_mass_amu": 45.0,
+        "resid": 2,
+        "resname": "PHE",
+        "type": "SC4"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 9,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "SC3",
+        "production_mass_amu": 45.0,
+        "resid": 2,
+        "resname": "PHE",
+        "type": "SC4"
+      },
+      {
+        "charge": -1.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 10,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "BB",
+        "production_mass_amu": 72.0,
+        "resid": 3,
+        "resname": "ASP",
+        "type": "Qa"
+      },
+      {
+        "charge": -1.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 11,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "SC1",
+        "production_mass_amu": 72.0,
+        "resid": 3,
+        "resname": "ASP",
+        "type": "Qa"
+      }
+    ],
+    "backbone_bonds": [
+      [
+        "1",
+        "6",
+        "1",
+        "0.35000",
+        "1250"
+      ],
+      [
+        "6",
+        "10",
+        "1",
+        "0.35000",
+        "1250"
+      ]
+    ],
+    "charge": -1.0,
+    "counterion_count": 1,
+    "counterion_to_neutralize": "NA+",
+    "effective_new_TPR_validated": false,
+    "nrexcl": 1,
+    "production_forcefield": {
+      "path": "<project>/peptide_martini/scripts/martini_v2.1.itp",
+      "sha256": "b3528ace6f92ad619d7dae5c11990a88a449c3a39b75649c415c1f69821952c7",
+      "size": 50393
+    },
+    "scFix": [],
+    "sections": {
+      "angles": {
+        "canonical_token_sha256": "3ab76512e800b8221bcfb5aea5734b6f3f504fd797e22091564b40ab21601106",
+        "row_count": 8
+      },
+      "atoms": {
+        "canonical_token_sha256": "dd525272eabc493ede5ab5004c5f14ecc215544e1541d6d5f44f1d071e565eea",
+        "row_count": 11
+      },
+      "bonds": {
+        "canonical_token_sha256": "f8b914dda94bb9369eda0155addf68fb33917a492e6927147a19ee453b34f69a",
+        "row_count": 5
+      },
+      "constraints": {
+        "canonical_token_sha256": "071968ac812117d1e9c2db24c303720090a29bc1cf5534836dd004dddd8810a7",
+        "row_count": 8
+      },
+      "dihedrals": {
+        "canonical_token_sha256": "3019591a0471b08a77aa2622c64f89e5cdf246a898841c94b6b88e5341153403",
+        "row_count": 3
+      }
+    },
+    "virtual_site_rows": {}
+  },
+  "WFD_M3": {
+    "E_backbone_elastic_bonds": [],
+    "all_bonded_terms_preserved_by_exact_mother_bytes": true,
+    "aromatic_sites": [
+      {
+        "ordered_ids": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "resid": 1,
+        "resname": "TRP",
+        "site_names": [
+          "SC1",
+          "SC2",
+          "SC3",
+          "SC4",
+          "SC5"
+        ]
+      },
+      {
+        "ordered_ids": [
+          8,
+          9,
+          10
+        ],
+        "resid": 2,
+        "resname": "PHE",
+        "site_names": [
+          "SC1",
+          "SC2",
+          "SC3"
+        ]
+      }
+    ],
+    "atoms": [
+      {
+        "charge": 1.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 1,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "BB",
+        "production_mass_amu": 72.0,
+        "resid": 1,
+        "resname": "TRP",
+        "type": "Q4"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": 36.0,
+        "historical_P1_reference36_collision": false,
+        "id": 2,
+        "mass_source": "explicit_mother_ITP",
+        "name": "SC1",
+        "production_mass_amu": 36.0,
+        "resid": 1,
+        "resname": "TRP",
+        "type": "TC4"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": 36.0,
+        "historical_P1_reference36_collision": false,
+        "id": 3,
+        "mass_source": "explicit_mother_ITP",
+        "name": "SC2",
+        "production_mass_amu": 36.0,
+        "resid": 1,
+        "resname": "TRP",
+        "type": "TN6d"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": 0.0,
+        "historical_P1_reference36_collision": false,
+        "id": 4,
+        "mass_source": "explicit_mother_ITP",
+        "name": "SC3",
+        "production_mass_amu": 0.0,
+        "resid": 1,
+        "resname": "TRP",
+        "type": "SC4"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": 36.0,
+        "historical_P1_reference36_collision": false,
+        "id": 5,
+        "mass_source": "explicit_mother_ITP",
+        "name": "SC4",
+        "production_mass_amu": 36.0,
+        "resid": 1,
+        "resname": "TRP",
+        "type": "SC4"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": 36.0,
+        "historical_P1_reference36_collision": false,
+        "id": 6,
+        "mass_source": "explicit_mother_ITP",
+        "name": "SC5",
+        "production_mass_amu": 36.0,
+        "resid": 1,
+        "resname": "TRP",
+        "type": "SC4"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 7,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "BB",
+        "production_mass_amu": 72.0,
+        "resid": 2,
+        "resname": "PHE",
+        "type": "P2"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 8,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "SC1",
+        "production_mass_amu": 54.0,
+        "resid": 2,
+        "resname": "PHE",
+        "type": "SC4"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": true,
+        "id": 9,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "SC2",
+        "production_mass_amu": 54.0,
+        "resid": 2,
+        "resname": "PHE",
+        "type": "SC4"
+      },
+      {
+        "charge": 0.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": true,
+        "id": 10,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "SC3",
+        "production_mass_amu": 54.0,
+        "resid": 2,
+        "resname": "PHE",
+        "type": "SC4"
+      },
+      {
+        "charge": -1.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 11,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "BB",
+        "production_mass_amu": 72.0,
+        "resid": 3,
+        "resname": "ASP",
+        "type": "Q4"
+      },
+      {
+        "charge": -1.0,
+        "explicit_mass": null,
+        "historical_P1_reference36_collision": false,
+        "id": 12,
+        "mass_source": "SHA_bound_production_FF_atomtype",
+        "name": "SC1",
+        "production_mass_amu": 54.0,
+        "resid": 3,
+        "resname": "ASP",
+        "type": "SQ5n"
+      }
+    ],
+    "backbone_bonds": [
+      [
+        "1",
+        "7",
+        "1",
+        "0.350",
+        "4000"
+      ],
+      [
+        "7",
+        "11",
+        "1",
+        "0.350",
+        "4000"
+      ]
+    ],
+    "charge": -1.0,
+    "counterion_count": 1,
+    "counterion_to_neutralize": "NA",
+    "effective_new_TPR_validated": false,
+    "nrexcl": 1,
+    "production_forcefield": {
+      "path": "<project>/peptide_martini/martini3/martini_v3.0.0.itp",
+      "sha256": "0ecbf0ff334b2ec21dc5e3151aca42167b977bc2aed41eb2a44bd8c997754894",
+      "size": 16030960
+    },
+    "scFix": [
+      {
+        "atom_ids": [
+          2,
+          1,
+          7,
+          8
+        ],
+        "function": 1,
+        "k": 75.0,
+        "multiplicity": 1,
+        "phase_deg": 12.3,
+        "residue_pair": [
+          1,
+          2
+        ],
+        "tokens": [
+          "2",
+          "1",
+          "7",
+          "8",
+          "1",
+          "12.3",
+          "75",
+          "1"
+        ]
+      },
+      {
+        "atom_ids": [
+          8,
+          7,
+          11,
+          12
+        ],
+        "function": 1,
+        "k": 75.0,
+        "multiplicity": 1,
+        "phase_deg": 15.9,
+        "residue_pair": [
+          2,
+          3
+        ],
+        "tokens": [
+          "8",
+          "7",
+          "11",
+          "12",
+          "1",
+          "15.9",
+          "75",
+          "1"
+        ]
+      }
+    ],
+    "sections": {
+      "angles": {
+        "canonical_token_sha256": "2be158ad01721f83c117d5cc2e6dc4e88aa9498a145e548a1b54bbb27224dcc0",
+        "row_count": 12
+      },
+      "atoms": {
+        "canonical_token_sha256": "7fe025cbb80059139b7aa7abd60475d5dd1d059a353cfbd56c5a831cce4c23ff",
+        "row_count": 12
+      },
+      "bonds": {
+        "canonical_token_sha256": "8ccdcb57b84e2ba73e34d40cca83cd3b1104d31e293f6c901682158ad2e3fc91",
+        "row_count": 13
+      },
+      "constraints": {
+        "canonical_token_sha256": "aeb21ce3478b906e2805d26b81796e70440a428a01dbe3508b1a97227de92855",
+        "row_count": 8
+      },
+      "dihedrals": {
+        "canonical_token_sha256": "45723472dd8b93ad3106d6cc45c0a32ea4a6355b1d36e931405ef011bd801b73",
+        "row_count": 3
+      },
+      "exclusions": {
+        "canonical_token_sha256": "f107830b0d762cd69600eed9c0941cd97e5b41589e26e719f43f95f8c1869e6d",
+        "row_count": 8
+      },
+      "virtual_sitesn": {
+        "canonical_token_sha256": "32d17abeaa77bc667f5603d28eb963875f4d7b3946e71d08b2774d84029cb3f5",
+        "row_count": 1
+      }
+    },
+    "virtual_site_rows": {
+      "virtual_sitesn": [
+        [
+          "4",
+          "2",
+          "6",
+          "5",
+          "3",
+          "2"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "conf-intervention-reader-registration-v1",
+  "status": "FINAL",
+  "registered_by": "ROOT",
+  "registered_UTC": "2026-11-21T05:22:57Z",
+  "science_lock_sha256": "5321f415f90b36066365876a942680af1963802abbe3eea05ff5612b1ddb7767",
+  "design_sha256": "76f18f640781b69c1c6a94c664fb464f9b29b098b2239061e6d922e8ca5c4a43",
+  "package_manifest_sha256": "ac8af01004ccc61b6aace7546c265abc6692f49803d1f62020772ce63df9e796",
+  "contract_sha256": "b19906540a3c3df33b25504fe6eb2224868ba2ac6a611b9fe434593e94cd2e41",
+  "reader_sha256": {
+    "read_intervention.py": "41da22e57bf53b3e76c31515a0a24e13fc50e222000f888e55ab1bcc424fe5c6",
+    "intervention_entry.py": "54c40ca4cf01d7d057ad6b782fdd3a5795c11b53f6fa1f59a201c2a4ff4f0122",
+    "hetero_tables.py": "e902cfbee083a5875c8e75e00c9ba19daeef30116f2bb1cae266329758e6f87c",
+    "hetero_readout.py": "6d0baec223e7e7eef360d7f09cb12ac47370216e8ece692365a582674fb94505",
+    "C_REFERENCE_CELLS.json": "7f5f3d33cfe8f7ee223a946d312563f6263da0a1dfee37752c2a3e486a7fd5c7",
+    "read_hetaa.py": "bc210c8307d169829e6c821e6f0afcb0a4aee17110faed732b124c4fb70e06f9",
+    "hetero_adapter.py": "ffb9f815eb019f38e21f93b292d0107a54c0ea29abad89dda8c9134c01f45213",
+    "SOURCE_LOCK.json": "bcf9f1dfed8723e381c885c136cfc16eb3e44d20c1f216680ba187e030c9abee"
+  },
+  "engineering_sha256": {
+    "production/accept/collect_ci.sh": "6cda0ea99d6a933c3dc88a028dcdeec1ed70d237b3679f6f50158c0c09a9f4fb",
+    "production/accept/accept_ci.py": "e5835ca3fb2aac633de7179d77abe8b076faf7601f96fc923af216bb888800a7",
+    "production/postread/postread_ci.py": "d1d44b7310b557f03098a276d779871f641fb2b1bd2c24129a960458a974ca5c",
+    "production/postread/postread_ci.sbatch": "541e29a9774e89cce583420381838c4e48f654927127c0ef3063af631cc125aa"
+  },
+  "tests": {
+    "file": "readout/TEST_RECORD_20261121_r3.txt",
+    "sha256": "7fe247c154a355edaf28ab0469a1d75663fa60645a6f236a280bf2f523b966e3",
+    "report_semantics": "7/7",
+    "statistics_entry": "44/44",
+    "old_C_standin_CLI": "31/31"
+  },
+  "notes": [
+    "Raw reader unchanged from registered C; new arrays must carry its identity and receipt.",
+    "ROOT-reviewed report-only r3; old r2 numerical fields unchanged.",
+    "All 24 technical completions precede post-read; geometry digest precedes direction.",
+    "Readout registration is not acceptance of new scientific results."
+  ]
+}

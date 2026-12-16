@@ -1,0 +1,80 @@
+; MARTINI (martini21) Coarse Grained topology file for "PEP_A"
+; Created by py version 2.6 
+; Using the following options:  -f aa_KWW.pdb -x cg_mono.pdb -o topol.top -ff martini21 -name PEP -ss EEE -p backbone -pf 1000
+; Sequence:
+; KWW
+; Secondary Structure:
+; EEE
+
+[ moleculetype ]
+; Name         Exclusions
+PEP_A             1
+
+[ atoms ]
+    1    Qd     1   LYS    BB     1  1.0000 ; E
+    2    C3     1   LYS   SC1     2  0.0000 ; E
+    3    Qd     1   LYS   SC2     3  1.0000 ; E
+    4   Nda     2   TRP    BB     4  0.0000 ; E
+    5   SC4     2   TRP   SC1     5  0.0000 ; E
+    6   SP1     2   TRP   SC2     6  0.0000 ; E
+    7   SC4     2   TRP   SC3     7  0.0000 ; E
+    8   SC4     2   TRP   SC4     8  0.0000 ; E
+    9    Qa     3   TRP    BB     9 -1.0000 ; E
+   10   SC4     3   TRP   SC1    10  0.0000 ; E
+   11   SP1     3   TRP   SC2    11  0.0000 ; E
+   12   SC4     3   TRP   SC3    12  0.0000 ; E
+   13   SC4     3   TRP   SC4    13  0.0000 ; E
+
+[ bonds ]
+; Backbone bonds
+    1     4      1   0.35000  1250 ; LYS(E)-TRP(E)
+    4     9      1   0.35000  1250 ; TRP(E)-TRP(E)
+; Sidechain bonds
+    1     2      1   0.33000  5000 ; LYS
+    2     3      1   0.28000  5000 ; LYS
+    4     5      1   0.30000  5000 ; TRP
+    9    10      1   0.30000  5000 ; TRP
+
+[ constraints ]
+    5     6      1   0.27000 ; TRP
+    5     7      1   0.27000 ; TRP
+    6     7      1   0.27000 ; TRP
+    6     8      1   0.27000 ; TRP
+    7     8      1   0.27000 ; TRP
+   10    11      1   0.27000 ; TRP
+   10    12      1   0.27000 ; TRP
+   11    12      1   0.27000 ; TRP
+   11    13      1   0.27000 ; TRP
+   12    13      1   0.27000 ; TRP
+
+[ angles ]
+; Backbone angles
+    1     4     9      2    134    25 ; LYS(E)-TRP(E)-TRP(E)
+; Backbone-sidechain angles
+    2     1     4      2    100    25 ; LYS(E)-TRP(E) SBB
+    1     4     5      2    100    25 ; LYS(E)-TRP(E) SBB
+    4     9    10      2    100    25 ; TRP(E)-TRP(E) SBB
+; Sidechain angles
+    1     2     3      2    180    25 ; LYS
+    4     5     6      2    210    50 ; TRP
+    4     5     7      2     90    50 ; TRP
+    9    10    11      2    210    50 ; TRP
+    9    10    12      2     90    50 ; TRP
+
+[ dihedrals ]
+; Backbone dihedrals
+; Sidechain improper dihedrals
+    4     6     7     5      2      0    50 ; TRP
+    5     6     8     7      2      0   200 ; TRP
+    9    11    12    10      2      0    50 ; TRP
+   10    11    13    12      2      0   200 ; TRP
+
+#ifdef POSRES
+#ifndef POSRES_FC
+#define POSRES_FC 1000.00
+#endif
+ [ position_restraints ]
+      1    1    POSRES_FC    POSRES_FC    POSRES_FC
+      4    1    POSRES_FC    POSRES_FC    POSRES_FC
+      9    1    POSRES_FC    POSRES_FC    POSRES_FC
+#endif

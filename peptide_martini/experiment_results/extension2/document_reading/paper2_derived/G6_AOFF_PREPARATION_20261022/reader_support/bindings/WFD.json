@@ -1,0 +1,119 @@
+{
+ "adapted_itp": {
+  "path": "<node>/first_paper_b3_m3_runs_v0_1/WFD_s7/PEP_0.itp",
+  "sha256": "5219b3f0ba8cb14255123f9e6fbcf0c1a064c1f80075ead8b209c534a0b01dff",
+  "size": 2822
+ },
+ "ff": {
+  "path": "<node>/first_paper_b3_m3_runs_v0_1/AMF_s7/martini_v3.0.0.itp",
+  "sha256": "0ecbf0ff334b2ec21dc5e3151aca42167b977bc2aed41eb2a44bd8c997754894",
+  "size": 16030960
+ },
+ "gmx": {
+  "path": "<node-gromacs>/sw/gmxcuda-2026.0-cuda-sm120-v0_3/package/bin.AVX2_256/gmx",
+  "sha256": "41bd8ba63a4a3bed9e3b869751181e2c03e4660b5a0116775108c3f30d253580",
+  "size": 129600
+ },
+ "gmx_env": {
+  "LD_LIBRARY_PATH": "<node-gromacs>/sw/gmxcuda-2026.0-cuda-sm120-v0_3/package/lib.AVX2_256:<node-gromacs>/sw/gmxcuda-2026.0-cuda-sm120-v0_3/runtime-lib"
+ },
+ "gro": {
+  "path": "<node>/first_paper_b3_m3_runs_v0_1/WFD_s7/md.gro",
+  "sha256": "6db8c19882ea4f3163d81df02b574400eca3c8571b5fe65ff6faadbc792946af",
+  "size": 4343853
+ },
+ "molecule_name": "PEP_0",
+ "native_itp": {
+  "path": "<node>/m3_exact38_stage2_v0_4/native_itp/exact38/WFD.itp",
+  "sha256": "a21d7168e38dbd364fd6799c9895b0063326a70e572cd562483be3a174ac8154",
+  "size": 2822
+ },
+ "null_branches": [
+  {
+   "context": {
+    "path": "<node>/null_run_m3_v0_1/prod/results/context_0_50.json",
+    "sha256": "4049b65c30601ed2540f3d696440d3f64f0aa18a34d568e343201e7f670ca9d2",
+    "size": 300378
+   },
+   "cutoff_nm": 0.5,
+   "outcomes": {
+    "path": "<node>/null_run_m3_v0_1/prod/results/outcomes_0_50.json",
+    "sha256": "1b57cd37fdb1b8d87b5727a83ddf039ed633fde695b7345716ff3b39699f609f",
+    "size": 52502367
+   },
+   "result": {
+    "path": "<node>/null_run_m3_v0_1/prod/results/result_0_50.json",
+    "sha256": "fa8957a2aeefd59dbeb1db5eaf75f3c7351764b3ab39cfe72e405f2d22b632c3",
+    "size": 233614
+   }
+  },
+  {
+   "context": {
+    "path": "<node>/null_run_m3_v0_1/prod/results/context_0_55.json",
+    "sha256": "4491d0754ef347e3bec22e610b86d876e22c3b19ed5f0286e03f52841f60cf00",
+    "size": 300379
+   },
+   "cutoff_nm": 0.55,
+   "outcomes": {
+    "path": "<node>/null_run_m3_v0_1/prod/results/outcomes_0_55.json",
+    "sha256": "a293e34d63d923b694b69ce90d438dc8ac156a5bd0853f95ff3c8389c934199a",
+    "size": 52502367
+   },
+   "result": {
+    "path": "<node>/null_run_m3_v0_1/prod/results/result_0_55.json",
+    "sha256": "8627f703e28c90a7ce4d427bb2c5a2ee26652c2f2a54f73b42018ccc62fe73a7",
+    "size": 233614
+   }
+  },
+  {
+   "context": {
+    "path": "<node>/null_run_m3_v0_1/prod/results/context_0_60.json",
+    "sha256": "f77a40c240ee4be70fff02cd7f010355d795e835d3141889e79ff8053d59946c",
+    "size": 300378
+   },
+   "cutoff_nm": 0.6,
+   "outcomes": {
+    "path": "<node>/null_run_m3_v0_1/prod/results/outcomes_0_60.json",
+    "sha256": "86a25cd22a2619700981dba4136e0f312f7b08e0cd82bf113dc1171986bc2a53",
+    "size": 52502368
+   },
+   "result": {
+    "path": "<node>/null_run_m3_v0_1/prod/results/result_0_60.json",
+    "sha256": "f5314af1a31ac3bf0ce251a678de74429d6cdce18c2dcb44988cc4865c63a20e",
+    "size": 233615
+   }
+  }
+ ],
+ "run_id": "future/original38/original38_low/M3_B3/low/WFD/s7",
+ "run_receipt": {
+  "path": "<node>/first_paper_b3_m3_runs_v0_1/WFD_s7/run_receipt.json",
+  "sha256": "3e5ba29c659ae61d98f5dcf224d36d48dd0b88e4ef687aeb2413b1506927b388",
+  "size": 14714
+ },
+ "schema": "future-reader-bindings-v1",
+ "seed_manifest": {
+  "path": "<node>/first_paper_b3_source_v0_1/seed/b3_seed_manifest.json",
+  "sha256": "ab19ef523de5c9c567abbe529ce70b909cf2ff9339702d63e9a3d82710b1f436",
+  "size": 192718
+ },
+ "segments": [
+  {
+   "file": {
+    "path": "<node>/first_paper_b3_m3_runs_v0_1/WFD_s7/md.xtc",
+    "sha256": "895f7d8dfe4d0d298922be58a2947dae11165728b67e520a655ff949756f6921",
+    "size": 10157092420
+   },
+   "first_step": 0,
+   "first_time_ps": 0,
+   "frames": 30001,
+   "name": "md.xtc",
+   "step_stride": 1000,
+   "stride_ps": 20
+  }
+ ],
+ "tpr": {
+  "path": "<node>/first_paper_b3_m3_runs_v0_1/WFD_s7/md.tpr",
+  "sha256": "6bdfb3322f9a163cf15bd9089a6a0c507fe4fa73c1b4c875cadac9bfd04dc8ec",
+  "size": 1583520
+ }
+}

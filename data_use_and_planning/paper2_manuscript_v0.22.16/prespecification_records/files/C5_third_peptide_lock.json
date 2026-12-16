@@ -1,0 +1,22 @@
+{
+  "scope": "Authorized local execution of B on 24 registered CI runs; primary window; fixed 1 ns",
+  "lagged_labels_allowed": true,
+  "new_md_allowed": false,
+  "python": "3.11.8",
+  "numpy": "2.3.5",
+  "scipy": "1.15.3",
+  "files": {
+    "PROTOCOL.md": "3a1354ebbc11668c4fd2fc39dced9211bf72c3907025498fd06431582d506db3",
+    "PILOT_FREEZE.json": "f29de9184c8792c75bb71d1c2d235f42ba96ec7b9f9d1860b65f341c13ebf4c9",
+    "support_audit.py": "35a9af34e080ae8d3ac92536a09b501089425443de5283bfc3b6c6ba4bdc3afd",
+    "SUPPORT.json": "b3a2e090d9dabf42e31dd444d1d0beea92b49d0561936d8945155ec4e2c526f6",
+    "B_ANALYSIS_PLAN.md": "4e3696333620d8064ca4ecebd0b39726c372e25535439527df985a0ddf785c71",
+    "B_COVARIATE_FREEZE.json": "d5f31033cabf8ec6fe68b3114b5e3a714acc8e4c0056e5b1616df3fd523d7d80",
+    "b_covariate_gate.py": "0690f07675c34785351083c9ce63c2dcdfe25f44fcd3e0bf254b24ba22b44812",
+    "B_COVARIATE_SUPPORT.json": "c37ca076af160671e53f4a878c65cd040215bb5a9a3a9a3c08856788fb0b7959",
+    "b_endpoint_kernel.py": "6c5bd3e6272ce36a18e9befe8254ae2129224d4115dc3bf6ed08688e99791ae6",
+    "B_EXECUTION_SPEC.md": "431d6cffec58c4c7c6bc4d8c8313ba23cc043f1f31dc2f7f3bd5e0655d6611a8",
+    "b_run.py": "133bd5f5f35492ae18fdb1d8ae6fb94d9d4f9208e7df3c5522f73e6895d3c262",
+    "verify_b.py": "59a442dc166d7a072764a71c073d21c339c935ab2039068d7478cc415fb52948"
+  }
+}

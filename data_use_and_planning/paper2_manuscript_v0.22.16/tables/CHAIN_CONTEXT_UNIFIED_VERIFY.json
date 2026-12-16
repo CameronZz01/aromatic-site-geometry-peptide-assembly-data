@@ -1,0 +1,328 @@
+{
+ "source": "chain_context_contrasts_source.tsv",
+ "source_sha256": "5892f30f2578ab0457050dc0954aad3ef3eb6b7c5e36e4d8dc1586468a66adac",
+ "direction": "1,3 arrangement minus adjacent arrangement in every row; ten WFD-family rows reversed relative to the source",
+ "contrasts": 68,
+ "checks": {
+  "batch_contrasts_and_separations_recomputed_from_run_lists": 1536,
+  "batch_entries_without_run_lists_carried_from_accepted_table": 48,
+  "rounded_entries_and_symbols_equal_to_v0.10_SI_table": 816,
+  "pooled_contrasts_recomputed_from_merged_366_run_file": 204,
+  "contrasts_covered_by_merged_366_run_file": 34,
+  "failures": 0
+ },
+ "summary": {
+  "M3": {
+   "contrasts": 34,
+   "primary": {
+    "O_and_d_both_separated_in_both_batches": 34,
+    "closer_isomer_shares_more_among_those": 34,
+    "one_three_closer_with_d_separated_in_both_batches": 34,
+    "one_three_closer_d_not_separated": [],
+    "one_three_isomer_closer": 34,
+    "one_three_isomer_shares_more": 34,
+    "closer_isomer_shares_more": 34,
+    "one_three_closer_and_shares_more": 34,
+    "one_three_farther_and_shares_less": 0,
+    "one_three_farther_and_shares_more": 0,
+    "exceptions": [],
+    "dd_range_nm": [
+     -0.544729,
+     -0.345013
+    ],
+    "dO_range": [
+     0.216771,
+     0.355403
+    ],
+    "dU_same_sign_as_dO": 18
+   },
+   "late": {
+    "O_and_d_both_separated_in_both_batches": 34,
+    "closer_isomer_shares_more_among_those": 34,
+    "one_three_closer_with_d_separated_in_both_batches": 34,
+    "one_three_closer_d_not_separated": [],
+    "one_three_isomer_closer": 34,
+    "one_three_isomer_shares_more": 34,
+    "closer_isomer_shares_more": 34,
+    "one_three_closer_and_shares_more": 34,
+    "one_three_farther_and_shares_less": 0,
+    "one_three_farther_and_shares_more": 0,
+    "exceptions": [],
+    "dd_range_nm": [
+     -0.558314,
+     -0.341971
+    ],
+    "dO_range": [
+     0.183482,
+     0.322123
+    ],
+    "dU_same_sign_as_dO": 17
+   },
+   "O_and_d_batch_entries_with_overlapping_ranges": 0
+  },
+  "M2": {
+   "contrasts": 34,
+   "primary": {
+    "O_and_d_both_separated_in_both_batches": 28,
+    "closer_isomer_shares_more_among_those": 23,
+    "one_three_closer_with_d_separated_in_both_batches": 9,
+    "one_three_closer_d_not_separated": [
+     {
+      "contrast": "SSWKWSS - SSKWWSS",
+      "condition": "low",
+      "dd_nm": -0.005784,
+      "dd_batches": "oo"
+     },
+     {
+      "contrast": "SSWKWSS - SSWWKSS",
+      "condition": "low",
+      "dd_nm": -0.007263,
+      "dd_batches": "−o"
+     },
+     {
+      "contrast": "SSWDFSS - SSWFDSS",
+      "condition": "low",
+      "dd_nm": -0.016767,
+      "dd_batches": "−o"
+     }
+    ],
+    "one_three_isomer_closer": 12,
+    "one_three_isomer_shares_more": 20,
+    "closer_isomer_shares_more": 26,
+    "one_three_closer_and_shares_more": 12,
+    "one_three_farther_and_shares_less": 14,
+    "one_three_farther_and_shares_more": 8,
+    "exceptions": [
+     {
+      "contrast": "SFKFS - SFFKS",
+      "condition": "low",
+      "dO": 0.007613,
+      "dO_batches": "o+",
+      "dd_nm": 0.105856,
+      "dd_batches": "++"
+     },
+     {
+      "contrast": "SFKFS - SFFKS",
+      "condition": "high",
+      "dO": 0.006414,
+      "dO_batches": "+o",
+      "dd_nm": 0.104677,
+      "dd_batches": "++"
+     },
+     {
+      "contrast": "SSFKFSS - SSFFKSS",
+      "condition": "low",
+      "dO": 0.016761,
+      "dO_batches": "++",
+      "dd_nm": 0.095842,
+      "dd_batches": "++"
+     },
+     {
+      "contrast": "SSFKFSS - SSFFKSS",
+      "condition": "high",
+      "dO": 0.025237,
+      "dO_batches": "++",
+      "dd_nm": 0.086876,
+      "dd_batches": "++"
+     },
+     {
+      "contrast": "SFKFS - SKFFS",
+      "condition": "low",
+      "dO": 0.024989,
+      "dO_batches": "++",
+      "dd_nm": 0.08268,
+      "dd_batches": "++"
+     },
+     {
+      "contrast": "SFKFS - SKFFS",
+      "condition": "high",
+      "dO": 0.02105,
+      "dO_batches": "++",
+      "dd_nm": 0.084985,
+      "dd_batches": "++"
+     },
+     {
+      "contrast": "SSFKFSS - SSKFFSS",
+      "condition": "low",
+      "dO": 0.005588,
+      "dO_batches": "oo",
+      "dd_nm": 0.098821,
+      "dd_batches": "++"
+     },
+     {
+      "contrast": "SSFKFSS - SSKFFSS",
+      "condition": "high",
+      "dO": 0.021448,
+      "dO_batches": "++",
+      "dd_nm": 0.082864,
+      "dd_batches": "++"
+     }
+    ],
+    "dd_range_nm": [
+     -0.058544,
+     0.256692
+    ],
+    "dO_range": [
+     -0.1115,
+     0.083709
+    ],
+    "dU_same_sign_as_dO": 10
+   },
+   "late": {
+    "O_and_d_both_separated_in_both_batches": 24,
+    "closer_isomer_shares_more_among_those": 21,
+    "one_three_closer_with_d_separated_in_both_batches": 8,
+    "one_three_closer_d_not_separated": [
+     {
+      "contrast": "SWKWS - SWWKS",
+      "condition": "low",
+      "dd_nm": -0.020018,
+      "dd_batches": "oo"
+     },
+     {
+      "contrast": "SSWDFSS - SSWFDSS",
+      "condition": "low",
+      "dd_nm": -0.009253,
+      "dd_batches": "−o"
+     }
+    ],
+    "one_three_isomer_closer": 10,
+    "one_three_isomer_shares_more": 20,
+    "closer_isomer_shares_more": 24,
+    "one_three_closer_and_shares_more": 10,
+    "one_three_farther_and_shares_less": 14,
+    "one_three_farther_and_shares_more": 10,
+    "exceptions": [
+     {
+      "contrast": "SSWKWSS - SSKWWSS",
+      "condition": "low",
+      "dO": 0.024762,
+      "dO_batches": "+o",
+      "dd_nm": 0.011092,
+      "dd_batches": "o+"
+     },
+     {
+      "contrast": "SSWKWSS - SSWWKSS",
+      "condition": "low",
+      "dO": 0.041288,
+      "dO_batches": "++",
+      "dd_nm": 0.007133,
+      "dd_batches": "oo"
+     },
+     {
+      "contrast": "SFKFS - SFFKS",
+      "condition": "low",
+      "dO": 0.002199,
+      "dO_batches": "oo",
+      "dd_nm": 0.108801,
+      "dd_batches": "++"
+     },
+     {
+      "contrast": "SFKFS - SFFKS",
+      "condition": "high",
+      "dO": 0.00456,
+      "dO_batches": "oo",
+      "dd_nm": 0.106859,
+      "dd_batches": "++"
+     },
+     {
+      "contrast": "SSFKFSS - SSFFKSS",
+      "condition": "low",
+      "dO": 0.009979,
+      "dO_batches": "+o",
+      "dd_nm": 0.098137,
+      "dd_batches": "++"
+     },
+     {
+      "contrast": "SSFKFSS - SSFFKSS",
+      "condition": "high",
+      "dO": 0.016857,
+      "dO_batches": "+o",
+      "dd_nm": 0.093928,
+      "dd_batches": "++"
+     },
+     {
+      "contrast": "SFKFS - SKFFS",
+      "condition": "low",
+      "dO": 0.019484,
+      "dO_batches": "++",
+      "dd_nm": 0.084221,
+      "dd_batches": "++"
+     },
+     {
+      "contrast": "SFKFS - SKFFS",
+      "condition": "high",
+      "dO": 0.017799,
+      "dO_batches": "++",
+      "dd_nm": 0.086676,
+      "dd_batches": "++"
+     },
+     {
+      "contrast": "SSFKFSS - SSKFFSS",
+      "condition": "low",
+      "dO": 0.000667,
+      "dO_batches": "oo",
+      "dd_nm": 0.095248,
+      "dd_batches": "++"
+     },
+     {
+      "contrast": "SSFKFSS - SSKFFSS",
+      "condition": "high",
+      "dO": 0.015077,
+      "dO_batches": "++",
+      "dd_nm": 0.089262,
+      "dd_batches": "++"
+     }
+    ],
+    "dd_range_nm": [
+     -0.045025,
+     0.283402
+    ],
+    "dO_range": [
+     -0.127825,
+     0.077885
+    ],
+    "dU_same_sign_as_dO": 12
+   },
+   "O_and_d_batch_entries_with_overlapping_ranges": 17
+  },
+  "condition_packages": {
+   "pairs": 30,
+   "primary": {
+    "O": {
+     "same_sign": 30,
+     "max_abs_difference": 0.024767,
+     "both_packages_both_batches_separated_same_way": 28
+    },
+    "d": {
+     "same_sign": 30,
+     "max_abs_difference": 0.035705,
+     "both_packages_both_batches_separated_same_way": 27
+    },
+    "U": {
+     "same_sign": 28,
+     "max_abs_difference": 0.518966,
+     "both_packages_both_batches_separated_same_way": 23
+    }
+   },
+   "late": {
+    "O": {
+     "same_sign": 30,
+     "max_abs_difference": 0.020513,
+     "both_packages_both_batches_separated_same_way": 26
+    },
+    "d": {
+     "same_sign": 28,
+     "max_abs_difference": 0.03059,
+     "both_packages_both_batches_separated_same_way": 26
+    },
+    "U": {
+     "same_sign": 27,
+     "max_abs_difference": 0.4279,
+     "both_packages_both_batches_separated_same_way": 23
+    }
+   }
+  }
+ },
+ "note": "Rows share reference trajectories (for example WKW with both KWW and WWK), the two windows come from the same runs, and the two condition packages reuse no run but repeat the same sequences; counts of rows are not counts of independent tests."
+}

@@ -1,0 +1,2218 @@
+{
+  "class_order": [
+    "E1",
+    "FOCAL2",
+    "PARTNER2",
+    "SAME",
+    "CROSS",
+    "E3",
+    "E4"
+  ],
+  "source_sha256": {
+    "PARATERA_CLUSTER_20261023/HETERO_WFDWDF_AA24_20261114/DEPLOY/READ_C_AA/readout_AA/RESULTS.json": "da173bb015b3faa5e61cd8459e73a4fd1d837b22bf58ae154b542f13d01aacc1",
+    "CONF_INTERVENTION_WFDWDF_20261119/readout/READ_20261124/direction/PER_RUN.json": "9ec834778ef241b5d919ecca9c7207dfacfa5f4ef53112a729a743795551d67c",
+    "PARATERA_CLUSTER_20261023/HETERO_WFDWDF_AA24_20261114/DEPLOY/READ_C_AA/ROOT_REVIEW/ROOT_ACCEPTANCE_C_AA_20261119.json": "ce9a7354323b78aa1b32768b21a71500b30ae261b076c4e4bc94a77a5ce262bf",
+    "CONF_INTERVENTION_WFDWDF_20261119/readout/READ_20261124/ROOT_SCIENTIFIC_ACCEPTANCE_20261124.json": "7a6c9e20a1f4f985eb3a224a14048eb42c945cb42c7279c6fd0a1706d6332da2",
+    "CONF_INTERVENTION_WFDWDF_20261119/existing_data/composition_and_carry_planning_20261123.txt": "646be4fdceba6efcee87e1cf391bc0612f8ef376fe61264bc6f94c284deccd27",
+    "CONF_INTERVENTION_WFDWDF_20261119/JOINT_LAYOUT_AUDIT_20261125/METHOD.md": "1265f966f256ec39f44f35ddeedf3a2100e837409f2116115f036bfeef64d985",
+    "CONF_INTERVENTION_WFDWDF_20261119/JOINT_LAYOUT_AUDIT_20261125/recount.py": "bf0ff86fadda91bf54f180d5806c4f7a73915dc7d6548c827c6ed3003caeb269"
+  },
+  "checks": {
+    "11_23_rounded_cells": 128,
+    "arrays": 36,
+    "accepted_run_windows": 72,
+    "seven_class_fractions": 504
+  },
+  "summary": {
+    "main": {
+      "AA-C": {
+        "near": {
+          "observed": 0.16812025639029562,
+          "natural_layer": 0.18213978193280844,
+          "observed_minus_natural": -0.014019525542512817
+        },
+        "far": {
+          "observed": 0.17178931042661683,
+          "natural_layer": 0.19625774697857182,
+          "observed_minus_natural": -0.024468436551954992
+        },
+        "natural_response": -0.014117965045763375,
+        "observed_response": -0.003669054036321192,
+        "paired": [
+          -0.022625909359570706,
+          -0.014529328813563558,
+          0.038488257132864634,
+          -0.038470778908244324,
+          -0.006328325234229687,
+          0.02145176096481649
+        ],
+        "ci95": [
+          -0.033734364752735085,
+          0.026396256680092704
+        ],
+        "rmse_natural": 0.028162955539695743,
+        "rmse_zero": 0.026408981066468315
+      },
+      "AA-F": {
+        "near": {
+          "observed": 0.22421681461359547,
+          "natural_layer": 0.2509758540961666,
+          "observed_minus_natural": -0.026759039482571106
+        },
+        "far": {
+          "observed": 0.1177629469595406,
+          "natural_layer": 0.1299110191353353,
+          "observed_minus_natural": -0.012148072175794694
+        },
+        "natural_response": 0.12106483496083129,
+        "observed_response": 0.10645386765405489,
+        "paired": [
+          0.1186911948009293,
+          0.11532908260202204,
+          0.11787834627052066,
+          0.07328898381174423,
+          0.06077227406586014,
+          0.15276332437325293
+        ],
+        "ci95": [
+          0.07105093081644567,
+          0.1418568044916641
+        ],
+        "rmse_natural": 0.03408617954593596,
+        "rmse_zero": 0.11081883057001245
+      },
+      "F_minus_C": {
+        "difference": 0.11012292169037607,
+        "df": 9.744322804774225,
+        "ci95": [
+          0.06972007289751106,
+          0.1505257704832411
+        ],
+        "natural": 0.13518280000659466
+      }
+    },
+    "main_shift300": {
+      "AA-C": {
+        "near": {
+          "observed": 0.17298243046316697,
+          "natural_layer": 0.1748596294046192,
+          "observed_minus_natural": -0.0018771989414522183
+        },
+        "far": {
+          "observed": 0.1659671390488655,
+          "natural_layer": 0.20703398375926022,
+          "observed_minus_natural": -0.041066844710394707
+        },
+        "natural_response": -0.03217435435464103,
+        "observed_response": 0.007015291414301465,
+        "paired": [
+          -0.06898825991230417,
+          -0.0013034505454644907,
+          -0.01307279140774889,
+          -0.05704619179356418,
+          0.05491259259809467,
+          0.12758984954679586
+        ],
+        "ci95": [
+          -0.07036665355710772,
+          0.08439723638571064
+        ],
+        "rmse_natural": 0.07788933552035518,
+        "rmse_zero": 0.06767669145233714,
+        "rmse_fixed_main": 0.0705516461956356
+      },
+      "AA-F": {
+        "near": {
+          "observed": 0.20808553677077324,
+          "natural_layer": 0.21744925990698083,
+          "observed_minus_natural": -0.009363723136207591
+        },
+        "far": {
+          "observed": 0.13498159592987485,
+          "natural_layer": 0.1743505446942366,
+          "observed_minus_natural": -0.039368948764361755
+        },
+        "natural_response": 0.04309871521274422,
+        "observed_response": 0.07310394084089838,
+        "paired": [
+          0.12519580789035056,
+          0.07620700749655346,
+          0.06986494508961566,
+          0.06068148982286123,
+          0.02988968049700158,
+          0.07678471424900776
+        ],
+        "ci95": [
+          0.040693465729686164,
+          0.10551441595211061
+        ],
+        "rmse_natural": 0.04117220299763375,
+        "rmse_zero": 0.07835191702282397,
+        "rmse_fixed_main": 0.055633480022962235
+      },
+      "F_minus_C": {
+        "difference": 0.06608864942659692,
+        "df": 6.701876668047111,
+        "ci95": [
+          -0.011786186401177803,
+          0.14396348525437164
+        ],
+        "natural": 0.07527306956738525
+      }
+    }
+  },
+  "runs": {
+    "hetaa__X24Y08__AA_C__N32__HIGH__A__p1": {
+      "rid": "hetaa__X24Y08__AA_C__N32__HIGH__A__p1",
+      "config": "AA-C",
+      "arm": "natural",
+      "start": "A1",
+      "parent": null,
+      "file": "PARATERA_CLUSTER_20261023/HETERO_WFDWDF_AA24_20261114/DEPLOY/AA_POSTREAD_20261119/collected_AA/hetaa__X24Y08__AA_C__N32__HIGH__A__p1/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "14b1371d557848aa5791d0c2f1bd739f845f70df88e62cb27262a2b4064e4657",
+      "windows": {
+        "main": {
+          "full": [
+            39162,
+            21983,
+            10195,
+            512,
+            491,
+            17987,
+            2144
+          ],
+          "near": [
+            30709,
+            19588,
+            8389,
+            339,
+            430,
+            14929,
+            2084
+          ],
+          "middle": [
+            4834,
+            1592,
+            836,
+            74,
+            37,
+            1279,
+            58
+          ],
+          "far": [
+            3462,
+            788,
+            945,
+            98,
+            19,
+            1749,
+            2
+          ],
+          "beyond": [
+            157,
+            15,
+            25,
+            1,
+            5,
+            30,
+            0
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            51323,
+            19158,
+            8145,
+            2685,
+            358,
+            19958,
+            266
+          ],
+          "near": [
+            42892,
+            17043,
+            6528,
+            111,
+            287,
+            16273,
+            191
+          ],
+          "middle": [
+            4042,
+            1440,
+            830,
+            465,
+            45,
+            1671,
+            37
+          ],
+          "far": [
+            4356,
+            669,
+            771,
+            2109,
+            26,
+            2008,
+            38
+          ],
+          "beyond": [
+            33,
+            6,
+            16,
+            0,
+            0,
+            6,
+            0
+          ]
+        }
+      }
+    },
+    "hetaa__X24Y08__AA_C__N32__HIGH__A__p2": {
+      "rid": "hetaa__X24Y08__AA_C__N32__HIGH__A__p2",
+      "config": "AA-C",
+      "arm": "natural",
+      "start": "A2",
+      "parent": null,
+      "file": "PARATERA_CLUSTER_20261023/HETERO_WFDWDF_AA24_20261114/DEPLOY/AA_POSTREAD_20261119/collected_AA/hetaa__X24Y08__AA_C__N32__HIGH__A__p2/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "932ab64941e9706bef19eb1e988ac8c8576dbe1484e3a319b00e858b3fe2cd39",
+      "windows": {
+        "main": {
+          "full": [
+            37809,
+            10595,
+            9922,
+            497,
+            305,
+            9023,
+            1247
+          ],
+          "near": [
+            27400,
+            8276,
+            8088,
+            263,
+            205,
+            5872,
+            741
+          ],
+          "middle": [
+            7697,
+            1831,
+            1277,
+            145,
+            38,
+            2283,
+            480
+          ],
+          "far": [
+            2604,
+            452,
+            530,
+            89,
+            61,
+            838,
+            26
+          ],
+          "beyond": [
+            108,
+            36,
+            27,
+            0,
+            1,
+            30,
+            0
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            42417,
+            15551,
+            15368,
+            2648,
+            561,
+            11949,
+            579
+          ],
+          "near": [
+            28886,
+            10438,
+            12021,
+            923,
+            493,
+            8105,
+            344
+          ],
+          "middle": [
+            9706,
+            3540,
+            2501,
+            1594,
+            35,
+            2973,
+            199
+          ],
+          "far": [
+            3692,
+            1559,
+            838,
+            131,
+            32,
+            869,
+            35
+          ],
+          "beyond": [
+            133,
+            14,
+            8,
+            0,
+            1,
+            2,
+            1
+          ]
+        }
+      }
+    },
+    "hetaa__X24Y08__AA_C__N32__HIGH__A__p3": {
+      "rid": "hetaa__X24Y08__AA_C__N32__HIGH__A__p3",
+      "config": "AA-C",
+      "arm": "natural",
+      "start": "A3",
+      "parent": null,
+      "file": "PARATERA_CLUSTER_20261023/HETERO_WFDWDF_AA24_20261114/DEPLOY/AA_POSTREAD_20261119/collected_AA/hetaa__X24Y08__AA_C__N32__HIGH__A__p3/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "debbf894dca90dffeec6de5f15d4572ec0b7539958957473bb9b077fd8741842",
+      "windows": {
+        "main": {
+          "full": [
+            49710,
+            17174,
+            7121,
+            985,
+            440,
+            9863,
+            751
+          ],
+          "near": [
+            38450,
+            14851,
+            4861,
+            616,
+            290,
+            7472,
+            642
+          ],
+          "middle": [
+            8320,
+            1655,
+            1658,
+            276,
+            75,
+            1746,
+            92
+          ],
+          "far": [
+            2766,
+            620,
+            580,
+            84,
+            73,
+            615,
+            17
+          ],
+          "beyond": [
+            174,
+            48,
+            22,
+            9,
+            2,
+            30,
+            0
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            38250,
+            14909,
+            5147,
+            63,
+            169,
+            7430,
+            1474
+          ],
+          "near": [
+            31442,
+            13843,
+            4317,
+            48,
+            112,
+            6612,
+            1418
+          ],
+          "middle": [
+            5377,
+            919,
+            606,
+            8,
+            39,
+            708,
+            50
+          ],
+          "far": [
+            1359,
+            140,
+            210,
+            7,
+            18,
+            110,
+            6
+          ],
+          "beyond": [
+            72,
+            7,
+            14,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "hetaa__X24Y08__AA_C__N32__HIGH__B__p1": {
+      "rid": "hetaa__X24Y08__AA_C__N32__HIGH__B__p1",
+      "config": "AA-C",
+      "arm": "natural",
+      "start": "B1",
+      "parent": null,
+      "file": "PARATERA_CLUSTER_20261023/HETERO_WFDWDF_AA24_20261114/DEPLOY/AA_POSTREAD_20261119/collected_AA/hetaa__X24Y08__AA_C__N32__HIGH__B__p1/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "fd3f64de274f0bf2bbed6e5a0fece0389e4298d04a9a4176bdde687123f9f671",
+      "windows": {
+        "main": {
+          "full": [
+            56667,
+            21605,
+            18733,
+            627,
+            470,
+            19651,
+            1720
+          ],
+          "near": [
+            43624,
+            17476,
+            14681,
+            450,
+            337,
+            15611,
+            1629
+          ],
+          "middle": [
+            9867,
+            3649,
+            2721,
+            137,
+            92,
+            3429,
+            71
+          ],
+          "far": [
+            3051,
+            476,
+            1304,
+            40,
+            34,
+            575,
+            20
+          ],
+          "beyond": [
+            125,
+            4,
+            27,
+            0,
+            7,
+            36,
+            0
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            41338,
+            25653,
+            13569,
+            197,
+            1223,
+            15182,
+            825
+          ],
+          "near": [
+            34245,
+            22572,
+            12004,
+            148,
+            948,
+            13987,
+            695
+          ],
+          "middle": [
+            5493,
+            2701,
+            1225,
+            47,
+            182,
+            1057,
+            122
+          ],
+          "far": [
+            1514,
+            364,
+            308,
+            2,
+            93,
+            136,
+            8
+          ],
+          "beyond": [
+            86,
+            16,
+            32,
+            0,
+            0,
+            2,
+            0
+          ]
+        }
+      }
+    },
+    "hetaa__X24Y08__AA_C__N32__HIGH__B__p2": {
+      "rid": "hetaa__X24Y08__AA_C__N32__HIGH__B__p2",
+      "config": "AA-C",
+      "arm": "natural",
+      "start": "B2",
+      "parent": null,
+      "file": "PARATERA_CLUSTER_20261023/HETERO_WFDWDF_AA24_20261114/DEPLOY/AA_POSTREAD_20261119/collected_AA/hetaa__X24Y08__AA_C__N32__HIGH__B__p2/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "76b6ad3447bc933cc6d56597df4e021c0f118a7d6fb5aa0c4d8d5a356428c8ec",
+      "windows": {
+        "main": {
+          "full": [
+            43153,
+            21563,
+            11645,
+            350,
+            778,
+            14796,
+            1441
+          ],
+          "near": [
+            29974,
+            16279,
+            8119,
+            263,
+            457,
+            10500,
+            1196
+          ],
+          "middle": [
+            8104,
+            3769,
+            1824,
+            29,
+            210,
+            2436,
+            164
+          ],
+          "far": [
+            4900,
+            1487,
+            1653,
+            55,
+            109,
+            1816,
+            81
+          ],
+          "beyond": [
+            175,
+            28,
+            49,
+            3,
+            2,
+            44,
+            0
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            51534,
+            28058,
+            18761,
+            459,
+            608,
+            19018,
+            1611
+          ],
+          "near": [
+            39751,
+            23449,
+            15762,
+            284,
+            231,
+            14785,
+            1337
+          ],
+          "middle": [
+            9665,
+            3588,
+            2388,
+            157,
+            40,
+            3625,
+            261
+          ],
+          "far": [
+            2061,
+            1015,
+            551,
+            13,
+            333,
+            599,
+            13
+          ],
+          "beyond": [
+            57,
+            6,
+            60,
+            5,
+            4,
+            9,
+            0
+          ]
+        }
+      }
+    },
+    "hetaa__X24Y08__AA_C__N32__HIGH__B__p3": {
+      "rid": "hetaa__X24Y08__AA_C__N32__HIGH__B__p3",
+      "config": "AA-C",
+      "arm": "natural",
+      "start": "B3",
+      "parent": null,
+      "file": "PARATERA_CLUSTER_20261023/HETERO_WFDWDF_AA24_20261114/DEPLOY/AA_POSTREAD_20261119/collected_AA/hetaa__X24Y08__AA_C__N32__HIGH__B__p3/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "39a362cc334106deb4869cdb55c4f31ac3f3c5bd2b88f66c19cb740296532389",
+      "windows": {
+        "main": {
+          "full": [
+            46981,
+            19274,
+            11892,
+            931,
+            358,
+            17113,
+            1353
+          ],
+          "near": [
+            29862,
+            15231,
+            6492,
+            536,
+            305,
+            11589,
+            1175
+          ],
+          "middle": [
+            10143,
+            2770,
+            3469,
+            309,
+            38,
+            3322,
+            147
+          ],
+          "far": [
+            6224,
+            1235,
+            1706,
+            83,
+            15,
+            2177,
+            31
+          ],
+          "beyond": [
+            752,
+            38,
+            225,
+            3,
+            0,
+            25,
+            0
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            49786,
+            21538,
+            14832,
+            118,
+            61,
+            18680,
+            592
+          ],
+          "near": [
+            35081,
+            18127,
+            10410,
+            74,
+            47,
+            13615,
+            550
+          ],
+          "middle": [
+            9893,
+            2439,
+            3169,
+            34,
+            5,
+            2253,
+            24
+          ],
+          "far": [
+            4770,
+            971,
+            1216,
+            9,
+            9,
+            2810,
+            18
+          ],
+          "beyond": [
+            42,
+            1,
+            37,
+            1,
+            0,
+            2,
+            0
+          ]
+        }
+      }
+    },
+    "hetaa__X24Y08__AA_F__N32__HIGH__A__p1": {
+      "rid": "hetaa__X24Y08__AA_F__N32__HIGH__A__p1",
+      "config": "AA-F",
+      "arm": "natural",
+      "start": "A1",
+      "parent": null,
+      "file": "PARATERA_CLUSTER_20261023/HETERO_WFDWDF_AA24_20261114/DEPLOY/AA_POSTREAD_20261119/collected_AA/hetaa__X24Y08__AA_F__N32__HIGH__A__p1/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "6a3dfadbe6430f242acd548bc3230b1445ae5fd1de63b641a15d07045171a5fb",
+      "windows": {
+        "main": {
+          "full": [
+            16056,
+            4948,
+            5670,
+            132,
+            102,
+            4813,
+            838
+          ],
+          "near": [
+            6544,
+            3963,
+            1865,
+            96,
+            41,
+            3276,
+            702
+          ],
+          "middle": [
+            1395,
+            367,
+            569,
+            7,
+            10,
+            621,
+            98
+          ],
+          "far": [
+            6116,
+            537,
+            2371,
+            22,
+            41,
+            835,
+            37
+          ],
+          "beyond": [
+            2001,
+            81,
+            865,
+            7,
+            10,
+            81,
+            1
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            30753,
+            8129,
+            9901,
+            183,
+            195,
+            8115,
+            1242
+          ],
+          "near": [
+            13007,
+            4433,
+            4755,
+            60,
+            130,
+            6046,
+            728
+          ],
+          "middle": [
+            5467,
+            2131,
+            1248,
+            27,
+            23,
+            992,
+            289
+          ],
+          "far": [
+            9465,
+            1419,
+            3443,
+            82,
+            35,
+            1040,
+            225
+          ],
+          "beyond": [
+            2814,
+            146,
+            455,
+            14,
+            7,
+            37,
+            0
+          ]
+        }
+      }
+    },
+    "hetaa__X24Y08__AA_F__N32__HIGH__A__p2": {
+      "rid": "hetaa__X24Y08__AA_F__N32__HIGH__A__p2",
+      "config": "AA-F",
+      "arm": "natural",
+      "start": "A2",
+      "parent": null,
+      "file": "PARATERA_CLUSTER_20261023/HETERO_WFDWDF_AA24_20261114/DEPLOY/AA_POSTREAD_20261119/collected_AA/hetaa__X24Y08__AA_F__N32__HIGH__A__p2/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "6f6de35219ee09d6f51bdee48021c1c161cb830c5969cbafd4757527649775f5",
+      "windows": {
+        "main": {
+          "full": [
+            18036,
+            3950,
+            7297,
+            203,
+            380,
+            6005,
+            1233
+          ],
+          "near": [
+            6494,
+            2464,
+            2064,
+            52,
+            215,
+            3260,
+            1013
+          ],
+          "middle": [
+            2314,
+            511,
+            678,
+            56,
+            57,
+            1036,
+            140
+          ],
+          "far": [
+            7056,
+            786,
+            3442,
+            86,
+            102,
+            1489,
+            80
+          ],
+          "beyond": [
+            2172,
+            189,
+            1113,
+            9,
+            6,
+            220,
+            0
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            18988,
+            5708,
+            6165,
+            169,
+            195,
+            6279,
+            1363
+          ],
+          "near": [
+            10353,
+            4759,
+            2788,
+            66,
+            67,
+            4169,
+            944
+          ],
+          "middle": [
+            2645,
+            564,
+            746,
+            40,
+            32,
+            1160,
+            273
+          ],
+          "far": [
+            4774,
+            349,
+            1869,
+            52,
+            93,
+            924,
+            145
+          ],
+          "beyond": [
+            1216,
+            36,
+            762,
+            11,
+            3,
+            26,
+            1
+          ]
+        }
+      }
+    },
+    "hetaa__X24Y08__AA_F__N32__HIGH__A__p3": {
+      "rid": "hetaa__X24Y08__AA_F__N32__HIGH__A__p3",
+      "config": "AA-F",
+      "arm": "natural",
+      "start": "A3",
+      "parent": null,
+      "file": "PARATERA_CLUSTER_20261023/HETERO_WFDWDF_AA24_20261114/DEPLOY/AA_POSTREAD_20261119/collected_AA/hetaa__X24Y08__AA_F__N32__HIGH__A__p3/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "c804d76d01df6be1ae28ceab23401571f6ee44b8422e9e433d409f34f4dd9f90",
+      "windows": {
+        "main": {
+          "full": [
+            23925,
+            8042,
+            10452,
+            217,
+            416,
+            7490,
+            846
+          ],
+          "near": [
+            11094,
+            5604,
+            4308,
+            55,
+            205,
+            4352,
+            720
+          ],
+          "middle": [
+            4419,
+            1400,
+            2210,
+            81,
+            60,
+            1858,
+            63
+          ],
+          "far": [
+            6629,
+            917,
+            3046,
+            73,
+            144,
+            1210,
+            59
+          ],
+          "beyond": [
+            1783,
+            121,
+            888,
+            8,
+            7,
+            70,
+            4
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            37909,
+            14243,
+            11165,
+            396,
+            2883,
+            14200,
+            450
+          ],
+          "near": [
+            20139,
+            9316,
+            5152,
+            60,
+            1907,
+            4702,
+            302
+          ],
+          "middle": [
+            7312,
+            3213,
+            1742,
+            173,
+            451,
+            5388,
+            102
+          ],
+          "far": [
+            9837,
+            1700,
+            3957,
+            161,
+            525,
+            4074,
+            45
+          ],
+          "beyond": [
+            621,
+            14,
+            314,
+            2,
+            0,
+            36,
+            1
+          ]
+        }
+      }
+    },
+    "hetaa__X24Y08__AA_F__N32__HIGH__B__p1": {
+      "rid": "hetaa__X24Y08__AA_F__N32__HIGH__B__p1",
+      "config": "AA-F",
+      "arm": "natural",
+      "start": "B1",
+      "parent": null,
+      "file": "PARATERA_CLUSTER_20261023/HETERO_WFDWDF_AA24_20261114/DEPLOY/AA_POSTREAD_20261119/collected_AA/hetaa__X24Y08__AA_F__N32__HIGH__B__p1/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "e8dd17508b48c6ebb1e027516065f8f4f3ac0d67bef92700f984db18d47dcd13",
+      "windows": {
+        "main": {
+          "full": [
+            17866,
+            5711,
+            6697,
+            447,
+            183,
+            5634,
+            1008
+          ],
+          "near": [
+            6654,
+            4108,
+            2303,
+            267,
+            64,
+            3263,
+            764
+          ],
+          "middle": [
+            2059,
+            676,
+            694,
+            22,
+            38,
+            814,
+            163
+          ],
+          "far": [
+            7494,
+            843,
+            3024,
+            143,
+            68,
+            1453,
+            81
+          ],
+          "beyond": [
+            1659,
+            84,
+            676,
+            15,
+            13,
+            104,
+            0
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            21277,
+            6335,
+            7709,
+            247,
+            171,
+            7279,
+            1288
+          ],
+          "near": [
+            12583,
+            4802,
+            4832,
+            117,
+            116,
+            5387,
+            1110
+          ],
+          "middle": [
+            2935,
+            805,
+            942,
+            43,
+            24,
+            1133,
+            132
+          ],
+          "far": [
+            4822,
+            687,
+            1429,
+            72,
+            30,
+            737,
+            46
+          ],
+          "beyond": [
+            937,
+            41,
+            506,
+            15,
+            1,
+            22,
+            0
+          ]
+        }
+      }
+    },
+    "hetaa__X24Y08__AA_F__N32__HIGH__B__p2": {
+      "rid": "hetaa__X24Y08__AA_F__N32__HIGH__B__p2",
+      "config": "AA-F",
+      "arm": "natural",
+      "start": "B2",
+      "parent": null,
+      "file": "PARATERA_CLUSTER_20261023/HETERO_WFDWDF_AA24_20261114/DEPLOY/AA_POSTREAD_20261119/collected_AA/hetaa__X24Y08__AA_F__N32__HIGH__B__p2/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "313f71a51111b1ef6874451dbb1858276b07c8816582cbdfbbb5d3c56d6ed86c",
+      "windows": {
+        "main": {
+          "full": [
+            16416,
+            4406,
+            6978,
+            96,
+            171,
+            4392,
+            718
+          ],
+          "near": [
+            5835,
+            3509,
+            2417,
+            31,
+            58,
+            3061,
+            635
+          ],
+          "middle": [
+            1080,
+            293,
+            425,
+            4,
+            14,
+            335,
+            36
+          ],
+          "far": [
+            7327,
+            531,
+            2876,
+            55,
+            75,
+            813,
+            46
+          ],
+          "beyond": [
+            2174,
+            73,
+            1260,
+            6,
+            24,
+            183,
+            1
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            26664,
+            6939,
+            8185,
+            244,
+            637,
+            7203,
+            842
+          ],
+          "near": [
+            9201,
+            4160,
+            2882,
+            80,
+            61,
+            3759,
+            652
+          ],
+          "middle": [
+            5064,
+            1094,
+            1880,
+            50,
+            259,
+            1423,
+            130
+          ],
+          "far": [
+            8702,
+            1454,
+            2565,
+            103,
+            314,
+            1942,
+            60
+          ],
+          "beyond": [
+            3697,
+            231,
+            858,
+            11,
+            3,
+            79,
+            0
+          ]
+        }
+      }
+    },
+    "hetaa__X24Y08__AA_F__N32__HIGH__B__p3": {
+      "rid": "hetaa__X24Y08__AA_F__N32__HIGH__B__p3",
+      "config": "AA-F",
+      "arm": "natural",
+      "start": "B3",
+      "parent": null,
+      "file": "PARATERA_CLUSTER_20261023/HETERO_WFDWDF_AA24_20261114/DEPLOY/AA_POSTREAD_20261119/collected_AA/hetaa__X24Y08__AA_F__N32__HIGH__B__p3/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "f72e9d2ded57821e2eb1664d3b5c30ae2735defb7f854ec3d1c6c9146cc664b0",
+      "windows": {
+        "main": {
+          "full": [
+            23607,
+            7599,
+            7820,
+            178,
+            468,
+            9821,
+            2122
+          ],
+          "near": [
+            13026,
+            5810,
+            3852,
+            95,
+            383,
+            6147,
+            1702
+          ],
+          "middle": [
+            2710,
+            942,
+            933,
+            30,
+            20,
+            1117,
+            297
+          ],
+          "far": [
+            6685,
+            639,
+            2450,
+            37,
+            53,
+            2390,
+            123
+          ],
+          "beyond": [
+            1186,
+            208,
+            585,
+            16,
+            12,
+            167,
+            0
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            36076,
+            8252,
+            10728,
+            207,
+            1428,
+            14131,
+            1975
+          ],
+          "near": [
+            21297,
+            5999,
+            6743,
+            13,
+            547,
+            7315,
+            1735
+          ],
+          "middle": [
+            3819,
+            706,
+            929,
+            5,
+            291,
+            1747,
+            24
+          ],
+          "far": [
+            9777,
+            1542,
+            2715,
+            180,
+            585,
+            5051,
+            215
+          ],
+          "beyond": [
+            1183,
+            5,
+            341,
+            9,
+            5,
+            18,
+            1
+          ]
+        }
+      }
+    },
+    "ciaa__X24Y08__AA_C__FAR__A__p1": {
+      "rid": "ciaa__X24Y08__AA_C__FAR__A__p1",
+      "config": "AA-C",
+      "arm": "far",
+      "start": "A1",
+      "parent": "hetaa__X24Y08__AA_C__N32__HIGH__A__p1",
+      "file": "CONF_INTERVENTION_WFDWDF_20261119/production/DEPLOY/POSTREAD_COLLECTED_20261124/collected/ciaa__X24Y08__AA_C__FAR__A__p1/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "4ee68adc95742d65ff134d0ccbb52d8a854ed481b880012f1cd6ac1507f7f9b1",
+      "windows": {
+        "main": {
+          "full": [
+            44850,
+            9778,
+            13190,
+            1182,
+            672,
+            13044,
+            499
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            47496,
+            14748,
+            13597,
+            270,
+            1790,
+            18039,
+            80
+          ]
+        }
+      }
+    },
+    "ciaa__X24Y08__AA_C__FAR__A__p2": {
+      "rid": "ciaa__X24Y08__AA_C__FAR__A__p2",
+      "config": "AA-C",
+      "arm": "far",
+      "start": "A2",
+      "parent": "hetaa__X24Y08__AA_C__N32__HIGH__A__p2",
+      "file": "CONF_INTERVENTION_WFDWDF_20261119/production/DEPLOY/POSTREAD_COLLECTED_20261124/collected/ciaa__X24Y08__AA_C__FAR__A__p2/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "c0df31d9fd5ad4a54788f14e157867b2110f6c4349033c487d7d259d0ff42322",
+      "windows": {
+        "main": {
+          "full": [
+            45083,
+            9299,
+            15010,
+            561,
+            1319,
+            10737,
+            317
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            45559,
+            9022,
+            12455,
+            475,
+            2803,
+            10370,
+            42
+          ]
+        }
+      }
+    },
+    "ciaa__X24Y08__AA_C__FAR__A__p3": {
+      "rid": "ciaa__X24Y08__AA_C__FAR__A__p3",
+      "config": "AA-C",
+      "arm": "far",
+      "start": "A3",
+      "parent": "hetaa__X24Y08__AA_C__N32__HIGH__A__p3",
+      "file": "CONF_INTERVENTION_WFDWDF_20261119/production/DEPLOY/POSTREAD_COLLECTED_20261124/collected/ciaa__X24Y08__AA_C__FAR__A__p3/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "52231226ac3c9e5437025e7bf9d7fabccb10c74020b8c0c7a7907725240d30e1",
+      "windows": {
+        "main": {
+          "full": [
+            50254,
+            9462,
+            8736,
+            357,
+            1422,
+            11290,
+            659
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            57564,
+            10342,
+            14162,
+            301,
+            425,
+            17560,
+            542
+          ]
+        }
+      }
+    },
+    "ciaa__X24Y08__AA_C__FAR__B__p1": {
+      "rid": "ciaa__X24Y08__AA_C__FAR__B__p1",
+      "config": "AA-C",
+      "arm": "far",
+      "start": "B1",
+      "parent": "hetaa__X24Y08__AA_C__N32__HIGH__B__p1",
+      "file": "CONF_INTERVENTION_WFDWDF_20261119/production/DEPLOY/POSTREAD_COLLECTED_20261124/collected/ciaa__X24Y08__AA_C__FAR__B__p1/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "ac22af7b1bd2af11722aa32207cc66f55ebe204ec9e62bde97aebace1e919998",
+      "windows": {
+        "main": {
+          "full": [
+            35414,
+            9818,
+            11159,
+            565,
+            998,
+            13694,
+            241
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            48918,
+            8958,
+            12544,
+            370,
+            490,
+            14881,
+            147
+          ]
+        }
+      }
+    },
+    "ciaa__X24Y08__AA_C__FAR__B__p2": {
+      "rid": "ciaa__X24Y08__AA_C__FAR__B__p2",
+      "config": "AA-C",
+      "arm": "far",
+      "start": "B2",
+      "parent": "hetaa__X24Y08__AA_C__N32__HIGH__B__p2",
+      "file": "CONF_INTERVENTION_WFDWDF_20261119/production/DEPLOY/POSTREAD_COLLECTED_20261124/collected/ciaa__X24Y08__AA_C__FAR__B__p2/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "9214a0fe4d1afe566baba605d9b5b9b753b2f5c422625468b32a63625e4457ed",
+      "windows": {
+        "main": {
+          "full": [
+            38499,
+            6989,
+            13004,
+            728,
+            503,
+            9422,
+            369
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            52646,
+            9562,
+            12710,
+            953,
+            428,
+            8770,
+            265
+          ]
+        }
+      }
+    },
+    "ciaa__X24Y08__AA_C__FAR__B__p3": {
+      "rid": "ciaa__X24Y08__AA_C__FAR__B__p3",
+      "config": "AA-C",
+      "arm": "far",
+      "start": "B3",
+      "parent": "hetaa__X24Y08__AA_C__N32__HIGH__B__p3",
+      "file": "CONF_INTERVENTION_WFDWDF_20261119/production/DEPLOY/POSTREAD_COLLECTED_20261124/collected/ciaa__X24Y08__AA_C__FAR__B__p3/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "39a11b17406a6c28d519c147727f5f201690420fe03744c9530f4ab4788cb60a",
+      "windows": {
+        "main": {
+          "full": [
+            48856,
+            7373,
+            9340,
+            647,
+            314,
+            9908,
+            468
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            46325,
+            3175,
+            10613,
+            249,
+            398,
+            7016,
+            792
+          ]
+        }
+      }
+    },
+    "ciaa__X24Y08__AA_C__NEAR__A__p1": {
+      "rid": "ciaa__X24Y08__AA_C__NEAR__A__p1",
+      "config": "AA-C",
+      "arm": "near",
+      "start": "A1",
+      "parent": "hetaa__X24Y08__AA_C__N32__HIGH__A__p1",
+      "file": "CONF_INTERVENTION_WFDWDF_20261119/production/DEPLOY/POSTREAD_COLLECTED_20261124/collected/ciaa__X24Y08__AA_C__NEAR__A__p1/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "12e47907a7321618587412c258f6b863d20fde8235b0ef384fe3e1e4fe55d589",
+      "windows": {
+        "main": {
+          "full": [
+            39918,
+            23187,
+            15337,
+            668,
+            342,
+            12825,
+            1374
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            42155,
+            15461,
+            14855,
+            504,
+            197,
+            10236,
+            975
+          ]
+        }
+      }
+    },
+    "ciaa__X24Y08__AA_C__NEAR__A__p2": {
+      "rid": "ciaa__X24Y08__AA_C__NEAR__A__p2",
+      "config": "AA-C",
+      "arm": "near",
+      "start": "A2",
+      "parent": "hetaa__X24Y08__AA_C__N32__HIGH__A__p2",
+      "file": "CONF_INTERVENTION_WFDWDF_20261119/production/DEPLOY/POSTREAD_COLLECTED_20261124/collected/ciaa__X24Y08__AA_C__NEAR__A__p2/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "fb9872174f1db42b28bbe6515f89e4efc6844868a5f1f6259b21037dbd4ac1cd",
+      "windows": {
+        "main": {
+          "full": [
+            45072,
+            20489,
+            7662,
+            543,
+            597,
+            9189,
+            1847
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            43809,
+            18091,
+            10417,
+            910,
+            220,
+            10749,
+            2753
+          ]
+        }
+      }
+    },
+    "ciaa__X24Y08__AA_C__NEAR__A__p3": {
+      "rid": "ciaa__X24Y08__AA_C__NEAR__A__p3",
+      "config": "AA-C",
+      "arm": "near",
+      "start": "A3",
+      "parent": "hetaa__X24Y08__AA_C__N32__HIGH__A__p3",
+      "file": "CONF_INTERVENTION_WFDWDF_20261119/production/DEPLOY/POSTREAD_COLLECTED_20261124/collected/ciaa__X24Y08__AA_C__NEAR__A__p3/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "49f458d455151373d487d862864bc10d508816e512244261edd0dac075a415a4",
+      "windows": {
+        "main": {
+          "full": [
+            40523,
+            15286,
+            6902,
+            476,
+            614,
+            14014,
+            1120
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            43126,
+            15757,
+            7878,
+            241,
+            841,
+            10649,
+            2287
+          ]
+        }
+      }
+    },
+    "ciaa__X24Y08__AA_C__NEAR__B__p1": {
+      "rid": "ciaa__X24Y08__AA_C__NEAR__B__p1",
+      "config": "AA-C",
+      "arm": "near",
+      "start": "B1",
+      "parent": "hetaa__X24Y08__AA_C__N32__HIGH__B__p1",
+      "file": "CONF_INTERVENTION_WFDWDF_20261119/production/DEPLOY/POSTREAD_COLLECTED_20261124/collected/ciaa__X24Y08__AA_C__NEAR__B__p1/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "a88f86d075431f5fe4072f2b7a73804f31c92f25c7aabeb99bdaa000544669ba",
+      "windows": {
+        "main": {
+          "full": [
+            48169,
+            19919,
+            12337,
+            273,
+            408,
+            15194,
+            1435
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            63247,
+            26591,
+            13731,
+            328,
+            290,
+            13697,
+            757
+          ]
+        }
+      }
+    },
+    "ciaa__X24Y08__AA_C__NEAR__B__p2": {
+      "rid": "ciaa__X24Y08__AA_C__NEAR__B__p2",
+      "config": "AA-C",
+      "arm": "near",
+      "start": "B2",
+      "parent": "hetaa__X24Y08__AA_C__N32__HIGH__B__p2",
+      "file": "CONF_INTERVENTION_WFDWDF_20261119/production/DEPLOY/POSTREAD_COLLECTED_20261124/collected/ciaa__X24Y08__AA_C__NEAR__B__p2/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "9278cdeb43a010c1678ac47c752011ca101e10c6f4034f0a1b2f159b364006d8",
+      "windows": {
+        "main": {
+          "full": [
+            43597,
+            24683,
+            13373,
+            656,
+            326,
+            11839,
+            1841
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            47736,
+            24062,
+            15116,
+            969,
+            512,
+            15366,
+            1842
+          ]
+        }
+      }
+    },
+    "ciaa__X24Y08__AA_C__NEAR__B__p3": {
+      "rid": "ciaa__X24Y08__AA_C__NEAR__B__p3",
+      "config": "AA-C",
+      "arm": "near",
+      "start": "B3",
+      "parent": "hetaa__X24Y08__AA_C__N32__HIGH__B__p3",
+      "file": "CONF_INTERVENTION_WFDWDF_20261119/production/DEPLOY/POSTREAD_COLLECTED_20261124/collected/ciaa__X24Y08__AA_C__NEAR__B__p3/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "b3bbbf0e25bba2dbf56d27533d4633d6c5dc136738d29ef329cbe5106eda6a74",
+      "windows": {
+        "main": {
+          "full": [
+            48733,
+            20269,
+            16235,
+            399,
+            236,
+            15548,
+            1135
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            56259,
+            23662,
+            9536,
+            181,
+            1399,
+            26797,
+            1585
+          ]
+        }
+      }
+    },
+    "ciaa__X24Y08__AA_F__FAR__A__p1": {
+      "rid": "ciaa__X24Y08__AA_F__FAR__A__p1",
+      "config": "AA-F",
+      "arm": "far",
+      "start": "A1",
+      "parent": "hetaa__X24Y08__AA_F__N32__HIGH__A__p1",
+      "file": "CONF_INTERVENTION_WFDWDF_20261119/production/DEPLOY/POSTREAD_COLLECTED_20261124/collected/ciaa__X24Y08__AA_F__FAR__A__p1/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "44c89266fbebeaa3f727bd936f7cd12d7c188b82670183dc6456a6e5490a86f0",
+      "windows": {
+        "main": {
+          "full": [
+            15987,
+            1726,
+            5963,
+            185,
+            239,
+            2711,
+            352
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            15436,
+            1864,
+            7178,
+            209,
+            156,
+            3272,
+            463
+          ]
+        }
+      }
+    },
+    "ciaa__X24Y08__AA_F__FAR__A__p2": {
+      "rid": "ciaa__X24Y08__AA_F__FAR__A__p2",
+      "config": "AA-F",
+      "arm": "far",
+      "start": "A2",
+      "parent": "hetaa__X24Y08__AA_F__N32__HIGH__A__p2",
+      "file": "CONF_INTERVENTION_WFDWDF_20261119/production/DEPLOY/POSTREAD_COLLECTED_20261124/collected/ciaa__X24Y08__AA_F__FAR__A__p2/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "17989e005a162d89414a430e42d90b9a1c7a8d5feb1c68986ad8f776b83186db",
+      "windows": {
+        "main": {
+          "full": [
+            16414,
+            1713,
+            6200,
+            212,
+            165,
+            2471,
+            175
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            15799,
+            1591,
+            7947,
+            179,
+            115,
+            3021,
+            353
+          ]
+        }
+      }
+    },
+    "ciaa__X24Y08__AA_F__FAR__A__p3": {
+      "rid": "ciaa__X24Y08__AA_F__FAR__A__p3",
+      "config": "AA-F",
+      "arm": "far",
+      "start": "A3",
+      "parent": "hetaa__X24Y08__AA_F__N32__HIGH__A__p3",
+      "file": "CONF_INTERVENTION_WFDWDF_20261119/production/DEPLOY/POSTREAD_COLLECTED_20261124/collected/ciaa__X24Y08__AA_F__FAR__A__p3/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "b394e72fc81f6e055e0ea277690624c0fb8da5509cba1e49f0a68986690411bf",
+      "windows": {
+        "main": {
+          "full": [
+            18547,
+            1673,
+            5601,
+            209,
+            155,
+            2417,
+            186
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            26272,
+            5426,
+            11783,
+            313,
+            130,
+            5885,
+            214
+          ]
+        }
+      }
+    },
+    "ciaa__X24Y08__AA_F__FAR__B__p1": {
+      "rid": "ciaa__X24Y08__AA_F__FAR__B__p1",
+      "config": "AA-F",
+      "arm": "far",
+      "start": "B1",
+      "parent": "hetaa__X24Y08__AA_F__N32__HIGH__B__p1",
+      "file": "CONF_INTERVENTION_WFDWDF_20261119/production/DEPLOY/POSTREAD_COLLECTED_20261124/collected/ciaa__X24Y08__AA_F__FAR__B__p1/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "4623adc25de5f2a74b623a464d3c7a03fb0868d1b9e8dba5bb933560c384975f",
+      "windows": {
+        "main": {
+          "full": [
+            15929,
+            1914,
+            5399,
+            492,
+            207,
+            3093,
+            160
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            22600,
+            3857,
+            9325,
+            522,
+            137,
+            4578,
+            239
+          ]
+        }
+      }
+    },
+    "ciaa__X24Y08__AA_F__FAR__B__p2": {
+      "rid": "ciaa__X24Y08__AA_F__FAR__B__p2",
+      "config": "AA-F",
+      "arm": "far",
+      "start": "B2",
+      "parent": "hetaa__X24Y08__AA_F__N32__HIGH__B__p2",
+      "file": "CONF_INTERVENTION_WFDWDF_20261119/production/DEPLOY/POSTREAD_COLLECTED_20261124/collected/ciaa__X24Y08__AA_F__FAR__B__p2/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "81aa8e81d7bd21fc029e59f396a18c944ff9a2232d4b7727a1b1100bf32d003f",
+      "windows": {
+        "main": {
+          "full": [
+            19505,
+            2080,
+            7997,
+            209,
+            116,
+            3552,
+            391
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            21920,
+            2221,
+            6621,
+            59,
+            158,
+            3620,
+            937
+          ]
+        }
+      }
+    },
+    "ciaa__X24Y08__AA_F__FAR__B__p3": {
+      "rid": "ciaa__X24Y08__AA_F__FAR__B__p3",
+      "config": "AA-F",
+      "arm": "far",
+      "start": "B3",
+      "parent": "hetaa__X24Y08__AA_F__N32__HIGH__B__p3",
+      "file": "CONF_INTERVENTION_WFDWDF_20261119/production/DEPLOY/POSTREAD_COLLECTED_20261124/collected/ciaa__X24Y08__AA_F__FAR__B__p3/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "57ab0e85087b2731bdf219478e86165123a9793a488562241231f6dfc01cd599",
+      "windows": {
+        "main": {
+          "full": [
+            17962,
+            1868,
+            7209,
+            180,
+            116,
+            2183,
+            300
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            29235,
+            3835,
+            12078,
+            223,
+            97,
+            6922,
+            237
+          ]
+        }
+      }
+    },
+    "ciaa__X24Y08__AA_F__NEAR__A__p1": {
+      "rid": "ciaa__X24Y08__AA_F__NEAR__A__p1",
+      "config": "AA-F",
+      "arm": "near",
+      "start": "A1",
+      "parent": "hetaa__X24Y08__AA_F__N32__HIGH__A__p1",
+      "file": "CONF_INTERVENTION_WFDWDF_20261119/production/DEPLOY/POSTREAD_COLLECTED_20261124/collected/ciaa__X24Y08__AA_F__NEAR__A__p1/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "d49c319775f87993fd7a87c6f01a3d9eca8d67c5cc4c54f6441eb884727d0190",
+      "windows": {
+        "main": {
+          "full": [
+            19966,
+            8681,
+            8222,
+            118,
+            310,
+            10172,
+            1498
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            27944,
+            8516,
+            6528,
+            288,
+            1794,
+            12485,
+            1225
+          ]
+        }
+      }
+    },
+    "ciaa__X24Y08__AA_F__NEAR__A__p2": {
+      "rid": "ciaa__X24Y08__AA_F__NEAR__A__p2",
+      "config": "AA-F",
+      "arm": "near",
+      "start": "A2",
+      "parent": "hetaa__X24Y08__AA_F__N32__HIGH__A__p2",
+      "file": "CONF_INTERVENTION_WFDWDF_20261119/production/DEPLOY/POSTREAD_COLLECTED_20261124/collected/ciaa__X24Y08__AA_F__NEAR__A__p2/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "8890f5498b479cd8feba623648b46d636d7de0a656865688abebb624a379426a",
+      "windows": {
+        "main": {
+          "full": [
+            22752,
+            10685,
+            5822,
+            102,
+            487,
+            9803,
+            1062
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            29653,
+            14635,
+            6577,
+            134,
+            358,
+            11729,
+            708
+          ]
+        }
+      }
+    },
+    "ciaa__X24Y08__AA_F__NEAR__A__p3": {
+      "rid": "ciaa__X24Y08__AA_F__NEAR__A__p3",
+      "config": "AA-F",
+      "arm": "near",
+      "start": "A3",
+      "parent": "hetaa__X24Y08__AA_F__N32__HIGH__A__p3",
+      "file": "CONF_INTERVENTION_WFDWDF_20261119/production/DEPLOY/POSTREAD_COLLECTED_20261124/collected/ciaa__X24Y08__AA_F__NEAR__A__p3/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "a78c14ceb8a09895166a900ce5f3307d9beb761f0de4f58e02cacb228c711223",
+      "windows": {
+        "main": {
+          "full": [
+            19628,
+            9270,
+            5386,
+            128,
+            158,
+            8612,
+            825
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            35776,
+            13262,
+            8733,
+            710,
+            686,
+            11946,
+            1159
+          ]
+        }
+      }
+    },
+    "ciaa__X24Y08__AA_F__NEAR__B__p1": {
+      "rid": "ciaa__X24Y08__AA_F__NEAR__B__p1",
+      "config": "AA-F",
+      "arm": "near",
+      "start": "B1",
+      "parent": "hetaa__X24Y08__AA_F__N32__HIGH__B__p1",
+      "file": "CONF_INTERVENTION_WFDWDF_20261119/production/DEPLOY/POSTREAD_COLLECTED_20261124/collected/ciaa__X24Y08__AA_F__NEAR__B__p1/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "5bd60ec6edf10c8198cf8f5a78494f041537bdd6bce5ec28e78eeca6a109c0bd",
+      "windows": {
+        "main": {
+          "full": [
+            18183,
+            8713,
+            7692,
+            191,
+            168,
+            7504,
+            1814
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            17375,
+            8670,
+            5667,
+            230,
+            124,
+            5900,
+            1350
+          ]
+        }
+      }
+    },
+    "ciaa__X24Y08__AA_F__NEAR__B__p2": {
+      "rid": "ciaa__X24Y08__AA_F__NEAR__B__p2",
+      "config": "AA-F",
+      "arm": "near",
+      "start": "B2",
+      "parent": "hetaa__X24Y08__AA_F__N32__HIGH__B__p2",
+      "file": "CONF_INTERVENTION_WFDWDF_20261119/production/DEPLOY/POSTREAD_COLLECTED_20261124/collected/ciaa__X24Y08__AA_F__NEAR__B__p2/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "6ed2088cd07bae09baacbe3ac050d04b902020b3824aae876ef1bc8290bd6f08",
+      "windows": {
+        "main": {
+          "full": [
+            27664,
+            10756,
+            6698,
+            1116,
+            200,
+            7470,
+            1582
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            39164,
+            13767,
+            10126,
+            252,
+            306,
+            10196,
+            1637
+          ]
+        }
+      }
+    },
+    "ciaa__X24Y08__AA_F__NEAR__B__p3": {
+      "rid": "ciaa__X24Y08__AA_F__NEAR__B__p3",
+      "config": "AA-F",
+      "arm": "near",
+      "start": "B3",
+      "parent": "hetaa__X24Y08__AA_F__N32__HIGH__B__p3",
+      "file": "CONF_INTERVENTION_WFDWDF_20261119/production/DEPLOY/POSTREAD_COLLECTED_20261124/collected/ciaa__X24Y08__AA_F__NEAR__B__p3/SCIENCE/SITE_FRAMES_100PS.npz",
+      "sha256": "2d1d7d2464ee9502e76ec4baa67bf8f2164e965e7298d8fa30004486cd9e7476",
+      "windows": {
+        "main": {
+          "full": [
+            23175,
+            12779,
+            7416,
+            272,
+            558,
+            11940,
+            1377
+          ]
+        },
+        "main_shift300": {
+          "full": [
+            31045,
+            11529,
+            10505,
+            345,
+            245,
+            11892,
+            2393
+          ]
+        }
+      }
+    }
+  }
+}

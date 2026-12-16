@@ -1,0 +1,385 @@
+table	window	basis	quantity	sequence	neighbours	batch	mean	same_sign_of_3	runs_separated	start1	start2	start3
+response	primary	share	T21	WFD	unmodified	A	25.952686	3	1	26.755215	26.301334	24.801509
+response	primary	share	T21	WFD	unmodified	B	24.184290	3	1	25.285357	22.857943	24.409571
+response	primary	share	T21	WFD	modified	A	10.485937	3	1	10.515801	10.298393	10.643617
+response	primary	share	T21	WFD	modified	B	11.458446	3	1	11.647961	11.428706	11.298673
+difference	primary	share	T21	WFD	modified minus unmodified	A	-15.466749	3	1	-16.239414	-16.002941	-14.157892
+difference	primary	share	T21	WFD	modified minus unmodified	B	-12.725844	3	1	-13.637396	-11.429237	-13.110898
+response	primary	share	T21	KWW	unmodified	A	20.711320	3	1	22.506027	22.830459	16.797474
+response	primary	share	T21	KWW	unmodified	B	23.917810	3	1	27.153773	26.346206	18.253452
+response	primary	share	T21	KWW	modified	A	11.978571	3	1	11.979438	13.622336	10.333939
+response	primary	share	T21	KWW	modified	B	10.993490	3	1	11.087817	11.979872	9.912782
+difference	primary	share	T21	KWW	modified minus unmodified	A	-8.732749	3	1	-10.526590	-9.208123	-6.463535
+difference	primary	share	T21	KWW	modified minus unmodified	B	-12.924320	3	1	-16.065956	-14.366334	-8.340670
+response	primary	share	DIS	WFD	unmodified	A	-12.464292	3	1	-12.996286	-9.712080	-14.684509
+response	primary	share	DIS	WFD	unmodified	B	-4.482663	3	1	-5.373737	-3.008545	-5.065705
+response	primary	share	DIS	WFD	modified	A	-2.039429	3	1	-1.358332	-2.181375	-2.578579
+response	primary	share	DIS	WFD	modified	B	-1.773167	3	1	-2.015099	-2.403133	-0.901269
+difference	primary	share	DIS	WFD	modified minus unmodified	A	10.424863	3	1	11.637955	7.530705	12.105930
+difference	primary	share	DIS	WFD	modified minus unmodified	B	2.709495	3	1	3.358638	0.605413	4.164436
+response	primary	share	DIS	KWW	unmodified	A	-4.329433	3	1	-7.557384	-4.671450	-0.759464
+response	primary	share	DIS	KWW	unmodified	B	-4.891292	3	1	-3.559592	-7.459961	-3.654323
+response	primary	share	DIS	KWW	modified	A	-1.590022	3	1	-1.844765	-1.358235	-1.567066
+response	primary	share	DIS	KWW	modified	B	-1.924012	3	1	-2.590166	-1.568773	-1.613097
+difference	primary	share	DIS	KWW	modified minus unmodified	A	2.739411	2	0	5.712619	3.313215	-0.807603
+difference	primary	share	DIS	KWW	modified minus unmodified	B	2.967280	3	1	0.969427	5.891189	2.041226
+response	primary	share	E34	WFD	unmodified	A	1.728134	3	0	0.778452	2.157482	2.248467
+response	primary	share	E34	WFD	unmodified	B	1.093955	3	0	0.658563	2.226886	0.396416
+response	primary	share	E34	WFD	modified	A	10.582293	3	1	13.957649	11.067112	6.722117
+response	primary	share	E34	WFD	modified	B	11.254224	3	1	10.835804	9.685059	13.241810
+difference	primary	share	E34	WFD	modified minus unmodified	A	8.854159	3	1	13.179197	8.909630	4.473650
+difference	primary	share	E34	WFD	modified minus unmodified	B	10.160269	3	1	10.177241	7.458173	12.845395
+response	primary	share	E34	KWW	unmodified	A	1.702702	2	0	-0.301942	2.571900	2.838147
+response	primary	share	E34	KWW	unmodified	B	2.101087	2	0	-0.095202	4.251160	2.147303
+response	primary	share	E34	KWW	modified	A	13.218758	3	1	12.469628	14.323568	12.863077
+response	primary	share	E34	KWW	modified	B	11.030094	3	1	13.829732	11.693793	7.566757
+difference	primary	share	E34	KWW	modified minus unmodified	A	11.516056	3	1	12.771570	11.751668	10.024931
+difference	primary	share	E34	KWW	modified minus unmodified	B	8.929007	3	1	13.924934	7.442633	5.419453
+response	primary	share	M	WFD	unmodified	A	-10.736158	3	1	-12.217834	-7.554598	-12.436042
+response	primary	share	M	WFD	unmodified	B	-3.388707	3	1	-4.715174	-0.781659	-4.669289
+response	primary	share	M	WFD	modified	A	8.542864	3	1	12.599318	8.885737	4.143538
+response	primary	share	M	WFD	modified	B	9.481057	3	1	8.820705	7.281926	12.340541
+difference	primary	share	M	WFD	modified minus unmodified	A	19.279022	3	1	24.817152	16.440336	16.579580
+difference	primary	share	M	WFD	modified minus unmodified	B	12.869765	3	1	13.535878	8.063585	17.009830
+response	primary	share	M	KWW	unmodified	A	-2.626731	2	0	-7.859326	-2.099550	2.078683
+response	primary	share	M	KWW	unmodified	B	-2.790205	3	0	-3.654795	-3.208801	-1.507020
+response	primary	share	M	KWW	modified	A	11.628736	3	1	10.624864	12.965333	11.296011
+response	primary	share	M	KWW	modified	B	9.106082	3	1	11.239567	10.125021	5.953659
+difference	primary	share	M	KWW	modified minus unmodified	A	14.255467	3	1	18.484189	15.064883	9.217328
+difference	primary	share	M	KWW	modified minus unmodified	B	11.896287	3	1	14.894361	13.333822	7.460679
+response	primary	share	X2	WFD	unmodified	A	15.216528	3	1	14.537381	18.746735	12.365467
+response	primary	share	X2	WFD	unmodified	B	20.795583	3	1	20.570183	22.076284	19.740282
+response	primary	share	X2	WFD	modified	A	19.028801	3	1	23.115119	19.184130	14.787155
+response	primary	share	X2	WFD	modified	B	20.939504	3	1	20.468665	18.710632	23.639214
+difference	primary	share	X2	WFD	modified minus unmodified	A	3.812274	3	0	8.577738	0.437395	2.421688
+difference	primary	share	X2	WFD	modified minus unmodified	B	0.143921	1	0	-0.101518	-3.365652	3.898932
+response	primary	share	X2	KWW	unmodified	A	18.084589	3	1	14.646702	20.730909	18.876157
+response	primary	share	X2	KWW	unmodified	B	21.127605	3	1	23.498978	23.137405	16.746432
+response	primary	share	X2	KWW	modified	A	23.607307	3	1	22.604301	26.587669	21.629950
+response	primary	share	X2	KWW	modified	B	20.099573	3	1	22.327383	22.104893	15.866442
+difference	primary	share	X2	KWW	modified minus unmodified	A	5.522717	3	1	7.957599	5.856760	2.753793
+difference	primary	share	X2	KWW	modified minus unmodified	B	-1.028032	3	0	-1.171595	-1.032512	-0.879991
+response	primary	share	P12	WFD	unmodified	A	-0.675908	2	0	-1.872988	0.520318	-0.675055
+response	primary	share	P12	WFD	unmodified	B	-1.954139	3	1	-1.121725	-2.561850	-2.178842
+response	primary	share	P12	WFD	modified	A	-8.427380	3	1	-7.196345	-10.708252	-7.377543
+response	primary	share	P12	WFD	modified	B	-9.440150	3	1	-12.133553	-8.246570	-7.940328
+difference	primary	share	P12	WFD	modified minus unmodified	A	-7.751471	3	1	-5.323357	-11.228570	-6.702488
+difference	primary	share	P12	WFD	modified minus unmodified	B	-7.486012	3	1	-11.011829	-5.684721	-5.761486
+response	primary	share	P12	KWW	unmodified	A	-0.831740	2	0	0.848648	-1.184090	-2.159780
+response	primary	share	P12	KWW	unmodified	B	-2.938154	3	1	-4.332708	-2.270468	-2.211286
+response	primary	share	P12	KWW	modified	A	-8.473316	3	1	-6.939065	-7.770627	-10.710256
+response	primary	share	P12	KWW	modified	B	-9.635254	3	1	-11.560879	-9.359715	-7.985169
+difference	primary	share	P12	KWW	modified minus unmodified	A	-7.641576	3	1	-7.787714	-6.586537	-8.550477
+difference	primary	share	P12	KWW	modified minus unmodified	B	-6.697100	3	1	-7.228171	-7.089247	-5.773883
+response	primary	share	Y2	WFD	unmodified	A	-11.412066	3	1	-14.090822	-7.034281	-13.111096
+response	primary	share	Y2	WFD	unmodified	B	-5.342846	3	1	-5.836898	-3.343509	-6.848131
+response	primary	share	Y2	WFD	modified	A	0.115485	1	0	5.402973	-1.822515	-3.234005
+response	primary	share	Y2	WFD	modified	B	0.040907	1	0	-3.312849	-0.964644	4.400213
+difference	primary	share	Y2	WFD	modified minus unmodified	A	11.527551	3	1	19.493795	5.211766	9.877092
+difference	primary	share	Y2	WFD	modified minus unmodified	B	5.383753	3	1	2.524050	2.378865	11.248344
+response	primary	share	Y2	KWW	unmodified	A	-3.458471	3	1	-7.010677	-3.283640	-0.081097
+response	primary	share	Y2	KWW	unmodified	B	-5.728359	3	0	-7.987502	-5.479270	-3.718306
+response	primary	share	Y2	KWW	modified	A	3.155420	3	1	3.685798	5.194706	0.585755
+response	primary	share	Y2	KWW	modified	B	-0.529172	2	0	-0.321312	0.765306	-2.031509
+difference	primary	share	Y2	KWW	modified minus unmodified	A	6.613891	3	1	10.696476	8.478346	0.666852
+difference	primary	share	Y2	KWW	modified minus unmodified	B	5.199187	3	1	7.666190	6.244575	1.686796
+response	primary	share	E1	WFD	unmodified	A	-14.540619	3	1	-12.664393	-19.267053	-11.690412
+response	primary	share	E1	WFD	unmodified	B	-18.841444	3	1	-19.448459	-19.514434	-17.561440
+response	primary	share	E1	WFD	modified	A	-10.601422	3	1	-15.918774	-8.475878	-7.409612
+response	primary	share	E1	WFD	modified	B	-11.499353	3	1	-8.335112	-10.464062	-15.698886
+difference	primary	share	E1	WFD	modified minus unmodified	A	3.939198	2	0	-3.254381	10.791175	4.280800
+difference	primary	share	E1	WFD	modified minus unmodified	B	7.342091	3	1	11.113347	9.050373	1.862554
+response	primary	share	E1	KWW	unmodified	A	-17.252849	3	1	-15.495350	-19.546819	-16.716377
+response	primary	share	E1	KWW	unmodified	B	-18.189451	3	1	-19.166270	-20.866936	-14.535147
+response	primary	share	E1	KWW	modified	A	-15.133990	3	1	-15.665236	-18.817042	-10.919693
+response	primary	share	E1	KWW	modified	B	-10.464318	3	1	-10.766504	-12.745178	-7.881273
+difference	primary	share	E1	KWW	modified minus unmodified	A	2.118858	2	0	-0.169886	0.729777	5.796684
+difference	primary	share	E1	KWW	modified minus unmodified	B	7.725133	3	1	8.399766	8.121758	6.653874
+response	primary	per time	T21	WFD	unmodified	A	2.348941	3	1	2.454849	2.284281	2.307692
+response	primary	per time	T21	WFD	unmodified	B	2.176143	3	1	1.996656	2.046823	2.484950
+response	primary	per time	T21	WFD	modified	A	1.085842	3	1	0.969900	1.013378	1.274247
+response	primary	per time	T21	WFD	modified	B	1.021182	3	1	0.903010	1.076923	1.083612
+difference	primary	per time	T21	WFD	modified minus unmodified	A	-1.263099	3	1	-1.484950	-1.270903	-1.033445
+difference	primary	per time	T21	WFD	modified minus unmodified	B	-1.154961	3	1	-1.093645	-0.969900	-1.401338
+response	primary	per time	T21	KWW	unmodified	A	2.010033	3	1	2.240803	2.160535	1.628763
+response	primary	per time	T21	KWW	unmodified	B	2.365663	3	1	2.792642	2.314381	1.989967
+response	primary	per time	T21	KWW	modified	A	0.909699	3	1	0.949833	0.959866	0.819398
+response	primary	per time	T21	KWW	modified	B	0.967670	3	1	0.832776	0.953177	1.117057
+difference	primary	per time	T21	KWW	modified minus unmodified	A	-1.100334	3	1	-1.290970	-1.200669	-0.809365
+difference	primary	per time	T21	KWW	modified minus unmodified	B	-1.397993	3	1	-1.959866	-1.361204	-0.872910
+response	primary	per time	DIS	WFD	unmodified	A	-1.051282	3	1	-1.307692	-0.702341	-1.143813
+response	primary	per time	DIS	WFD	unmodified	B	-0.442586	3	1	-0.578595	-0.274247	-0.474916
+response	primary	per time	DIS	WFD	modified	A	-0.118172	3	1	-0.086957	-0.130435	-0.137124
+response	primary	per time	DIS	WFD	modified	B	-0.120401	3	1	-0.150502	-0.153846	-0.056856
+difference	primary	per time	DIS	WFD	modified minus unmodified	A	0.933110	3	1	1.220736	0.571906	1.006689
+difference	primary	per time	DIS	WFD	modified minus unmodified	B	0.322185	3	1	0.428094	0.120401	0.418060
+response	primary	per time	DIS	KWW	unmodified	A	-0.499443	3	1	-0.949833	-0.461538	-0.086957
+response	primary	per time	DIS	KWW	unmodified	B	-0.429208	3	1	-0.374582	-0.632107	-0.280936
+response	primary	per time	DIS	KWW	modified	A	-0.148272	3	1	-0.187291	-0.130435	-0.127090
+response	primary	per time	DIS	KWW	modified	B	-0.141583	3	1	-0.214047	-0.120401	-0.090301
+difference	primary	per time	DIS	KWW	modified minus unmodified	A	0.351171	2	0	0.762542	0.331104	-0.040134
+difference	primary	per time	DIS	KWW	modified minus unmodified	B	0.287625	3	1	0.160535	0.511706	0.190635
+response	primary	per time	E34	WFD	unmodified	A	0.166109	3	1	0.053512	0.197324	0.247492
+response	primary	per time	E34	WFD	unmodified	B	0.091416	3	0	0.030100	0.197324	0.046823
+response	primary	per time	E34	WFD	modified	A	1.175028	3	1	1.311037	1.137124	1.076923
+response	primary	per time	E34	WFD	modified	B	1.051282	3	1	0.849498	1.026756	1.277592
+difference	primary	per time	E34	WFD	modified minus unmodified	A	1.008919	3	1	1.257525	0.939799	0.829431
+difference	primary	per time	E34	WFD	modified minus unmodified	B	0.959866	3	1	0.819398	0.829431	1.230769
+response	primary	per time	E34	KWW	unmodified	A	0.147157	2	0	-0.066890	0.237458	0.270903
+response	primary	per time	E34	KWW	unmodified	B	0.204013	2	0	-0.013378	0.377926	0.247492
+response	primary	per time	E34	KWW	modified	A	0.969900	3	1	0.929766	0.963211	1.016722
+response	primary	per time	E34	KWW	modified	B	0.994426	3	1	1.016722	0.936455	1.030100
+difference	primary	per time	E34	KWW	modified minus unmodified	A	0.822742	3	1	0.996656	0.725753	0.745819
+difference	primary	per time	E34	KWW	modified minus unmodified	B	0.790412	3	1	1.030100	0.558528	0.782609
+response	primary	per time	M	WFD	unmodified	A	-0.885173	3	1	-1.254181	-0.505017	-0.896321
+response	primary	per time	M	WFD	unmodified	B	-0.351171	3	1	-0.548495	-0.076923	-0.428094
+response	primary	per time	M	WFD	modified	A	1.056856	3	1	1.224080	1.006689	0.939799
+response	primary	per time	M	WFD	modified	B	0.930881	3	1	0.698997	0.872910	1.220736
+difference	primary	per time	M	WFD	modified minus unmodified	A	1.942029	3	1	2.478261	1.511706	1.836120
+difference	primary	per time	M	WFD	modified minus unmodified	B	1.282051	3	1	1.247492	0.949833	1.648829
+response	primary	per time	M	KWW	unmodified	A	-0.352285	2	0	-1.016722	-0.224080	0.183946
+response	primary	per time	M	KWW	unmodified	B	-0.225195	3	0	-0.387960	-0.254181	-0.033445
+response	primary	per time	M	KWW	modified	A	0.821628	3	1	0.742475	0.832776	0.889632
+response	primary	per time	M	KWW	modified	B	0.852843	3	1	0.802676	0.816054	0.939799
+difference	primary	per time	M	KWW	modified minus unmodified	A	1.173913	3	1	1.759197	1.056856	0.705686
+difference	primary	per time	M	KWW	modified minus unmodified	B	1.078038	3	1	1.190635	1.070234	0.973244
+response	primary	per time	X2	WFD	unmodified	A	1.463768	3	1	1.200669	1.779264	1.411371
+response	primary	per time	X2	WFD	unmodified	B	1.824972	3	1	1.448161	1.969900	2.056856
+response	primary	per time	X2	WFD	modified	A	2.142698	3	1	2.193980	2.020067	2.214047
+response	primary	per time	X2	WFD	modified	B	1.952062	3	1	1.602007	1.949833	2.304348
+difference	primary	per time	X2	WFD	modified minus unmodified	A	0.678930	3	1	0.993311	0.240803	0.802676
+difference	primary	per time	X2	WFD	modified minus unmodified	B	0.127090	2	0	0.153846	-0.020067	0.247492
+response	primary	per time	X2	KWW	unmodified	A	1.657748	3	1	1.224080	1.936455	1.812709
+response	primary	per time	X2	KWW	unmodified	B	2.140468	3	1	2.404682	2.060201	1.956522
+response	primary	per time	X2	KWW	modified	A	1.731327	3	1	1.692308	1.792642	1.709030
+response	primary	per time	X2	KWW	modified	B	1.820513	3	1	1.635452	1.769231	2.056856
+difference	primary	per time	X2	KWW	modified minus unmodified	A	0.073579	1	0	0.468227	-0.143813	-0.103679
+difference	primary	per time	X2	KWW	modified minus unmodified	B	-0.319955	2	0	-0.769231	-0.290970	0.100334
+response	primary	per time	P12	WFD	unmodified	A	-0.054627	2	0	-0.197324	0.063545	-0.030100
+response	primary	per time	P12	WFD	unmodified	B	-0.191750	3	1	-0.140468	-0.234114	-0.200669
+response	primary	per time	P12	WFD	modified	A	-0.191750	2	0	-0.284281	-0.371237	0.080268
+response	primary	per time	P12	WFD	modified	B	-0.516165	3	1	-0.886288	-0.294314	-0.367893
+difference	primary	per time	P12	WFD	modified minus unmodified	A	-0.137124	2	0	-0.086957	-0.434783	0.110368
+difference	primary	per time	P12	WFD	modified minus unmodified	B	-0.324415	3	1	-0.745819	-0.060201	-0.167224
+response	primary	per time	P12	KWW	unmodified	A	-0.107023	2	0	0.030100	-0.123746	-0.227425
+response	primary	per time	P12	KWW	unmodified	B	-0.264214	3	1	-0.454849	-0.187291	-0.150502
+response	primary	per time	P12	KWW	modified	A	-0.899666	3	1	-0.876254	-0.946488	-0.876254
+response	primary	per time	P12	KWW	modified	B	-0.630992	3	1	-1.010033	-0.702341	-0.180602
+difference	primary	per time	P12	KWW	modified minus unmodified	A	-0.792642	3	1	-0.906355	-0.822742	-0.648829
+difference	primary	per time	P12	KWW	modified minus unmodified	B	-0.366778	3	0	-0.555184	-0.515050	-0.030100
+response	primary	per time	Y2	WFD	unmodified	A	-0.939799	3	1	-1.451505	-0.441472	-0.926421
+response	primary	per time	Y2	WFD	unmodified	B	-0.542921	3	1	-0.688963	-0.311037	-0.628763
+response	primary	per time	Y2	WFD	modified	A	0.865106	3	1	0.939799	0.635452	1.020067
+response	primary	per time	Y2	WFD	modified	B	0.414716	2	0	-0.187291	0.578595	0.852843
+difference	primary	per time	Y2	WFD	modified minus unmodified	A	1.804905	3	1	2.391304	1.076923	1.946488
+difference	primary	per time	Y2	WFD	modified minus unmodified	B	0.957637	3	1	0.501672	0.889632	1.481605
+response	primary	per time	Y2	KWW	unmodified	A	-0.459309	3	1	-0.986622	-0.347826	-0.043478
+response	primary	per time	Y2	KWW	unmodified	B	-0.489409	3	0	-0.842809	-0.441472	-0.183946
+response	primary	per time	Y2	KWW	modified	A	-0.078038	2	0	-0.133779	-0.113712	0.013378
+response	primary	per time	Y2	KWW	modified	B	0.221851	2	0	-0.207358	0.113712	0.759197
+difference	primary	per time	Y2	KWW	modified minus unmodified	A	0.381271	3	0	0.852843	0.234114	0.056856
+difference	primary	per time	Y2	KWW	modified minus unmodified	B	0.711260	3	0	0.635452	0.555184	0.943144
+response	primary	per time	E1	WFD	unmodified	A	-0.869565	3	0	-1.795987	-0.675585	-0.137124
+response	primary	per time	E1	WFD	unmodified	B	-2.167224	3	1	-3.474916	-1.832776	-1.193980
+response	primary	per time	E1	WFD	modified	A	0.573021	2	0	-0.438127	0.561873	1.595318
+response	primary	per time	E1	WFD	modified	B	-0.260870	2	0	-0.538462	0.173913	-0.418060
+difference	primary	per time	E1	WFD	modified minus unmodified	A	1.442586	3	0	1.357860	1.237458	1.732441
+difference	primary	per time	E1	WFD	modified minus unmodified	B	1.906355	3	1	2.936455	2.006689	0.775920
+response	primary	per time	E1	KWW	unmodified	A	-2.431438	3	1	-3.321070	-2.093645	-1.879599
+response	primary	per time	E1	KWW	unmodified	B	-1.239688	2	0	-2.107023	-1.638796	0.026756
+response	primary	per time	E1	KWW	modified	A	-1.783724	3	1	-2.100334	-2.327759	-0.923077
+response	primary	per time	E1	KWW	modified	B	-0.365663	2	0	-1.083612	-0.919732	0.906355
+difference	primary	per time	E1	KWW	modified minus unmodified	A	0.647715	2	0	1.220736	-0.234114	0.956522
+difference	primary	per time	E1	KWW	modified minus unmodified	B	0.874025	3	0	1.023411	0.719064	0.879599
+response	late	share	T21	WFD	unmodified	A	26.159811	3	1	26.487351	27.038181	24.953903
+response	late	share	T21	WFD	unmodified	B	24.521466	3	1	23.368377	25.506937	24.689084
+response	late	share	T21	WFD	modified	A	11.153795	3	1	11.476800	11.682941	10.301644
+response	late	share	T21	WFD	modified	B	11.950375	3	1	11.459239	12.321730	12.070156
+difference	late	share	T21	WFD	modified minus unmodified	A	-15.006017	3	1	-15.010551	-15.355239	-14.652259
+difference	late	share	T21	WFD	modified minus unmodified	B	-12.571091	3	1	-11.909139	-13.185208	-12.618928
+response	late	share	T21	KWW	unmodified	A	24.587908	3	1	22.225825	26.308154	25.229745
+response	late	share	T21	KWW	unmodified	B	23.621473	3	1	27.767970	19.070365	24.026084
+response	late	share	T21	KWW	modified	A	11.224252	3	1	11.982347	10.713850	10.976558
+response	late	share	T21	KWW	modified	B	10.223278	3	1	10.367522	11.750094	8.552218
+difference	late	share	T21	KWW	modified minus unmodified	A	-13.363656	3	1	-10.243477	-15.594304	-14.253187
+difference	late	share	T21	KWW	modified minus unmodified	B	-13.398195	3	1	-17.400448	-7.320271	-15.473866
+response	late	share	DIS	WFD	unmodified	A	-18.312265	3	1	-16.929664	-21.433727	-16.573403
+response	late	share	DIS	WFD	unmodified	B	-5.026062	3	1	-1.784035	-8.890501	-4.403649
+response	late	share	DIS	WFD	modified	A	-1.490003	3	1	-1.498789	-1.547274	-1.423946
+response	late	share	DIS	WFD	modified	B	-1.935021	3	1	-0.708068	-2.229374	-2.867620
+difference	late	share	DIS	WFD	modified minus unmodified	A	16.822262	3	1	15.430875	19.886454	15.149457
+difference	late	share	DIS	WFD	modified minus unmodified	B	3.091041	3	0	1.075967	6.661127	1.536028
+response	late	share	DIS	KWW	unmodified	A	-7.918086	3	1	-7.544838	-12.230041	-3.979379
+response	late	share	DIS	KWW	unmodified	B	-4.039040	3	1	-3.243980	-2.790977	-6.082162
+response	late	share	DIS	KWW	modified	A	-1.158926	3	1	-0.963451	-1.483102	-1.030226
+response	late	share	DIS	KWW	modified	B	-1.236321	3	1	-1.777583	-0.894662	-1.036718
+difference	late	share	DIS	KWW	modified minus unmodified	A	6.759160	3	1	6.581388	10.746938	2.949153
+difference	late	share	DIS	KWW	modified minus unmodified	B	2.802719	3	1	1.466397	1.896315	5.045444
+response	late	share	E34	WFD	unmodified	A	2.582922	3	1	3.728290	1.721567	2.298909
+response	late	share	E34	WFD	unmodified	B	-0.751022	2	0	0.708708	-0.975147	-1.986626
+response	late	share	E34	WFD	modified	A	11.027566	3	1	13.239424	7.763539	12.079737
+response	late	share	E34	WFD	modified	B	10.420660	3	1	14.368426	8.263536	8.630017
+difference	late	share	E34	WFD	modified minus unmodified	A	8.444645	3	1	9.511134	6.041972	9.780828
+difference	late	share	E34	WFD	modified minus unmodified	B	11.171681	3	1	13.659718	9.238683	10.616643
+response	late	share	E34	KWW	unmodified	A	1.361686	2	0	3.306441	-0.993876	1.772494
+response	late	share	E34	KWW	unmodified	B	2.134785	3	1	0.974258	2.839924	2.590171
+response	late	share	E34	KWW	modified	A	11.982018	3	1	14.264106	12.076457	9.605493
+response	late	share	E34	KWW	modified	B	11.689464	3	1	12.375101	10.385180	12.308112
+difference	late	share	E34	KWW	modified minus unmodified	A	10.620332	3	1	10.957665	13.070333	7.832998
+difference	late	share	E34	KWW	modified minus unmodified	B	9.554680	3	1	11.400843	7.545256	9.717941
+response	late	share	M	WFD	unmodified	A	-15.729343	3	1	-13.201374	-19.712160	-14.274495
+response	late	share	M	WFD	unmodified	B	-5.777083	3	1	-1.075327	-9.865647	-6.390275
+response	late	share	M	WFD	modified	A	9.537564	3	1	11.740635	6.216266	10.655790
+response	late	share	M	WFD	modified	B	8.485639	3	1	13.660358	6.034163	5.762397
+difference	late	share	M	WFD	modified minus unmodified	A	25.266907	3	1	24.942009	25.928426	24.930285
+difference	late	share	M	WFD	modified minus unmodified	B	14.262722	3	1	14.735685	15.899810	12.152672
+response	late	share	M	KWW	unmodified	A	-6.556399	3	1	-4.238397	-13.223917	-2.206884
+response	late	share	M	KWW	unmodified	B	-1.904255	2	0	-2.269722	0.048947	-3.491991
+response	late	share	M	KWW	modified	A	10.823092	3	1	13.300655	10.593355	8.575267
+response	late	share	M	KWW	modified	B	10.453143	3	1	10.597518	9.490518	11.271394
+difference	late	share	M	KWW	modified minus unmodified	A	17.379492	3	1	17.539052	23.817271	10.782151
+difference	late	share	M	KWW	modified minus unmodified	B	12.357399	3	1	12.867240	9.441571	14.763385
+response	late	share	X2	WFD	unmodified	A	10.430469	3	1	13.285977	7.326021	10.679408
+response	late	share	X2	WFD	unmodified	B	18.744383	3	1	22.293050	15.641290	18.298809
+response	late	share	X2	WFD	modified	A	20.691358	3	1	23.217434	17.899207	20.957434
+response	late	share	X2	WFD	modified	B	20.436014	3	1	25.119596	18.355893	17.832553
+difference	late	share	X2	WFD	modified minus unmodified	A	10.260890	3	1	9.931458	10.573186	10.278026
+difference	late	share	X2	WFD	modified minus unmodified	B	1.691631	2	0	2.826546	2.714603	-0.466256
+response	late	share	X2	KWW	unmodified	A	18.031508	3	1	17.987427	13.084237	23.022860
+response	late	share	X2	KWW	unmodified	B	21.717218	3	1	25.498248	19.119313	20.534093
+response	late	share	X2	KWW	modified	A	22.047344	3	1	25.283002	21.307204	19.551825
+response	late	share	X2	KWW	modified	B	20.676421	3	1	20.965040	21.240612	19.823612
+difference	late	share	X2	KWW	modified minus unmodified	A	4.015835	2	0	7.295575	8.222967	-3.471036
+difference	late	share	X2	KWW	modified minus unmodified	B	-1.040797	2	0	-4.533208	2.121299	-0.710481
+response	late	share	P12	WFD	unmodified	A	-0.477413	2	0	-1.424485	-0.892841	0.885088
+response	late	share	P12	WFD	unmodified	B	-1.691295	3	1	-1.019782	-2.403798	-1.650306
+response	late	share	P12	WFD	modified	A	-8.815037	3	1	-6.749411	-9.924107	-9.771594
+response	late	share	P12	WFD	modified	B	-8.722214	3	1	-9.279870	-9.785610	-7.101161
+difference	late	share	P12	WFD	modified minus unmodified	A	-8.337624	3	1	-5.324927	-9.031265	-10.656681
+difference	late	share	P12	WFD	modified minus unmodified	B	-7.030918	3	1	-8.260088	-7.381812	-5.450855
+response	late	share	P12	KWW	unmodified	A	-2.501365	3	1	-2.885305	-3.297759	-1.321032
+response	late	share	P12	KWW	unmodified	B	-1.667197	3	0	-3.853861	-0.383665	-0.764064
+response	late	share	P12	KWW	modified	A	-10.699396	3	1	-8.186939	-11.474071	-12.437179
+response	late	share	P12	KWW	modified	B	-10.559927	3	1	-10.963667	-8.966348	-11.749767
+difference	late	share	P12	KWW	modified minus unmodified	A	-8.198031	3	1	-5.301634	-8.176312	-11.116147
+difference	late	share	P12	KWW	modified minus unmodified	B	-8.892731	3	1	-7.109806	-8.582683	-10.985703
+response	late	share	Y2	WFD	unmodified	A	-16.206756	3	1	-14.625859	-20.605001	-13.389407
+response	late	share	Y2	WFD	unmodified	B	-7.468379	3	1	-2.095110	-12.269446	-8.040581
+response	late	share	Y2	WFD	modified	A	0.722526	2	0	4.991223	-3.707841	0.884197
+response	late	share	Y2	WFD	modified	B	-0.236575	2	0	4.380488	-3.751448	-1.338765
+difference	late	share	Y2	WFD	modified minus unmodified	A	16.929282	3	1	19.617082	16.897160	14.273604
+difference	late	share	Y2	WFD	modified minus unmodified	B	7.231804	3	0	6.475597	8.517998	6.701816
+response	late	share	Y2	KWW	unmodified	A	-9.057765	3	1	-7.123702	-16.521675	-3.527916
+response	late	share	Y2	KWW	unmodified	B	-3.571452	3	0	-6.123582	-0.334717	-4.256055
+response	late	share	Y2	KWW	modified	A	0.123696	1	0	5.113716	-0.880716	-3.861913
+response	late	share	Y2	KWW	modified	B	-0.106784	2	0	-0.366148	0.524170	-0.478374
+difference	late	share	Y2	KWW	modified minus unmodified	A	9.181460	2	0	12.237418	15.640959	-0.333996
+difference	late	share	Y2	KWW	modified minus unmodified	B	3.464668	3	0	5.757434	0.858888	3.777682
+response	late	share	E1	WFD	unmodified	A	-9.953056	3	1	-11.861492	-6.433180	-11.564496
+response	late	share	E1	WFD	unmodified	B	-17.053088	3	1	-21.273268	-13.237492	-16.648503
+response	late	share	E1	WFD	modified	A	-11.876321	3	1	-16.468023	-7.975100	-11.185840
+response	late	share	E1	WFD	modified	B	-11.713800	3	1	-15.839726	-8.570282	-10.731392
+difference	late	share	E1	WFD	modified minus unmodified	A	-1.923265	2	0	-4.606531	-1.541921	0.378655
+difference	late	share	E1	WFD	modified minus unmodified	B	5.339287	3	0	5.433541	4.667209	5.917111
+response	late	share	E1	KWW	unmodified	A	-15.530143	3	1	-15.102123	-9.786479	-21.701828
+response	late	share	E1	KWW	unmodified	B	-20.050021	3	1	-21.644387	-18.735648	-19.770029
+response	late	share	E1	KWW	modified	A	-11.347947	3	1	-17.096063	-9.833134	-7.114645
+response	late	share	E1	KWW	modified	B	-10.116494	3	1	-10.001373	-12.274264	-8.073844
+difference	late	share	E1	KWW	modified minus unmodified	A	4.182196	1	0	-1.993941	-0.046655	14.587183
+difference	late	share	E1	KWW	modified minus unmodified	B	9.933527	3	1	11.643014	6.461384	11.696184
+response	late	per time	T21	WFD	unmodified	A	2.624303	3	1	2.575251	2.682274	2.615385
+response	late	per time	T21	WFD	unmodified	B	2.267559	3	1	2.030100	2.491639	2.280936
+response	late	per time	T21	WFD	modified	A	1.037904	3	1	0.926421	1.391304	0.795987
+response	late	per time	T21	WFD	modified	B	1.074693	3	1	1.086957	1.230769	0.906355
+difference	late	per time	T21	WFD	modified minus unmodified	A	-1.586399	3	1	-1.648829	-1.290970	-1.819398
+difference	late	per time	T21	WFD	modified minus unmodified	B	-1.192865	3	1	-0.943144	-1.260870	-1.374582
+response	late	per time	T21	KWW	unmodified	A	2.742475	3	1	2.474916	3.334448	2.418060
+response	late	per time	T21	KWW	unmodified	B	2.507246	3	1	2.892977	2.227425	2.401338
+response	late	per time	T21	KWW	modified	A	1.101449	3	1	0.913043	1.117057	1.274247
+response	late	per time	T21	KWW	modified	B	0.964326	3	1	0.732441	1.103679	1.056856
+difference	late	per time	T21	KWW	modified minus unmodified	A	-1.641026	3	1	-1.561873	-2.217391	-1.143813
+difference	late	per time	T21	KWW	modified minus unmodified	B	-1.542921	3	1	-2.160535	-1.123746	-1.344482
+response	late	per time	DIS	WFD	unmodified	A	-1.885173	3	1	-1.769231	-2.270903	-1.615385
+response	late	per time	DIS	WFD	unmodified	B	-0.511706	3	1	-0.157191	-0.742475	-0.635452
+response	late	per time	DIS	WFD	modified	A	-0.098105	3	1	-0.100334	-0.076923	-0.117057
+response	late	per time	DIS	WFD	modified	B	-0.176143	3	1	-0.030100	-0.143813	-0.354515
+difference	late	per time	DIS	WFD	modified minus unmodified	A	1.787068	3	1	1.668896	2.193980	1.498328
+difference	late	per time	DIS	WFD	modified minus unmodified	B	0.335563	3	0	0.127090	0.598662	0.280936
+response	late	per time	DIS	KWW	unmodified	A	-0.849498	3	1	-0.819398	-1.367893	-0.361204
+response	late	per time	DIS	KWW	unmodified	B	-0.422520	3	1	-0.464883	-0.207358	-0.595318
+response	late	per time	DIS	KWW	modified	A	-0.091416	3	1	-0.096990	-0.123746	-0.053512
+response	late	per time	DIS	KWW	modified	B	-0.078038	3	0	-0.157191	-0.066890	-0.010033
+difference	late	per time	DIS	KWW	modified minus unmodified	A	0.758082	3	1	0.722408	1.244147	0.307692
+difference	late	per time	DIS	KWW	modified minus unmodified	B	0.344482	3	1	0.307692	0.140468	0.585284
+response	late	per time	E34	WFD	unmodified	A	0.257525	3	1	0.354515	0.163880	0.254181
+response	late	per time	E34	WFD	unmodified	B	-0.108138	2	0	0.060201	-0.063545	-0.321070
+response	late	per time	E34	WFD	modified	A	1.046823	3	1	1.090301	1.123746	0.926421
+response	late	per time	E34	WFD	modified	B	0.948718	3	1	1.381271	0.963211	0.501672
+difference	late	per time	E34	WFD	modified minus unmodified	A	0.789298	3	1	0.735786	0.959866	0.672241
+difference	late	per time	E34	WFD	modified minus unmodified	B	1.056856	3	1	1.321070	1.026756	0.822742
+response	late	per time	E34	KWW	unmodified	A	0.150502	2	0	0.371237	-0.093645	0.173913
+response	late	per time	E34	KWW	unmodified	B	0.224080	3	1	0.063545	0.347826	0.260870
+response	late	per time	E34	KWW	modified	A	1.216276	3	1	1.073579	1.297659	1.277592
+response	late	per time	E34	KWW	modified	B	1.136009	3	1	0.832776	1.010033	1.565217
+difference	late	per time	E34	KWW	modified minus unmodified	A	1.065775	3	1	0.702341	1.391304	1.103679
+difference	late	per time	E34	KWW	modified minus unmodified	B	0.911929	3	1	0.769231	0.662207	1.304348
+response	late	per time	M	WFD	unmodified	A	-1.627648	3	1	-1.414716	-2.107023	-1.361204
+response	late	per time	M	WFD	unmodified	B	-0.619844	3	1	-0.096990	-0.806020	-0.956522
+response	late	per time	M	WFD	modified	A	0.948718	3	1	0.989967	1.046823	0.809365
+response	late	per time	M	WFD	modified	B	0.772575	3	1	1.351171	0.819398	0.147157
+difference	late	per time	M	WFD	modified minus unmodified	A	2.576366	3	1	2.404682	3.153846	2.170569
+difference	late	per time	M	WFD	modified minus unmodified	B	1.392419	3	1	1.448161	1.625418	1.103679
+response	late	per time	M	KWW	unmodified	A	-0.698997	3	0	-0.448161	-1.461538	-0.187291
+response	late	per time	M	KWW	unmodified	B	-0.198439	2	0	-0.401338	0.140468	-0.334448
+response	late	per time	M	KWW	modified	A	1.124861	3	1	0.976589	1.173913	1.224080
+response	late	per time	M	KWW	modified	B	1.057971	3	1	0.675585	0.943144	1.555184
+difference	late	per time	M	KWW	modified minus unmodified	A	1.823857	3	1	1.424749	2.635452	1.411371
+difference	late	per time	M	KWW	modified minus unmodified	B	1.256410	3	1	1.076923	0.802676	1.889632
+response	late	per time	X2	WFD	unmodified	A	0.996656	3	1	1.160535	0.575251	1.254181
+response	late	per time	X2	WFD	unmodified	B	1.647715	3	1	1.933110	1.685619	1.324415
+response	late	per time	X2	WFD	modified	A	1.986622	3	1	1.916388	2.438127	1.605351
+response	late	per time	X2	WFD	modified	B	1.847269	3	1	2.438127	2.050167	1.053512
+difference	late	per time	X2	WFD	modified minus unmodified	A	0.989967	3	1	0.755853	1.862876	0.351171
+difference	late	per time	X2	WFD	modified minus unmodified	B	0.199554	2	0	0.505017	0.364548	-0.270903
+response	late	per time	X2	KWW	unmodified	A	2.043478	3	1	2.026756	1.872910	2.230769
+response	late	per time	X2	KWW	unmodified	B	2.308807	3	1	2.491639	2.367893	2.066890
+response	late	per time	X2	KWW	modified	A	2.226310	3	1	1.889632	2.290970	2.498328
+response	late	per time	X2	KWW	modified	B	2.022297	3	1	1.408027	2.046823	2.612040
+difference	late	per time	X2	KWW	modified minus unmodified	A	0.182832	2	0	-0.137124	0.418060	0.267559
+difference	late	per time	X2	KWW	modified minus unmodified	B	-0.286511	2	0	-1.083612	-0.321070	0.545151
+response	late	per time	P12	WFD	unmodified	A	-0.055741	2	0	-0.163880	-0.103679	0.100334
+response	late	per time	P12	WFD	unmodified	B	-0.178372	3	1	-0.090301	-0.193980	-0.250836
+response	late	per time	P12	WFD	modified	A	-0.453735	3	1	-0.364548	-0.173913	-0.822742
+response	late	per time	P12	WFD	modified	B	-0.678930	3	1	-0.280936	-0.418060	-1.337793
+difference	late	per time	P12	WFD	modified minus unmodified	A	-0.397993	3	1	-0.200669	-0.070234	-0.923077
+difference	late	per time	P12	WFD	modified minus unmodified	B	-0.500557	3	1	-0.190635	-0.224080	-1.086957
+response	late	per time	P12	KWW	unmodified	A	-0.264214	3	1	-0.311037	-0.364548	-0.117057
+response	late	per time	P12	KWW	unmodified	B	-0.207358	2	0	-0.571906	0.020067	-0.070234
+response	late	per time	P12	KWW	modified	A	-0.774805	3	1	-0.943144	-0.842809	-0.538462
+response	late	per time	P12	KWW	modified	B	-0.519509	2	0	-1.080268	-0.642140	0.163880
+difference	late	per time	P12	KWW	modified minus unmodified	A	-0.510591	3	1	-0.632107	-0.478261	-0.421405
+difference	late	per time	P12	KWW	modified minus unmodified	B	-0.312152	2	0	-0.508361	-0.662207	0.234114
+response	late	per time	Y2	WFD	unmodified	A	-1.683389	3	1	-1.578595	-2.210702	-1.260870
+response	late	per time	Y2	WFD	unmodified	B	-0.798216	3	1	-0.187291	-1.000000	-1.207358
+response	late	per time	Y2	WFD	modified	A	0.494983	2	0	0.625418	0.872910	-0.013378
+response	late	per time	Y2	WFD	modified	B	0.093645	2	0	1.070234	0.401338	-1.190635
+difference	late	per time	Y2	WFD	modified minus unmodified	A	2.178372	3	1	2.204013	3.083612	1.247492
+difference	late	per time	Y2	WFD	modified minus unmodified	B	0.891862	3	0	1.257525	1.401338	0.016722
+response	late	per time	Y2	KWW	unmodified	A	-0.963211	3	1	-0.759197	-1.826087	-0.304348
+response	late	per time	Y2	KWW	unmodified	B	-0.405797	2	0	-0.973244	0.160535	-0.404682
+response	late	per time	Y2	KWW	modified	A	0.350056	3	0	0.033445	0.331104	0.685619
+response	late	per time	Y2	KWW	modified	B	0.538462	2	0	-0.404682	0.301003	1.719064
+difference	late	per time	Y2	KWW	modified minus unmodified	A	1.313266	3	1	0.792642	2.157191	0.989967
+difference	late	per time	Y2	KWW	modified minus unmodified	B	0.944259	3	0	0.568562	0.140468	2.123746
+response	late	per time	E1	WFD	unmodified	A	-1.156076	3	1	-1.668896	-1.123746	-0.675585
+response	late	per time	E1	WFD	unmodified	B	-2.507246	3	0	-1.929766	-0.314381	-5.277592
+response	late	per time	E1	WFD	modified	A	-0.183946	2	0	-0.866221	1.324415	-1.010033
+response	late	per time	E1	WFD	modified	B	-0.807135	2	0	-0.006689	0.478261	-2.892977
+difference	late	per time	E1	WFD	modified minus unmodified	A	0.972129	2	0	0.802676	2.448161	-0.334448
+difference	late	per time	E1	WFD	modified minus unmodified	B	1.700111	3	0	1.923077	0.792642	2.384615
+response	late	per time	E1	KWW	unmodified	A	-1.158305	3	0	-1.511706	-0.157191	-1.806020
+response	late	per time	E1	KWW	unmodified	B	-2.341137	2	0	-5.277592	0.100334	-1.846154
+response	late	per time	E1	KWW	modified	A	-0.433668	2	0	-2.100334	-0.250836	1.050167
+response	late	per time	E1	KWW	modified	B	0.014493	1	0	-1.321070	-0.618729	1.983278
+difference	late	per time	E1	KWW	modified minus unmodified	A	0.724638	1	0	-0.588629	-0.093645	2.856187
+difference	late	per time	E1	KWW	modified minus unmodified	B	2.355630	2	0	3.956522	-0.719064	3.829431

@@ -1,0 +1,25 @@
+{
+ "label": "AA-C separated",
+ "run": "ciaa__X24Y08__AA_C__FAR__A__p1",
+ "time_ns": 160.0,
+ "layout": "WDF_strict_dual",
+ "registered_mask": 12,
+ "WFD_molecule": 17,
+ "WDF_molecule": 31,
+ "edges_WFDsite_WDFsite": [
+  [
+   1,
+   0
+  ],
+  [
+   1,
+   1
+  ]
+ ],
+ "WFD_ring_distance_nm": 0.7759368861334407,
+ "WDF_ring_distance_nm": 0.8606675729662107,
+ "edge_ring_centre_distances_nm": [
+  0.6426960787671862,
+  0.6017569353093164
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "scene": "WFD_r2_OFF_t0150500",
+ "run": "WFD_r2_OFF",
+ "node": "bj1",
+ "time_ns": 150.5,
+ "molecules": 600,
+ "box_nm": [
+  18.97395133972168,
+  18.97395133972168,
+  18.97395133972168
+ ],
+ "links": 2050,
+ "components": 6,
+ "single_molecules": 1,
+ "largest_component": 0.555,
+ "six_largest_sizes": [
+  333,
+  110,
+  72,
+  44,
+  40,
+  1
+ ],
+ "largest_component_spans": false,
+ "spanning_component_ranks": [],
+ "any_component_spans": false,
+ "graph": "qualified association: at least two bead contacts within 0.60 nm that share no bead; rebuilt from coordinates (validate.py)",
+ "chains": "A largest component; B-F next five; G other components; H single molecules"
+}

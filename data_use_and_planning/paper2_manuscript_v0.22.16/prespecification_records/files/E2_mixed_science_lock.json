@@ -1,0 +1,34 @@
+{
+  "schema": "hetero-science-lock-v1",
+  "status": "FROZEN",
+  "UTC": "2026-11-14 12:31:29 UTC",
+  "frozen_by": "ROOT (Codex), author-transferred handoff independently reviewed",
+  "design_file": "HETERO_WFDWDF_DESIGN_20261113/DESIGN_C_v0.3.1_2026-11-14.md",
+  "design_sha256": "0a0d225d984ed99471100eb9e90b8242b084424c818bf387f18ceb54d7c2d99b",
+  "package_manifest_sha256": "7a4612b776d5062a2b298a413302d325a03ffb2ed62f00026d9dec795cb9a86b",
+  "packages": {
+    "AA": {
+      "manifest_sha256": "3e5153f7bf447fbb529c7f3760d20162abeeae87096d806ef7a06fff1b59a77b"
+    },
+    "CG": {
+      "manifest_sha256": "f452d0afa9720f61304b6d9218cd5a0ed3d8ec1501a253d37fca290b269dd591"
+    }
+  },
+  "root_review": {
+    "file": "HETERO_WFDWDF_DESIGN_20261113/ROOT_FREEZE_REVIEW_20261114.md",
+    "sha256": "8cf5aed59e9faea1ff5cb4c117f31a5e372a4197694db38dee52ea55b42860c2"
+  },
+  "accepted_design_items": [
+    1,
+    2,
+    3,
+    4,
+    7,
+    8
+  ],
+  "scope": "24 AA and 6 matched CG, fixed 600 ns, no extra runs or automatic extension. Scientific design and reader registration approval are not spending authorization.",
+  "chronology": "AA submitted 2026-11-14T09:12:22Z before this freeze. Live squeue/sacct around 12:30Z: all eight AA jobs PENDING/Priority, Start Unknown, Elapsed zero. Submission must not be described as actual production start. No backdating.",
+  "blind_state": "No C scientific arrays opened in this ROOT review. KWW/WKW first-package results already known and disclosed. CG local 3 ns engineering run excluded from science.",
+  "reading_order": "FROZEN design -> FINAL reader registration -> authorized matched CG execution/readout/result lock -> all 24 AA terminal -> independent gated AA post-read -> joint A/B readout and independent acceptance.",
+  "budget_authorization": "Not granted by this science lock; existing AA guard 80 per slot / 520 total preserved. CG needs explicit author authorization."
+}

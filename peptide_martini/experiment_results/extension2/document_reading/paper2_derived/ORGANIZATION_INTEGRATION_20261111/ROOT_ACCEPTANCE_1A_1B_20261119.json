@@ -1,0 +1,66 @@
+{
+  "status": "ACCEPTED_SCOPED_SAVED_ARRAY_TO_RESULT",
+  "date_utc": "2026-11-19",
+  "decision_owner": "ROOT",
+  "review_note": "ROOT_REVIEW_1A_1B_20261119.md",
+  "source_bindings_rechecked_by_ROOT": true,
+  "original_results_and_rules_modified": false,
+  "new_MD_or_trajectory_extraction": false,
+  "bindings": {
+    "PRED_1A_20261111/ROOT_REVIEW/verify_1a.py": "8a50b20df311628d6c17828ea4f31a3ba89652a19f42cfba4211958e98fa107b",
+    "PRED_1A_20261111/ROOT_REVIEW/VERIFICATION.json": "a69fd14c5a4fe2f978bebee0a9c2b417f2cd11f1684728fa4e0f4b8f6a74be1f",
+    "PRED_1A_20261111/ROOT_REVIEW/REVIEW.md": "f5f7eb343a630440d5a2a4b76e8520cc0ca6a8999dbcb74aecbeed69be90390a",
+    "PRED_1A_20261111/RESULT_1A.json": "6a3114a0092da97b9ae78add2f03e7555e7012f0e360d92221ef16fcfc3d1610",
+    "analysis_1b/ROOT_REVIEW/verify_1b.py": "96c5fd5934c64542109c44cc632e8a06aa0957ddb158f31e9f01d03df5f0c9c5",
+    "analysis_1b/ROOT_REVIEW/VERIFICATION.json": "0a11decad1e7fcf4edaad4fb41d157506e670dc6fbcbbb147fcea5350b546761",
+    "analysis_1b/ROOT_REVIEW/verify_tables_and_anchors.py": "afa92fab3635f02816167f426d98c3871e0093e20c264ff6e7176350e41a6b8e",
+    "analysis_1b/ROOT_REVIEW/TABLES_AND_ANCHORS.json": "70a017c8ded474eaeb444a214b9cdbb385d826d39109124877759970b5af4552",
+    "analysis_1b/ROOT_REVIEW/REVIEW.md": "49c3d4e79fab07865189c583cfbe2e6eb2fff5eb01ecb13fc9e1617d5cad4c2e",
+    "analysis_1b/RESULTS_1B_20261112/RESULTS.json": "f44308e7cb0357b1cc05be7fa9f4e6f1f00a7104b6d3e3da0a5119f2dff815d0",
+    "READ_NOTE_1B_LOCK.json": "f43561c20b3fe498115f77a3d3fc69c95a9e3655a9c4da4ec4449fd2b5c74e53"
+  },
+  "accepted": {
+    "1a": {
+      "H_runs": 6,
+      "positive_control_runs": 1,
+      "saved_edge_component_frames": 2457,
+      "result_exact_leaves": 306,
+      "result_float_leaves": 174,
+      "rendered_table_rows": 24,
+      "prediction_support_counts": [6, 6],
+      "maximum_float_difference": 3.3306690738754696e-16,
+      "scope": "Saved qualified edges to components; saved-rank consistency; positive-control comparison; source and input-identity bindings; complete registered result arithmetic and rendered tables."
+    },
+    "1b": {
+      "runs": 36,
+      "source_arrays": 72,
+      "saved_frames": 30654,
+      "overlap_frames": 1818,
+      "precontact_integer_values": 1061280,
+      "local_histogram_cells_and_scalars": 3229200,
+      "contrasts": 8,
+      "block_graph_labels": 56,
+      "prior_block_anchors": 576,
+      "maximum_primary_recount_difference": 0,
+      "maximum_anchor_difference": 3.3306690738754696e-16,
+      "scope": "Saved qualified edges and aromatic keys to both component graphs, local counts, precontact pools and successors, stored-geometry histograms, contrasts, summaries and existing long tables."
+    }
+  },
+  "not_established": [
+    "Independent coordinate-to-contact or coordinate-to-geometry extraction",
+    "Independent coordinate-based periodic winding reconstruction in this audit",
+    "Current remote trajectory byte verification",
+    "Sampling adequacy, equilibrium or physical force-field accuracy",
+    "Causal mediation from contact layouts to organization",
+    "General graph-definition invariance or material-property prediction"
+  ],
+  "interpretation_requirements": [
+    "1a predictions were recorded before graph reading, after related arms had been inspected; they are not blind predictions.",
+    "No fully spanning block is different from no spanning frames; preserve the partial last-block events.",
+    "OFF minus H is a reported comparison, not a registered prediction; no H-prime arm separates the other term from interaction.",
+    "1b initial states contain small components rather than exclusively isolated monomers.",
+    "Blockwise directional agreement refers only to the two specified graph definitions.",
+    "The precontact pool covers a subset of new links and does not establish a growth mechanism.",
+    "Audit counts and repeated time blocks are not independent scientific samples."
+  ]
+}

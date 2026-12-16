@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "applicable": true,
+  "auditable": true,
+  "verdict": "PASS",
+  "backend": "python-matplotlib",
+  "summary": {
+    "fail": 0,
+    "warn": 0,
+    "comparisons": 2,
+    "exemptions": 1
+  },
+  "tolerances": {
+    "alignment_pt": 1.5,
+    "gutter_pt": 1.5
+  },
+  "layout": {
+    "schema_version": 1,
+    "backend": "python-matplotlib",
+    "figure": {
+      "width_pt": 504.56692913385825,
+      "height_pt": 205.92
+    },
+    "panels": [
+      {
+        "id": "a",
+        "bbox_pt": [
+          70.55999999999999,
+          35.27999999999998,
+          185.46897637795274,
+          182.15999999999997
+        ],
+        "panel_label": "a",
+        "panel_label_anchor_pt": [
+          70.56,
+          188.16000000000003
+        ]
+      },
+      {
+        "id": "b",
+        "bbox_pt": [
+          252.4289763779528,
+          35.27999999999998,
+          367.3379527559055,
+          182.15999999999997
+        ],
+        "panel_label": "b",
+        "panel_label_anchor_pt": [
+          252.4289763779528,
+          188.16000000000003
+        ]
+      },
+      {
+        "id": "c",
+        "bbox_pt": [
+          383.1779527559055,
+          35.27999999999998,
+          498.08692913385823,
+          182.15999999999997
+        ],
+        "panel_label": "c",
+        "panel_label_anchor_pt": [
+          383.1779527559055,
+          188.16000000000003
+        ]
+      }
+    ],
+    "row_groups": [
+      {
+        "id": "row-1",
+        "panels": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    ],
+    "column_groups": [],
+    "boundary_groups": [],
+    "exemptions": [
+      {
+        "panels": [
+          "a"
+        ],
+        "checks": [
+          "horizontal-gutter"
+        ],
+        "reason": "the a-b gutter carries the model labels shared by b and c; b and c need none between them"
+      }
+    ]
+  },
+  "findings": []
+}

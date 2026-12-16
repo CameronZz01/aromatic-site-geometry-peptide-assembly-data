@@ -1,0 +1,37 @@
+{
+ "label": "AA-F unbiased",
+ "run": "hetaa__X24Y08__AA_F__N32__HIGH__A__p1",
+ "time_ns": 160.0,
+ "box_nm": [
+  5.534003257751465,
+  5.534003257751465,
+  5.534003257751465
+ ],
+ "pieces_by_display_criterion": 9,
+ "largest_piece_molecules": 10,
+ "piece_sizes": [
+  10,
+  6,
+  4,
+  4,
+  3,
+  2,
+  1,
+  1,
+  1
+ ],
+ "a_piece_spans_the_box": false,
+ "registered_pairs_in_contact": {
+  "WFD_WFD": 7,
+  "WFD_WDF": 7,
+  "WDF_WDF": 4
+ },
+ "WFD_ring_distance_nm": {
+  "mean": 0.6628942212921731,
+  "min": 0.4348972237053604,
+  "max": 0.9232524388939479
+ },
+ "WDF_ring_distance_nm": {
+  "mean": 0.6230919249252111
+ }
+}

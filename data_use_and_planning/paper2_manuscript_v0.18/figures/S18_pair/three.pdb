@@ -1,0 +1,161 @@
+ATOM      1    N LYS A   1      -4.609  -7.161  -4.783  1.00  0.00           N
+ATOM      2   CA LYS A   1      -3.711  -7.188  -3.616  1.00  0.00           C
+ATOM      3   CB LYS A   1      -3.047  -8.514  -3.370  1.00  0.00           C
+ATOM      4   CG LYS A   1      -2.084  -8.511  -2.187  1.00  0.00           C
+ATOM      5   CD LYS A   1      -1.563  -9.917  -1.889  1.00  0.00           C
+ATOM      6   CE LYS A   1      -0.413  -9.798  -0.856  1.00  0.00           C
+ATOM      7   NZ LYS A   1       0.034 -11.046  -0.352  1.00  0.00           N
+ATOM      8    C LYS A   1      -2.577  -6.201  -3.775  1.00  0.00           C
+ATOM      9    O LYS A   1      -1.944  -6.115  -4.859  1.00  0.00           O
+ATOM     10    N TRP A   2      -2.321  -5.390  -2.766  1.00  0.00           N
+ATOM     11   CA TRP A   2      -1.154  -4.434  -2.609  1.00  0.00           C
+ATOM     12   CB TRP A   2      -1.395  -3.440  -1.445  1.00  0.00           C
+ATOM     13   CG TRP A   2      -2.766  -2.712  -1.362  1.00  0.00           C
+ATOM     14  CD1 TRP A   2      -3.858  -2.757  -2.175  1.00  0.00           C
+ATOM     15  NE1 TRP A   2      -4.912  -2.135  -1.558  1.00  0.00           N
+ATOM     16  CE2 TRP A   2      -4.612  -1.615  -0.327  1.00  0.00           C
+ATOM     17  CZ2 TRP A   2      -5.424  -0.935   0.579  1.00  0.00           C
+ATOM     18  CH2 TRP A   2      -4.863  -0.744   1.855  1.00  0.00           C
+ATOM     19  CZ3 TRP A   2      -3.491  -1.061   2.059  1.00  0.00           C
+ATOM     20  CE3 TRP A   2      -2.713  -1.657   1.104  1.00  0.00           C
+ATOM     21  CD2 TRP A   2      -3.246  -1.975  -0.175  1.00  0.00           C
+ATOM     22    C TRP A   2       0.252  -5.019  -2.614  1.00  0.00           C
+ATOM     23    O TRP A   2       0.427  -6.057  -1.932  1.00  0.00           O
+ATOM     24    N TRP A   3       1.278  -4.391  -3.255  1.00  0.00           N
+ATOM     25   CA TRP A   3       2.691  -4.723  -3.211  1.00  0.00           C
+ATOM     26   CB TRP A   3       3.268  -4.282  -1.890  1.00  0.00           C
+ATOM     27   CG TRP A   3       2.894  -2.908  -1.417  1.00  0.00           C
+ATOM     28  CD1 TRP A   3       3.230  -1.777  -2.084  1.00  0.00           C
+ATOM     29  NE1 TRP A   3       2.704  -0.625  -1.461  1.00  0.00           N
+ATOM     30  CE2 TRP A   3       2.014  -0.965  -0.293  1.00  0.00           C
+ATOM     31  CZ2 TRP A   3       1.557  -0.270   0.831  1.00  0.00           C
+ATOM     32  CH2 TRP A   3       1.039  -1.026   1.894  1.00  0.00           C
+ATOM     33  CZ3 TRP A   3       1.041  -2.420   1.951  1.00  0.00           C
+ATOM     34  CE3 TRP A   3       1.578  -3.142   0.870  1.00  0.00           C
+ATOM     35  CD2 TRP A   3       2.055  -2.459  -0.290  1.00  0.00           C
+ATOM     36    C TRP A   3       3.155  -6.115  -3.707  1.00  0.00           C
+ATOM     37    O TRP A   3       4.047  -6.796  -3.071  1.00  0.00           O
+ATOM     38  OXT TRP A   3       2.585  -6.560  -4.705  1.00  0.00           O
+TER
+ATOM     39    N TRP B   1      -1.286   5.384   0.804  1.00  0.00           N
+ATOM     40   CA TRP B   1       0.008   5.600   1.393  1.00  0.00           C
+ATOM     41   CB TRP B   1      -0.168   5.321   2.902  1.00  0.00           C
+ATOM     42   CG TRP B   1       1.105   5.450   3.781  1.00  0.00           C
+ATOM     43  CD1 TRP B   1       1.646   6.577   4.275  1.00  0.00           C
+ATOM     44  NE1 TRP B   1       2.879   6.297   4.841  1.00  0.00           N
+ATOM     45  CE2 TRP B   1       3.126   4.935   4.816  1.00  0.00           C
+ATOM     46  CZ2 TRP B   1       4.155   4.098   5.365  1.00  0.00           C
+ATOM     47  CH2 TRP B   1       4.233   2.730   5.129  1.00  0.00           C
+ATOM     48  CZ3 TRP B   1       3.205   2.162   4.310  1.00  0.00           C
+ATOM     49  CE3 TRP B   1       2.068   2.950   3.858  1.00  0.00           C
+ATOM     50  CD2 TRP B   1       2.068   4.370   4.084  1.00  0.00           C
+ATOM     51    C TRP B   1       1.075   4.643   0.869  1.00  0.00           C
+ATOM     52    O TRP B   1       0.940   3.483   1.100  1.00  0.00           O
+ATOM     53    N LYS B   2       2.116   5.154   0.182  1.00  0.00           N
+ATOM     54   CA LYS B   2       3.197   4.367  -0.444  1.00  0.00           C
+ATOM     55   CB LYS B   2       4.116   3.713   0.651  1.00  0.00           C
+ATOM     56   CG LYS B   2       4.658   4.783   1.692  1.00  0.00           C
+ATOM     57   CD LYS B   2       5.327   6.037   1.067  1.00  0.00           C
+ATOM     58   CE LYS B   2       6.018   6.942   2.123  1.00  0.00           C
+ATOM     59   NZ LYS B   2       5.920   8.354   1.749  1.00  0.00           N
+ATOM     60    C LYS B   2       2.691   3.358  -1.527  1.00  0.00           C
+ATOM     61    O LYS B   2       3.254   2.226  -1.731  1.00  0.00           O
+ATOM     62    N TRP B   3       1.551   3.707  -2.144  1.00  0.00           N
+ATOM     63   CA TRP B   3       0.833   2.841  -3.180  1.00  0.00           C
+ATOM     64   CB TRP B   3      -0.000   1.736  -2.471  1.00  0.00           C
+ATOM     65   CG TRP B   3      -0.748   0.750  -3.315  1.00  0.00           C
+ATOM     66  CD1 TRP B   3      -2.128   0.639  -3.348  1.00  0.00           C
+ATOM     67  NE1 TRP B   3      -2.603  -0.304  -4.195  1.00  0.00           N
+ATOM     68  CE2 TRP B   3      -1.505  -1.103  -4.575  1.00  0.00           C
+ATOM     69  CZ2 TRP B   3      -1.372  -2.234  -5.396  1.00  0.00           C
+ATOM     70  CH2 TRP B   3      -0.111  -2.662  -5.811  1.00  0.00           C
+ATOM     71  CZ3 TRP B   3       1.086  -2.054  -5.336  1.00  0.00           C
+ATOM     72  CE3 TRP B   3       0.978  -0.985  -4.412  1.00  0.00           C
+ATOM     73  CD2 TRP B   3      -0.310  -0.433  -4.070  1.00  0.00           C
+ATOM     74    C TRP B   3      -0.020   3.660  -4.116  1.00  0.00           C
+ATOM     75    O TRP B   3      -0.443   4.791  -3.724  1.00  0.00           O
+ATOM     76  OXT TRP B   3      -0.267   3.164  -5.232  1.00  0.00           O
+TER
+CONECT    1    2
+CONECT    2    3
+CONECT    2    8
+CONECT    3    4
+CONECT    4    5
+CONECT    5    6
+CONECT    6    7
+CONECT    8    9
+CONECT    8   10
+CONECT   10   11
+CONECT   11   12
+CONECT   11   22
+CONECT   12   13
+CONECT   13   14
+CONECT   13   21
+CONECT   14   15
+CONECT   15   16
+CONECT   16   17
+CONECT   16   21
+CONECT   17   18
+CONECT   18   19
+CONECT   19   20
+CONECT   20   21
+CONECT   22   23
+CONECT   22   24
+CONECT   24   25
+CONECT   25   26
+CONECT   25   36
+CONECT   26   27
+CONECT   27   28
+CONECT   27   35
+CONECT   28   29
+CONECT   29   30
+CONECT   30   31
+CONECT   30   35
+CONECT   31   32
+CONECT   32   33
+CONECT   33   34
+CONECT   34   35
+CONECT   36   37
+CONECT   36   38
+CONECT   39   40
+CONECT   40   41
+CONECT   40   51
+CONECT   41   42
+CONECT   42   43
+CONECT   42   50
+CONECT   43   44
+CONECT   44   45
+CONECT   45   46
+CONECT   45   50
+CONECT   46   47
+CONECT   47   48
+CONECT   48   49
+CONECT   49   50
+CONECT   51   52
+CONECT   51   53
+CONECT   53   54
+CONECT   54   55
+CONECT   54   60
+CONECT   55   56
+CONECT   56   57
+CONECT   57   58
+CONECT   58   59
+CONECT   60   61
+CONECT   60   62
+CONECT   62   63
+CONECT   63   64
+CONECT   63   74
+CONECT   64   65
+CONECT   65   66
+CONECT   65   73
+CONECT   66   67
+CONECT   67   68
+CONECT   68   69
+CONECT   68   73
+CONECT   69   70
+CONECT   70   71
+CONECT   71   72
+CONECT   72   73
+CONECT   74   75
+CONECT   74   76
+END

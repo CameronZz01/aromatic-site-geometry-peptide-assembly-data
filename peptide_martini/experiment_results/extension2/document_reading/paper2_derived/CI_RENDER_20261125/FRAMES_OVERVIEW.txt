@@ -1,0 +1,19 @@
+time points (ns):   10   60  110  160  210  260  310  360  410  460  510  560
+AA-C unbiased   largest piece of 32:   13   31   29   29   32   32   32   31   32   31   32   30 | mean 29.5
+                registered WFD-WFD pairs:   17   42   46   46   50   50   53   61   54   55   54   48 | mean 48.0
+                registered WFD-WDF pairs:   20   36   29   30   38   28   40   31   40   34   32   36 | mean 32.8
+AA-C separated  largest piece of 32:   25   26   24   26   29   20   28   30   27   26   30   26 | mean 26.4
+                registered WFD-WFD pairs:   15   20   27   30   37   36   36   28   33   38   41   39 | mean 31.7
+                registered WFD-WDF pairs:   13   29   33   27   39   39   31   33   31   36   35   33 | mean 31.6
+AA-C near       largest piece of 32:   26   32   32   32   18   16   31   15   29   31   26   27 | mean 26.2
+                registered WFD-WFD pairs:   42   46   54   52   45   50   49   40   50   51   51   48 | mean 48.2
+                registered WFD-WDF pairs:   21   34   26   36   36   38   37   25   26   35   26   23 | mean 30.2
+AA-F unbiased   largest piece of 32:   10   12   13   10   13    9   20   23   15   29   21   28 | mean 16.9
+                registered WFD-WFD pairs:   16   16   24    7   16   10   26   29   23   25   23   43 | mean 21.5
+                registered WFD-WDF pairs:    8   13   15    7   15    7   20   19   13   21   20   26 | mean 15.3
+AA-F separated  largest piece of 32:   13   19    6   18   20   12   21   18   19   18   15    7 | mean 15.5
+                registered WFD-WFD pairs:   10   17   16   16   16   20   17   15   18   13   13   11 | mean 15.2
+                registered WFD-WDF pairs:    7   16    8   14    8   18   12   15   10   12    8    6 | mean 11.2
+AA-F near       largest piece of 32:   10   23   14   24   26   29   28   24   30   24   27   32 | mean 24.2
+                registered WFD-WFD pairs:   13   25   23   24   38   46   42   44   49   42   47   48 | mean 36.8
+                registered WFD-WDF pairs:    9   23   22   21   19   17   20   15   21   18   23   26 | mean 19.5

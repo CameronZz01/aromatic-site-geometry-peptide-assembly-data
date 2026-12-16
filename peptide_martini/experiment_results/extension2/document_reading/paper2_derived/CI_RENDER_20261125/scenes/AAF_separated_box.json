@@ -1,0 +1,38 @@
+{
+ "label": "AA-F separated",
+ "run": "ciaa__X24Y08__AA_F__FAR__A__p1",
+ "time_ns": 160.0,
+ "box_nm": [
+  5.524094104766846,
+  5.524094104766846,
+  5.524094104766846
+ ],
+ "pieces_by_display_criterion": 10,
+ "largest_piece_molecules": 18,
+ "piece_sizes": [
+  18,
+  3,
+  3,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "a_piece_spans_the_box": false,
+ "registered_pairs_in_contact": {
+  "WFD_WFD": 16,
+  "WFD_WDF": 14,
+  "WDF_WDF": 1
+ },
+ "WFD_ring_distance_nm": {
+  "mean": 0.8186847130170989,
+  "min": 0.6969923205848099,
+  "max": 0.9550464135666434
+ },
+ "WDF_ring_distance_nm": {
+  "mean": 0.7942703521696635
+ }
+}

@@ -1,0 +1,9 @@
+{
+  "locked_at_utc": "2026-11-08T19:00:08.360Z",
+  "reading_note_sha256": "778876f4a4efb6de70dee15c6c848d79a2fa98cfe627958e677aa209a2652bb1",
+  "queue_sha256": "e26d0c116d5ed54af126a3a081fc1fd5bea8d8d49e708780589a3154615ab17d",
+  "authorization_sha256": "fb9620c3e4c774634cf3f736dc1a7c7aea4f232249d24902262aac7c762f7f89",
+  "new_md_started_at_lock": false,
+  "forecast_derived_from_existing_observations": true,
+  "blind_selection_claimed": false
+}

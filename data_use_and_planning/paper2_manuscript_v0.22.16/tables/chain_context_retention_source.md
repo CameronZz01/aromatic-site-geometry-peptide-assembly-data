@@ -1,0 +1,32 @@
+| Contrast | Window | Lag (ns) | Pentapeptides | Tripeptides (reference) |
+|---|---|---|---|---|
+| SWKWS − SKWWS | primary | 1 | +0.025 (++) | +0.004 (o+) |
+| SWKWS − SKWWS | primary | 3 | +0.032 (++) | -0.001 (oo) |
+| SWKWS − SKWWS | primary | 10 | +0.037 (++) | -0.017 (−−) |
+| SWKWS − SKWWS | primary | 30 | +0.037 (++) | -0.049 (−−) |
+| SWKWS − SKWWS | primary | 100 | +0.035 (++) | -0.069 (−−) |
+| SWKWS − SKWWS | late | 1 | +0.014 (++) | -0.002 (oo) |
+| SWKWS − SKWWS | late | 3 | +0.016 (++) | -0.009 (−o) |
+| SWKWS − SKWWS | late | 10 | +0.016 (++) | -0.024 (−−) |
+| SWKWS − SKWWS | late | 30 | +0.012 (+o) | -0.055 (−−) |
+| SWKWS − SKWWS | late | 100 | +0.001 (oo) | -0.104 (−−) |
+| SFKFS − SKFFS | primary | 1 | +0.063 (++) | +0.075 (++) |
+| SFKFS − SKFFS | primary | 3 | +0.089 (++) | +0.084 (++) |
+| SFKFS − SKFFS | primary | 10 | +0.128 (++) | +0.087 (++) |
+| SFKFS − SKFFS | primary | 30 | +0.168 (++) | +0.088 (++) |
+| SFKFS − SKFFS | primary | 100 | +0.184 (++) | +0.078 (++) |
+| SFKFS − SKFFS | late | 1 | +0.038 (++) | +0.076 (++) |
+| SFKFS − SKFFS | late | 3 | +0.052 (++) | +0.084 (++) |
+| SFKFS − SKFFS | late | 10 | +0.077 (++) | +0.078 (++) |
+| SFKFS − SKFFS | late | 30 | +0.104 (++) | +0.068 (++) |
+| SFKFS − SKFFS | late | 100 | +0.126 (++) | +0.055 (++) |
+| SFKFS − SFFKS | primary | 1 | +0.106 (++) | +0.096 (++) |
+| SFKFS − SFFKS | primary | 3 | +0.162 (++) | +0.116 (++) |
+| SFKFS − SFFKS | primary | 10 | +0.245 (++) | +0.122 (++) |
+| SFKFS − SFFKS | primary | 30 | +0.303 (++) | +0.117 (++) |
+| SFKFS − SFFKS | primary | 100 | +0.281 (++) | +0.097 (++) |
+| SFKFS − SFFKS | late | 1 | +0.081 (++) | +0.095 (++) |
+| SFKFS − SFFKS | late | 3 | +0.123 (++) | +0.114 (++) |
+| SFKFS − SFFKS | late | 10 | +0.191 (++) | +0.116 (++) |
+| SFKFS − SFFKS | late | 30 | +0.253 (++) | +0.096 (++) |
+| SFKFS − SFFKS | late | 100 | +0.257 (++) | +0.068 (++) |

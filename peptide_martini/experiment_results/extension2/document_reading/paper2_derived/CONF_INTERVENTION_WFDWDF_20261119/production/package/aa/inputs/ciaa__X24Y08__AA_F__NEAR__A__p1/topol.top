@@ -1,0 +1,15 @@
+#include "../../forcefields/amber19sb.ff/forcefield.itp"
+#include "peptide_WFD.itp"
+#include "peptide_WDF.itp"
+#include "../../forcefields/amber19sb.ff/opc.itp"
+#include "../../forcefields/amber19sb.ff/ions_opc.itp"
+
+[ system ]
+HETERO X24Y08 N32 high concentration in water
+
+[ molecules ]
+Protein_WFD 24
+Protein_WDF 8
+SOL         5064
+NA               51
+CL               19

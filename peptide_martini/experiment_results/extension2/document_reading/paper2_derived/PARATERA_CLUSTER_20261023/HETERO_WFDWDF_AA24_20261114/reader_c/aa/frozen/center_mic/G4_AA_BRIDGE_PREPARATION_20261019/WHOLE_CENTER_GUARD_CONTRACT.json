@@ -1,0 +1,20 @@
+{
+  "schema": "g4-aa-whole-center-MIC-guard-v1",
+  "original_adapter_sha256": "c98fdd9d5643cd7c131c0ffca945f65db1066be060d778c85b2970d59a387509",
+  "original_frozen_math_sha256": "84303d0b313c6169ebf549a344c2e1220455059acaf1d8190b98f489f992793c",
+  "scope": "Only whole-molecule projected aromatic sites emitted by original FrameReader.mapped_frame; no wrapped-site reader or general CG kernel replacement",
+  "unchanged": [
+    "native whole-molecule reconstruction and projection",
+    "ring unwrapping arithmetic and equal-weight center means",
+    "ring diameter strictly less than 1 nm",
+    "all within-ring pair components strictly less than box/4",
+    "MIC center displacement arithmetic and returned Euclidean distance",
+    "center distance strictly less than 3 nm",
+    "FrameReader.frame local_d versus site_d tolerance less than 1e-10 nm",
+    "residue contacts, partner counts, O and random expectation at 0.55/0.60/0.65 nm",
+    "all original dependency SHA checks"
+  ],
+  "replaced_guard": "final absolute MIC center component strictly less than box/4",
+  "derived_guard": "direct displacement of raw whole-input ring means agrees componentwise with original MIC displacement within strict 1e-10 nm, and every direct component is strictly less than box/2",
+  "not_claimed": ["sampling sufficiency", "AA-CG compatibility", "new physical model", "changed trajectory"]
+}

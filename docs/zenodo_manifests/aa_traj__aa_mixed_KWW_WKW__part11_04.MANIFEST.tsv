@@ -1,0 +1,5 @@
+path	bytes	sha256	role	note
+aa_mixed_KWW_WKW/HETERO_AA24_CG6_20261110/work/runs/hetaa__K24W08__AA_C__N32__HIGH__A__p1/md.xtc	540006080	267452fad9debe929ef79be7f7d3ec08bb55dec1fbf683e4739794c624e737c1	production trajectory (peptide atoms, 10 ps)	
+aa_mixed_KWW_WKW/HETERO_AA24_CG6_20261110/work/runs/hetaa__K24W08__AA_C__N32__HIGH__A__p2/md.xtc	539325724	00e7aef7cc7cd893785cc2d0d1084e24631705148400b939946e33054e10a40e	production trajectory (peptide atoms, 10 ps)	
+aa_mixed_KWW_WKW/HETERO_AA24_CG6_20261110/work/runs/hetaa__K24W08__AA_C__N32__HIGH__A__p3/md.xtc	538626324	1e1331d0eac9c80c6b1b47a69822ed73fe2065ef2a4f105f15aff9e612407b82	production trajectory (peptide atoms, 10 ps)	
+aa_mixed_KWW_WKW/HETERO_AA24_CG6_20261110/work/runs/hetaa__K24W08__AA_C__N32__HIGH__B__p1/md.xtc	538886772	7981d8d3a78331060c3319bab04a43ff1712faec52dfd5fa83d9e10cdcfcf28b	production trajectory (peptide atoms, 10 ps)	

@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "result_sha256": "a13cd817bd7e889112680427999b0fd9e4bd02e705c6461d34652a2cc36acf4f",
+  "input_runs": 24,
+  "times_per_run": 5,
+  "count_fields": 480,
+  "metric_crosschecks": {
+    "layout_rows": 48,
+    "arm_rows": 24,
+    "parent_rows": 12
+  },
+  "scope": "Independent scalar endpoint spots and count/score rollups; not a full trajectory replay or refit."
+}

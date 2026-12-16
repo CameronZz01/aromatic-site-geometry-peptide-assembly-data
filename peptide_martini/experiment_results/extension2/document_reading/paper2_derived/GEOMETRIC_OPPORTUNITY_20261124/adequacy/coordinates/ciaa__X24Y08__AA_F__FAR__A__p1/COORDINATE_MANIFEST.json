@@ -1,0 +1,69 @@
+{
+  "schema": "geometry-coordinate-manifest-v1",
+  "status": "TECHNICAL_ONLY",
+  "source_run_id": "ciaa__X24Y08__AA_F__FAR__A__p1",
+  "configuration": "AA-F",
+  "arrays_file": "COORDINATES.npz",
+  "arrays_sha256": "af540aa585a34a76e47c953e433a51db5fd1010a402c778e4ffcba0394399c3d",
+  "source": {
+    "run_id": "ciaa__X24Y08__AA_F__FAR__A__p1",
+    "configuration": "AA-F",
+    "role": "bounded_production_coordinate_replay_technical_only",
+    "label_gro": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/CONF_INTERVENTION_WFDWDF_20261119/parents/hetaa__X24Y08__AA_F__N32__HIGH__A__p1/npt.gro",
+    "label_gro_sha256": "cdb58756de4f1d00dce87ee988df1cf114bedaa2f38e89cd81d72514bc512980",
+    "xtc": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/GEOMETRIC_OPPORTUNITY_20261124/adequacy/cache/ciaa__X24Y08__AA_F__FAR__A__p1/md.xtc",
+    "xtc_sha256": "516cf2e6fff0b2edef88eae2294b7708753792c458796a04e042cbcfe5aed5b3",
+    "accepted_sites": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/CONF_INTERVENTION_WFDWDF_20261119/production/DEPLOY/POSTREAD_COLLECTED_20261124/collected/ciaa__X24Y08__AA_F__FAR__A__p1/SCIENCE/SITE_FRAMES_100PS.npz",
+    "accepted_sites_sha256": "44c89266fbebeaa3f727bd936f7cd12d7c188b82670183dc6456a6e5490a86f0",
+    "identity_json": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/CONF_INTERVENTION_WFDWDF_20261119/production/DEPLOY/POSTREAD_COLLECTED_20261124/collected/ciaa__X24Y08__AA_F__FAR__A__p1/SCIENCE/IDENTITY.json",
+    "identity_json_sha256": "0c5932c9b58bc10fe5d7bd223db3d256513607295b61d04af95bc100cce3bd33",
+    "runs_json": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/CONF_INTERVENTION_WFDWDF_20261119/production/package/contract/RUNS.json",
+    "runs_json_sha256": "b19906540a3c3df33b25504fe6eb2224868ba2ac6a611b9fe434593e94cd2e41",
+    "explicit_times_ps": [
+      10000.0,
+      60000.0,
+      110000.0,
+      160000.0,
+      210000.0,
+      260000.0,
+      310000.0,
+      360000.0,
+      410000.0,
+      460000.0,
+      510000.0,
+      560000.0
+    ]
+  },
+  "checks": {
+    "replay": {
+      "status": "PASS",
+      "exact_frames": 12,
+      "accepted_sites_sha256": "44c89266fbebeaa3f727bd936f7cd12d7c188b82670183dc6456a6e5490a86f0"
+    },
+    "seconds": 3.003508417052217,
+    "coordinate_processing_seconds": 0.4626016669208184,
+    "native_frames_decoded": 56001,
+    "source_run_id": "ciaa__X24Y08__AA_F__FAR__A__p1"
+  },
+  "frozen_reader_sha256": {
+    "read_hetaa.py": "bc210c8307d169829e6c821e6f0afcb0a4aee17110faed732b124c4fb70e06f9",
+    "hetero_adapter.py": "ffb9f815eb019f38e21f93b292d0107a54c0ea29abad89dda8c9134c01f45213",
+    "SOURCE_LOCK.json": "bcf9f1dfed8723e381c885c136cfc16eb3e44d20c1f216680ba187e030c9abee"
+  },
+  "metadata": {
+    "coordinate_units": "nm",
+    "time_units": "ps",
+    "whole_reconstruction": "frozen bonds plus minimum-image whole_molecule",
+    "com_definition": "all_atoms_topology_mass_weighted",
+    "mass_units": "dalton",
+    "pair_selection": "not_applied",
+    "contact_definition": "any mapped SC bead pair <= 0.60 nm with MIC",
+    "mask_encoding": "bit 1<<(2*row_slot+column_slot); row is focal",
+    "molecule_index_base": 0,
+    "atom_index_base": 0,
+    "excluded_volume_model": "not_selected_not_evaluated",
+    "randomized_poses": 0,
+    "population_outputs": false,
+    "production_cache_replay": "PASS"
+  }
+}

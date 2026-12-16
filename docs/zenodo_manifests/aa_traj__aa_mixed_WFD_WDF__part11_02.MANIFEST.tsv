@@ -1,0 +1,6 @@
+path	bytes	sha256	role	note
+aa_mixed_WFD_WDF/HETERO_WFDWDF_AA24_20261114/work/runs/hetaa__X08Y24__AA_C__N32__HIGH__B__p3/md.xtc	440762028	1b1f2be8d5d4b5d9a4e3544fd9905c065c7ef28fb65174eaf8cc8969b5b10adb	production trajectory (peptide atoms, 10 ps)	
+aa_mixed_WFD_WDF/HETERO_WFDWDF_AA24_20261114/work/runs/hetaa__X08Y24__AA_F__N32__HIGH__A__p1/md.xtc	440553296	8d0b4a78e21c04bc6913f1aa9309fc3d6c0f62829a63375c16c9300da544ac9c	production trajectory (peptide atoms, 10 ps)	one continuous file: the run stopped at its checkpoint at step 167277920 (334555.84 ps) and was continued from it with mdrun -cpi -append and the same md.tpr
+aa_mixed_WFD_WDF/HETERO_WFDWDF_AA24_20261114/work/runs/hetaa__X08Y24__AA_F__N32__HIGH__A__p2/md.xtc	440145096	4d04b68e01940fe6cc3eb33c0411b85e4fb3377ac99be24b7832129b937cd02e	production trajectory (peptide atoms, 10 ps)	
+aa_mixed_WFD_WDF/HETERO_WFDWDF_AA24_20261114/work/runs/hetaa__X08Y24__AA_F__N32__HIGH__A__p3/md.xtc	440289200	b59ecf2ee8898e32b5876ebedf39900b21809eac528052584372eb75064c69fd	production trajectory (peptide atoms, 10 ps)	
+aa_mixed_WFD_WDF/HETERO_WFDWDF_AA24_20261114/work/runs/hetaa__X08Y24__AA_F__N32__HIGH__B__p1/md.xtc	440342036	baf6135af264df6e891a92d971a6ba19c2bcb6fb64406dca76d74d2bf7dedbfb	production trajectory (peptide atoms, 10 ps)	
