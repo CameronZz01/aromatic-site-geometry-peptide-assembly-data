@@ -1,63 +1,59 @@
 # Manuscript map
 
-Where the figures and tables of the manuscript (version of 2026-12-12) come from in this repository. `MS` stands for
-`data_use_and_planning/paper2_manuscript_v0.22.16/`, `DER` for `peptide_martini/experiment_results/extension2/document_reading/paper2_derived/`. All scripts below are re-run by `reproduce.py` (see `README.md`).
+Sources of the figures and tables of manuscript version 0.23.3 (2026-12-18). `MS` = `data_use_and_planning/paper2_manuscript_v0.23.3/`, `DER` = `peptide_martini/experiment_results/extension2/document_reading/paper2_derived/`.
+`reproduce.py` re-runs every script listed here. Image file names are working names; the column "Printed" gives the
+figure number.
 
 ## Figures
 
-The image files keep the names they had while the manuscript was being written; three main-text files carry the number
-of an earlier figure order.
-
 | Printed | Image file | Made by |
 |---|---|---|
-| Figure 1 | `MS/figures/figure1.png` (`.pdf`, `.svg`) | `MS/figure_source/plates.py`; molecular panels from `MS/figure_source/plate_panels.py` (PyMOL) |
+| Figure 1 | `MS/figures/figure1.png` | `MS/figure_source/plates.py`; molecular panels: `plate_panels.py` (PyMOL) |
 | Figure 2 | `MS/figures/figure2.png` | `MS/figure_source/plates.py` |
-| Figure 3 | `MS/figures/figure3.png` | `MS/figure_source/plates.py` (loaders of `MS/figure_source/mixture_figures.py` and `mixture_counts.py`) |
-| Figure 4 | `MS/figures/figure6.png` | `MS/figure_source/plates.py`; snapshots from `MS/figure_source/snapshot_panels.py` and `render_fig6d.py` (PyMOL) |
-| Figure 5 | `MS/figures/figure4.png` | `MS/figure_source/plates.py` (loaders of `mixture_figures.py`) |
-| Figure 6 | `MS/figures/figure5.png` | `MS/figure_source/plates.py` (loaders of `MS/figure_source/figure5_physical.py`) |
-| Figure S1 | `MS/figures/figure_S1_boxes_six_runs_160ns.png` | `DER/CI_RENDER_20261125/make_sheets.py` (writes `DER/CI_RENDER_20261125/sheets/boxes_six_runs_160ns.png`, byte-identical); single renders from `render_ci.py` and `make_scenes.py` in the same folder (PyMOL) |
-| Figure S2 | `MS/figures/figure_S18_kw_pair_layouts.png` (`.pdf`) | `data_use_and_planning/paper2_manuscript_v0.18/figures/S18_pair/plate.py` (writes `data_use_and_planning/paper2_manuscript_v0.18/figures/figure_S18_kw_pair_layouts.png`, byte-identical); renders from `render.py` and `select_frame.py` in the same folder (PyMOL) |
+| Figure 3 | `MS/figures/figure3.png` | `MS/figure_source/plates.py` (loaders of `mixture_figures.py`, `mixture_counts.py`) |
+| Figure 4 | `MS/figures/figure6.png` | `MS/figure_source/plates.py`; snapshots: `snapshot_panels.py`, `render_fig6d.py` (PyMOL) |
+| Figure 5 | `MS/figures/network.png` | `MS/figure_source/network.py` |
+| Figure 6 | `MS/figures/p1.png` | `MS/figure_source/p1.py` |
+| Figure 7 | `MS/figures/figure4.png` | `MS/figure_source/plates.py` (loaders of `mixture_figures.py`) |
+| Figure 8 | `MS/figures/figure5.png` | `MS/figure_source/plates.py` (loaders of `figure5_physical.py`) |
+| Figure S1 | `MS/figures/figure_S1_boxes_six_runs_160ns.png` | `DER/CI_RENDER_20261125/make_sheets.py` |
+| Figure S2 | `MS/figures/figure_S18_kw_pair_layouts.png` | `data_use_and_planning/paper2_manuscript_v0.18/figures/S18_pair/plate.py` |
 | Figure S3 | `MS/figures/figureS3_rmse.png` | `MS/figure_source/plates.py` |
 | Figure S4 | `MS/figures/figureS4_chain_scope.png` | `MS/figure_source/figureS4_chain_scope.py` |
-| Figure S5 | `MS/figures/figureS5_pure_spacing.png` | `DER/SITE_SPACING_AND_BACKBONE_20261206/figure.py` (writes `figure_O_vs_spacing_WFD_WDF.png` in that folder, byte-identical) |
+| Figure S5 | `MS/figures/figureS5_pure_spacing.png` | `DER/SITE_SPACING_AND_BACKBONE_20261206/figure.py` |
 | Figure S6 | `MS/figures/figureS6_rules.png` | `MS/figure_source/plates.py` |
 | Figure S7 | `MS/figures/figureS7_denominators.png` | `MS/figure_source/figureS7_denominators.py` |
+| Figure S8 | `MS/figures/interface.png` | `MS/figure_source/interface.py` (input `MS/tables/edge_test/scene.npz`) |
 
-Run by themselves, `mixture_figures.py` and `figure5_physical.py` also write single-figure layouts
-(`figure3_allocation.*`, `figure4_geometry.*`, `figure5_physical.*`) that were not used in the manuscript and are not
-part of this repository. The render steps of Figures S1 and S2 (`make_scenes.py`, `render_ci.py`, `select_frame.py`,
-`render.py`) read trajectory coordinates that are not in this repository and are included as a record; their outputs
-(scene files and images) are included and are what the sheet and plate scripts read.
+Figures S1 and S2 are written in their own folders and copied unchanged into `MS/figures/`. The render steps of
+Figures S1, S2 and S8 (`make_scenes.py`, `render_ci.py`, `select_frame.py`, `render.py`, `interface_extract.py`) read
+trajectories and are included as a record.
 
 ## Tables and numbers
 
-Numbers quoted inside the scripts and their outputs (for example "Table 5" in `v0225_term_operation_tables.md`) are
-those of the manuscript version for which the script was written. The column "Printed" gives the tables of the
-version of 2026-12-12 whose rows the outputs match.
-
 | Script (in `MS/tables/` unless stated) | Writes | Printed |
 |---|---|---|
-| `replay_figure1e_contact.py` (input `figure1e_pair_fixture.pdb`) | prints the mapped distances and the mask | Figure 1e; worked example of SI Section S2 |
-| `metric_worked_example.py` (inputs `figure3_arm_counts.tsv`, `figure3_effect_summary.tsv`) | `metric_worked_example.md` with `--write`; prints and checks otherwise | Table 5; SI Section S29 and Table S41 |
-| `v0223_new_numbers.py` | `v0223_new_numbers.tsv` | per-possible-pair entries of Table 1; intervals quoted for SI Table S8; three columns of SI Section S20 |
-| `replay_mean_map.py` (input `mean_map_replay_input.tsv`) | prints observed, reconstructed and residual responses | reconstruction entries of SI Tables S18–S21 |
-| `v0225_term_operation_numbers.py` | `v0225_term_operation_tables.md`, `v0225_term_operation_numbers.tsv` | Table 2 (the block marked `TABLE5`, laid out differently); SI Tables S46–S49 |
+| `replay_figure1e_contact.py` | prints the mapped distances and the mask | Figure 1e; SI Section S2 |
+| `metric_worked_example.py` | `metric_worked_example.md` with `--write` | Table 5; SI Section S29, Table S41 |
+| `v0223_new_numbers.py` | `v0223_new_numbers.tsv` | Table 1 (per possible pair); SI Table S8 intervals; SI Section S20 |
+| `replay_mean_map.py` | prints observed, reconstructed and residual responses | SI Tables S18–S21 |
+| `v0225_term_operation_numbers.py` | `v0225_term_operation_tables.md`, `v0225_term_operation_numbers.tsv` | Table 2; SI Tables S46–S49 |
 | `v0229_n200_site_use.py` | `v0229_n200_site_use_tables.md`, `v0229_n200_site_use.tsv` | SI Table S4a |
-| `v02210_target_response.py` (`--cross-check` compares with `data_use_and_planning/paper2_figure6a_target_response_audit_20261208/`) | `v02210_target_response_tables.md`, `v02210_target_response.tsv` | SI Tables S50–S53 |
-| `chain_context_unified.py` | `chain_context_contrasts_unified.tsv`, `chain_context_contrasts_unified_M3.md`, `..._M2.md`, `CHAIN_CONTEXT_UNIFIED_VERIFY.json` | SI Tables S23 and S24 (Table S22 and S25 rows are in `chain_context_inventory_source.md` and `chain_context_retention_source.md`; `si_section_s23.md` is the assembled section) |
-| `free_monomer_references.py` | `free_monomer_pentapeptides.md`, `free_monomer_wfd_wdf.md`, `FREE_MONOMER_REFERENCES.json` | SI Tables S26 and S27 |
-| `MS/figure_source/mixture_counts.py --archive DER` | verifies `figure3_arm_counts.tsv`, `figure4_natural_bin_counts.tsv` and the summaries against two archived result files | Figures 3 and 5 |
-| `MS/figure_source/figure5_physical.py --rebind DER` | `figure5_spring_distances.tsv`, `figure5_kww_common_coordinates.tsv` | Figure 6 |
+| `v02210_target_response.py` | `v02210_target_response_tables.md`, `v02210_target_response.tsv` | SI Tables S50–S53 |
+| `chain_context_unified.py` | `chain_context_contrasts_unified.tsv`, `..._M3.md`, `..._M2.md`, `CHAIN_CONTEXT_UNIFIED_VERIFY.json` | SI Tables S23, S24 |
+| `free_monomer_references.py` | `free_monomer_pentapeptides.md`, `free_monomer_wfd_wdf.md`, `FREE_MONOMER_REFERENCES.json` | SI Tables S26, S27 |
+| `MS/figure_source/mixture_counts.py --archive DER` | checks `figure3_arm_counts.tsv` and `figure4_natural_bin_counts.tsv` | Figures 3, 7 |
+| `MS/figure_source/figure5_physical.py --rebind DER` | `figure5_spring_distances.tsv`, `figure5_kww_common_coordinates.tsv` | Figure 8 |
+| `MS/figure_source/interface.py` | `MS/tables/edge_test/scene_contacts.tsv` | Figure S8 |
 
-`aa_pure_box_recipe_runs.tsv` holds the 96 run averages of the pure atomistic boxes cited in SI Section S27; no script
-reads it. `spring0_pair_effects.json` is read by `figureS4_chain_scope.py` and `figure5_physical.py`.
-`si_table_S4a_wfd_rows.md` holds the eight WFD rows of SI Table S4a as printed, which `plates.py` reads.
+Result files without a script in this table: `MS/tables/network_*.tsv` (Figure 5; SI Tables S54–S56),
+`MS/tables/p1/` (Figure 6; SI Tables S57–S63) and `MS/tables/edge_test/` (SI Tables S64–S65). `docs/READER_INDEX.tsv`
+names the program that wrote each. Numbers quoted inside older scripts and records follow the manuscript version for
+which they were written.
 
 ## Files read by each script
 
-Recorded by running each script in a copy of this repository under a Python audit hook that logs every file opened
-(`reproduce.py` does not log). Code files and the Python installation are omitted.
+Recorded under a Python audit hook in a copy of this repository. Code files are omitted.
 
 
 ### `MS/figure_source/plates.py`
@@ -269,6 +265,27 @@ Recorded by running each script in a copy of this repository under a Python audi
 - `MS/tables/figure5_kww_common_coordinates.tsv`
 - `MS/tables/figure5_spring_distances.tsv`
 - `MS/tables/spring0_pair_effects.json`
+
+
+### `MS/figure_source/network.py`
+
+- `MS/tables/network_matched.tsv`
+- `MS/tables/network_paired.tsv`
+
+
+### `MS/figure_source/p1.py`
+
+- `MS/tables/p1/contrasts.tsv`
+- `MS/tables/p1/means.tsv`
+- `MS/tables/p1/run_windows.tsv`
+
+
+### `MS/figure_source/interface.py`
+
+- `MS/figures/interface.pdf`
+- `MS/figures/interface.png`
+- `MS/tables/edge_test/scene.npz`
+- `MS/tables/edge_test/scene_contacts.tsv`
 
 
 ### `MS/tables/replay_figure1e_contact.py`

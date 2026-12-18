@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "applicable": true,
+  "auditable": true,
+  "verdict": "PASS",
+  "backend": "python-matplotlib",
+  "summary": {
+    "fail": 0,
+    "warn": 0,
+    "comparisons": 3,
+    "exemptions": 0
+  },
+  "tolerances": {
+    "alignment_pt": 1.5,
+    "gutter_pt": 1.5
+  },
+  "layout": {
+    "schema_version": 1,
+    "backend": "python-matplotlib",
+    "figure": {
+      "width_pt": 504.56692913385825,
+      "height_pt": 331.6535433070866
+    },
+    "panels": [
+      {
+        "id": "a",
+        "bbox_pt": [
+          2.8346456692913384,
+          221.10236220472441,
+          155.90551181102362,
+          297.6377952755905
+        ],
+        "panel_label": "a",
+        "panel_label_anchor_pt": [
+          2.8346456692913384,
+          317.6377952755905
+        ]
+      },
+      {
+        "id": "b",
+        "bbox_pt": [
+          215.43307086614172,
+          221.10236220472441,
+          340.1574803149606,
+          297.6377952755905
+        ],
+        "panel_label": "b",
+        "panel_label_anchor_pt": [
+          172.91338582677167,
+          317.6377952755905
+        ]
+      },
+      {
+        "id": "c",
+        "bbox_pt": [
+          42.519685039370074,
+          31.181102362204722,
+          181.41732283464566,
+          141.7322834645669
+        ],
+        "panel_label": "c",
+        "panel_label_anchor_pt": [
+          42.51968503937008,
+          147.7322834645669
+        ]
+      },
+      {
+        "id": "d",
+        "bbox_pt": [
+          199.84251968503935,
+          31.181102362204722,
+          338.74015748031496,
+          141.7322834645669
+        ],
+        "panel_label": "d",
+        "panel_label_anchor_pt": [
+          199.84251968503938,
+          147.7322834645669
+        ]
+      },
+      {
+        "id": "e",
+        "bbox_pt": [
+          357.1653543307087,
+          31.181102362204722,
+          496.0629921259843,
+          141.7322834645669
+        ],
+        "panel_label": "e",
+        "panel_label_anchor_pt": [
+          357.16535433070874,
+          147.7322834645669
+        ]
+      }
+    ],
+    "row_groups": [
+      {
+        "id": "row-1",
+        "panels": [
+          "a",
+          "b"
+        ]
+      },
+      {
+        "id": "row-2",
+        "panels": [
+          "c",
+          "d",
+          "e"
+        ]
+      }
+    ],
+    "column_groups": [],
+    "boundary_groups": [],
+    "exemptions": []
+  },
+  "findings": []
+}

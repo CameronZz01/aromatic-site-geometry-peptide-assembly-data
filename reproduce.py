@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-MS = 'data_use_and_planning/paper2_manuscript_v0.22.16'
+MS = 'data_use_and_planning/paper2_manuscript_v0.23.3'
 DER = 'peptide_martini/experiment_results/extension2/document_reading/paper2_derived'
 # (name, script relative to the repository root, extra arguments; '{DER}' is replaced by the derived folder in DIR)
 JOBS = [
@@ -36,6 +36,9 @@ JOBS = [
     ('mixture_figures', MS + '/figure_source/mixture_figures.py', [], ''),
     ('mixture_counts', MS + '/figure_source/mixture_counts.py', ['--archive', '{DER}'], ''),
     ('figure5_physical', MS + '/figure_source/figure5_physical.py', ['--rebind', '{DER}'], ''),
+    ('network', MS + '/figure_source/network.py', [], ''),
+    ('p1', MS + '/figure_source/p1.py', [], ''),
+    ('interface', MS + '/figure_source/interface.py', [], ''),
     ('replay_figure1e', MS + '/tables/replay_figure1e_contact.py', [], ''),
     ('replay_mean_map', MS + '/tables/replay_mean_map.py', [], ''),
     ('metric_worked_example', MS + '/tables/metric_worked_example.py', [], ''),
