@@ -1,0 +1,56 @@
+{
+  "AAC_unbiased_box": [
+    "35bef5b43bdaf4e31443b267bf41c2db235980f3ad1b08e72637f6a2e0649529",
+    "fb4d184c4195d006d6ec1356541bf767be122e1a70ee310208aa5af9eb90483c",
+    [
+      "3 groups; largest 29/32",
+      "WFD–WFD 46    WFD–WDF 30",
+      "Mean WFD spacing  0.55 nm"
+    ]
+  ],
+  "AAC_separated_box": [
+    "49e0157b22ab3aa98163eb4c8e32028f5dd1cc50151febd444983266827cf750",
+    "728eedcf5e3b1b7de7b5abf7744fd0ca7d657683d995d4c51037060c8a31139e",
+    [
+      "7 groups; largest 26/32",
+      "WFD–WFD 30    WFD–WDF 27",
+      "Mean WFD spacing  0.81 nm"
+    ]
+  ],
+  "AAC_near_box": [
+    "66a3362013f6310a5152123f558d7ba39ff278be75364c0651dd294802796fa0",
+    "49ac56007292ddc864f6a0405c26003c1a95dc2526f7b8ec93bbf5b68995aa51",
+    [
+      "1 group; largest 32/32 (spans box)",
+      "WFD–WFD 52    WFD–WDF 36",
+      "Mean WFD spacing  0.51 nm"
+    ]
+  ],
+  "AAF_unbiased_box": [
+    "21615d42b93fd4ca3ab773b2b1913129f472b7909598a86ef183a9e65129aa6f",
+    "c4cd5cd5f4737642da5696acf1a4516e42c265f21314442b35918968cfca6656",
+    [
+      "9 groups; largest 10/32",
+      "WFD–WFD 7    WFD–WDF 7",
+      "Mean WFD spacing  0.66 nm"
+    ]
+  ],
+  "AAF_separated_box": [
+    "0903024632deeb55bc20e9073262d3d95ebd6998c1f970a18566be8844dc051b",
+    "9e24be9b59534132737f83685ed1a89ae9a3ddeb396c25e4206c269cd9e05b7a",
+    [
+      "10 groups; largest 18/32",
+      "WFD–WFD 16    WFD–WDF 14",
+      "Mean WFD spacing  0.82 nm"
+    ]
+  ],
+  "AAF_near_box": [
+    "517ea5eb4372301f588750381e601bc5f3612f6c58d7797488b2735032dbf0d7",
+    "1079462944220e4114a33bd91c5a09c0d1fe17675f1a95b0b8d3d367e0624e88",
+    [
+      "7 groups; largest 24/32",
+      "WFD–WFD 24    WFD–WDF 21",
+      "Mean WFD spacing  0.52 nm"
+    ]
+  ]
+}

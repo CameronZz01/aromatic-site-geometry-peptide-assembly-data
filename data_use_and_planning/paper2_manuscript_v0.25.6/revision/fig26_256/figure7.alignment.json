@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "applicable": true,
+  "auditable": true,
+  "verdict": "PASS",
+  "backend": "python-matplotlib",
+  "summary": {
+    "fail": 0,
+    "warn": 0,
+    "comparisons": 4,
+    "exemptions": 0
+  },
+  "tolerances": {
+    "alignment_pt": 1.5,
+    "gutter_pt": 1.5
+  },
+  "layout": {
+    "schema_version": 1,
+    "backend": "python-matplotlib",
+    "figure": {
+      "width_pt": 504.56692913385825,
+      "height_pt": 313.92
+    },
+    "panels": [
+      {
+        "id": "a",
+        "bbox_pt": [
+          72.0,
+          178.56000000000003,
+          275.32346456692915,
+          290.16
+        ],
+        "panel_label": "a",
+        "panel_label_anchor_pt": [
+          72.0,
+          296.1600000000001
+        ]
+      },
+      {
+        "id": "b",
+        "bbox_pt": [
+          294.0434645669292,
+          178.56000000000003,
+          497.36692913385826,
+          290.16
+        ],
+        "panel_label": "b",
+        "panel_label_anchor_pt": [
+          294.0434645669292,
+          296.1600000000001
+        ]
+      },
+      {
+        "id": "c",
+        "bbox_pt": [
+          72.0,
+          34.56000000000004,
+          275.32346456692915,
+          146.16000000000003
+        ],
+        "panel_label": "c",
+        "panel_label_anchor_pt": [
+          72.0,
+          152.16000000000003
+        ]
+      },
+      {
+        "id": "d",
+        "bbox_pt": [
+          294.0434645669292,
+          34.56000000000004,
+          497.36692913385826,
+          146.16000000000003
+        ],
+        "panel_label": "d",
+        "panel_label_anchor_pt": [
+          294.0434645669292,
+          152.16000000000003
+        ]
+      }
+    ],
+    "row_groups": [
+      {
+        "id": "row-1",
+        "panels": [
+          "a",
+          "b"
+        ]
+      },
+      {
+        "id": "row-2",
+        "panels": [
+          "c",
+          "d"
+        ]
+      }
+    ],
+    "column_groups": [
+      {
+        "id": "column-1",
+        "panels": [
+          "a",
+          "c"
+        ]
+      },
+      {
+        "id": "column-2",
+        "panels": [
+          "b",
+          "d"
+        ]
+      }
+    ],
+    "boundary_groups": [],
+    "exemptions": []
+  },
+  "findings": []
+}

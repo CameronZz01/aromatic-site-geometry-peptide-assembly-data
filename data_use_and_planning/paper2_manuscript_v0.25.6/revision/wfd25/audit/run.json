@@ -1,0 +1,85 @@
+{
+  "executable": "/opt/anaconda3/bin/python3",
+  "version": "3.11.8 | packaged by conda-forge | (main, Feb 16 2024, 20:49:36) [Clang 16.0.6 ]",
+  "numpy": "2.3.5",
+  "scipy": "1.15.3",
+  "mda": "2.10.0",
+  "script_sha256": "b394a01823bea872532d5aa8926490aede455e422c7e5c5c9abab99e3935efea",
+  "inputs": [
+    {
+      "path": "<project>/data_use_and_planning/paper2_P0P1_WFD_20261219/validation/grid/r1_A.xtc",
+      "sha256": "b987428ee79c3d025bf657de139c0d3a90eab9118a761f22458993d4c029287b",
+      "rows": 30,
+      "seconds": 0.827
+    },
+    {
+      "path": "<project>/data_use_and_planning/paper2_P0P1_WFD_20261219/validation/grid/r1_H.xtc",
+      "sha256": "43ea1d9b5b89414da35e47da3ecc0f65a06ce0149a07e8142a7f75959accd883",
+      "rows": 30,
+      "seconds": 0.903
+    },
+    {
+      "path": "<project>/data_use_and_planning/paper2_P0P1_WFD_20261219/validation/grid/r2_A.xtc",
+      "sha256": "a1fbf6832289eef9c7dd173ec7482a2b933979c39399805ab6550383cb67e844",
+      "rows": 30,
+      "seconds": 0.818
+    },
+    {
+      "path": "<project>/data_use_and_planning/paper2_P0P1_WFD_20261219/validation/grid/r2_H.xtc",
+      "sha256": "20427d8db390db6b5131e0c8bbf1c2fcdb2caac5730e1f7fd836424ab7dfd8b1",
+      "rows": 30,
+      "seconds": 0.882
+    },
+    {
+      "path": "<project>/data_use_and_planning/paper2_P0P1_WFD_20261219/validation/grid/r3_A.xtc",
+      "sha256": "9b3cf0eeb0cc18fcedd5bb18f254c05205eadcf6a5b7825183b8c33cc47db150",
+      "rows": 30,
+      "seconds": 0.821
+    },
+    {
+      "path": "<project>/data_use_and_planning/paper2_P0P1_WFD_20261219/validation/grid/r3_H.xtc",
+      "sha256": "a31f71647611af3f77c13db1a349455766431eace2c607941c3d1d022bcb5162",
+      "rows": 30,
+      "seconds": 0.883
+    },
+    {
+      "path": "<project>/data_use_and_planning/paper2_P0_connection_mechanism_20261218/early/WFD_r1_A.npz",
+      "sha256": "69be993b17f66b2aec1622606aa1e031364cef6733f5c0c833eee67cfd205b33",
+      "rows": 350,
+      "seconds": 0.739
+    },
+    {
+      "path": "<project>/data_use_and_planning/paper2_P0_connection_mechanism_20261218/early/WFD_r1_H.npz",
+      "sha256": "c61f54f9df52788a1e19cf43a8a7fa1caabef1481dc1753f782677be206c1819",
+      "rows": 350,
+      "seconds": 0.709
+    },
+    {
+      "path": "<project>/data_use_and_planning/paper2_P0_connection_mechanism_20261218/early/WFD_r2_A.npz",
+      "sha256": "8363ccae5b0c82aee2178aaf43d6037f4b9efd3f58f5701d6d7fb085e0f57138",
+      "rows": 350,
+      "seconds": 0.74
+    },
+    {
+      "path": "<project>/data_use_and_planning/paper2_P0_connection_mechanism_20261218/early/WFD_r2_H.npz",
+      "sha256": "e098cb4651278c5f3e8057727f0a15d2d13b2fa8fb988db8a9aa7bb50212b835",
+      "rows": 350,
+      "seconds": 0.716
+    },
+    {
+      "path": "<project>/data_use_and_planning/paper2_P0_connection_mechanism_20261218/early/WFD_r3_A.npz",
+      "sha256": "52b6952b5b133edf1d0c166d93147dcb8e6a8e8e49ec15d36a26b5583e84cfe6",
+      "rows": 350,
+      "seconds": 0.722
+    },
+    {
+      "path": "<project>/data_use_and_planning/paper2_P0_connection_mechanism_20261218/early/WFD_r3_H.npz",
+      "sha256": "fdcc31d483b4318fb6e36fc6bd1e6b08244e8a3ca476c770ad46bd2f63ae1206",
+      "rows": 350,
+      "seconds": 0.672
+    }
+  ],
+  "assumptions": "W=bit1 (indices 1..5), F=bit2 (7..9), 12 beads/peptide, 600 peptides; native nm float64, squared distance <=0.36; adapted g==2, code=i*600+j.",
+  "status": "passed internal assertions; no main output inspected",
+  "tsv_sha256": "48d16201f146edc90002549f5a6496de6f5d3467d9cefce4f77075c840115c86"
+}

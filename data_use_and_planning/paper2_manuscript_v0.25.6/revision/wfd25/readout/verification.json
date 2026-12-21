@@ -1,0 +1,16 @@
+{
+  "checks": "PASS",
+  "reference_windows": 192,
+  "S77_runs": 84,
+  "S78_rows": 36,
+  "independent_records": 2280,
+  "independent_integers": 13680,
+  "inputs": {
+    "paper2_manuscript_v0.24.2/revision/new_si/data/assignments.tsv": "dde7265e22f47d72528d07c60b5f364fdfae911bb564dd26bc2eccba4d413c16",
+    "paper2_manuscript_v0.24.2/revision/local_counts/by_packing.tsv": "439d1d4bdf2cc0874cc98741eda2a383e5332772e5d444ff033fd7ccd8677375",
+    "paper2_manuscript_v0.24.2/revision/edge_overlap/by_packing.tsv": "33f7c3117c070da9ade37bc0cbd2263d3dbd0a5708b3f2e26cb81ba37626a907",
+    "paper2_WFD_site_and_dual_network_check_20261220/readout/frames.tsv": "ce9116eb808476e8d4550d0355e8d8e997c1e0f10f47c9dd2194951868064efe",
+    "paper2_WFD_site_and_dual_network_check_20261220/audit/check.tsv": "48d16201f146edc90002549f5a6496de6f5d3467d9cefce4f77075c840115c86"
+  },
+  "script": "aa93a4742e2e28bebce1905e7c4a1de750831cc4c062aa63051e08014b532f6a"
+}

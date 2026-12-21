@@ -1,0 +1,7 @@
+# Table S53a
+
+The [primary extract](primary.tsv) comes from ENDPOINT_RUN_VALUES.tsv in the acceptance folder of the 200-peptide sequence substitutions. It keeps the header row and the long-format records of four columns in the 1 ns main window: single_opportunities, time_pairs, entry_commonP and entry_three_edges (24 runs, 96 rows). No differences were back-calculated from the printed table. The double-WKW cell is kept as part of the original controls and is not added to either of the two prespecified contrasts. Group means and paired differences are computed per run first and then aggregated by batch.
+
+- Input file SHA-256 533132a2b25daba009eeedd6368fd03d6ea5082d342a1b022e88d425cbefea7f
+- GROUP_CONTRASTS.tsv (lines 527, 528, 548, 549) SHA-256 4d4c67f0af740a005521d64bc4f7360a83b8c7217ce633b1e4e08b5cb50808c9
+- Source folder THREE_NODE_NEXT_STAGE_20261025/MIXED_SEQUENCE_PREPARATION_20261108/ANALYSIS, original reader analyze_mixed.py. Masks for partners initially touching one target site: 1, 2, 3, 4, 8, 12; target-only dual-contact endpoints: 5, 10; three-edge endpoints: 7, 11, 13, 14. Pairing is only within the same window, and former partners that have lost contact remain in the denominator. Conditional proportions are state probabilities at sampled endpoints and cannot be converted to residence lifetimes. The internal record of the prespecified direction is [F1](../../prespecification_records/files/F1_sequence_reading_note.md).

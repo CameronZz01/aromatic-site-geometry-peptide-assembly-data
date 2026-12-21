@@ -1,0 +1,97 @@
+section	line_original	label	internal_target
+S2	73	single-pair fixture	tables/figure1e_pair_fixture.pdb
+S2	73	Python replay	tables/replay_figure1e_contact.py
+S3	110	run-level mixed results	../paper2_manuscript_v0.10/tables/c_aa_full_tables.md
+S3	110	mixed-test design and recovery record	../paper2_manuscript_v0.10/SI_v0.10.md#s14-wfdwdf-mixed-test-matched-cg-and-atomistic-results
+S4	149	complete near/separated analysis	../paper2_manuscript_v0.10/SI_v0.10.md#s21-wfd-component-distance-intervention
+S4	149	two-denominator analysis	../paper2_manuscript_v0.10/SI_v0.10.md#s25-contact-conditioned-and-opportunity-normalized-outcomes
+S7	374	Window summaries	tables/network_windows.tsv
+S7	374	paired changes	tables/network_paired.tsv
+S7	374	matching coverage by block	tables/network_support.tsv
+S7	374	matched arm levels	tables/network_matched.tsv
+S7	374	local comparisons	tables/network_local.tsv
+S8	378	lower-concentration readout	../../peptide_martini/experiment_results/extension2/document_reading/paper2_low_concentration_readout_2026-09-28.md
+S8	386	readout plan	../../peptide_martini/experiment_results/extension2/document_reading/paper2_low_concentration_preread_note_2026-09-27.md
+S9	439	Per-start integer counts, natural strata and comparisons (JSON)	../../peptide_martini/experiment_results/extension2/document_reading/paper2_derived/CONF_INTERVENTION_WFDWDF_20261119/JOINT_LAYOUT_AUDIT_20261125/RECOUNT.json
+S9	439	Recount method	../../peptide_martini/experiment_results/extension2/document_reading/paper2_derived/CONF_INTERVENTION_WFDWDF_20261119/JOINT_LAYOUT_AUDIT_20261125/METHOD.md
+S10	458	complete integer counts and six matched-start differences	../../peptide_martini/experiment_results/extension2/document_reading/paper2_derived/CONF_INTERVENTION_WFDWDF_20261119/CUTOFF_CHECK_20261125/cutoff_summary.json
+S10	458	independent aggregation check	../../peptide_martini/experiment_results/extension2/document_reading/paper2_derived/CONF_INTERVENTION_WFDWDF_20261119/CUTOFF_CHECK_20261125/cutoff_verification.json
+S10	458	cutoff protocol	../../peptide_martini/experiment_results/extension2/document_reading/paper2_derived/CONF_INTERVENTION_WFDWDF_20261119/CUTOFF_CHECK_20261125/PROTOCOL.md
+S11	462	pure-system comparison	../paper2_manuscript_v0.10/SI_v0.10.md#s102-juxtaposition-across-representations
+S11	471	lower-concentration comparison	../../peptide_martini/experiment_results/extension2/document_reading/paper2_derived/THREE_NODE_NEXT_STAGE_20261025/WWK_N32_MATCHED/THREE_PERMUTATION_CONDITIONAL_20261103/RESULTS.json
+S11	473	KWW/WKW primary contrast	../../peptide_martini/experiment_results/extension2/document_reading/paper2_derived/GEOMETRY_SUPPLEMENT_20261116/FIRST_PACK_RUN_20261116/UNITS_TABLE.md
+S11	473	WFD/WDF	../../peptide_martini/experiment_results/extension2/document_reading/paper2_derived/GEOMETRY_SUPPLEMENT_20261116/C_APPLICATION_RUN_20261119/UNITS_TABLE.md
+S11	473	corresponding primary window	../../peptide_martini/experiment_results/extension2/document_reading/paper2_derived/ORGANIZATION_INTEGRATION_20261111/r23_successor_panel_count_20261121.txt
+S11	475	technical comparison	../../peptide_martini/experiment_results/extension2/document_reading/paper2_derived/GEOMETRIC_OPPORTUNITY_20261124/adequacy/SUMMARY.md
+S11	477	experimental solvent conditions	../paper2_manuscript_v0.10/tables/experimental_interface.md
+S12	507	Geometry definition and support	../../peptide_martini/experiment_results/extension2/document_reading/paper2_derived/THREE_EDGE_MECHANISM_20261125/COMMON_GEOMETRY_PLAN.md
+S12	507	per-start values and overlaps	../../peptide_martini/experiment_results/extension2/document_reading/paper2_derived/THREE_EDGE_MECHANISM_20261125/COMMON_GEOMETRY.json
+S12	507	missing-edge counts	../../peptide_martini/experiment_results/extension2/document_reading/paper2_derived/THREE_EDGE_MECHANISM_20261125/EDGE_IDENTITY.json
+S13	545	analysis specification	../../peptide_martini/experiment_results/extension2/document_reading/paper2_derived/THREE_EDGE_MECHANISM_20261125/CONDITIONAL_PREDICTION_PROTOCOL.md
+S13	545	per-run reconstructions, supports and errors	../../peptide_martini/experiment_results/extension2/document_reading/paper2_derived/THREE_EDGE_MECHANISM_20261125/CONDITIONAL_PREDICTION.json
+S14	562	execution specification	../../peptide_martini/experiment_results/extension2/document_reading/paper2_derived/THIRD_PEPTIDE_LAYOUT_20261125/B_EXECUTION_SPEC.md
+S14	562	held-out arm and layout scores	../../peptide_martini/experiment_results/extension2/document_reading/paper2_derived/THIRD_PEPTIDE_LAYOUT_20261125/B_RESULTS.json
+S14	562	independent check	../../peptide_martini/experiment_results/extension2/document_reading/paper2_derived/THIRD_PEPTIDE_LAYOUT_20261125/B_VERIFICATION.json
+S15	587	identity tables	../../peptide_martini/experiment_results/extension2/document_reading/paper2_derived/IDENTITY_VALUE_CHECK_20261127/TABLES.txt
+S15	598	initial classes and outcomes	../../peptide_martini/experiment_results/extension2/document_reading/paper2_derived/DEEPER_PHENOMENON_20261127/TABLES_C.txt
+S16	606	narrow-range coverage test	../../peptide_martini/experiment_results/extension2/document_reading/paper2_derived/JOINT_USE_PROSPECTIVE_PANEL/pilot/TECHNICAL_ACCEPTANCE_1873161.md
+S17	644	full numerical report	../../peptide_martini/experiment_results/extension2/document_reading/paper2_derived/KW_PRODUCTION_20261130/readout_preparation/READ_20261202_FROZEN_BATCH/FROZEN_BATCH_READOUT.json
+S17	644	design	../../peptide_martini/experiment_results/extension2/document_reading/paper2_derived/KW_AAF_CI_PREREAD_20261129/PREREAD_NOTE_FIXED_v1.0_2026-11-30.md
+S17	644	two-configuration comparison	../../peptide_martini/experiment_results/extension2/document_reading/paper2_derived/KW_AAF_CI_PREREAD_20261129/PREREAD_ADDENDUM_TWO_CONFIG_FIXED_v1.0_2026-11-30.md
+S17	644	topology definitions	../../peptide_martini/experiment_results/extension2/document_reading/paper2_derived/KW_AAF_CI_PREREAD_20261129/PREREAD_SUPPLEMENT_BRIDGE_FIXED_v1.0_2026-11-30.md
+S17	644	independent statistical recalculation	../../peptide_martini/experiment_results/extension2/document_reading/paper2_derived/KW_PRODUCTION_20261130/readout_preparation/READ_20261202_FROZEN_BATCH/INDEPENDENT_FROZEN_RECOUNT_20261202.json
+S22	723	96 run–window arm records	tables/mean_map_replay_input.tsv
+S22	723	portable replay	tables/replay_mean_map.py
+S27	1255	portable per-run source table	tables/aa_pure_box_recipe_runs.tsv
+S29	1293	script	tables/metric_worked_example.py
+S33	1586	Run means and 50 ns blocks	tables/p1/run_windows.tsv
+S33	1586	paired changes	tables/p1/contrasts.tsv
+S33	1586	site-distance distributions	tables/p1/distance_hist.tsv
+S33	1586	matching by block	tables/p1/matched.tsv
+S33	1586	frame pairs	tables/p1/frame_pairs.tsv
+S33	1586	endpoint counts	tables/p1/endpoints.tsv
+S33	1586	fully connected frames	tables/p1/connected_frames.tsv
+S33	1622	Frame-level results	tables/edge_test/per_frame.tsv
+S33	1622	run summaries	tables/edge_test/run_summary.tsv
+S33	1622	paired changes	tables/edge_test/paired.tsv
+S33	1622	analysis	revision/edge_sensitivity.py
+S33	1622	independent check	revision/verify_edge232.py
+S34	1666	run and block means	revision/new_si/data/assignments.tsv
+S35	1681	three packings per sequence	revision/new_si/data/sequences.tsv
+S36	1715	Run means	revision/new_si/data/crossed.tsv
+S36	1715	paired differences and leave-one-packing-out means	revision/new_si/data/contrasts.tsv
+S36	1715	50 ns blocks	revision/new_si/data/blocks.tsv
+S36	1715	distribution checks	revision/new_si/data/distributions.tsv
+S37	1750	Historical scales	revision/new_si/data/residual.tsv
+S37	1750	encounter counts	revision/new_si/data/outcomes.tsv
+S37	1750	20 ps series	revision/new_si/data/encounters.tsv
+S37	1750	bridge transitions	revision/new_si/data/bridges.tsv
+S38	1769	Run means	revision/new_si/data/access.tsv
+S38	1769	alternative probes	revision/new_si/data/placement.tsv
+S39	1773	Selected times and sizes	revision/new_si/data/starts.tsv
+S39	1809	Branch measurements	revision/new_si/data/branches.tsv
+S39	1809	time windows	revision/new_si/data/intervals.tsv
+S39	1809	data guide	revision/new_si/data/README.md
+S39	1809	calculation check	revision/new_si/check.py
+S40	1842	Counts by packing	revision/local_counts/by_packing.tsv
+S40	1842	Paired changes	revision/local_counts/by_packing_delta.tsv
+S40	1900	ordered pair counts	revision/edge_overlap/by_packing.tsv
+S40	1900	run summaries	revision/edge_overlap/figure1_checks_and_box.tsv
+S40	1900	peptide-level counts	revision/local_counts/counts.py
+S40	1900	pair-level intersections	revision/edge_overlap/overlap.py
+S40	1900	table check	revision/check_S40.py
+S41	1986	frame counts	revision/wfd25/readout/frames.tsv
+S41	1986	Run means	revision/wfd25/readout/by_run.tsv
+S41	1986	paired differences	revision/wfd25/readout/by_pair.tsv
+S41	1986	condition means	revision/wfd25/readout/levels.tsv
+S41	1986	mean changes	revision/wfd25/readout/changes.tsv
+S41	1986	compact table	revision/wfd25/readout/compact.tsv
+S41	1986	table check	revision/check_S41.py
+S41	1986	Section S34 data	revision/new_si/data/assignments.tsv
+S42	2045	24 matched-start contrasts	revision/s42/aa_by_start.tsv
+S42	2045	arm counts	tables/figure3_arm_counts.tsv
+S42	2045	WFD frame counts	revision/wfd25/readout/frames.tsv
+S42	2045	arm means and denominators	revision/s42/wfd_by_arm.tsv
+S42	2045	within-packing changes	revision/s42/wfd_by_packing.tsv
+S42	2045	differences between assignments	revision/s42/wfd_contrasts.tsv
+S42	2045	table check	revision/check_S42.py

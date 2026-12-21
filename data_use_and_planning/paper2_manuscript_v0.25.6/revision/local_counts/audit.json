@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "python": "3.13.7",
+  "numpy": "2.4.3",
+  "n_signed_arrays": 12,
+  "grid_ps": [
+    500,
+    349500,
+    1000
+  ],
+  "main_grid_ps": [
+    50500,
+    349500,
+    1000
+  ],
+  "input_hashes": {
+    "data_use_and_planning/paper2_P0P1_WFD_20261219/science/native/r1_A.npz": "59c47534fa8b952ad15dbaf9a1a789ad3826e5c0ee9fca6b97dddefeda8596de",
+    "data_use_and_planning/paper2_P0P1_WFD_20261219/science/native/r1_H.npz": "958ea38cbdf21fd67c7fd05d2a2a849ebe6b32c8df2b6b8111c17294bb091fe2",
+    "data_use_and_planning/paper2_P0P1_WFD_20261219/science/native/r2_A.npz": "52be287289cec41d1ca3d4bce85c5708a83565ee73b44827f629097347016496",
+    "data_use_and_planning/paper2_P0P1_WFD_20261219/science/native/r2_H.npz": "00dc70802e6b8a69862f33ac9fea0e32dc230284d5ab9ddd59856feb6fb7db31",
+    "data_use_and_planning/paper2_P0P1_WFD_20261219/science/native/r3_A.npz": "ec5ddeac78246889b81aee4b0f339c05a5bc07d1292cb160eb4c1c177e12293c",
+    "data_use_and_planning/paper2_P0P1_WFD_20261219/science/native/r3_H.npz": "c44546500cb0ca22f9f7dc619e3e4e2461708442ba649ee70f06e4d86f383bf9",
+    "peptide_martini/experiment_results/extension2/document_reading/paper2_derived/ORGANIZATION_INTEGRATION_20261111/arrays_G6/out_cache_all/WFD_r1_A.npz": "cb15ebe4985c957f94d7ce59aa81f6ef6596b2b83fbaf2f0c465a13f2c2c5254",
+    "peptide_martini/experiment_results/extension2/document_reading/paper2_derived/ORGANIZATION_INTEGRATION_20261111/arrays_G6/out_cache_all/WFD_r1_H.npz": "4b94d7af01b0b5515be3e8187a435ea951ce90b2f507a2e9ce8b0f6270e8a94a",
+    "peptide_martini/experiment_results/extension2/document_reading/paper2_derived/ORGANIZATION_INTEGRATION_20261111/arrays_G6/out_cache_all/WFD_r2_A.npz": "d01e29df8760a5a2fba2d7581bb5777fabb0cf9cdc8ad90f1363e078636d6127",
+    "peptide_martini/experiment_results/extension2/document_reading/paper2_derived/ORGANIZATION_INTEGRATION_20261111/arrays_G6/out_cache_all/WFD_r2_H.npz": "7b151215510cbe004384b1aba7239faea6a2effcef1766db6cf3a05ddeac357b",
+    "peptide_martini/experiment_results/extension2/document_reading/paper2_derived/ORGANIZATION_INTEGRATION_20261111/arrays_G6/out_cache_all/WFD_r3_A.npz": "25c2d14eb7c7863a2f6f6ee4b1bf704e1577c06355b4f8618b13388b3e772e96",
+    "peptide_martini/experiment_results/extension2/document_reading/paper2_derived/ORGANIZATION_INTEGRATION_20261111/arrays_G6/out_cache_all/WFD_r3_H.npz": "91e6203178a78d8b6d14d98d9de854f823b3c6a37c89573c200b21436c349989"
+  },
+  "checks": {
+    "SI": {
+      "n": 588,
+      "max_abs_error": 3.33333360913457e-11
+    },
+    "Fig1_levels": {
+      "n": 108,
+      "max_abs_error": 2.2222224060897133e-11
+    },
+    "Fig1_differences": {
+      "n": 30,
+      "max_abs_error": 2.3333557308546915e-11
+    },
+    "Fig1_composition": {
+      "n": 48,
+      "max_abs_error": 2.333244708552229e-11
+    }
+  }
+}

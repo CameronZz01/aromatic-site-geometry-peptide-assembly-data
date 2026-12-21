@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "applicable": true,
+  "auditable": true,
+  "verdict": "PASS",
+  "backend": "python-matplotlib",
+  "summary": {
+    "fail": 0,
+    "warn": 0,
+    "comparisons": 8,
+    "exemptions": 1
+  },
+  "tolerances": {
+    "alignment_pt": 1.5,
+    "gutter_pt": 1.5
+  },
+  "layout": {
+    "schema_version": 1,
+    "backend": "python-matplotlib",
+    "figure": {
+      "width_pt": 504.56692913385825,
+      "height_pt": 290.0871019441154
+    },
+    "panels": [
+      {
+        "id": "a",
+        "bbox_pt": [
+          40.32000000000001,
+          157.04355097205766,
+          188.64000000000001,
+          255.04710194411535
+        ],
+        "panel_label": "a",
+        "panel_label_anchor_pt": [
+          40.320000000000014,
+          273.04710194411535
+        ]
+      },
+      {
+        "id": "b",
+        "bbox_pt": [
+          40.32000000000001,
+          33.120000000000005,
+          188.64000000000001,
+          131.1235509720577
+        ],
+        "panel_label": "b",
+        "panel_label_anchor_pt": [
+          40.320000000000014,
+          137.1235509720577
+        ]
+      },
+      {
+        "id": "c1",
+        "bbox_pt": [
+          208.8,
+          157.04355097205766,
+          304.26897637795275,
+          255.04710194411535
+        ],
+        "panel_label": "c",
+        "panel_label_anchor_pt": [
+          208.80000000000007,
+          273.04710194411535
+        ]
+      },
+      {
+        "id": "c2",
+        "bbox_pt": [
+          307.8689763779528,
+          157.04355097205766,
+          403.3379527559055,
+          255.04710194411535
+        ]
+      },
+      {
+        "id": "c3",
+        "bbox_pt": [
+          406.93795275590554,
+          157.04355097205766,
+          502.4069291338583,
+          255.04710194411535
+        ]
+      },
+      {
+        "id": "c4",
+        "bbox_pt": [
+          208.8,
+          33.120000000000005,
+          304.26897637795275,
+          131.1235509720577
+        ]
+      },
+      {
+        "id": "c5",
+        "bbox_pt": [
+          307.8689763779528,
+          33.120000000000005,
+          403.3379527559055,
+          131.1235509720577
+        ]
+      },
+      {
+        "id": "c6",
+        "bbox_pt": [
+          406.93795275590554,
+          33.120000000000005,
+          502.4069291338583,
+          131.1235509720577
+        ]
+      }
+    ],
+    "row_groups": [
+      {
+        "id": "row-1",
+        "panels": [
+          "a",
+          "c1",
+          "c2",
+          "c3"
+        ]
+      },
+      {
+        "id": "row-2",
+        "panels": [
+          "b",
+          "c4",
+          "c5",
+          "c6"
+        ]
+      }
+    ],
+    "column_groups": [
+      {
+        "id": "column-1",
+        "panels": [
+          "a",
+          "b"
+        ]
+      },
+      {
+        "id": "column-2",
+        "panels": [
+          "c1",
+          "c4"
+        ]
+      },
+      {
+        "id": "column-3",
+        "panels": [
+          "c2",
+          "c5"
+        ]
+      },
+      {
+        "id": "column-4",
+        "panels": [
+          "c3",
+          "c6"
+        ]
+      }
+    ],
+    "boundary_groups": [],
+    "exemptions": [
+      {
+        "panels": [
+          "a",
+          "b"
+        ],
+        "checks": [
+          "panel-width",
+          "horizontal-gutter"
+        ],
+        "reason": "Each trace plot is wider than the three identically sized snapshot tiles; only the tiles have equal spacing."
+      }
+    ]
+  },
+  "findings": []
+}

@@ -1,0 +1,72 @@
+{
+  "inputs": {
+    "RESULTS.json": "3cd1608ba7742efb9404888987850c9f7c1981246b5b0adf3f31f8116316f87a",
+    "ROOT_ACCEPTANCE.json": "7a5028e24581aec6b0d69eba6ed705b2053563ef1f7e3128747116f478bb6587"
+  },
+  "plotted_means": [
+    {
+      "arm": "Neither",
+      "batch": "A",
+      "target_only_pct": 2.2199373837945098,
+      "partner_only_pct": 2.434170589402622,
+      "three_four_edges_pct": 2.2244701173146297,
+      "M_pct": 16.016264517089695
+    },
+    {
+      "arm": "Neither",
+      "batch": "B",
+      "target_only_pct": 4.525488839933053,
+      "partner_only_pct": 3.1159125241078636,
+      "three_four_edges_pct": 1.6093415019369566,
+      "M_pct": 6.884108137300951
+    },
+    {
+      "arm": "Neighbours only",
+      "batch": "A",
+      "target_only_pct": 4.2560200682525755,
+      "partner_only_pct": 23.646859415346633,
+      "three_four_edges_pct": 7.851347406701023,
+      "M_pct": 10.616970775771456
+    },
+    {
+      "arm": "Neighbours only",
+      "batch": "B",
+      "target_only_pct": 3.6813209358733077,
+      "partner_only_pct": 24.628211189216284,
+      "three_four_edges_pct": 7.622856801197615,
+      "M_pct": 10.094046632657241
+    },
+    {
+      "arm": "Target only",
+      "batch": "A",
+      "target_only_pct": 28.17262321342497,
+      "partner_only_pct": 1.7582622930520253,
+      "three_four_edges_pct": 3.952603753514769,
+      "M_pct": 5.280106421762628
+    },
+    {
+      "arm": "Target only",
+      "batch": "B",
+      "target_only_pct": 28.70977913661001,
+      "partner_only_pct": 1.1617738304236116,
+      "three_four_edges_pct": 2.703296660421698,
+      "M_pct": 3.4954007872775907
+    },
+    {
+      "arm": "Both",
+      "batch": "A",
+      "target_only_pct": 14.741957205426637,
+      "partner_only_pct": 15.21947967627032,
+      "three_four_edges_pct": 18.433640322866673,
+      "M_pct": 19.15983508743515
+    },
+    {
+      "arm": "Both",
+      "batch": "B",
+      "target_only_pct": 15.139767218354915,
+      "partner_only_pct": 15.188060793162602,
+      "three_four_edges_pct": 18.877081299101373,
+      "M_pct": 19.57510393759897
+    }
+  ]
+}

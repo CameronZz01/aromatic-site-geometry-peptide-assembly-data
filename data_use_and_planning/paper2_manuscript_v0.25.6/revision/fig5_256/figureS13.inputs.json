@@ -1,0 +1,39 @@
+{
+  "npz": {
+    "KWW_slo1_A": "48ff0f097088ccee228dfa6dcef253fb73368253bff1b3ed42973ad97f0def6b",
+    "KWW_slo2_A": "bd26478854af595ff91e40cb8ef8b11dbf5015d737b118c52bc74ee053d568cb",
+    "KWW_slo3_A": "38ea7b0d95736b2288733527cb8bad02400ab08207ffcd061a43f67edcc81348",
+    "KWW_slo1_H": "59c7df5d2ba63e5eef5ca26b11dc2e8b9ad671f163bd83f22b8c27018ebff518",
+    "KWW_slo2_H": "8532c780a44eddaf25cedba1c2d8a8ee2561b5f69ddb7fd4279f8e706957f44a",
+    "KWW_slo3_H": "790b4faca93281baa813176ad17a50a21e20b7a7c22d7b9198e66f1cd895d997",
+    "KWW_slo1_OFF": "fe679a14bed5f430ac58236e21faee22f229585e46df4e6bb66ad68210e57cc1",
+    "KWW_slo2_OFF": "e39c7cc0676ff0f6ba2dea0802cae6889275d06e5c24275fb87c48001383b05b",
+    "KWW_slo3_OFF": "332de173859b370356b84c23462dda00fa997544c29a512915087a64aaf659c4",
+    "WFD_r1_A": "cb15ebe4985c957f94d7ce59aa81f6ef6596b2b83fbaf2f0c465a13f2c2c5254",
+    "WFD_r2_A": "d01e29df8760a5a2fba2d7581bb5777fabb0cf9cdc8ad90f1363e078636d6127",
+    "WFD_r3_A": "25c2d14eb7c7863a2f6f6ee4b1bf704e1577c06355b4f8618b13388b3e772e96",
+    "WFD_r1_H": "4b94d7af01b0b5515be3e8187a435ea951ce90b2f507a2e9ce8b0f6270e8a94a",
+    "WFD_r2_H": "7b151215510cbe004384b1aba7239faea6a2effcef1766db6cf3a05ddeac357b",
+    "WFD_r3_H": "91e6203178a78d8b6d14d98d9de854f823b3c6a37c89573c200b21436c349989",
+    "WFD_r1_OFF": "3052b29c90158f7cc971d39855070c1a215b004aa83519712dca4bf806050c07",
+    "WFD_r2_OFF": "05dbefa7245cb6dd7f563cf0d3b3eab3840af867207bbb7b47e7348b80e36e08",
+    "WFD_r3_OFF": "022c68bd113d85d6957f845742262698f03a559f18de5c6a5b101ca49a1b5e9d"
+  },
+  "block_means_verified": 126,
+  "points_per_trace": 350,
+  "common_crop_px": [
+    183,
+    170,
+    1313,
+    1330
+  ],
+  "frame_ns": 150.5,
+  "frame_sha256": {
+    "KWW_slo2_A": "fdcc25ac2601ec49e2b8b4d378a667dbfeba7defc07d3c0b1ff79f16c8211a66",
+    "KWW_slo2_H": "5c151cad8bc61242877f1544aada8c961b96ebadf7edee0acdbffbe48bc34302",
+    "KWW_slo2_OFF": "c3b9ba8464469dbd442e90ef5f7dbc1893327daa9ebe5ca1ffe5676f761ec6de",
+    "WFD_r2_A": "d5dcf70933a0cf144bf701db531ea3dab3d713bad144da1cb271ccb60affcce8",
+    "WFD_r2_H": "022d8e5f282d2336210900a231f71ff921153c9006e9e3a09ec55cd5a51f3b40",
+    "WFD_r2_OFF": "436b5aab86b7d553cac9a4a7b560932bc080c6f00fe3da1f1f8ed7cbf22baeb8"
+  }
+}

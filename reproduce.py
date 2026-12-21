@@ -4,15 +4,16 @@
     python3 reproduce.py [--out DIR] [--with-pymol]
 
 The two data folders (data_use_and_planning/, peptide_martini/) are copied to DIR (default: ../paper2_reproduce_run),
-every figure and table script listed in MANUSCRIPT_MAP.md is run there, and each released file is compared with the
-file in DIR afterwards. The repository itself is not modified.
+every figure, table and checking script listed in MANUSCRIPT_MAP.md is run there, and each released file is compared
+with the file in DIR afterwards. The repository itself is not modified.
 
-PDF and SVG files are compared after removing the creation date (PDF /CreationDate and the startxref offset that
-follows from its length; SVG <dc:date>), which matplotlib writes at run time. All other files must be byte-identical.
+PDF and SVG files are compared after removing what matplotlib writes at run time: the creation date (PDF
+/CreationDate and the startxref offset that follows from its length; SVG <dc:date>) and the random SVG element
+identifiers (p, m or image followed by ten hexadecimal digits). All other files must be byte-identical.
 
-The two PyMOL panel scripts (plate_panels.py and snapshot_panels.py) re-render the molecular panels of Figures 1 and 4.
-They run only with --with-pymol and need PyMOL 3.1.8 at /Applications/PyMOL.app (plate_panels.py also accepts the
-environment variable PAPER2_PYMOL). Without them, plates.py composes the figures from the released panel images.
+The two PyMOL panel scripts (plate_panels.py and snapshot_panels.py) re-render the molecular panels of Figure 6 and
+Figure S13. They run only with --with-pymol and need PyMOL 3.1.8 at /Applications/PyMOL.app (plate_panels.py also
+accepts the environment variable PAPER2_PYMOL). Without them, the figure scripts use the released panel images.
 """
 import argparse
 import hashlib
@@ -24,21 +25,31 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-MS = 'data_use_and_planning/paper2_manuscript_v0.23.3'
+MS = 'data_use_and_planning/paper2_manuscript_v0.25.6'
 DER = 'peptide_martini/experiment_results/extension2/document_reading/paper2_derived'
-# (name, script relative to the repository root, extra arguments; '{DER}' is replaced by the derived folder in DIR)
+# (name, script relative to the repository root, extra arguments, requirement);
+# '{DER}' is replaced by the derived folder in DIR. Scripts in MS run with MS/figure_source on PYTHONPATH.
 JOBS = [
     ('plate_panels', MS + '/figure_source/plate_panels.py', [], 'pymol'),
     ('snapshot_panels', MS + '/figure_source/snapshot_panels.py', [], 'pymol'),
+    ('figure1', MS + '/revision/plate252/transfer252.py', [], ''),
+    ('figure2', MS + '/revision/fig26_256/figure2.py', [], ''),
+    ('figure3', MS + '/figure_source/network.py', [], ''),
+    ('figure4_S12', MS + '/revision/fig4_256/render.py', [], ''),
+    ('figure5_S13', MS + '/revision/fig5_256/split.py', [], ''),
+    ('figures6_7', MS + '/revision/fig26_256/figures67.py', [], ''),
+    ('figures8_9', MS + '/figure_source/v0241/plates.py', [], ''),
+    ('figureS1', MS + '/figure_source/v0241/s1.py', [], ''),
+    ('figureS10', MS + '/revision/wfd25/figure.py', [], ''),
+    ('figureS11', MS + '/revision/si254/blocks254.py', [], ''),
     ('plates', MS + '/figure_source/plates.py', [], ''),
     ('figureS4', MS + '/figure_source/figureS4_chain_scope.py', [], ''),
     ('figureS7', MS + '/figure_source/figureS7_denominators.py', [], ''),
+    ('p1', MS + '/figure_source/p1.py', [], ''),
+    ('interface', MS + '/figure_source/interface.py', [], ''),
     ('mixture_figures', MS + '/figure_source/mixture_figures.py', [], ''),
     ('mixture_counts', MS + '/figure_source/mixture_counts.py', ['--archive', '{DER}'], ''),
     ('figure5_physical', MS + '/figure_source/figure5_physical.py', ['--rebind', '{DER}'], ''),
-    ('network', MS + '/figure_source/network.py', [], ''),
-    ('p1', MS + '/figure_source/p1.py', [], ''),
-    ('interface', MS + '/figure_source/interface.py', [], ''),
     ('replay_figure1e', MS + '/tables/replay_figure1e_contact.py', [], ''),
     ('replay_mean_map', MS + '/tables/replay_mean_map.py', [], ''),
     ('metric_worked_example', MS + '/tables/metric_worked_example.py', [], ''),
@@ -49,9 +60,14 @@ JOBS = [
     ('v0229_n200_site_use', MS + '/tables/v0229_n200_site_use.py', [], ''),
     ('chain_context_unified', MS + '/tables/chain_context_unified.py', [], ''),
     ('free_monomer_references', MS + '/tables/free_monomer_references.py', [], ''),
-    ('figureS2_plate', 'data_use_and_planning/paper2_manuscript_v0.18/figures/S18_pair/plate.py', [], ''),
+    ('check_S66_S75', MS + '/revision/new_si/check.py', [], ''),
+    ('check_S68a', MS + '/revision/bounds255/check.py', [], ''),
+    ('check_S76_S78', MS + '/revision/check_S40.py', [], ''),
+    ('check_S79_S82', MS + '/revision/check_S41.py', [], ''),
+    ('check_S83_S85', MS + '/revision/check_S42.py', [], ''),
+    ('figureS2', 'data_use_and_planning/paper2_manuscript_v0.18/figures/S18_pair/plate.py', [], ''),
     ('figureS5', DER + '/SITE_SPACING_AND_BACKBONE_20261206/figure.py', [], ''),
-    ('figureS1_sheets', DER + '/CI_RENDER_20261125/make_sheets.py', ['{DER}/CI_RENDER_20261125'], ''),
+    ('ci_render_sheets', DER + '/CI_RENDER_20261125/make_sheets.py', ['{DER}/CI_RENDER_20261125'], ''),
 ]
 
 
@@ -61,6 +77,7 @@ def norm(data, suffix):
         data = re.sub(rb'startxref\s+\d+', b'', data)
     elif suffix == '.svg':
         data = re.sub(rb'<dc:date>[^<]*</dc:date>', b'', data)
+        data = re.sub(rb'\b(p|m|image)[0-9a-f]{10}\b', rb'\1', data)
     return data
 
 
@@ -85,7 +102,6 @@ def main():
     for d in ('data_use_and_planning', 'peptide_martini'):
         shutil.copytree(HERE / d, out / d)
     released = digests(HERE)
-    env = dict(os.environ, TZ='UTC', PYTHONDONTWRITEBYTECODE='1')
     logs = out / 'logs'
     logs.mkdir()
     failed = []
@@ -94,6 +110,9 @@ def main():
             print(f'{name:26s} skipped (needs --with-pymol)')
             continue
         s = out / script
+        env = dict(os.environ, TZ='UTC', PYTHONDONTWRITEBYTECODE='1')
+        if script.startswith(MS + '/'):
+            env['PYTHONPATH'] = str(out / MS / 'figure_source')
         cmd = [sys.executable, '-B', str(s)] + [x.replace('{DER}', str(out / DER)) for x in args]
         with open(logs / f'{name}.log', 'w') as lf:
             rc = subprocess.run(cmd, cwd=s.parent, env=env, stdout=lf, stderr=subprocess.STDOUT).returncode
@@ -101,7 +120,7 @@ def main():
         if rc:
             failed.append(name)
     after = digests(out)
-    same = date_only = 0
+    same = run_time_only = 0
     differ, missing = [], []
     for rel, h in released.items():
         if rel not in after:
@@ -111,11 +130,12 @@ def main():
         else:
             sfx = Path(rel).suffix.lower()
             if norm((HERE / rel).read_bytes(), sfx) == norm((out / rel).read_bytes(), sfx):
-                date_only += 1
+                run_time_only += 1
             else:
                 differ.append(rel)
     extra = sorted(set(after) - set(released))
-    report = [f'released files: {len(released)}', f'identical: {same}', f'differ only in creation date: {date_only}',
+    report = [f'released files: {len(released)}', f'identical: {same}',
+              f'differ only in creation date or SVG identifiers: {run_time_only}',
               f'differ: {len(differ)}', f'missing: {len(missing)}', f'new files written by the scripts: {len(extra)}']
     report += ['DIFFER ' + r for r in differ] + ['MISSING ' + r for r in missing] + ['NEW ' + r for r in extra]
     report += ['FAILED ' + n for n in failed]

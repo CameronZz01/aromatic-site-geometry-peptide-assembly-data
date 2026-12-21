@@ -135,7 +135,7 @@ def inventory(project):
                               half_1_right_endpoint_inclusive=False,
                               sampling_status="NOT_ASSESSED", AA_CG_compatibility="UNKNOWN"),
                 remote_probe_reported_by_parent=dict(UTC="2026-10-29T04:03Z", ssh_alias="Gromacs-m2.1",
-                    result="BatchMode SSH closed by service at port 20500",
+                    result="BatchMode SSH closed by service at port <port>",
                     verified_by_this_inventory=False, interpretation="Current attempt failed; does not establish node powered off or data absent"),
                 comparisons=comparisons, runs=rows)
 

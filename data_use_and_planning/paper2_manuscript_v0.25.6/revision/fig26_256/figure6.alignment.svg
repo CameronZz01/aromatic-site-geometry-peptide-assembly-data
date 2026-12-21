@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="504.56692913385825pt" height="468.0pt" viewBox="0 0 504.56692913385825 468.0">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="2.880" y="2.880" width="246.528" height="158.400" fill="none" stroke="#2c7bb6" stroke-width="1.2"/>
+<text x="4.880" y="12.880" font-family="Arial, sans-serif" font-size="8" fill="#2c7bb6">a</text>
+<rect x="255.168" y="2.880" width="246.528" height="158.400" fill="none" stroke="#2c7bb6" stroke-width="1.2"/>
+<text x="257.168" y="12.880" font-family="Arial, sans-serif" font-size="8" fill="#2c7bb6">b</text>
+<rect x="2.880" y="167.040" width="120.384" height="112.320" fill="none" stroke="#2c7bb6" stroke-width="1.2"/>
+<text x="4.880" y="177.040" font-family="Arial, sans-serif" font-size="8" fill="#2c7bb6">c</text>
+<rect x="129.024" y="167.040" width="120.384" height="112.320" fill="none" stroke="#2c7bb6" stroke-width="1.2"/>
+<text x="131.024" y="177.040" font-family="Arial, sans-serif" font-size="8" fill="#2c7bb6">d</text>
+<rect x="255.168" y="167.040" width="120.384" height="112.320" fill="none" stroke="#2c7bb6" stroke-width="1.2"/>
+<text x="257.168" y="177.040" font-family="Arial, sans-serif" font-size="8" fill="#2c7bb6">e</text>
+<rect x="381.312" y="167.040" width="120.384" height="112.320" fill="none" stroke="#2c7bb6" stroke-width="1.2"/>
+<text x="383.312" y="177.040" font-family="Arial, sans-serif" font-size="8" fill="#2c7bb6">f</text>
+<rect x="2.880" y="285.120" width="498.807" height="180.000" fill="none" stroke="#2c7bb6" stroke-width="1.2"/>
+<text x="4.880" y="295.120" font-family="Arial, sans-serif" font-size="8" fill="#2c7bb6">g</text>
+<text x="4" y="463.000" font-family="Arial, sans-serif" font-size="7" fill="#333">PASS: 0 fail, 0 warn</text>
+</svg>

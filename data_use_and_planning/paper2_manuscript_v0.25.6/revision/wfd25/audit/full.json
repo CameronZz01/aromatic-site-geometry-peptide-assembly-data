@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "frames": 4200,
+  "values": 25200,
+  "fields": [
+    "nW",
+    "nF",
+    "I",
+    "U",
+    "L_ar",
+    "L_all"
+  ],
+  "threshold_nm": 0.6,
+  "shared_input": true,
+  "bipartite_tests": 512,
+  "primary_data_sha256": "ce9116eb808476e8d4550d0355e8d8e997c1e0f10f47c9dd2194951868064efe",
+  "audit_script_sha256": "b394a01823bea872532d5aa8926490aede455e422c7e5c5c9abab99e3935efea",
+  "extension_sha256": "34d468789bb03931eb2895e18f98f4dce50ff4806f59655e564623ee11f0b1bd"
+}

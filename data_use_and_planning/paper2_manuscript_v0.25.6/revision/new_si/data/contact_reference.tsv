@@ -1,0 +1,7 @@
+run	start	k	minimum	transitions	eligible_frames	pairs	onset_frames	onset_groups	all_RR	mixed	no_RR	onset_edges	distinct_pairs	RR
+WFD_r1_k25	1	25	8	299	164	644	11	11	11	0	0	17	16	17
+WFD_r1_k5	1	5	8	299	299	4814	24	30	9	2	19	59	55	37
+WFD_r2_k25	2	25	8	299	79	765	14	17	15	1	1	33	31	31
+WFD_r2_k5	2	5	8	299	299	10512	30	32	10	7	15	63	61	39
+WFD_r3_k25	3	25	8	299	293	2358	15	16	16	0	0	36	35	36
+WFD_r3_k5	3	5	8	299	299	5403	23	23	9	2	12	40	37	23
