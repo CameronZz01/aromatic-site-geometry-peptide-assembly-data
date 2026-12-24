@@ -1,0 +1,97 @@
+origin	arm	branch	first_ps	nearest	patch
+s1_k25_F	5	1	3500	neither	neither
+s1_k25_F	25	1	10300	neither	neither
+s1_k25_F	5	2	12080	neither	neither
+s1_k25_F	25	2	280	both	both
+s1_k25_N	5	1		unlinked	unlinked
+s1_k25_N	25	1	16700	neither	neither
+s1_k25_N	5	2	680	one	one
+s1_k25_N	25	2	1160	one	one
+s1_k5_F	5	1	20	both	both
+s1_k5_F	25	1	20	both	both
+s1_k5_F	5	2	20	both	both
+s1_k5_F	25	2	100	both	both
+s1_k5_N	5	1	6500	neither	neither
+s1_k5_N	25	1	11480	one	one
+s1_k5_N	5	2	9220	neither	neither
+s1_k5_N	25	2	18360	neither	neither
+s2_k25_F	5	1	4180	one	both
+s2_k25_F	25	1	420	neither	both
+s2_k25_F	5	2	4200	neither	both
+s2_k25_F	25	2	40	neither	both
+s2_k25_N	5	1	9000	neither	neither
+s2_k25_N	25	1	10420	neither	neither
+s2_k25_N	5	2		unlinked	unlinked
+s2_k25_N	25	2	4940	neither	neither
+s2_k5_F	5	1		unlinked	unlinked
+s2_k5_F	25	1	4320	one	one
+s2_k5_F	5	2	3080	one	one
+s2_k5_F	25	2	9280	neither	neither
+s2_k5_N	5	1	4320	neither	neither
+s2_k5_N	25	1	3100	neither	both
+s2_k5_N	5	2	6980	neither	neither
+s2_k5_N	25	2	540	neither	both
+s3_k25_F	5	1	4140	neither	neither
+s3_k25_F	25	1	2220	neither	neither
+s3_k25_F	5	2	6340	both	both
+s3_k25_F	25	2	7700	both	both
+s3_k25_N	5	1	340	both	both
+s3_k25_N	25	1	1640	neither	one
+s3_k25_N	5	2	240	neither	both
+s3_k25_N	25	2	6500	neither	both
+s3_k5_F	5	1	3880	neither	neither
+s3_k5_F	25	1	5560	neither	neither
+s3_k5_F	5	2	3760	one	one
+s3_k5_F	25	2	1080	both	both
+s3_k5_N	5	1	1300	neither	both
+s3_k5_N	25	1	15560	neither	one
+s3_k5_N	5	2	4500	neither	both
+s3_k5_N	25	2	5700	neither	both
+s4_k25_F	5	1	5460	neither	neither
+s4_k25_F	25	1	3680	neither	neither
+s4_k25_F	5	2		unlinked	unlinked
+s4_k25_F	25	2	7600	one	one
+s4_k25_N	5	1	80	neither	both
+s4_k25_N	25	1	80	one	both
+s4_k25_N	5	2	1260	one	both
+s4_k25_N	25	2	12080	neither	one
+s4_k5_F	5	1	16700	neither	one
+s4_k5_F	25	1	2760	neither	one
+s4_k5_F	5	2	5020	neither	neither
+s4_k5_F	25	2	4440	one	one
+s4_k5_N	5	1	40	both	both
+s4_k5_N	25	1	180	both	both
+s4_k5_N	5	2	20	both	both
+s4_k5_N	25	2	16380	neither	one
+s5_k25_F	5	1	1480	neither	neither
+s5_k25_F	25	1	4400	one	one
+s5_k25_F	5	2		unlinked	unlinked
+s5_k25_F	25	2	10260	neither	neither
+s5_k25_N	5	1		unlinked	unlinked
+s5_k25_N	25	1	7320	neither	neither
+s5_k25_N	5	2		unlinked	unlinked
+s5_k25_N	25	2	2800	neither	neither
+s5_k5_F	5	1	380	neither	neither
+s5_k5_F	25	1	1040	neither	neither
+s5_k5_F	5	2		unlinked	unlinked
+s5_k5_F	25	2	500	neither	neither
+s5_k5_N	5	1	14680	one	one
+s5_k5_N	25	1	1440	one	one
+s5_k5_N	5	2	6200	neither	one
+s5_k5_N	25	2	1340	neither	one
+s6_k25_F	5	1		unlinked	unlinked
+s6_k25_F	25	1	9000	one	one
+s6_k25_F	5	2	6660	both	both
+s6_k25_F	25	2		unlinked	unlinked
+s6_k25_N	5	1	2760	neither	neither
+s6_k25_N	25	1	20720	neither	neither
+s6_k25_N	5	2	4300	both	both
+s6_k25_N	25	2	6060	one	one
+s6_k5_F	5	1	7560	one	one
+s6_k5_F	25	1	3060	neither	neither
+s6_k5_F	5	2	2700	both	both
+s6_k5_F	25	2	2940	one	one
+s6_k5_N	5	1	24420	neither	neither
+s6_k5_N	25	1	20020	neither	neither
+s6_k5_N	5	2	15600	neither	neither
+s6_k5_N	25	2	5940	neither	neither

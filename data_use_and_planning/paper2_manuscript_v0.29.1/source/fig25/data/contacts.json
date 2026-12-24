@@ -1,0 +1,110 @@
+[
+  {
+    "condition": "retained",
+    "packing": 2,
+    "ns_after_contact": 0,
+    "time_ns": 28.5,
+    "peptides": [
+      175,
+      64
+    ],
+    "links": 1,
+    "centre_distance_nm": 7.21868206468711,
+    "extent_nm": [
+      17.38821329931673,
+      13.365891266886717,
+      9.328577802110502
+    ],
+    "gap_nm": 0.4327832887612273
+  },
+  {
+    "condition": "retained",
+    "packing": 2,
+    "ns_after_contact": 5,
+    "time_ns": 33.5,
+    "peptides": [
+      175,
+      64
+    ],
+    "links": 5,
+    "centre_distance_nm": 7.956291232847201,
+    "extent_nm": [
+      19.257983083967314,
+      11.555111952639677,
+      7.565778857074193
+    ],
+    "gap_nm": 0.3357752689562454
+  },
+  {
+    "condition": "retained",
+    "packing": 2,
+    "ns_after_contact": 15,
+    "time_ns": 43.5,
+    "peptides": [
+      175,
+      64
+    ],
+    "links": 20,
+    "centre_distance_nm": 6.255722026235374,
+    "extent_nm": [
+      15.217687833011048,
+      12.619961064184976,
+      6.693658535344135
+    ],
+    "gap_nm": 0.35145075349827914
+  },
+  {
+    "condition": "removed",
+    "packing": 1,
+    "ns_after_contact": 0,
+    "time_ns": 168.5,
+    "peptides": [
+      120,
+      71
+    ],
+    "links": 1,
+    "centre_distance_nm": 5.741966378893367,
+    "extent_nm": [
+      11.46764018783577,
+      7.611215353513552,
+      6.468325243239359
+    ],
+    "gap_nm": 0.4146915455211133
+  },
+  {
+    "condition": "removed",
+    "packing": 1,
+    "ns_after_contact": 5,
+    "time_ns": 173.5,
+    "peptides": [
+      120,
+      71
+    ],
+    "links": 0,
+    "centre_distance_nm": 6.25293622055104,
+    "extent_nm": [
+      12.074554008583902,
+      6.816541234169944,
+      6.458127913129089
+    ],
+    "gap_nm": 0.9305850154324126
+  },
+  {
+    "condition": "removed",
+    "packing": 1,
+    "ns_after_contact": 15,
+    "time_ns": 183.5,
+    "peptides": [
+      120,
+      71
+    ],
+    "links": 0,
+    "centre_distance_nm": 6.7358654057954235,
+    "extent_nm": [
+      12.612392608781619,
+      7.796942500911565,
+      6.908495261637498
+    ],
+    "gap_nm": 1.9778466488577824
+  }
+]

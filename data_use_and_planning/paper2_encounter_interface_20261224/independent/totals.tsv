@@ -1,0 +1,17 @@
+target	selection	category	first	arms	count	frames
+5	index	none	9	48	42972	60000
+5	index	bypass	23	48	4583	60000
+5	index	one	7	48	6758	60000
+5	index	both	9	48	5687	60000
+5	neighborhood	none	9	48	42972	60000
+5	neighborhood	bypass	16	48	2155	60000
+5	neighborhood	one	7	48	4201	60000
+5	neighborhood	both	16	48	10672	60000
+25	index	none	1	48	34450	60000
+25	index	bypass	30	48	6974	60000
+25	index	one	11	48	13693	60000
+25	index	both	6	48	4883	60000
+25	neighborhood	none	1	48	34450	60000
+25	neighborhood	bypass	18	48	4195	60000
+25	neighborhood	one	16	48	9445	60000
+25	neighborhood	both	13	48	11910	60000

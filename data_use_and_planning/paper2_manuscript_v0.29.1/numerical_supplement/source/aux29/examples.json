@@ -1,0 +1,51 @@
+{
+  "wfd_examples": {
+    "extended": {
+      "source": "hetaa__X24Y08__AA_F__N32__HIGH__A__p1/md.xtc",
+      "time_ps": 245000,
+      "mol_1based": 8,
+      "d_mapped_nm": 1.1023,
+      "torsion_2_1_7_8_gmx_deg": -167.6
+    },
+    "compact": {
+      "source": "ciaa__X24Y08__AA_F__NEAR__A__p1/md.xtc",
+      "time_ps": 255000,
+      "mol_1based": 11,
+      "d_mapped_nm": 0.596,
+      "torsion_2_1_7_8_gmx_deg": 2.5
+    }
+  },
+  "access": {
+    "arm": "s1_k5_N",
+    "target_sep_nm": 0.8,
+    "k_kj_mol": 5,
+    "time_ps": 200500,
+    "mol_1based": 134,
+    "n_trials": 384,
+    "n_self_open": 66,
+    "n_all_open": 3,
+    "n_neighbor_blocked": 63,
+    "frame_tot_self_open": 38185,
+    "frame_tot_all_open": 972,
+    "n_shell_neighbors": 26,
+    "inset_anchor_name": "TRP_SC5"
+  },
+  "triad": {
+    "run_id": "AA_F__A__p1__short",
+    "time_ps": 160000,
+    "full_matrices_nm": {
+      "KWW5_WKW29": {
+        "1_1": 0.6946,
+        "1_2": 0.3573,
+        "2_1": 0.6768,
+        "2_2": 0.3487
+      },
+      "KWW5_WKW25": {
+        "1_1": 0.7087,
+        "1_2": 0.3416,
+        "2_1": 0.4448,
+        "2_2": 0.3334
+      }
+    }
+  }
+}

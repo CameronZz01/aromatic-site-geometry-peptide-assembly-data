@@ -1,0 +1,97 @@
+name	initial	trr_d_err_nm	xtc_d_err_nm	edge_total	first	first_ps	first_mult	counts	compared_frames	labels_compared	water_samples	index_w_err	neighborhood_w_err	group_w_err
+s1_k25_F_v1_to5	match	0.0	0.0	5672	match	3500	1	match	1250	2500	51	0.0	0.0	0.0
+s1_k25_F_v1_to25	match	0.0	0.0	319	match	10300	1	match	1250	2500	51	0.0	0.0	0.0
+s1_k25_F_v2_to5	match	0.0	0.0	1	match	12080	1	match	1250	2500	51	0.0	0.0	0.0
+s1_k25_F_v2_to25	match	0.0	0.0	2991	match	280	1	match	1250	2500	51	0.0	0.0	0.0
+s1_k25_N_v1_to5	match	0.0	0.0	0	match		0	match	1250	2500	51	0.0	0.0	0.0
+s1_k25_N_v1_to25	match	0.0	0.0	3392	match	16700	1	match	1250	2500	51	0.0	0.0	0.0
+s1_k25_N_v2_to5	match	0.0	0.0	31248	match	680	1	match	1250	2500	51	0.0	0.0	0.0
+s1_k25_N_v2_to25	match	0.0	0.0	8880	match	1160	1	match	1250	2500	51	0.0	0.0	0.0
+s1_k5_F_v1_to5	match	0.0	0.0	11081	match	20	1	match	1250	2500	51	0.0	0.0	0.0
+s1_k5_F_v1_to25	match	0.0	0.0	8907	match	20	1	match	1250	2500	51	0.0	0.0	0.0
+s1_k5_F_v2_to5	match	0.0	0.0	1453	match	20	1	match	1250	2500	51	0.0	0.0	0.0
+s1_k5_F_v2_to25	match	0.0	0.0	10992	match	100	1	match	1250	2500	51	0.0	0.0	0.0
+s1_k5_N_v1_to5	match	0.0	0.0	222	match	6500	1	match	1250	2500	51	0.0	0.0	0.0
+s1_k5_N_v1_to25	match	0.0	0.0	66	match	11480	1	match	1250	2500	51	0.0	0.0	0.0
+s1_k5_N_v2_to5	match	0.0	0.0	6	match	9220	1	match	1250	2500	51	0.0	0.0	0.0
+s1_k5_N_v2_to25	match	0.0	0.0	15	match	18360	1	match	1250	2500	51	0.0	0.0	0.0
+s2_k25_F_v1_to5	match	0.0	0.0	3	match	4180	1	match	1250	2500	51	0.0	0.0	0.0
+s2_k25_F_v1_to25	match	0.0	0.0	12779	match	420	1	match	1250	2500	51	0.0	0.0	0.0
+s2_k25_F_v2_to5	match	0.0	0.0	96	match	4200	1	match	1250	2500	51	0.0	0.0	0.0
+s2_k25_F_v2_to25	match	0.0	0.0	5884	match	40	1	match	1250	2500	51	0.0	0.0	0.0
+s2_k25_N_v1_to5	match	0.0	0.0	199	match	9000	1	match	1250	2500	51	0.0	0.0	0.0
+s2_k25_N_v1_to25	match	0.0	0.0	5293	match	10420	1	match	1250	2500	51	0.0	0.0	0.0
+s2_k25_N_v2_to5	match	0.0	0.0	0	match		0	match	1250	2500	51	0.0	0.0	0.0
+s2_k25_N_v2_to25	match	0.0	0.0	15	match	4940	1	match	1250	2500	51	0.0	0.0	0.0
+s2_k5_F_v1_to5	match	0.0	0.0	0	match		0	match	1250	2500	51	0.0	0.0	0.0
+s2_k5_F_v1_to25	match	0.0	0.0	12066	match	4320	1	match	1250	2500	51	0.0	0.0	0.0
+s2_k5_F_v2_to5	match	0.0	0.0	2724	match	3080	1	match	1250	2500	51	0.0	0.0	0.0
+s2_k5_F_v2_to25	match	0.0	0.0	5158	match	9280	1	match	1250	2500	51	0.0	0.0	0.0
+s2_k5_N_v1_to5	match	0.0	0.0	466	match	4320	1	match	1250	2500	51	0.0	0.0	0.0
+s2_k5_N_v1_to25	match	0.0	0.0	58	match	3100	1	match	1250	2500	51	0.0	0.0	0.0
+s2_k5_N_v2_to5	match	0.0	0.0	13	match	6980	1	match	1250	2500	51	0.0	0.0	0.0
+s2_k5_N_v2_to25	match	0.0	0.0	40	match	540	1	match	1250	2500	51	0.0	0.0	0.0
+s3_k25_F_v1_to5	match	0.0	0.0	9	match	4140	1	match	1250	2500	51	0.0	0.0	0.0
+s3_k25_F_v1_to25	match	0.0	0.0	887	match	2220	1	match	1250	2500	51	0.0	0.0	0.0
+s3_k25_F_v2_to5	match	0.0	0.0	94	match	6340	1	match	1250	2500	51	0.0	0.0	0.0
+s3_k25_F_v2_to25	match	0.0	0.0	7077	match	7700	1	match	1250	2500	51	0.0	0.0	0.0
+s3_k25_N_v1_to5	match	0.0	0.0	17133	match	340	1	match	1250	2500	51	0.0	0.0	0.0
+s3_k25_N_v1_to25	match	0.0	0.0	258	match	1640	1	match	1250	2500	51	0.0	0.0	0.0
+s3_k25_N_v2_to5	match	0.0	0.0	8596	match	240	1	match	1250	2500	51	0.0	0.0	0.0
+s3_k25_N_v2_to25	match	0.0	0.0	3216	match	6500	1	match	1250	2500	51	0.0	0.0	0.0
+s3_k5_F_v1_to5	match	0.0	0.0	16333	match	3880	1	match	1250	2500	51	0.0	0.0	0.0
+s3_k5_F_v1_to25	match	0.0	0.0	6504	match	5560	1	match	1250	2500	51	0.0	0.0	0.0
+s3_k5_F_v2_to5	match	0.0	0.0	16042	match	3760	1	match	1250	2500	51	0.0	0.0	0.0
+s3_k5_F_v2_to25	match	0.0	0.0	6923	match	1080	1	match	1250	2500	51	0.0	0.0	0.0
+s3_k5_N_v1_to5	match	0.0	0.0	79	match	1300	1	match	1250	2500	51	0.0	0.0	0.0
+s3_k5_N_v1_to25	match	0.0	0.0	827	match	15560	1	match	1250	2500	51	0.0	0.0	0.0
+s3_k5_N_v2_to5	match	0.0	0.0	195	match	4500	1	match	1250	2500	51	0.0	0.0	0.0
+s3_k5_N_v2_to25	match	0.0	0.0	12	match	5700	1	match	1250	2500	51	0.0	0.0	0.0
+s4_k25_F_v1_to5	match	0.0	0.0	8106	match	5460	1	match	1250	2500	51	0.0	0.0	0.0
+s4_k25_F_v1_to25	match	0.0	0.0	7417	match	3680	1	match	1250	2500	51	0.0	0.0	0.0
+s4_k25_F_v2_to5	match	0.0	0.0	0	match		0	match	1250	2500	51	0.0	0.0	0.0
+s4_k25_F_v2_to25	match	0.0	0.0	89	match	7600	1	match	1250	2500	51	0.0	0.0	0.0
+s4_k25_N_v1_to5	match	0.0	0.0	5461	match	80	1	match	1250	2500	51	0.0	0.0	0.0
+s4_k25_N_v1_to25	match	0.0	0.0	41	match	80	1	match	1250	2500	51	0.0	0.0	0.0
+s4_k25_N_v2_to5	match	0.0	0.0	73	match	1260	1	match	1250	2500	51	0.0	0.0	0.0
+s4_k25_N_v2_to25	match	0.0	0.0	102	match	12080	1	match	1250	2500	51	0.0	0.0	0.0
+s4_k5_F_v1_to5	match	0.0	0.0	1299	match	16700	1	match	1250	2500	51	0.0	0.0	0.0
+s4_k5_F_v1_to25	match	0.0	0.0	28	match	2760	1	match	1250	2500	51	0.0	0.0	0.0
+s4_k5_F_v2_to5	match	0.0	0.0	7227	match	5020	1	match	1250	2500	51	0.0	0.0	0.0
+s4_k5_F_v2_to25	match	0.0	0.0	15408	match	4440	1	match	1250	2500	51	0.0	0.0	0.0
+s4_k5_N_v1_to5	match	0.0	0.0	216	match	40	1	match	1250	2500	51	0.0	0.0	0.0
+s4_k5_N_v1_to25	match	0.0	0.0	68	match	180	1	match	1250	2500	51	0.0	0.0	0.0
+s4_k5_N_v2_to5	match	0.0	0.0	19	match	20	1	match	1250	2500	51	0.0	0.0	0.0
+s4_k5_N_v2_to25	match	0.0	0.0	598	match	16380	1	match	1250	2500	51	0.0	0.0	0.0
+s5_k25_F_v1_to5	match	0.0	0.0	12074	match	1480	1	match	1250	2500	51	0.0	0.0	0.0
+s5_k25_F_v1_to25	match	0.0	0.0	2751	match	4400	1	match	1250	2500	51	0.0	0.0	0.0
+s5_k25_F_v2_to5	match	0.0	0.0	0	match		0	match	1250	2500	51	0.0	0.0	0.0
+s5_k25_F_v2_to25	match	0.0	0.0	4339	match	10260	1	match	1250	2500	51	0.0	0.0	0.0
+s5_k25_N_v1_to5	match	0.0	0.0	0	match		0	match	1250	2500	51	0.0	0.0	0.0
+s5_k25_N_v1_to25	match	0.0	0.0	8929	match	7320	1	match	1250	2500	51	0.0	0.0	0.0
+s5_k25_N_v2_to5	match	0.0	0.0	0	match		0	match	1250	2500	51	0.0	0.0	0.0
+s5_k25_N_v2_to25	match	0.0	0.0	7504	match	2800	1	match	1250	2500	51	0.0	0.0	0.0
+s5_k5_F_v1_to5	match	0.0	0.0	8570	match	380	1	match	1250	2500	51	0.0	0.0	0.0
+s5_k5_F_v1_to25	match	0.0	0.0	7252	match	1040	1	match	1250	2500	51	0.0	0.0	0.0
+s5_k5_F_v2_to5	match	0.0	0.0	0	match		0	match	1250	2500	51	0.0	0.0	0.0
+s5_k5_F_v2_to25	match	0.0	0.0	13584	match	500	1	match	1250	2500	51	0.0	0.0	0.0
+s5_k5_N_v1_to5	match	0.0	0.0	1	match	14680	1	match	1250	2500	51	0.0	0.0	0.0
+s5_k5_N_v1_to25	match	0.0	0.0	28	match	1440	1	match	1250	2500	51	0.0	0.0	0.0
+s5_k5_N_v2_to5	match	0.0	0.0	1591	match	6200	1	match	1250	2500	51	0.0	0.0	0.0
+s5_k5_N_v2_to25	match	0.0	0.0	9563	match	1340	1	match	1250	2500	51	0.0	0.0	0.0
+s6_k25_F_v1_to5	match	0.0	0.0	0	match		0	match	1250	2500	51	0.0	0.0	0.0
+s6_k25_F_v1_to25	match	0.0	0.0	1716	match	9000	1	match	1250	2500	51	0.0	0.0	0.0
+s6_k25_F_v2_to5	match	0.0	0.0	7584	match	6660	2	match	1250	2500	51	0.0	0.0	0.0
+s6_k25_F_v2_to25	match	0.0	0.0	0	match		0	match	1250	2500	51	0.0	0.0	0.0
+s6_k25_N_v1_to5	match	0.0	0.0	51	match	2760	1	match	1250	2500	51	0.0	0.0	0.0
+s6_k25_N_v1_to25	match	0.0	0.0	372	match	20720	1	match	1250	2500	51	0.0	0.0	0.0
+s6_k25_N_v2_to5	match	0.0	0.0	165	match	4300	1	match	1250	2500	51	0.0	0.0	0.0
+s6_k25_N_v2_to25	match	0.0	0.0	1705	match	6060	1	match	1250	2500	51	0.0	0.0	0.0
+s6_k5_F_v1_to5	match	0.0	0.0	113	match	7560	1	match	1250	2500	51	0.0	0.0	0.0
+s6_k5_F_v1_to25	match	0.0	0.0	5187	match	3060	1	match	1250	2500	51	0.0	0.0	0.0
+s6_k5_F_v2_to5	match	0.0	0.0	3	match	2700	1	match	1250	2500	51	0.0	0.0	0.0
+s6_k5_F_v2_to25	match	0.0	0.0	6670	match	2940	1	match	1250	2500	51	0.0	0.0	0.0
+s6_k5_N_v1_to5	match	0.0	0.0	2	match	24420	1	match	1250	2500	51	0.0	0.0	0.0
+s6_k5_N_v1_to25	match	0.0	0.0	113	match	20020	1	match	1250	2500	51	0.0	0.0	0.0
+s6_k5_N_v2_to5	match	0.0	0.0	3283	match	15600	1	match	1250	2500	51	0.0	0.0	0.0
+s6_k5_N_v2_to25	match	0.0	0.0	3	match	5940	1	match	1250	2500	51	0.0	0.0	0.0

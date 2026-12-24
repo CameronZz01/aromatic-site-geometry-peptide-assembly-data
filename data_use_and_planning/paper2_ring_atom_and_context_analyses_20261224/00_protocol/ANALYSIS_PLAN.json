@@ -1,0 +1,54 @@
+{
+  "protocol_id": "P0_AA_v0.29_FIXED",
+  "frozen_date_utc": "2026-12-24",
+  "new_md_runs": 0,
+  "runs_total": 48,
+  "systems": {
+    "WFD/WDF": {
+      "biased_species": "WFD",
+      "partner_species": "WDF",
+      "n_biased": 24,
+      "n_partner": 8,
+      "atoms_per_peptide": 59,
+      "arm_high_proximity": "near",
+      "arm_low_proximity": "far",
+      "role_H1": "primary"
+    },
+    "KWW/WKW": {
+      "biased_species": "KWW",
+      "partner_species": "WKW",
+      "n_biased": 24,
+      "n_partner": 8,
+      "atoms_per_peptide": 73,
+      "arm_high_proximity": "short",
+      "arm_low_proximity": "mid",
+      "role_H1": "descriptive_extension"
+    }
+  },
+  "configs": ["AA-C", "AA-F"],
+  "starts": ["A/p1", "A/p2", "A/p3", "B/p1", "B/p2", "B/p3"],
+  "cross_model_starts_paired": false,
+  "windows_ps": {
+    "main": {"start": 10000, "end": 299000, "step": 100, "expected_frames": 2891},
+    "shift": {"start": 310000, "end": 599000, "step": 100, "expected_frames": 2891}
+  },
+  "cutoffs_nm": {
+    "mapped_reference": 0.60,
+    "atomic_primary": 0.45,
+    "atomic_all": [0.40, 0.45, 0.50, 0.55]
+  },
+  "atom_definitions": {
+    "W_ring_heavy": ["CG", "CD1", "CD2", "NE1", "CE2", "CE3", "CZ2", "CZ3", "CH2"],
+    "F_ring_heavy": ["CG", "CD1", "CD2", "CE1", "CE2", "CZ"],
+    "excluded": ["CB", "backbone", "hydrogens"]
+  },
+  "s18_illustration_check": {
+    "system": "KWW/WKW",
+    "config": "AA-F",
+    "arm": "short",
+    "start": "A/p1",
+    "time_ps": 160000,
+    "focal_mol_1based": 5,
+    "partner_mols_1based": [29, 25]
+  }
+}

@@ -1,0 +1,70 @@
+cutoff_nm	group	sequence	note	packings	linked	O	U	one	degree	closure	G
+0.55	one	WFD	original beads	3	up	up	up	up	up	up	up
+0.55	one	WFD		3	up	up	down	down	up	up	down
+0.55	one	KWW		3	up	up	down	down	down	up	down
+0.55	one	KFF		3	up	up	mixed	down	up	up	down
+0.55	one	FFK		3	up	up	up	down	up	up	down
+0.55	both	WFD		3	up	up	down	down	up	up	down
+0.55	both	WFD	200 peptides	6	up	up	down	down	up	up	mixed
+0.55	both	KWW		3	mixed	up	down	down	down	up	down
+0.55	both	KWW	200 peptides	6	mixed	up	down	down	down	up	down
+0.55	both	KFF		3	up	up	down	down	up	up	down
+0.55	both	FFK		3	up	up	up	down	up	up	down
+0.55	both	WDF		3	down	down	up	up	up	down	up
+0.55	both	WKW		3	mixed	down	up	up	up	mixed	up
+0.55	both	FKF		3	down	down	down	up	down	up	up
+0.55	weaker	WFD	25 to 5	3	up	up	down	down	up	up	down
+0.55	weaker	WFD	25 to 5 at 0.95 nm	6	up	up	up	up	up	up	down
+0.55	other	WFD	other term removed	3	down	down	mixed	up	up	mixed	mixed
+0.55	other	KWW	other term removed	3	mixed	down	mixed	up	up	down	mixed
+0.55	other	WFD	75 to 25	3	down	down	mixed	mixed	up	mixed	mixed
+0.55	other	WFD	5 to 0	3	up	up	down	down	mixed	mixed	down
+0.55	other	WFD	25 to 5 at 0.80 nm	6	mixed	mixed	up	up	up	down	mixed
+0.55	other	WFD	0.95 to 0.80 nm at 25	6	up	up	down	down	down	up	mixed
+0.55	other	WFD	0.95 to 0.80 nm at 5	6	mixed	up	down	down	down	up	mixed
+0.60	one	WFD	original beads	3	up	up	up	up	up	up	up
+0.60	one	WFD		3	up	up	down	down	down	up	down
+0.60	one	KWW		3	mixed	up	down	down	down	up	down
+0.60	one	KFF		3	up	up	down	down	up	up	down
+0.60	one	FFK		3	up	up	up	down	up	up	down
+0.60	both	WFD		3	up	up	down	down	mixed	up	down
+0.60	both	WFD	200 peptides	6	up	up	down	down	mixed	up	mixed
+0.60	both	KWW		3	mixed	up	down	down	down	up	down
+0.60	both	KWW	200 peptides	6	mixed	up	down	down	down	up	down
+0.60	both	KFF		3	up	up	down	down	down	up	down
+0.60	both	FFK		3	up	up	up	down	up	up	down
+0.60	both	WDF		3	down	down	up	up	up	down	up
+0.60	both	WKW		3	mixed	down	up	up	up	mixed	up
+0.60	both	FKF		3	down	down	down	up	down	up	up
+0.60	weaker	WFD	25 to 5	3	up	up	down	down	down	up	down
+0.60	weaker	WFD	25 to 5 at 0.95 nm	6	up	up	up	up	up	up	down
+0.60	other	WFD	other term removed	3	down	down	mixed	up	up	up	mixed
+0.60	other	KWW	other term removed	3	mixed	down	mixed	up	up	down	mixed
+0.60	other	WFD	75 to 25	3	down	mixed	mixed	mixed	mixed	up	mixed
+0.60	other	WFD	5 to 0	3	up	up	down	down	mixed	mixed	mixed
+0.60	other	WFD	25 to 5 at 0.80 nm	6	mixed	mixed	up	up	up	down	mixed
+0.60	other	WFD	0.95 to 0.80 nm at 25	6	up	up	down	down	down	up	mixed
+0.60	other	WFD	0.95 to 0.80 nm at 5	6	mixed	up	down	down	down	up	mixed
+0.65	one	WFD	original beads	3	up	up	up	up	up	up	up
+0.65	one	WFD		3	up	up	down	down	down	up	down
+0.65	one	KWW		3	mixed	up	down	down	down	up	down
+0.65	one	KFF		3	up	up	down	down	mixed	up	down
+0.65	one	FFK		3	up	up	up	down	up	up	down
+0.65	both	WFD		3	up	up	down	down	down	up	down
+0.65	both	WFD	200 peptides	6	up	up	down	down	mixed	up	mixed
+0.65	both	KWW		3	mixed	up	down	down	down	up	down
+0.65	both	KWW	200 peptides	6	mixed	up	down	down	down	up	down
+0.65	both	KFF		3	up	up	down	down	down	up	down
+0.65	both	FFK		3	up	up	up	down	up	up	down
+0.65	both	WDF		3	down	down	up	up	up	down	up
+0.65	both	WKW		3	mixed	down	up	up	up	mixed	up
+0.65	both	FKF		3	down	down	down	up	down	up	up
+0.65	weaker	WFD	25 to 5	3	up	up	down	down	down	up	down
+0.65	weaker	WFD	25 to 5 at 0.95 nm	6	up	up	up	up	up	up	down
+0.65	other	WFD	other term removed	3	down	down	mixed	mixed	mixed	up	mixed
+0.65	other	KWW	other term removed	3	mixed	down	mixed	up	up	down	mixed
+0.65	other	WFD	75 to 25	3	down	mixed	mixed	mixed	mixed	up	mixed
+0.65	other	WFD	5 to 0	3	up	up	down	down	down	mixed	mixed
+0.65	other	WFD	25 to 5 at 0.80 nm	6	mixed	mixed	up	up	up	down	mixed
+0.65	other	WFD	0.95 to 0.80 nm at 25	6	up	up	down	down	down	up	mixed
+0.65	other	WFD	0.95 to 0.80 nm at 5	6	mixed	up	down	down	down	up	mixed

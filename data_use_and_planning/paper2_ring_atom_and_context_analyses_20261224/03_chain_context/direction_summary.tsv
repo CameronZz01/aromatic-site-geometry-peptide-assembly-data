@@ -1,0 +1,5 @@
+model	window	scope	n_total	closer_is_13	closer_shares_more	higher_O_higher_U	closer_higher_U
+M3	main	long_28	28	28	28	17	17
+M3	late	long_28	28	28	28	15	15
+M2	main	long_28	28	12	20	9	3
+M2	late	long_28	28	10	18	12	6

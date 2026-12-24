@@ -1,0 +1,109 @@
+peptides	sequence	before	after	packing	compared_to_ns	before_ns	after_ns	after_is_95pct_20frames	after_is_90pct_10frames	after_is_90pct_20frames	after_is_90pct_50frames	after_is_95pct_10frames	after_is_95pct_50frames	after_is_99pct_10frames	after_is_99pct_20frames	after_is_99pct_50frames
+600	KWW	unmodified	aromatic term	1	699.5	461.5	nan	later	later	later	later	later	later	later	later	later
+600	KWW	unmodified	aromatic term	2	699.5	168.5	nan	later	later	later	later	later	later	later	later	later
+600	KWW	unmodified	aromatic term	3	699.5	68.5	nan	later	later	later	later	later	later	later	later	later
+600	WFD	unmodified	aromatic term	1	699.5	238.5	nan	later	later	later	later	later	later	later	later	later
+600	WFD	unmodified	aromatic term	2	699.5	386.5	nan	later	later	later	later	later	later	later	later	later
+600	WFD	unmodified	aromatic term	3	699.5	141.5	nan	later	later	later	later	later	later	later	later	later
+1200	FFK	unmodified	aromatic term	1	349.5	57.5	nan	later	later	later	later	later	later	open	open	open
+1200	FFK	unmodified	aromatic term	2	349.5	30.5	nan	later	later	later	later	later	later	open	open	open
+1200	FFK	unmodified	aromatic term	3	349.5	44.5	nan	later	later	later	later	later	later	open	open	open
+1200	KFF	unmodified	aromatic term	1	349.5	64.5	nan	later	later	later	later	later	later	later	later	open
+1200	KFF	unmodified	aromatic term	2	349.5	34.5	298.5	later	later	later	later	later	later	later	earlier	earlier
+1200	KFF	unmodified	aromatic term	3	349.5	112.5	nan	later	later	later	later	later	later	later	open	open
+200	KWW	unmodified	both terms	A1	599.5	158.5	nan	later	later	later	later	later	later	later	later	later
+200	KWW	unmodified	both terms	A2	599.5	63.5	379.5	later	later	later	later	later	later	later	later	later
+200	KWW	unmodified	both terms	A3	599.5	37.5	328.5	later	later	later	later	later	later	later	later	later
+200	KWW	unmodified	both terms	B1	599.5	94.5	nan	later	later	later	later	later	later	later	later	later
+200	KWW	unmodified	both terms	B2	599.5	37.5	316.5	later	later	later	later	later	later	later	later	later
+200	KWW	unmodified	both terms	B3	599.5	45.5	252.5	later	later	later	later	later	later	later	later	later
+200	WFD	unmodified	both terms	A1	599.5	83.5	nan	later	later	later	later	later	later	later	later	later
+200	WFD	unmodified	both terms	A2	599.5	301.5	202.5	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier
+200	WFD	unmodified	both terms	A3	599.5	91.5	329.5	later	later	later	later	later	later	later	later	later
+200	WFD	unmodified	both terms	B1	599.5	54.5	nan	later	later	later	later	later	later	later	later	later
+200	WFD	unmodified	both terms	B2	599.5	61.5	168.5	later	later	later	later	later	later	later	later	later
+200	WFD	unmodified	both terms	B3	599.5	122.5	341.5	later	earlier	later	later	earlier	later	later	later	later
+600	KWW	unmodified	both terms	1	349.5	nan	nan	open	later	later	later	open	open	open	open	open
+600	KWW	unmodified	both terms	2	349.5	168.5	nan	later	later	later	later	later	later	open	open	open
+600	KWW	unmodified	both terms	3	349.5	68.5	nan	later	later	later	later	later	later	later	later	later
+600	WDF	unmodified	both terms	1	349.5	nan	nan	open	earlier	earlier	open	open	open	open	open	open
+600	WDF	unmodified	both terms	2	349.5	nan	nan	open	open	open	open	open	open	open	open	open
+600	WDF	unmodified	both terms	3	349.5	nan	nan	open	earlier	earlier	open	open	open	open	open	open
+600	WFD	unmodified	both terms	1	349.5	238.5	nan	later	later	later	later	later	later	later	later	later
+600	WFD	unmodified	both terms	2	349.5	nan	nan	open	later	later	later	open	open	open	open	open
+600	WFD	unmodified	both terms	3	349.5	141.5	nan	later	later	later	later	later	later	later	later	later
+600	WKW	unmodified	both terms	1	349.5	nan	nan	open	open	open	open	open	open	open	open	open
+600	WKW	unmodified	both terms	2	349.5	nan	nan	open	open	open	open	open	open	open	open	open
+600	WKW	unmodified	both terms	3	349.5	nan	nan	open	open	open	open	open	open	open	open	open
+1200	FFK	unmodified	both terms	1	349.5	57.5	nan	later	later	later	later	later	later	open	open	open
+1200	FFK	unmodified	both terms	2	349.5	30.5	203.5	later	later	later	later	later	later	earlier	earlier	earlier
+1200	FFK	unmodified	both terms	3	349.5	44.5	nan	later	later	later	later	later	later	open	open	open
+1200	FKF	unmodified	both terms	1	349.5	nan	181.5	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier
+1200	FKF	unmodified	both terms	2	349.5	nan	97.5	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier
+1200	FKF	unmodified	both terms	3	349.5	nan	82.5	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier
+1200	KFF	unmodified	both terms	1	349.5	64.5	nan	later	later	later	later	later	later	later	later	open
+1200	KFF	unmodified	both terms	2	349.5	34.5	nan	later	later	later	later	later	later	later	open	open
+1200	KFF	unmodified	both terms	3	349.5	112.5	201.5	later	later	later	later	later	later	earlier	earlier	earlier
+600	KWW	unmodified	other term	1	349.5	nan	207.5	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier
+600	KWW	unmodified	other term	2	349.5	168.5	209.5	later	earlier	earlier	earlier	later	later	earlier	earlier	earlier
+600	KWW	unmodified	other term	3	349.5	68.5	71.5	later	later	later	later	later	later	later	later	later
+600	WFD	unmodified	other term	1	349.5	238.5	151.5	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier
+600	WFD	unmodified	other term	2	349.5	nan	249.5	earlier	later	later	later	earlier	earlier	earlier	earlier	earlier
+600	WFD	unmodified	other term	3	349.5	141.5	nan	later	later	later	later	later	later	later	later	later
+200	KWW	unmodified	both terms, one peptide	A1	599.5	158.5	45.5	earlier	earlier	earlier	earlier	earlier	earlier	later	later	later
+200	KWW	unmodified	both terms, one peptide	A2	599.5	63.5	51.5	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier
+200	KWW	unmodified	both terms, one peptide	A3	599.5	37.5	36.5	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier
+200	KWW	unmodified	both terms, one peptide	B1	599.5	94.5	88.5	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier
+200	KWW	unmodified	both terms, one peptide	B2	599.5	37.5	157.5	later	later	later	later	later	later	later	later	later
+200	KWW	unmodified	both terms, one peptide	B3	599.5	45.5	169.5	later	later	later	later	later	later	later	later	later
+200	WFD	unmodified	both terms, one peptide	A1	599.5	83.5	54.5	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier
+200	WFD	unmodified	both terms, one peptide	A2	599.5	301.5	110.5	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier
+200	WFD	unmodified	both terms, one peptide	A3	599.5	91.5	115.5	later	later	later	later	later	later	later	later	later
+200	WFD	unmodified	both terms, one peptide	B1	599.5	54.5	33.5	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier
+200	WFD	unmodified	both terms, one peptide	B2	599.5	61.5	59.5	earlier	earlier	earlier	earlier	earlier	earlier	later	later	later
+200	WFD	unmodified	both terms, one peptide	B3	599.5	122.5	74.5	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier
+200	KWW	unmodified	both terms, the other 199	A1	599.5	158.5	299.5	later	earlier	earlier	earlier	later	later	later	later	later
+200	KWW	unmodified	both terms, the other 199	A2	599.5	63.5	440.5	later	later	later	later	later	later	later	later	later
+200	KWW	unmodified	both terms, the other 199	A3	599.5	37.5	nan	later	later	later	later	later	later	later	later	later
+200	KWW	unmodified	both terms, the other 199	B1	599.5	94.5	nan	later	later	later	later	later	later	later	later	later
+200	KWW	unmodified	both terms, the other 199	B2	599.5	37.5	407.5	later	later	later	later	later	later	later	later	later
+200	KWW	unmodified	both terms, the other 199	B3	599.5	45.5	302.5	later	later	later	later	later	later	later	later	later
+200	WFD	unmodified	both terms, the other 199	A1	599.5	83.5	303.5	later	later	later	later	later	later	later	later	later
+200	WFD	unmodified	both terms, the other 199	A2	599.5	301.5	nan	later	later	later	later	later	later	later	later	later
+200	WFD	unmodified	both terms, the other 199	A3	599.5	91.5	173.5	later	later	later	later	later	later	later	later	later
+200	WFD	unmodified	both terms, the other 199	B1	599.5	54.5	200.5	later	later	later	later	later	later	later	later	later
+200	WFD	unmodified	both terms, the other 199	B2	599.5	61.5	166.5	later	later	later	later	later	later	later	later	later
+200	WFD	unmodified	both terms, the other 199	B3	599.5	122.5	285.5	later	earlier	earlier	earlier	later	later	later	later	later
+600	WFD	unmodified	25	1	349.5	238.5	216.5	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier
+600	WFD	unmodified	25	2	349.5	nan	130.5	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier
+600	WFD	unmodified	25	3	349.5	141.5	nan	later	later	later	later	later	later	later	later	later
+600	WFD	unmodified	5	1	349.5	238.5	nan	later	later	later	later	later	later	later	later	later
+600	WFD	unmodified	5	2	349.5	nan	nan	open	later	later	later	open	open	open	open	open
+600	WFD	unmodified	5	3	349.5	141.5	nan	later	later	later	later	later	later	later	later	later
+600	WFD	25	5	1	349.5	216.5	nan	later	later	later	later	later	later	later	later	later
+600	WFD	25	5	2	349.5	130.5	nan	later	later	later	later	later	later	later	later	later
+600	WFD	25	5	3	349.5	nan	nan	open	open	open	open	open	open	open	open	open
+600	WFD	25 at 0.95 nm	5 at 0.95 nm	1	349.5	111.5	204.5	later	later	later	later	later	later	later	later	later
+600	WFD	25 at 0.95 nm	5 at 0.95 nm	2	349.5	nan	nan	open	open	open	open	open	open	open	open	open
+600	WFD	25 at 0.95 nm	5 at 0.95 nm	3	349.5	231.5	275.5	later	later	later	later	later	later	later	later	later
+600	WFD	25 at 0.95 nm	5 at 0.95 nm	4	349.5	163.5	228.5	later	later	later	later	later	later	later	later	later
+600	WFD	25 at 0.95 nm	5 at 0.95 nm	5	349.5	276.5	166.5	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier
+600	WFD	25 at 0.95 nm	5 at 0.95 nm	6	349.5	327.5	nan	later	later	later	open	later	open	open	open	open
+600	WFD	25 at 0.80 nm	5 at 0.80 nm	1	349.5	190.5	nan	later	later	later	later	later	later	later	later	later
+600	WFD	25 at 0.80 nm	5 at 0.80 nm	2	349.5	196.5	nan	later	later	later	later	later	later	later	later	later
+600	WFD	25 at 0.80 nm	5 at 0.80 nm	3	349.5	nan	nan	open	open	open	open	open	open	open	open	open
+600	WFD	25 at 0.80 nm	5 at 0.80 nm	4	349.5	nan	nan	open	earlier	earlier	earlier	open	open	open	open	open
+600	WFD	25 at 0.80 nm	5 at 0.80 nm	5	349.5	225.5	nan	later	later	later	later	later	later	later	later	later
+600	WFD	25 at 0.80 nm	5 at 0.80 nm	6	349.5	272.5	nan	later	later	later	later	later	later	later	later	later
+600	WFD	25 at 0.95 nm	25 at 0.80 nm	1	349.5	111.5	190.5	later	later	later	later	later	later	later	later	later
+600	WFD	25 at 0.95 nm	25 at 0.80 nm	2	349.5	nan	196.5	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier
+600	WFD	25 at 0.95 nm	25 at 0.80 nm	3	349.5	231.5	nan	later	later	later	later	later	later	later	later	later
+600	WFD	25 at 0.95 nm	25 at 0.80 nm	4	349.5	163.5	nan	later	later	later	later	later	later	later	later	later
+600	WFD	25 at 0.95 nm	25 at 0.80 nm	5	349.5	276.5	225.5	earlier	later	later	later	earlier	earlier	earlier	earlier	earlier
+600	WFD	25 at 0.95 nm	25 at 0.80 nm	6	349.5	327.5	272.5	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier	earlier
+600	WFD	5 at 0.95 nm	5 at 0.80 nm	1	349.5	204.5	nan	later	later	later	later	later	later	later	later	later
+600	WFD	5 at 0.95 nm	5 at 0.80 nm	2	349.5	nan	nan	open	open	open	open	open	open	open	open	open
+600	WFD	5 at 0.95 nm	5 at 0.80 nm	3	349.5	275.5	nan	later	later	later	later	later	later	later	later	later
+600	WFD	5 at 0.95 nm	5 at 0.80 nm	4	349.5	228.5	nan	later	earlier	earlier	earlier	later	later	open	open	open
+600	WFD	5 at 0.95 nm	5 at 0.80 nm	5	349.5	166.5	nan	later	later	later	later	later	later	later	later	later
+600	WFD	5 at 0.95 nm	5 at 0.80 nm	6	349.5	nan	nan	open	open	open	open	open	open	open	open	open

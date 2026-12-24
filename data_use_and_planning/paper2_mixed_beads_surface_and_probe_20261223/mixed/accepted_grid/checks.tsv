@@ -1,0 +1,4 @@
+endpoint	match	opposite	low_support	zero	missing	all6	counterexamples
+G	6	0	0	0	0	True	
+kept_30	3	0	3	0	0	False	
+kept_6	5	1	0	0	0	False	

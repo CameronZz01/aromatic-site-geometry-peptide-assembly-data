@@ -1,0 +1,139 @@
+peptides	sequence	change	packing	last_frame_ns	from_ns_95pct_20frames	from_ns_90pct_10frames	from_ns_90pct_20frames	from_ns_90pct_50frames	from_ns_95pct_10frames	from_ns_95pct_50frames	from_ns_99pct_10frames	from_ns_99pct_20frames	from_ns_99pct_50frames
+200	KWW	both terms	A1	599.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+200	KWW	both terms	A2	599.5	379.5	379.5	379.5	401.5	379.5	401.5	379.5	379.5	401.5
+200	KWW	both terms	A3	599.5	328.5	305.5	305.5	305.5	328.5	328.5	328.5	328.5	328.5
+200	KWW	both terms	B1	599.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+200	KWW	both terms	B2	599.5	316.5	316.5	316.5	316.5	316.5	316.5	316.5	316.5	316.5
+200	KWW	both terms	B3	599.5	252.5	166.5	166.5	166.5	252.5	252.5	252.5	252.5	252.5
+200	KWW	both terms, one peptide	A1	599.5	45.5	45.5	45.5	45.5	45.5	45.5	184.5	184.5	184.5
+200	KWW	both terms, one peptide	A2	599.5	51.5	51.5	51.5	51.5	51.5	51.5	51.5	51.5	51.5
+200	KWW	both terms, one peptide	A3	599.5	36.5	35.5	35.5	35.5	36.5	36.5	36.5	36.5	36.5
+200	KWW	both terms, one peptide	B1	599.5	88.5	88.5	88.5	88.5	88.5	88.5	88.5	88.5	88.5
+200	KWW	both terms, one peptide	B2	599.5	157.5	157.5	157.5	157.5	157.5	157.5	157.5	157.5	157.5
+200	KWW	both terms, one peptide	B3	599.5	169.5	169.5	169.5	169.5	169.5	169.5	169.5	169.5	169.5
+200	KWW	both terms, the other 199	A1	599.5	299.5	100.5	100.5	100.5	299.5	299.5	299.5	299.5	299.5
+200	KWW	both terms, the other 199	A2	599.5	440.5	440.5	440.5	440.5	440.5	440.5	440.5	440.5	440.5
+200	KWW	both terms, the other 199	A3	599.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+200	KWW	both terms, the other 199	B1	599.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+200	KWW	both terms, the other 199	B2	599.5	407.5	407.5	407.5	407.5	407.5	407.5	407.5	407.5	407.5
+200	KWW	both terms, the other 199	B3	599.5	302.5	302.5	302.5	302.5	302.5	302.5	302.5	302.5	302.5
+200	KWW	unmodified	A1	599.5	158.5	158.5	158.5	158.5	158.5	158.5	158.5	158.5	158.5
+200	KWW	unmodified	A2	599.5	63.5	63.5	63.5	63.5	63.5	63.5	63.5	63.5	63.5
+200	KWW	unmodified	A3	599.5	37.5	37.5	37.5	37.5	37.5	37.5	37.5	37.5	37.5
+200	KWW	unmodified	B1	599.5	94.5	94.5	94.5	94.5	94.5	94.5	94.5	94.5	94.5
+200	KWW	unmodified	B2	599.5	37.5	37.5	37.5	37.5	37.5	37.5	40.5	40.5	40.5
+200	KWW	unmodified	B3	599.5	45.5	45.5	45.5	45.5	45.5	45.5	45.5	45.5	45.5
+200	WFD	both terms	A1	599.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+200	WFD	both terms	A2	599.5	202.5	202.5	202.5	202.5	202.5	202.5	202.5	202.5	202.5
+200	WFD	both terms	A3	599.5	329.5	306.5	329.5	329.5	306.5	329.5	306.5	329.5	329.5
+200	WFD	both terms	B1	599.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+200	WFD	both terms	B2	599.5	168.5	168.5	168.5	168.5	168.5	168.5	168.5	168.5	168.5
+200	WFD	both terms	B3	599.5	341.5	75.5	341.5	341.5	75.5	341.5	232.5	341.5	341.5
+200	WFD	both terms, one peptide	A1	599.5	54.5	31.5	31.5	31.5	54.5	54.5	70.5	70.5	70.5
+200	WFD	both terms, one peptide	A2	599.5	110.5	110.5	110.5	110.5	110.5	110.5	110.5	110.5	110.5
+200	WFD	both terms, one peptide	A3	599.5	115.5	115.5	115.5	115.5	115.5	115.5	115.5	115.5	115.5
+200	WFD	both terms, one peptide	B1	599.5	33.5	33.5	33.5	33.5	33.5	33.5	52.5	52.5	52.5
+200	WFD	both terms, one peptide	B2	599.5	59.5	59.5	59.5	59.5	59.5	59.5	65.5	65.5	65.5
+200	WFD	both terms, one peptide	B3	599.5	74.5	39.5	39.5	39.5	74.5	74.5	74.5	74.5	74.5
+200	WFD	both terms, the other 199	A1	599.5	303.5	303.5	303.5	303.5	303.5	303.5	303.5	303.5	303.5
+200	WFD	both terms, the other 199	A2	599.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+200	WFD	both terms, the other 199	A3	599.5	173.5	173.5	173.5	173.5	173.5	173.5	180.5	180.5	180.5
+200	WFD	both terms, the other 199	B1	599.5	200.5	200.5	200.5	200.5	200.5	200.5	200.5	200.5	200.5
+200	WFD	both terms, the other 199	B2	599.5	166.5	166.5	166.5	166.5	166.5	166.5	166.5	166.5	166.5
+200	WFD	both terms, the other 199	B3	599.5	285.5	99.5	99.5	99.5	285.5	285.5	285.5	285.5	285.5
+200	WFD	unmodified	A1	599.5	83.5	83.5	83.5	83.5	83.5	83.5	83.5	83.5	83.5
+200	WFD	unmodified	A2	599.5	301.5	301.5	301.5	301.5	301.5	301.5	301.5	301.5	301.5
+200	WFD	unmodified	A3	599.5	91.5	91.5	91.5	91.5	91.5	91.5	91.5	91.5	91.5
+200	WFD	unmodified	B1	599.5	54.5	54.5	54.5	54.5	54.5	54.5	54.5	54.5	54.5
+200	WFD	unmodified	B2	599.5	61.5	61.5	61.5	61.5	61.5	61.5	61.5	61.5	61.5
+200	WFD	unmodified	B3	599.5	122.5	122.5	122.5	122.5	122.5	122.5	122.5	144.5	144.5
+600	KWW	aromatic term	1	699.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	KWW	aromatic term	2	699.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	KWW	aromatic term	3	699.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	KWW	both terms	1	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	KWW	both terms	2	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	KWW	both terms	3	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	KWW	other term	1	349.5	207.5	207.5	207.5	207.5	207.5	207.5	207.5	207.5	207.5
+600	KWW	other term	2	349.5	209.5	69.5	69.5	69.5	209.5	209.5	209.5	209.5	209.5
+600	KWW	other term	3	349.5	71.5	71.5	71.5	71.5	71.5	71.5	203.5	203.5	203.5
+600	KWW	unmodified	1	699.5	461.5	266.5	266.5	266.5	461.5	461.5	461.5	461.5	461.5
+600	KWW	unmodified	2	699.5	168.5	168.5	168.5	168.5	168.5	168.5	364.5	364.5	364.5
+600	KWW	unmodified	3	699.5	68.5	49.5	49.5	49.5	68.5	68.5	168.5	168.5	168.5
+600	WDF	both terms	1	349.5	nan	326.5	326.5	nan	nan	nan	nan	nan	nan
+600	WDF	both terms	2	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	WDF	both terms	3	349.5	nan	275.5	312.5	nan	nan	nan	nan	nan	nan
+600	WDF	unmodified	1	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	WDF	unmodified	2	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	WDF	unmodified	3	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	WFD	25	1	349.5	216.5	216.5	216.5	216.5	216.5	216.5	216.5	216.5	216.5
+600	WFD	25	2	349.5	130.5	111.5	111.5	111.5	130.5	130.5	130.5	168.5	168.5
+600	WFD	25	3	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	WFD	25 at 0.80 nm	1	349.5	190.5	190.5	190.5	190.5	190.5	190.5	190.5	190.5	190.5
+600	WFD	25 at 0.80 nm	2	349.5	196.5	196.5	196.5	196.5	196.5	196.5	196.5	196.5	196.5
+600	WFD	25 at 0.80 nm	3	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	WFD	25 at 0.80 nm	4	349.5	nan	205.5	205.5	205.5	nan	nan	nan	nan	nan
+600	WFD	25 at 0.80 nm	5	349.5	225.5	176.5	176.5	176.5	225.5	225.5	225.5	225.5	225.5
+600	WFD	25 at 0.80 nm	6	349.5	272.5	272.5	272.5	272.5	272.5	272.5	272.5	272.5	272.5
+600	WFD	25 at 0.95 nm	1	349.5	111.5	111.5	111.5	111.5	111.5	111.5	146.5	146.5	146.5
+600	WFD	25 at 0.95 nm	2	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	WFD	25 at 0.95 nm	3	349.5	231.5	137.5	137.5	137.5	231.5	231.5	231.5	231.5	231.5
+600	WFD	25 at 0.95 nm	4	349.5	163.5	163.5	163.5	163.5	163.5	163.5	163.5	163.5	163.5
+600	WFD	25 at 0.95 nm	5	349.5	276.5	154.5	154.5	154.5	276.5	276.5	276.5	276.5	276.5
+600	WFD	25 at 0.95 nm	6	349.5	327.5	327.5	327.5	nan	327.5	nan	nan	nan	nan
+600	WFD	5	1	349.5	nan	274.5	274.5	274.5	nan	nan	nan	nan	nan
+600	WFD	5	2	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	WFD	5	3	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	WFD	5 at 0.80 nm	1	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	WFD	5 at 0.80 nm	2	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	WFD	5 at 0.80 nm	3	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	WFD	5 at 0.80 nm	4	349.5	nan	173.5	173.5	173.5	nan	nan	nan	nan	nan
+600	WFD	5 at 0.80 nm	5	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	WFD	5 at 0.80 nm	6	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	WFD	5 at 0.95 nm	1	349.5	204.5	144.5	144.5	144.5	204.5	204.5	204.5	204.5	204.5
+600	WFD	5 at 0.95 nm	2	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	WFD	5 at 0.95 nm	3	349.5	275.5	275.5	275.5	275.5	275.5	275.5	275.5	275.5	275.5
+600	WFD	5 at 0.95 nm	4	349.5	228.5	177.5	177.5	177.5	228.5	228.5	nan	nan	nan
+600	WFD	5 at 0.95 nm	5	349.5	166.5	153.5	153.5	153.5	166.5	166.5	260.5	260.5	260.5
+600	WFD	5 at 0.95 nm	6	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	WFD	aromatic term	1	699.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	WFD	aromatic term	2	699.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	WFD	aromatic term	3	699.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	WFD	both terms	1	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	WFD	both terms	2	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	WFD	both terms	3	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	WFD	other term	1	349.5	151.5	151.5	151.5	151.5	151.5	151.5	151.5	151.5	151.5
+600	WFD	other term	2	349.5	249.5	249.5	249.5	249.5	249.5	249.5	249.5	249.5	249.5
+600	WFD	other term	3	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	WFD	unmodified	1	699.5	238.5	238.5	238.5	238.5	238.5	238.5	238.5	238.5	238.5
+600	WFD	unmodified	2	699.5	386.5	230.5	230.5	230.5	386.5	386.5	386.5	386.5	386.5
+600	WFD	unmodified	3	699.5	141.5	141.5	141.5	141.5	141.5	141.5	141.5	141.5	141.5
+600	WKW	both terms	1	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	WKW	both terms	2	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	WKW	both terms	3	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	WKW	unmodified	1	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	WKW	unmodified	2	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+600	WKW	unmodified	3	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+1200	FFK	aromatic term	1	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+1200	FFK	aromatic term	2	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+1200	FFK	aromatic term	3	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+1200	FFK	both terms	1	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+1200	FFK	both terms	2	349.5	203.5	203.5	203.5	203.5	203.5	203.5	203.5	203.5	203.5
+1200	FFK	both terms	3	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+1200	FFK	unmodified	1	349.5	57.5	48.5	48.5	48.5	57.5	57.5	nan	nan	nan
+1200	FFK	unmodified	2	349.5	30.5	24.5	24.5	24.5	30.5	67.5	nan	nan	nan
+1200	FFK	unmodified	3	349.5	44.5	40.5	40.5	40.5	44.5	44.5	nan	nan	nan
+1200	FKF	both terms	1	349.5	181.5	181.5	181.5	181.5	181.5	181.5	181.5	181.5	181.5
+1200	FKF	both terms	2	349.5	97.5	97.5	97.5	97.5	97.5	97.5	97.5	97.5	97.5
+1200	FKF	both terms	3	349.5	82.5	82.5	82.5	112.5	82.5	112.5	85.5	85.5	175.5
+1200	FKF	unmodified	1	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+1200	FKF	unmodified	2	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+1200	FKF	unmodified	3	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+1200	KFF	aromatic term	1	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+1200	KFF	aromatic term	2	349.5	298.5	298.5	298.5	298.5	298.5	298.5	298.5	298.5	298.5
+1200	KFF	aromatic term	3	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+1200	KFF	both terms	1	349.5	nan	317.5	317.5	nan	nan	nan	nan	nan	nan
+1200	KFF	both terms	2	349.5	nan	nan	nan	nan	nan	nan	nan	nan	nan
+1200	KFF	both terms	3	349.5	201.5	201.5	201.5	201.5	201.5	201.5	201.5	201.5	201.5
+1200	KFF	unmodified	1	349.5	64.5	64.5	64.5	64.5	64.5	64.5	101.5	101.5	nan
+1200	KFF	unmodified	2	349.5	34.5	27.5	27.5	27.5	34.5	34.5	106.5	nan	nan
+1200	KFF	unmodified	3	349.5	112.5	85.5	112.5	112.5	85.5	112.5	222.5	nan	nan

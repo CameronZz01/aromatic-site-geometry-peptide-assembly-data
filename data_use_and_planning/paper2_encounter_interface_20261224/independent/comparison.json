@@ -1,0 +1,42 @@
+{
+  "status": "pass",
+  "utc": "2026-12-24T02:17:09.426814+00:00",
+  "original_readout_sha": "b13e9b7d108061324db22a3138104d1fe08a6f3f4f1bf6f08f056928a180b1c5",
+  "main": {
+    "scope": "599605cbb2770c91544dced1f7116657c9e7c22e69be8fc4cba63fa979115248",
+    "checks": "d6873e03581733b42a6c4c25e9265d1c0b0e3acb1253298abac20ef711428e38",
+    "code": "c234c2d26dbf5d0d0326abbb5be18a0d44d9b6f26f42b99d265439032dd95475",
+    "raw": "8f5e014973b2e25c4524d3f914ad56a07660ed19f74fb6ff25cd4f9815be6ca3"
+  },
+  "files": {
+    "direct.cpp": "1e93e35cfd91379b0640174bd68ed902b6f4462004ee48a443b1a15162100b6d",
+    "bind.py": "9892d62e242cbd9bf9187a75ed25cd348c62f3ce4ef7a77d92be832437ce8ae7",
+    "audit.py": "46bba06dca84ef02925809a6c1423cfc80f0822c4eed6d9c96df9552d59f3a6e",
+    "reduce_ind.py": "780a64b1a9e910b1b590395b4d23dffe73c7244423387fd69835f294d8e3e388",
+    "compare.py": "b907349cc38eed042d30b3a8a8493c0c86e1611cc0bba4c6ce3255fae0e553db",
+    "initial.tsv": "3209e1a1ed1caeaa65c7bb4c157196e93ef41a8f16dd33b612d19bce3233de1b",
+    "arms.tsv": "84032627372e24f757b1c0cf7cb52dd2dcbb75560ac5e4e3940c37834971050e",
+    "frames.tsv": "11571593dad340b0c4634a9716ca78f4f236d0a4c073100d8b8a15b2173bfe2e",
+    "water.tsv": "510755b66a9c185e49cb199010db2abaa9a8b132d1890507c53a6e54eb4a41ae",
+    "arm_metrics.tsv": "28cdd1aa927d5bbe6b0f1765ae42ba7c7699a1900ef9f44aaab938a7d441d01e",
+    "totals.tsv": "8d49363c7526d7008ff83058a79dd130b1209d69fe30d8cf242d6fbdf8776a25",
+    "summary.tsv": "2a16805f5c4225c3d25c6f639a958cef6769a45802a3348c98c85ea9c08e7600",
+    "comparison.tsv": "0d9aba876f3ec4c507ecfd961b2b99e41cd6ff02a21399aca410b124b1ab366a"
+  },
+  "mothers": 24,
+  "arms": 96,
+  "xtc_samples_including_t0": 120096,
+  "xtc_edges": 363529,
+  "positive_frame_labels": 240000,
+  "water_samples": 4896,
+  "water_values": 14688,
+  "first_hits": 86,
+  "multi_first": 1,
+  "max_abs_errors": {
+    "trr_d_err_nm": 0.0,
+    "xtc_d_err_nm": 0.0,
+    "index_w_err": 0.0,
+    "neighborhood_w_err": 0.0,
+    "group_w_err": 0.0
+  }
+}

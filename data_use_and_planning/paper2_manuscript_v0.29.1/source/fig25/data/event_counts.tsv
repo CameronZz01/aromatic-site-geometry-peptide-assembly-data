@@ -1,0 +1,67 @@
+archive	beads	peptides	sequence	change	packing	min_size	contacts	complete
+cc5	adapted	1200	FFK	unmodified	1	60	17	17
+cc5	adapted	1200	FFK	aromatic term	1	60	27	25
+cc5	adapted	1200	FFK	unmodified	2	60	8	8
+cc5	adapted	1200	FFK	aromatic term	2	60	40	40
+cc5	adapted	1200	FFK	unmodified	3	60	11	11
+cc5	adapted	1200	FFK	aromatic term	3	60	33	31
+cc5	adapted	1200	KFF	unmodified	1	60	20	20
+cc5	adapted	1200	KFF	aromatic term	1	60	31	31
+cc5	adapted	1200	KFF	unmodified	2	60	17	17
+cc5	adapted	1200	KFF	aromatic term	2	60	30	30
+cc5	adapted	1200	KFF	unmodified	3	60	10	10
+cc5	adapted	1200	KFF	aromatic term	3	60	36	36
+cc5	adapted	600	KWW	unmodified	1	30	6	6
+cc5	adapted	600	KWW	aromatic term	1	30	22	22
+cc5	adapted	600	KWW	unmodified	2	30	9	9
+cc5	adapted	600	KWW	aromatic term	2	30	19	19
+cc5	adapted	600	KWW	unmodified	3	30	10	10
+cc5	adapted	600	KWW	aromatic term	3	30	14	13
+cc5	adapted	600	WFD	unmodified	1	30	15	15
+cc5	adapted	600	WFD	aromatic term	1	30	19	19
+cc5	adapted	600	WFD	unmodified	2	30	13	13
+cc5	adapted	600	WFD	aromatic term	2	30	10	9
+cc5	adapted	600	WFD	unmodified	3	30	8	8
+cc5	adapted	600	WFD	aromatic term	3	30	19	19
+cco6	adapted	600	WFD	unmodified	1	6	69	69
+cco6	adapted	600	WFD	unmodified	1	30	15	15
+cco6	adapted	600	WFD	aromatic term	1	6	79	79
+cco6	adapted	600	WFD	aromatic term	1	30	19	19
+cco6	adapted	600	WFD	unmodified	2	6	53	53
+cco6	adapted	600	WFD	unmodified	2	30	13	13
+cco6	adapted	600	WFD	aromatic term	2	6	67	66
+cco6	adapted	600	WFD	aromatic term	2	30	10	9
+cco6	adapted	600	WFD	unmodified	3	6	48	48
+cco6	adapted	600	WFD	unmodified	3	30	8	8
+cco6	adapted	600	WFD	aromatic term	3	6	75	75
+cco6	adapted	600	WFD	aromatic term	3	30	19	19
+cco6	original	600	WFD	unmodified	1	6	20	19
+cco6	original	600	WFD	unmodified	1	30	0	0
+cco6	original	600	WFD	aromatic term	1	6	100	97
+cco6	original	600	WFD	aromatic term	1	30	21	19
+cco6	original	600	WFD	unmodified	2	6	42	40
+cco6	original	600	WFD	unmodified	2	30	0	0
+cco6	original	600	WFD	aromatic term	2	6	88	82
+cco6	original	600	WFD	aromatic term	2	30	7	7
+cco6	original	600	WFD	unmodified	3	6	27	26
+cco6	original	600	WFD	unmodified	3	30	0	0
+cco6	original	600	WFD	aromatic term	3	6	121	114
+cco6	original	600	WFD	aromatic term	3	30	9	9
+cco10	adapted	600	WFD	unmodified	1	30	15	15
+cco10	adapted	600	WFD	aromatic term	1	30	19	19
+cco10	adapted	600	WFD	unmodified	2	30	13	13
+cco10	adapted	600	WFD	aromatic term	2	30	10	9
+cco10	adapted	600	WFD	unmodified	3	30	8	8
+cco10	adapted	600	WFD	aromatic term	3	30	19	19
+cco10	original	600	WFD	unmodified	1	30	0	0
+cco10	original	600	WFD	aromatic term	1	30	21	19
+cco10	original	600	WFD	unmodified	2	30	0	0
+cco10	original	600	WFD	aromatic term	2	30	7	7
+cco10	original	600	WFD	unmodified	3	30	0	0
+cco10	original	600	WFD	aromatic term	3	30	9	9
+cc10	adapted	600	WFD	unmodified	1	60	5	5
+cc10	adapted	600	WFD	aromatic term	1	60	11	11
+cc10	adapted	600	WFD	unmodified	2	60	4	4
+cc10	adapted	600	WFD	aromatic term	2	60	2	1
+cc10	adapted	600	WFD	unmodified	3	60	5	5
+cc10	adapted	600	WFD	aromatic term	3	60	13	13

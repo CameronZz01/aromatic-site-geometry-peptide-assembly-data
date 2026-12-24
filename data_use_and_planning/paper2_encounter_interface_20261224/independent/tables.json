@@ -1,0 +1,31 @@
+{
+  "status": "pass",
+  "counts": {
+    "keys": 24,
+    "first": 4,
+    "water": 3,
+    "paired": 1392,
+    "per_packing": 1566,
+    "summary": 261
+  },
+  "max_abs_err_pp": {
+    "first": 1.7763568394002505e-15,
+    "paired": 3.064215547965432e-14,
+    "per_packing": 2.842170943040401e-14,
+    "summary": 1.4210854715202004e-14,
+    "water": 7.105427357601002e-15
+  },
+  "main": {
+    "reduce.py": "e5160642b5166ae7352e85769eace4ba396dea9218ac43e89ed652c983430f8c",
+    "keys.tsv": "835837fd21b5c6b96d03bdc420f74cc8adb75d6641d215b312a0f3d3e364d0fe",
+    "first.tsv": "3c32c434ba9e7c00fbfc26d3b75fae04a45b9a676d8ad800baa86859eded209f",
+    "water.tsv": "d1c5b709e469801c8edf7400b41a988cad0a09ae37fc3d5f14823c6d1964ceff",
+    "paired.tsv": "c9d954868f37479e6abffb0213ee43be89805610d5f64c1e08592c588b1ee585",
+    "per_packing.tsv": "cba5b4fd2944ac09a20f2ca0a465d09fe5db555716f7a2463ac8e9b180a07bfa",
+    "summary.tsv": "c3cf51cbf307c0822def358a608755e2dfe8b72d0ee855075d0e5276130fec6e"
+  },
+  "bindings": {
+    "compare_tables.py": "29d5166daa512b10570b8bac97a420b0cdd8a82a688d6038b11ef78cdc0b7971",
+    "comparison.json": "c9e07b4ab9eec1f5dde7f607d3ea2a4b77287196c2550e6663cbc478c6bb661a"
+  }
+}
