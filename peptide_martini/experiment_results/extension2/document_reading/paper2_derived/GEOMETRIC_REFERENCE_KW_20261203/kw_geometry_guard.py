@@ -1,8 +1,4 @@
-"""One bounded, reproducible KW geometry run. Use seal, then start or resume with BOTH externally issued hashes.
-
-Scientific calculation and reporting live in scheme_m_kw and kw_fixed_report. The old full/resume/tables
-entrypoints cannot parse the fixed plan's dedicated fence. No status/report for an incomplete pool.
-"""
+"""Run or resume one KWW/WKW geometry calculation from a fixed plan."""
 from pathlib import Path
 import contextlib
 import fcntl
@@ -39,7 +35,6 @@ def put(p, o):
     p.write_text(json.dumps(o, indent=1, sort_keys=True, allow_nan=False) + '\n', encoding='utf8')
 
 def clock(start):
-    # Persist absolute wall time across interruptions; monotonic detects wall-clock rollback on this boot.
     now=time.time(); mono=time.monotonic()
     check(now >= start['wall_start']-1, 'clock rollback: no resume')
     return max(now-start['wall_start'], mono-start['mono_start'])
@@ -58,7 +53,6 @@ def files_by_manifest(path, prefix):
     return [path.parent/k for k in rows]
 
 def pack(core, root):
-    # No coordinate decoding and no new reference values in seal mode. XTC byte hashes are checked at execution.
     core.check_pins()
     plan=root/'PLAN_FIXED.md'; code=root/'kw_geometry_guard.py'; report=root/'kw_fixed_report.py'
     prs=params(plan)
@@ -183,7 +177,6 @@ def worker(ph,lh,remaining):
     flat=runroot/'records';flat.mkdir()
     for k,j in keyed.items():
         require_chunk(dest/k,j,bind);os.link(dest/k/k,flat/k)
-    # Never select or release a partial report. A failed report cannot be retried after any result could be seen.
     with (state/'REPORT_ATTEMPTED').open('x') as f:f.write(ph+'\n')
     tbl,values=kw_fixed_report.generate(core,prs,flat)
     pending=runroot/'release';pending.mkdir()
@@ -192,12 +185,10 @@ def worker(ph,lh,remaining):
         chunks_sha256={k:jread(dest/k/'sha.json')['sha256'] for k in keyed},
         table_sha256=sha(pending/'TABLES.txt'),result_sha256=sha(pending/'RESULTS.json')))
     check(clock(begun)<remaining and not (state/'STOPPED.json').exists(),'budget expired before publish')
-    # The supervisor, never a left-behind worker, publishes.
     (state/'READY').write_text(str(pending.relative_to(state))+'\n')
 
 def supervise(mode,ph,lh):
     identities(HERE,ph,lh)
-    # The invocation should fail before allocating the sole attempt if the chosen interpreter cannot do the work.
     from MDAnalysis.lib.formats.libmdaxdr import XTCFile
     import scipy.stats
     with (HERE/'.kw_geometry_writer.lock').open('a') as guard:

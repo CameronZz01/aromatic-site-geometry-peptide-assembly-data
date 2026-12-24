@@ -29,8 +29,8 @@
   }
  },
  "program_sha256": {
-  "hetero_tables.py": "e902cfbee083a5875c8e75e00c9ba19daeef30116f2bb1cae266329758e6f87c",
-  "hetero_readout.py": "6d0baec223e7e7eef360d7f09cb12ac47370216e8ece692365a582674fb94505",
+  "hetero_tables.py": "b8011b91d0b46a17836ad68030de45fb6034e7b73df166d78e2c0a6a1b709aef",
+  "hetero_readout.py": "426fb25c1e7033e83ca77f5e16620dd18b13fac84b7751898de4743e118ec5a3",
   "KNOWN_INPUTS.json": "f3ccd6938fd97e4b8fac65548653c7f3fed04170cc9be82f5c33601a7ec62d6c"
  },
  "plan": {
@@ -92,10 +92,10 @@
   "hetaa__X08Y24__AA_C__N32__HIGH__A__p1": {
    "tables_sha256": "e148a36376ccaf0726c5e52efa9b21891344e4f723574a4e3bf049ae15a60146",
    "tables_json_sha256": "01c240044b7f8035417af64301e1ae1164a9c6f369ad6aab3731f41155db88f9",
-   "program_sha256": "e902cfbee083a5875c8e75e00c9ba19daeef30116f2bb1cae266329758e6f87c",
+   "program_sha256": "b8011b91d0b46a17836ad68030de45fb6034e7b73df166d78e2c0a6a1b709aef",
    "gate": {
     "SCIENCE_LOCK.json": "22de5ed89e884de56236d3d9af779168f46fa56ca3f50bff5ddd0eef1ca3b026",
-    "READER_REGISTRATION.json": "efa17fe8663063ac6714254a66f275c294690bd847e8999c925d3f2f945fd859",
+    "READER_REGISTRATION.json": "88141431b6a4aaba09c902e22c285da735204be2cd48f1aaad1a6bdad9de96ad",
     "design_sha256": "0a0d225d984ed99471100eb9e90b8242b084424c818bf387f18ceb54d7c2d99b",
     "package_manifest_sha256": "7a4612b776d5062a2b298a413302d325a03ffb2ed62f00026d9dec795cb9a86b",
     "kind": "hetaa",
@@ -205,10 +205,10 @@
   "hetaa__X08Y24__AA_C__N32__HIGH__A__p2": {
    "tables_sha256": "0fcb9ece2d22e2e5a096fb63d49ef3558245d09accaf77e080733bf8c5fa05f6",
    "tables_json_sha256": "d0faa0a715082ed3f6adfdde838ec08ab902c2ec466dd75879b0e2c1a67bdfe5",
-   "program_sha256": "e902cfbee083a5875c8e75e00c9ba19daeef30116f2bb1cae266329758e6f87c",
+   "program_sha256": "b8011b91d0b46a17836ad68030de45fb6034e7b73df166d78e2c0a6a1b709aef",
    "gate": {
     "SCIENCE_LOCK.json": "22de5ed89e884de56236d3d9af779168f46fa56ca3f50bff5ddd0eef1ca3b026",
-    "READER_REGISTRATION.json": "efa17fe8663063ac6714254a66f275c294690bd847e8999c925d3f2f945fd859",
+    "READER_REGISTRATION.json": "88141431b6a4aaba09c902e22c285da735204be2cd48f1aaad1a6bdad9de96ad",
     "design_sha256": "0a0d225d984ed99471100eb9e90b8242b084424c818bf387f18ceb54d7c2d99b",
     "package_manifest_sha256": "7a4612b776d5062a2b298a413302d325a03ffb2ed62f00026d9dec795cb9a86b",
     "kind": "hetaa",
@@ -318,10 +318,10 @@
   "hetaa__X08Y24__AA_C__N32__HIGH__A__p3": {
    "tables_sha256": "3a52816969f2277a4b5c19509ab52777f6fb8c0ce2c494f3fe39503cc04677d7",
    "tables_json_sha256": "d22259352fdf15ce4a3840b9630df4a759a887552e4d163640e15e870db12d92",
-   "program_sha256": "e902cfbee083a5875c8e75e00c9ba19daeef30116f2bb1cae266329758e6f87c",
+   "program_sha256": "b8011b91d0b46a17836ad68030de45fb6034e7b73df166d78e2c0a6a1b709aef",
    "gate": {
     "SCIENCE_LOCK.json": "22de5ed89e884de56236d3d9af779168f46fa56ca3f50bff5ddd0eef1ca3b026",
-    "READER_REGISTRATION.json": "efa17fe8663063ac6714254a66f275c294690bd847e8999c925d3f2f945fd859",
+    "READER_REGISTRATION.json": "88141431b6a4aaba09c902e22c285da735204be2cd48f1aaad1a6bdad9de96ad",
     "design_sha256": "0a0d225d984ed99471100eb9e90b8242b084424c818bf387f18ceb54d7c2d99b",
     "package_manifest_sha256": "7a4612b776d5062a2b298a413302d325a03ffb2ed62f00026d9dec795cb9a86b",
     "kind": "hetaa",
@@ -431,10 +431,10 @@
   "hetaa__X08Y24__AA_C__N32__HIGH__B__p1": {
    "tables_sha256": "4224fa93a25f30343fa948628318fb5ff3c966e9e7a56a6ad970a7bff1f7c5b6",
    "tables_json_sha256": "abe0d160a49e45608ab0122d55d0b2004cb9d36e6c09b22ee2fd9df0819b63be",
-   "program_sha256": "e902cfbee083a5875c8e75e00c9ba19daeef30116f2bb1cae266329758e6f87c",
+   "program_sha256": "b8011b91d0b46a17836ad68030de45fb6034e7b73df166d78e2c0a6a1b709aef",
    "gate": {
     "SCIENCE_LOCK.json": "22de5ed89e884de56236d3d9af779168f46fa56ca3f50bff5ddd0eef1ca3b026",
-    "READER_REGISTRATION.json": "efa17fe8663063ac6714254a66f275c294690bd847e8999c925d3f2f945fd859",
+    "READER_REGISTRATION.json": "88141431b6a4aaba09c902e22c285da735204be2cd48f1aaad1a6bdad9de96ad",
     "design_sha256": "0a0d225d984ed99471100eb9e90b8242b084424c818bf387f18ceb54d7c2d99b",
     "package_manifest_sha256": "7a4612b776d5062a2b298a413302d325a03ffb2ed62f00026d9dec795cb9a86b",
     "kind": "hetaa",
@@ -544,10 +544,10 @@
   "hetaa__X08Y24__AA_C__N32__HIGH__B__p2": {
    "tables_sha256": "bf0f8d1d1e47e89315f54d728844492273566fb7119b9fcfffa7b895a80e391f",
    "tables_json_sha256": "ca343a198c139daad14ad3aa3b8d43d8f66f5063825714c644002cd66b9d5eeb",
-   "program_sha256": "e902cfbee083a5875c8e75e00c9ba19daeef30116f2bb1cae266329758e6f87c",
+   "program_sha256": "b8011b91d0b46a17836ad68030de45fb6034e7b73df166d78e2c0a6a1b709aef",
    "gate": {
     "SCIENCE_LOCK.json": "22de5ed89e884de56236d3d9af779168f46fa56ca3f50bff5ddd0eef1ca3b026",
-    "READER_REGISTRATION.json": "efa17fe8663063ac6714254a66f275c294690bd847e8999c925d3f2f945fd859",
+    "READER_REGISTRATION.json": "88141431b6a4aaba09c902e22c285da735204be2cd48f1aaad1a6bdad9de96ad",
     "design_sha256": "0a0d225d984ed99471100eb9e90b8242b084424c818bf387f18ceb54d7c2d99b",
     "package_manifest_sha256": "7a4612b776d5062a2b298a413302d325a03ffb2ed62f00026d9dec795cb9a86b",
     "kind": "hetaa",
@@ -657,10 +657,10 @@
   "hetaa__X08Y24__AA_C__N32__HIGH__B__p3": {
    "tables_sha256": "0eff4558203b7075c0ff4dc0e01fcde72eee46e938f4db78b6cfdd883c3be124",
    "tables_json_sha256": "c96d3e723bdd27b9354a7d93aebaa5b7f341852a82a684c35a8e3781510de904",
-   "program_sha256": "e902cfbee083a5875c8e75e00c9ba19daeef30116f2bb1cae266329758e6f87c",
+   "program_sha256": "b8011b91d0b46a17836ad68030de45fb6034e7b73df166d78e2c0a6a1b709aef",
    "gate": {
     "SCIENCE_LOCK.json": "22de5ed89e884de56236d3d9af779168f46fa56ca3f50bff5ddd0eef1ca3b026",
-    "READER_REGISTRATION.json": "efa17fe8663063ac6714254a66f275c294690bd847e8999c925d3f2f945fd859",
+    "READER_REGISTRATION.json": "88141431b6a4aaba09c902e22c285da735204be2cd48f1aaad1a6bdad9de96ad",
     "design_sha256": "0a0d225d984ed99471100eb9e90b8242b084424c818bf387f18ceb54d7c2d99b",
     "package_manifest_sha256": "7a4612b776d5062a2b298a413302d325a03ffb2ed62f00026d9dec795cb9a86b",
     "kind": "hetaa",
@@ -770,10 +770,10 @@
   "hetaa__X08Y24__AA_F__N32__HIGH__A__p1": {
    "tables_sha256": "288b7a443e4b6e0b86ea40af3316e1d8ea0f4a780bdbd06f5151ba526e5a31eb",
    "tables_json_sha256": "d9935c7279f49c48e0ee422feb7761ba84f939915156aadf8dfdc9fa4ec473ff",
-   "program_sha256": "e902cfbee083a5875c8e75e00c9ba19daeef30116f2bb1cae266329758e6f87c",
+   "program_sha256": "b8011b91d0b46a17836ad68030de45fb6034e7b73df166d78e2c0a6a1b709aef",
    "gate": {
     "SCIENCE_LOCK.json": "22de5ed89e884de56236d3d9af779168f46fa56ca3f50bff5ddd0eef1ca3b026",
-    "READER_REGISTRATION.json": "efa17fe8663063ac6714254a66f275c294690bd847e8999c925d3f2f945fd859",
+    "READER_REGISTRATION.json": "88141431b6a4aaba09c902e22c285da735204be2cd48f1aaad1a6bdad9de96ad",
     "design_sha256": "0a0d225d984ed99471100eb9e90b8242b084424c818bf387f18ceb54d7c2d99b",
     "package_manifest_sha256": "7a4612b776d5062a2b298a413302d325a03ffb2ed62f00026d9dec795cb9a86b",
     "kind": "hetaa",
@@ -883,10 +883,10 @@
   "hetaa__X08Y24__AA_F__N32__HIGH__A__p2": {
    "tables_sha256": "87b9a0c4af9d8c0b2fd5a3bcc8752789406a653e48e66fa970b19f092a94bd8c",
    "tables_json_sha256": "57e4c378b7df7f6e318e40ff6d65598797205f9c33a9a493d10a62a31883ed98",
-   "program_sha256": "e902cfbee083a5875c8e75e00c9ba19daeef30116f2bb1cae266329758e6f87c",
+   "program_sha256": "b8011b91d0b46a17836ad68030de45fb6034e7b73df166d78e2c0a6a1b709aef",
    "gate": {
     "SCIENCE_LOCK.json": "22de5ed89e884de56236d3d9af779168f46fa56ca3f50bff5ddd0eef1ca3b026",
-    "READER_REGISTRATION.json": "efa17fe8663063ac6714254a66f275c294690bd847e8999c925d3f2f945fd859",
+    "READER_REGISTRATION.json": "88141431b6a4aaba09c902e22c285da735204be2cd48f1aaad1a6bdad9de96ad",
     "design_sha256": "0a0d225d984ed99471100eb9e90b8242b084424c818bf387f18ceb54d7c2d99b",
     "package_manifest_sha256": "7a4612b776d5062a2b298a413302d325a03ffb2ed62f00026d9dec795cb9a86b",
     "kind": "hetaa",
@@ -996,10 +996,10 @@
   "hetaa__X08Y24__AA_F__N32__HIGH__A__p3": {
    "tables_sha256": "98ae081d72199d61e5124eac8eddd94b423892b43fc0252bdedbb31ffda52645",
    "tables_json_sha256": "ac2a8f6a16dbfb3e45a38317eff72c3701ddc026e43076e873f73bed3d5a525d",
-   "program_sha256": "e902cfbee083a5875c8e75e00c9ba19daeef30116f2bb1cae266329758e6f87c",
+   "program_sha256": "b8011b91d0b46a17836ad68030de45fb6034e7b73df166d78e2c0a6a1b709aef",
    "gate": {
     "SCIENCE_LOCK.json": "22de5ed89e884de56236d3d9af779168f46fa56ca3f50bff5ddd0eef1ca3b026",
-    "READER_REGISTRATION.json": "efa17fe8663063ac6714254a66f275c294690bd847e8999c925d3f2f945fd859",
+    "READER_REGISTRATION.json": "88141431b6a4aaba09c902e22c285da735204be2cd48f1aaad1a6bdad9de96ad",
     "design_sha256": "0a0d225d984ed99471100eb9e90b8242b084424c818bf387f18ceb54d7c2d99b",
     "package_manifest_sha256": "7a4612b776d5062a2b298a413302d325a03ffb2ed62f00026d9dec795cb9a86b",
     "kind": "hetaa",
@@ -1109,10 +1109,10 @@
   "hetaa__X08Y24__AA_F__N32__HIGH__B__p1": {
    "tables_sha256": "35f3ce87c6deb6dec18dff28cf734701ceafdb102da8426c8d6312131a3be4cb",
    "tables_json_sha256": "97b0e73573f94084905017ad56462cf9d6390bfc3f4ab25fa9e864a7b907b665",
-   "program_sha256": "e902cfbee083a5875c8e75e00c9ba19daeef30116f2bb1cae266329758e6f87c",
+   "program_sha256": "b8011b91d0b46a17836ad68030de45fb6034e7b73df166d78e2c0a6a1b709aef",
    "gate": {
     "SCIENCE_LOCK.json": "22de5ed89e884de56236d3d9af779168f46fa56ca3f50bff5ddd0eef1ca3b026",
-    "READER_REGISTRATION.json": "efa17fe8663063ac6714254a66f275c294690bd847e8999c925d3f2f945fd859",
+    "READER_REGISTRATION.json": "88141431b6a4aaba09c902e22c285da735204be2cd48f1aaad1a6bdad9de96ad",
     "design_sha256": "0a0d225d984ed99471100eb9e90b8242b084424c818bf387f18ceb54d7c2d99b",
     "package_manifest_sha256": "7a4612b776d5062a2b298a413302d325a03ffb2ed62f00026d9dec795cb9a86b",
     "kind": "hetaa",
@@ -1222,10 +1222,10 @@
   "hetaa__X08Y24__AA_F__N32__HIGH__B__p2": {
    "tables_sha256": "ad71b6ce6ef5386dc67eeaffef61ba5af3d90c1a2543d5892f1dd747f0be0a05",
    "tables_json_sha256": "58a7a6d841e7f8d1ecad4031c4f9b3981546d29560b3d59d81d343873135721b",
-   "program_sha256": "e902cfbee083a5875c8e75e00c9ba19daeef30116f2bb1cae266329758e6f87c",
+   "program_sha256": "b8011b91d0b46a17836ad68030de45fb6034e7b73df166d78e2c0a6a1b709aef",
    "gate": {
     "SCIENCE_LOCK.json": "22de5ed89e884de56236d3d9af779168f46fa56ca3f50bff5ddd0eef1ca3b026",
-    "READER_REGISTRATION.json": "efa17fe8663063ac6714254a66f275c294690bd847e8999c925d3f2f945fd859",
+    "READER_REGISTRATION.json": "88141431b6a4aaba09c902e22c285da735204be2cd48f1aaad1a6bdad9de96ad",
     "design_sha256": "0a0d225d984ed99471100eb9e90b8242b084424c818bf387f18ceb54d7c2d99b",
     "package_manifest_sha256": "7a4612b776d5062a2b298a413302d325a03ffb2ed62f00026d9dec795cb9a86b",
     "kind": "hetaa",
@@ -1335,10 +1335,10 @@
   "hetaa__X08Y24__AA_F__N32__HIGH__B__p3": {
    "tables_sha256": "abccc05adadaec594cb666f7ab3bdcfa22e41a9b2eb5790f1eff7800b80ff01e",
    "tables_json_sha256": "d07dba7aac13f41a4d992c600bd343f2a6926cab4be327f87f2968f8d87f08b2",
-   "program_sha256": "e902cfbee083a5875c8e75e00c9ba19daeef30116f2bb1cae266329758e6f87c",
+   "program_sha256": "b8011b91d0b46a17836ad68030de45fb6034e7b73df166d78e2c0a6a1b709aef",
    "gate": {
     "SCIENCE_LOCK.json": "22de5ed89e884de56236d3d9af779168f46fa56ca3f50bff5ddd0eef1ca3b026",
-    "READER_REGISTRATION.json": "efa17fe8663063ac6714254a66f275c294690bd847e8999c925d3f2f945fd859",
+    "READER_REGISTRATION.json": "88141431b6a4aaba09c902e22c285da735204be2cd48f1aaad1a6bdad9de96ad",
     "design_sha256": "0a0d225d984ed99471100eb9e90b8242b084424c818bf387f18ceb54d7c2d99b",
     "package_manifest_sha256": "7a4612b776d5062a2b298a413302d325a03ffb2ed62f00026d9dec795cb9a86b",
     "kind": "hetaa",
@@ -1448,10 +1448,10 @@
   "hetaa__X24Y08__AA_C__N32__HIGH__A__p1": {
    "tables_sha256": "8a7b21e5b95a5aaafc4a5444d9876349c9c83a9a8f5938c5c988b4ded4b555e0",
    "tables_json_sha256": "b9ec32449fde14b6d11cfc298f6ead2343983c83c4f671cb910062890cd3d0b2",
-   "program_sha256": "e902cfbee083a5875c8e75e00c9ba19daeef30116f2bb1cae266329758e6f87c",
+   "program_sha256": "b8011b91d0b46a17836ad68030de45fb6034e7b73df166d78e2c0a6a1b709aef",
    "gate": {
     "SCIENCE_LOCK.json": "22de5ed89e884de56236d3d9af779168f46fa56ca3f50bff5ddd0eef1ca3b026",
-    "READER_REGISTRATION.json": "efa17fe8663063ac6714254a66f275c294690bd847e8999c925d3f2f945fd859",
+    "READER_REGISTRATION.json": "88141431b6a4aaba09c902e22c285da735204be2cd48f1aaad1a6bdad9de96ad",
     "design_sha256": "0a0d225d984ed99471100eb9e90b8242b084424c818bf387f18ceb54d7c2d99b",
     "package_manifest_sha256": "7a4612b776d5062a2b298a413302d325a03ffb2ed62f00026d9dec795cb9a86b",
     "kind": "hetaa",
@@ -1561,10 +1561,10 @@
   "hetaa__X24Y08__AA_C__N32__HIGH__A__p2": {
    "tables_sha256": "9cc27285d690d9a9eaec6fe54c5fa5b2dba8d5d64f523341bfc7ebd62262e1b9",
    "tables_json_sha256": "a0ac878e61acd375038b55cb6f033a55ae18823dca47af00aa6e446a601eb8b9",
-   "program_sha256": "e902cfbee083a5875c8e75e00c9ba19daeef30116f2bb1cae266329758e6f87c",
+   "program_sha256": "b8011b91d0b46a17836ad68030de45fb6034e7b73df166d78e2c0a6a1b709aef",
    "gate": {
     "SCIENCE_LOCK.json": "22de5ed89e884de56236d3d9af779168f46fa56ca3f50bff5ddd0eef1ca3b026",
-    "READER_REGISTRATION.json": "efa17fe8663063ac6714254a66f275c294690bd847e8999c925d3f2f945fd859",
+    "READER_REGISTRATION.json": "88141431b6a4aaba09c902e22c285da735204be2cd48f1aaad1a6bdad9de96ad",
     "design_sha256": "0a0d225d984ed99471100eb9e90b8242b084424c818bf387f18ceb54d7c2d99b",
     "package_manifest_sha256": "7a4612b776d5062a2b298a413302d325a03ffb2ed62f00026d9dec795cb9a86b",
     "kind": "hetaa",
@@ -1674,10 +1674,10 @@
   "hetaa__X24Y08__AA_C__N32__HIGH__A__p3": {
    "tables_sha256": "cc17c807dbe29c76b55a2e9812f8e72ff73bd792cdc4b3c5732ec2f5685b2514",
    "tables_json_sha256": "535abf47a7fd5813151e09727ed8909f405d1f7e915435dbd9aa0fc8439ebca1",
-   "program_sha256": "e902cfbee083a5875c8e75e00c9ba19daeef30116f2bb1cae266329758e6f87c",
+   "program_sha256": "b8011b91d0b46a17836ad68030de45fb6034e7b73df166d78e2c0a6a1b709aef",
    "gate": {
     "SCIENCE_LOCK.json": "22de5ed89e884de56236d3d9af779168f46fa56ca3f50bff5ddd0eef1ca3b026",
-    "READER_REGISTRATION.json": "efa17fe8663063ac6714254a66f275c294690bd847e8999c925d3f2f945fd859",
+    "READER_REGISTRATION.json": "88141431b6a4aaba09c902e22c285da735204be2cd48f1aaad1a6bdad9de96ad",
     "design_sha256": "0a0d225d984ed99471100eb9e90b8242b084424c818bf387f18ceb54d7c2d99b",
     "package_manifest_sha256": "7a4612b776d5062a2b298a413302d325a03ffb2ed62f00026d9dec795cb9a86b",
     "kind": "hetaa",
@@ -1787,10 +1787,10 @@
   "hetaa__X24Y08__AA_C__N32__HIGH__B__p1": {
    "tables_sha256": "16d5f21c18dcafd0d8f32607e2fac103bbdeaa3ad2a7ce2b77367b3f928613aa",
    "tables_json_sha256": "4ab210f3891cdc715fa629677820fb6d1991ec3ce2d139fe3f8e49edaaf71853",
-   "program_sha256": "e902cfbee083a5875c8e75e00c9ba19daeef30116f2bb1cae266329758e6f87c",
+   "program_sha256": "b8011b91d0b46a17836ad68030de45fb6034e7b73df166d78e2c0a6a1b709aef",
    "gate": {
     "SCIENCE_LOCK.json": "22de5ed89e884de56236d3d9af779168f46fa56ca3f50bff5ddd0eef1ca3b026",
-    "READER_REGISTRATION.json": "efa17fe8663063ac6714254a66f275c294690bd847e8999c925d3f2f945fd859",
+    "READER_REGISTRATION.json": "88141431b6a4aaba09c902e22c285da735204be2cd48f1aaad1a6bdad9de96ad",
     "design_sha256": "0a0d225d984ed99471100eb9e90b8242b084424c818bf387f18ceb54d7c2d99b",
     "package_manifest_sha256": "7a4612b776d5062a2b298a413302d325a03ffb2ed62f00026d9dec795cb9a86b",
     "kind": "hetaa",
@@ -1900,10 +1900,10 @@
   "hetaa__X24Y08__AA_C__N32__HIGH__B__p2": {
    "tables_sha256": "cfc966a792f1db1a12bbd466224bcadb6816c211e914c174ece8de64e7dd4969",
    "tables_json_sha256": "1065a4a87ce8f2304f791cf0a13b416f49bc7d3bbf331ee116a88af9357f851d",
-   "program_sha256": "e902cfbee083a5875c8e75e00c9ba19daeef30116f2bb1cae266329758e6f87c",
+   "program_sha256": "b8011b91d0b46a17836ad68030de45fb6034e7b73df166d78e2c0a6a1b709aef",
    "gate": {
     "SCIENCE_LOCK.json": "22de5ed89e884de56236d3d9af779168f46fa56ca3f50bff5ddd0eef1ca3b026",
-    "READER_REGISTRATION.json": "efa17fe8663063ac6714254a66f275c294690bd847e8999c925d3f2f945fd859",
+    "READER_REGISTRATION.json": "88141431b6a4aaba09c902e22c285da735204be2cd48f1aaad1a6bdad9de96ad",
     "design_sha256": "0a0d225d984ed99471100eb9e90b8242b084424c818bf387f18ceb54d7c2d99b",
     "package_manifest_sha256": "7a4612b776d5062a2b298a413302d325a03ffb2ed62f00026d9dec795cb9a86b",
     "kind": "hetaa",
@@ -2013,10 +2013,10 @@
   "hetaa__X24Y08__AA_C__N32__HIGH__B__p3": {
    "tables_sha256": "d233334ef6a57ce1379f62aadde817f383c0d00a830059486587625cdc0dde27",
    "tables_json_sha256": "2e5a91959919c55c180f5a2ed6e76fb2e1cc650393576cb0a1a8d5d9cdef618f",
-   "program_sha256": "e902cfbee083a5875c8e75e00c9ba19daeef30116f2bb1cae266329758e6f87c",
+   "program_sha256": "b8011b91d0b46a17836ad68030de45fb6034e7b73df166d78e2c0a6a1b709aef",
    "gate": {
     "SCIENCE_LOCK.json": "22de5ed89e884de56236d3d9af779168f46fa56ca3f50bff5ddd0eef1ca3b026",
-    "READER_REGISTRATION.json": "efa17fe8663063ac6714254a66f275c294690bd847e8999c925d3f2f945fd859",
+    "READER_REGISTRATION.json": "88141431b6a4aaba09c902e22c285da735204be2cd48f1aaad1a6bdad9de96ad",
     "design_sha256": "0a0d225d984ed99471100eb9e90b8242b084424c818bf387f18ceb54d7c2d99b",
     "package_manifest_sha256": "7a4612b776d5062a2b298a413302d325a03ffb2ed62f00026d9dec795cb9a86b",
     "kind": "hetaa",
@@ -2126,10 +2126,10 @@
   "hetaa__X24Y08__AA_F__N32__HIGH__A__p1": {
    "tables_sha256": "0127dceaad3c8504e7ce7bf464077eb4196358dcd138e025a37deff847985a14",
    "tables_json_sha256": "b384a274f057c08b406ce7505a5af446a9b2819aee602b061d20d1dd41fbae93",
-   "program_sha256": "e902cfbee083a5875c8e75e00c9ba19daeef30116f2bb1cae266329758e6f87c",
+   "program_sha256": "b8011b91d0b46a17836ad68030de45fb6034e7b73df166d78e2c0a6a1b709aef",
    "gate": {
     "SCIENCE_LOCK.json": "22de5ed89e884de56236d3d9af779168f46fa56ca3f50bff5ddd0eef1ca3b026",
-    "READER_REGISTRATION.json": "efa17fe8663063ac6714254a66f275c294690bd847e8999c925d3f2f945fd859",
+    "READER_REGISTRATION.json": "88141431b6a4aaba09c902e22c285da735204be2cd48f1aaad1a6bdad9de96ad",
     "design_sha256": "0a0d225d984ed99471100eb9e90b8242b084424c818bf387f18ceb54d7c2d99b",
     "package_manifest_sha256": "7a4612b776d5062a2b298a413302d325a03ffb2ed62f00026d9dec795cb9a86b",
     "kind": "hetaa",
@@ -2239,10 +2239,10 @@
   "hetaa__X24Y08__AA_F__N32__HIGH__A__p2": {
    "tables_sha256": "247fc3a92a94b3df586dcc07e5b4a8ef6ee64b7edc075e79b3d19c3207c87231",
    "tables_json_sha256": "e9b2ce9d6c8e8ed392f88206c76e4a9c7e9469abce4f1c7bb908d54e9ab0fd94",
-   "program_sha256": "e902cfbee083a5875c8e75e00c9ba19daeef30116f2bb1cae266329758e6f87c",
+   "program_sha256": "b8011b91d0b46a17836ad68030de45fb6034e7b73df166d78e2c0a6a1b709aef",
    "gate": {
     "SCIENCE_LOCK.json": "22de5ed89e884de56236d3d9af779168f46fa56ca3f50bff5ddd0eef1ca3b026",
-    "READER_REGISTRATION.json": "efa17fe8663063ac6714254a66f275c294690bd847e8999c925d3f2f945fd859",
+    "READER_REGISTRATION.json": "88141431b6a4aaba09c902e22c285da735204be2cd48f1aaad1a6bdad9de96ad",
     "design_sha256": "0a0d225d984ed99471100eb9e90b8242b084424c818bf387f18ceb54d7c2d99b",
     "package_manifest_sha256": "7a4612b776d5062a2b298a413302d325a03ffb2ed62f00026d9dec795cb9a86b",
     "kind": "hetaa",
@@ -2352,10 +2352,10 @@
   "hetaa__X24Y08__AA_F__N32__HIGH__A__p3": {
    "tables_sha256": "941f8bdf8d3cd958b347feb37e401319859fe970500476403dcff700b94fd181",
    "tables_json_sha256": "84b69a612cc7113ff2f2b25d018840132c663cc6222bfd947f6c8df973625ce1",
-   "program_sha256": "e902cfbee083a5875c8e75e00c9ba19daeef30116f2bb1cae266329758e6f87c",
+   "program_sha256": "b8011b91d0b46a17836ad68030de45fb6034e7b73df166d78e2c0a6a1b709aef",
    "gate": {
     "SCIENCE_LOCK.json": "22de5ed89e884de56236d3d9af779168f46fa56ca3f50bff5ddd0eef1ca3b026",
-    "READER_REGISTRATION.json": "efa17fe8663063ac6714254a66f275c294690bd847e8999c925d3f2f945fd859",
+    "READER_REGISTRATION.json": "88141431b6a4aaba09c902e22c285da735204be2cd48f1aaad1a6bdad9de96ad",
     "design_sha256": "0a0d225d984ed99471100eb9e90b8242b084424c818bf387f18ceb54d7c2d99b",
     "package_manifest_sha256": "7a4612b776d5062a2b298a413302d325a03ffb2ed62f00026d9dec795cb9a86b",
     "kind": "hetaa",
@@ -2465,10 +2465,10 @@
   "hetaa__X24Y08__AA_F__N32__HIGH__B__p1": {
    "tables_sha256": "ba1118ab4c86c4eb789f6831ff0714f0eb8a4ca7e282aeb6674b62830a52f10a",
    "tables_json_sha256": "8a1bc57be56f28e507b655f1376fc1fc657a3d401f8dddd352297c14f4cad389",
-   "program_sha256": "e902cfbee083a5875c8e75e00c9ba19daeef30116f2bb1cae266329758e6f87c",
+   "program_sha256": "b8011b91d0b46a17836ad68030de45fb6034e7b73df166d78e2c0a6a1b709aef",
    "gate": {
     "SCIENCE_LOCK.json": "22de5ed89e884de56236d3d9af779168f46fa56ca3f50bff5ddd0eef1ca3b026",
-    "READER_REGISTRATION.json": "efa17fe8663063ac6714254a66f275c294690bd847e8999c925d3f2f945fd859",
+    "READER_REGISTRATION.json": "88141431b6a4aaba09c902e22c285da735204be2cd48f1aaad1a6bdad9de96ad",
     "design_sha256": "0a0d225d984ed99471100eb9e90b8242b084424c818bf387f18ceb54d7c2d99b",
     "package_manifest_sha256": "7a4612b776d5062a2b298a413302d325a03ffb2ed62f00026d9dec795cb9a86b",
     "kind": "hetaa",
@@ -2578,10 +2578,10 @@
   "hetaa__X24Y08__AA_F__N32__HIGH__B__p2": {
    "tables_sha256": "9594c6d2563558104e5e92fe9a613ca948a2edcf3c97ca85a74029d66f564694",
    "tables_json_sha256": "2a0732f729122c51d44c17cb9e5ff9a350d25060bf5b64c6006fdcb3b438ea62",
-   "program_sha256": "e902cfbee083a5875c8e75e00c9ba19daeef30116f2bb1cae266329758e6f87c",
+   "program_sha256": "b8011b91d0b46a17836ad68030de45fb6034e7b73df166d78e2c0a6a1b709aef",
    "gate": {
     "SCIENCE_LOCK.json": "22de5ed89e884de56236d3d9af779168f46fa56ca3f50bff5ddd0eef1ca3b026",
-    "READER_REGISTRATION.json": "efa17fe8663063ac6714254a66f275c294690bd847e8999c925d3f2f945fd859",
+    "READER_REGISTRATION.json": "88141431b6a4aaba09c902e22c285da735204be2cd48f1aaad1a6bdad9de96ad",
     "design_sha256": "0a0d225d984ed99471100eb9e90b8242b084424c818bf387f18ceb54d7c2d99b",
     "package_manifest_sha256": "7a4612b776d5062a2b298a413302d325a03ffb2ed62f00026d9dec795cb9a86b",
     "kind": "hetaa",
@@ -2691,10 +2691,10 @@
   "hetaa__X24Y08__AA_F__N32__HIGH__B__p3": {
    "tables_sha256": "8d2c7b246a3431cbbb58ba733f501dfe104dc03ba6462185fbab7cf305bd575a",
    "tables_json_sha256": "6f8af7e60f09a06f7adad2b397479b741fa68f3d9e886d407fd0e11ee2c05751",
-   "program_sha256": "e902cfbee083a5875c8e75e00c9ba19daeef30116f2bb1cae266329758e6f87c",
+   "program_sha256": "b8011b91d0b46a17836ad68030de45fb6034e7b73df166d78e2c0a6a1b709aef",
    "gate": {
     "SCIENCE_LOCK.json": "22de5ed89e884de56236d3d9af779168f46fa56ca3f50bff5ddd0eef1ca3b026",
-    "READER_REGISTRATION.json": "efa17fe8663063ac6714254a66f275c294690bd847e8999c925d3f2f945fd859",
+    "READER_REGISTRATION.json": "88141431b6a4aaba09c902e22c285da735204be2cd48f1aaad1a6bdad9de96ad",
     "design_sha256": "0a0d225d984ed99471100eb9e90b8242b084424c818bf387f18ceb54d7c2d99b",
     "package_manifest_sha256": "7a4612b776d5062a2b298a413302d325a03ffb2ed62f00026d9dec795cb9a86b",
     "kind": "hetaa",

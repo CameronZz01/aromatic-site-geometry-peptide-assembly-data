@@ -1,22 +1,4 @@
-"""WP2 adapted-M3 ACTUAL-NULL final evaluator (CANDIDATE v0.1) -- the single production entry that consumes
-the actual-null runner's per-config outcomes (stage 7-8 common-null) and renders the null verdict. It REUSES
-the accepted verifier math (`wp2_m3_association_null_verifier_v0_1`) and adds NO new statistics; it only
-enforces, on REAL results, the three scientific-release gates the synthetic verifier cannot:
-
-  * FE-1  exact panel: EXACTLY the 38 canonical panel38 keys, EXACTLY 1000 samples/sequence, ordinals 0..999,
-          box_replicate == 1 + ordinal % 6, every config placed all 1200.
-  * FE-3  exact 228-row box manifest: a (sequence, s1..s6) 38x6 table (NOT six global boxes); every sample's
-          box is drawn from its OWN sequence's replicate row.
-  * global primary -> backup -> NO-GO rule selection (per-sequence P-null Clopper-Pearson upper <= 0.01), with
-          the dual-failure graph pinned to primary (via the verifier's select_rule).
-  * FE-2  real nondegeneracy: for the analysis graph rule, per sequence the minimum achievable
-          p_geom(L=1200) = (1 + #{null_largest >= 1200}) / (B+1) must be <= alpha -- actually computed from the
-          null largest-component values, not asserted by a receipt string.
-
-This module is the production entry (its correctness is tested with synthetic outcome fixtures); it never runs
-gmx / martinize2, reads no real trajectory, and computes no per-frame F/D/P state (that is L0-deferred). It is
-fail-closed: any structural / gate violation raises FinalEvaluatorError.
-"""
+"""Evaluate the random-placement reference from the per-configuration outcomes."""
 from __future__ import annotations
 
 import hashlib
@@ -28,21 +10,21 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 
-import wp2_m3_association_null_verifier_v0_1 as V   # noqa: E402
-import wp2_m3_exact38_registry_v0_2 as registry_mod  # noqa: E402
+import wp2_m3_association_null_verifier_v0_1 as V
+import wp2_m3_exact38_registry_v0_2 as registry_mod
 
 STATUS = "ACTUAL_NULL_FINAL_EVALUATOR / PRODUCTION_ENTRY"
 SCHEMA = "adapted-m3-actual-null-final-evaluation-v0.1"
-_CANON = tuple(sorted(registry_mod.CANONICAL_SEQUENCES))     # canonical panel38 (38 keys)
-_B = V.SAMPLES_PER_SEQUENCE                                  # 1000
-_NBOX = V.N_BOXES                                            # 6 (s1..s6)
-_NMOL = V.N_MOLECULES                                        # 1200
-_ALPHA = V.F_TAIL_ALPHA                                      # 0.01
+_CANON = tuple(sorted(registry_mod.CANONICAL_SEQUENCES))
+_B = V.SAMPLES_PER_SEQUENCE
+_NBOX = V.N_BOXES  # 6 (s1..s6)
+_NMOL = V.N_MOLECULES
+_ALPHA = V.F_TAIL_ALPHA
 _RULE_KEY = {V.PRIMARY_RULE: "primary", V.BACKUP_RULE: "backup"}
 
 
 class FinalEvaluatorError(Exception):
-    """Fail-closed refusal in the actual-null final evaluator."""
+    pass
 
 
 def _require(cond, err):
@@ -51,7 +33,7 @@ def _require(cond, err):
 
 
 def _is_int(x):
-    return type(x) is int                                    # rejects bool
+    return type(x) is int
 
 
 def _digest(value):
@@ -60,7 +42,6 @@ def _digest(value):
 
 
 def _validate_box_manifest(box_manifest):
-    """FE-3: the manifest is a 38x6 (sequence, replicate 1..6) table = 228 rows; not 6 global boxes."""
     _require(isinstance(box_manifest, dict) and set(box_manifest) == set(_CANON), "FE3:manifest_keys_ne_panel38")
     rows = 0
     for seq in _CANON:
@@ -70,12 +51,11 @@ def _validate_box_manifest(box_manifest):
             box_id = reps[r]
             _require(isinstance(box_id, str) and box_id, "FE3:box_id_bad:%s:%d" % (seq, r))
             rows += 1
-    _require(rows == len(_CANON) * _NBOX, "FE3:row_count_ne_228:%d" % rows)     # 38 * 6 = 228
+    _require(rows == len(_CANON) * _NBOX, "FE3:row_count_ne_228:%d" % rows)
     return rows
 
 
 def _validate_and_split(null_results, box_manifest):
-    """FE-1 structure + bind each sample to its own sequence's box; return per-sequence primary/backup arrays."""
     _require(isinstance(null_results, dict) and set(null_results) == set(_CANON), "FE1:sequence_set_ne_panel38")
     per = {}
     for seq in _CANON:
@@ -107,7 +87,6 @@ def _validate_and_split(null_results, box_manifest):
 
 
 def _nondegeneracy(per, rule_key):
-    """FE-2: per sequence, min achievable p_geom at L=1200 (= (1+#{null_largest>=1200})/(B+1)) must be <= alpha."""
     out = {}
     for seq in _CANON:
         p_geom_1200 = V.f_tail_p_geom(_NMOL, per[seq]["largest"][rule_key], _B)
@@ -117,20 +96,17 @@ def _nondegeneracy(per, rule_key):
 
 
 def run_actual_null_final_evaluation(null_results, box_manifest):
-    """Single production entry. `null_results` = {seq: {"samples": [{ordinal, box_replicate, placed,
-    primary:{p_assoc,largest_n}, backup:{p_assoc,largest_n}}]*1000}} for the 38 panel38 sequences;
-    `box_manifest` = {seq: {1..6: box_id}}. Returns the fail-closed null verdict receipt."""
-    _validate_box_manifest(box_manifest)                                       # FE-3
-    per = _validate_and_split(null_results, box_manifest)                       # FE-1
+    _validate_box_manifest(box_manifest)
+    per = _validate_and_split(null_results, box_manifest)
 
-    primary_gate = V.p_null_gate({s: per[s]["x_primary"] for s in _CANON})      # P-null under primary
+    primary_gate = V.p_null_gate({s: per[s]["x_primary"] for s in _CANON})
     backup_gate = None
     if not primary_gate["primary_ok"]:
-        backup_gate = V.p_null_gate({s: per[s]["x_backup"] for s in _CANON})    # global backup
+        backup_gate = V.p_null_gate({s: per[s]["x_backup"] for s in _CANON})
     selection = V.select_rule(primary_gate["primary_ok"], bool(backup_gate and backup_gate["primary_ok"]))
 
-    rule_key = _RULE_KEY[selection["analysis_graph_rule"]]                      # primary on NO-GO (item 3)
-    nondeg = _nondegeneracy(per, rule_key)                                      # FE-2 on the analysis graph rule
+    rule_key = _RULE_KEY[selection["analysis_graph_rule"]]
+    nondeg = _nondegeneracy(per, rule_key)
 
     receipt = {
         "schema": SCHEMA, "status": STATUS,

@@ -1,16 +1,4 @@
-"""Four-arm, stratified frame identity semantics for the WP2 formal data set.
-
-This is a non-execution contract.  It fixes the identity of the four formal arms and the
-mapping between the 600 registered one-nanosecond analysis slots and their physical XTC
-segments.  In particular, ``analysis_window`` is derived only from ``logical_time_slot``;
-it is never inferred from a filename.  That distinction is essential because only the 110
-legacy noappend runs use a different file for the late window.  The four legacy single-file
-runs and all 342 new append runs use one physical file for both windows.
-
-No trajectory is opened here, no science value is read, and this module grants no MD or
-production authority.  Physical segment bytes are named by relative path, size, and SHA so a
-future trajectory reader can bind these semantics to real files without changing the rules.
-"""
+"""Map the 600 one-nanosecond slots of the four arms to their XTC segments."""
 from __future__ import annotations
 
 import hashlib
@@ -70,7 +58,7 @@ SEGMENT_KEYS = frozenset({"relpath", "size", "sha256"})
 
 
 class FourArmFrameIdentityError(Exception):
-    """Fail-closed refusal in the four-arm frame-identity contract."""
+    pass
 
 
 def _require(condition, reason):
@@ -129,13 +117,7 @@ def _analysis_window(logical_time_slot):
 
 
 def _physical_location(layout, logical_time_slot):
-    """Return ``(segment name, zero-based frame index within that segment)``.
-
-    XTC frames occur every 20 ps and registered slots are at 0.5, 1.5, ..., 599.5 ns.
-    A noappend continuation starts its local physical index at the 300 ns boundary, whereas
-    both single-file layouts retain the full-run index.  This is deliberately independent of
-    the logical main/late label.
-    """
+    """Return ``(segment name, zero-based frame index within that segment)``."""
     _analysis_window(logical_time_slot)
     frames_per_slot = SLOT_STRIDE_PS // XTC_STRIDE_PS
     initial_offset = SLOT_OFFSET_PS // XTC_STRIDE_PS
@@ -145,7 +127,6 @@ def _physical_location(layout, logical_time_slot):
 
 
 def canonical_frame_row(arm, sequence, replicate, run_id, layout, logical_time_slot):
-    """Build one canonical ten-field frame identity row; accepts no physical filename proxy for a window."""
     _require(arm in ARM_MODEL, "arm_invalid")
     _require(sequence in plan.CANONICAL_SEQUENCES, "sequence_not_exact38")
     _require(isinstance(replicate, str) and replicate, "replicate_invalid")
@@ -168,7 +149,6 @@ def canonical_frame_row(arm, sequence, replicate, run_id, layout, logical_time_s
 
 
 def validate_frame_row(row, run_receipt):
-    """Validate a materialized frame row against a run receipt and the canonical mapping."""
     validate_run_receipt(run_receipt)
     _require(isinstance(row, dict) and frozenset(row) == FRAME_ROW_KEYS, "frame_row_keys_ne")
     slot = row.get("logical_time_slot")
@@ -181,7 +161,6 @@ def validate_frame_row(row, run_receipt):
 
 
 def build_run_receipt(arm, sequence, replicate, run_id, trajectory_layout, segments):
-    """Bind one run's identity and physical segment bytes to all 600 canonical logical slots."""
     _require(arm in ARM_MODEL, "arm_invalid")
     _require(sequence in plan.CANONICAL_SEQUENCES, "sequence_not_exact38")
     _require(isinstance(replicate, str) and replicate, "replicate_invalid")
@@ -241,7 +220,6 @@ def validate_run_receipt(receipt):
 
 
 def build_four_arm_receipt(run_receipts):
-    """Close the 456-run four-arm design and the 110/4/342 physical-layout census."""
     _require(isinstance(run_receipts, list), "run_receipts_not_list")
     validated = [validate_run_receipt(row) for row in run_receipts]
     _require(len(validated) == len(ARMS) * RUNS_PER_ARM, "four_arm_run_count_ne_456")
@@ -302,8 +280,6 @@ def validate_four_arm_receipt(receipt, run_receipts):
     return receipt
 
 
-# Physical readback boundary for the already-existing M2-B1 arm.  This closes only
-# identity/cadence/segment provenance; it never opens XTC coordinates or emits science values.
 LEGACY_PROBE_SCHEMA = "wp2-m2-b1-legacy-readonly-probe-v0.1"
 LEGACY_CAPTURE_SCHEMA = "wp2-m2-b1-legacy-physical-capture-v0.1"
 LEGACY_REVIEW_SCHEMA = "wp2-m2-b1-legacy-physical-readback-review-v0.1"
@@ -422,7 +398,6 @@ def _validate_edr_evidence(item, gmx, root, run_id, name, *, frames, first_time,
 
 
 def join_legacy_probe_capture(probe, xtc_sha_rows, probe_spec):
-    """Join the metadata probe to a separate transparent XTC byte-stream hash pass."""
     _require(isinstance(probe, dict) and frozenset(probe) == LEGACY_PROBE_TOP_KEYS,
              "legacy_probe_top_keys_ne")
     _require(probe["schema"] == LEGACY_PROBE_SCHEMA, "legacy_probe_schema_ne")

@@ -1,4 +1,4 @@
-"""Watch only local completed rsync destination names and validate once, no network writes."""
+"""Validate the native-bead runs once their files are complete."""
 import struct, json, hashlib,time,datetime as dt,sys
 from pathlib import Path
 V=Path(__file__).resolve().parent

@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""Independent small-array audit of the original six-start SWWKS AA-F unit.
-
-No official reader/diagnose_group function is imported. Frozen definitions are
-read as literals; state counts and the Geyer IAT are independently implemented.
-The latter uses scipy.signal.fftconvolve rather than the production FFT code.
-This checks finite-period delivery, not native trajectory reconstruction or ROOT.
-"""
+"""Check the six SWWKS AA-F runs with separate code."""
 from pathlib import Path
 from datetime import datetime, timezone
 import ast
@@ -80,7 +74,6 @@ def scalar_iat(raw,kind='continuous'):
         return {'status':'STATE_INDICATOR_NOT_ESTIMABLE' if kind=='state_indicator' else 'CONTINUOUS_CONSTANT_UNKNOWN',
                 'n_frames':n,'tau_frames':None,'tau_ns':None,'effective_independent_samples':None}
     centered=x-x.mean()
-    # Independent convolution implementation of unbiased autocovariance.
     covariance=fftconvolve(centered,centered[::-1],mode='full')[n-1:]/np.arange(n,0,-1,dtype=float)
     correlation=covariance/covariance[0]
     pairs=correlation[:2*(n//2)].reshape(-1,2).sum(axis=1)

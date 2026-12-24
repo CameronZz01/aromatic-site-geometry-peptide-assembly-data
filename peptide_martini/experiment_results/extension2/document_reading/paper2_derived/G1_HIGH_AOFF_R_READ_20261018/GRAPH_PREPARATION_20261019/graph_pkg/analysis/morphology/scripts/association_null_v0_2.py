@@ -1,18 +1,5 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""Sequence-matched static null for the association/D–F–P contract.
-
-The generator deliberately invokes the installed ``gmx insert-molecules``.
-This avoids re-implementing its atom-name/radius database semantics: ``-radius
-0.21`` is a fallback single-atom radius/distance, while GROMACS rejects overlap
-using the sum of the two atoms' radii.  The old Python null incorrectly treated
-0.21 nm as a universal centre-distance exclusion and must not be reused.
-
-This program performs no MD and never reads production outcomes.  It uses only
-pre-production ``cg_mono.pdb``, the three first-frame box vectors recorded by
-the rev5 support audit, the authoritative peptide ITP, and the frozen
-association contract.
-"""
+"""Random-placement reference for the association states D, F and P."""
 from __future__ import annotations
 
 import argparse
@@ -41,11 +28,6 @@ _REPLICATE_LABEL_RE = re.compile(r"^s([1-9])$")
 
 
 def _replicates_from_contract(contract: Mapping[str, Any]) -> list[int]:
-    """Read the allowed replicate set from the contract.
-
-    The only authority is ``matched_static_null.replicate_labels`` (of the form ``["s7","s8","s9"]``).
-    This module no longer has any built-in replicate literal; a missing key in the contract means fail-closed.
-    """
     section = contract.get("matched_static_null")
     labels = section.get("replicate_labels") if isinstance(section, dict) else None
     if not isinstance(labels, list) or not labels:
@@ -64,7 +46,6 @@ def _replicates_from_contract(contract: Mapping[str, Any]) -> list[int]:
 
 
 def _compile_run_re(replicates: Sequence[int]) -> "re.Pattern[str]":
-    """Compile the run-id regex for the given replicate set (single-digit character class, ascending, no duplicates)."""
     digits = sorted(int(value) for value in replicates)
     if not digits or len(set(digits)) != len(digits):
         raise NullContractError(f"replicate_set_invalid:{list(replicates)}")
@@ -107,13 +88,6 @@ def _canonical_bytes(value: Any) -> bytes:
 
 
 def _numeric_or_none(value: Any) -> float | None:
-    """Convert to a number; if it is not a number, return None, so that the caller gives an explicit rejection rather than raising TypeError.
-
-    The default of ``dict.get(key, default)`` does not take effect when "the key exists but the value is None", so
-    ``float(row.get("dt_ps", -1))`` would crash with TypeError instead of being fail-closed.
-    B3 box rows have exactly this shape when the receipt is missing (dt_ps / n_raw_frames are null), so here
-    the type is checked before the value is taken (the same principle as D11 "type check before taking the value").
-    """
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return None
     return float(value)
@@ -124,8 +98,6 @@ def _load_rev5_rows(
     expected_replicates: Sequence[int]
 ) -> dict[str, list[dict[str, Any]]]:
     replicates = sorted(int(value) for value in expected_replicates)
-    # The box loop at line 271 of the sealed original hard-codes ``ordinal % 3``; this time it is left unchanged byte for byte;
-    # therefore the replicate set must have exactly 3 members, otherwise the box loop and the replicate set would silently disagree.
     if len(replicates) != 3:
         raise NullContractError(f"contract_replicate_count_ne_3:{replicates}")
     run_re = _compile_run_re(replicates)
@@ -223,7 +195,6 @@ def _read_gro_positions(path: str) -> tuple[np.ndarray, np.ndarray]:
 def _seed(seed_namespace: str, sequence: str, ordinal: int) -> int:
     payload = f"{seed_namespace}\0{sequence}\0{ordinal}".encode("ascii")
     value = int.from_bytes(hashlib.sha256(payload).digest()[:8], "big")
-    # GROMACS accepts a signed int; zero has special random semantics.
     return 1 + value % (2**31 - 2)
 
 
@@ -639,16 +610,3 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
-# ---- Provenance note (appended by the renderer, not executed) ----------------------------------
-# This file was rendered mechanically by first_paper_b3_null_render_v0_1.py from the sealed original
-#   analysis/morphology/scripts/association_null.py
-#   sha256 c423988a9004cb02429bd53805cf837b06979f61ca21982a3e838c7b671acfd0
-# with 9 explicit edits in total; the anchor text of each edit occurs exactly once in the original.
-# Not one byte of the sealed original was changed. The changes amount to three things:
-#   (1) the replicate set and the number of sequences are now read from the contract;
-#   (2) the run directory name now preferentially takes physical_dir from the row, falling back to the sealed run-id basename when the key is missing;
-#   (3) the three numeric coercions of dt_ps / ncopies / bpm check the type first: when the key exists but the value is None,
-#       the default of dict.get does not take effect, and the original would raise TypeError rather than NullContractError.
-# The number of molecules (n_molecules) was already read from the contract in the original; it was not touched this time.
-# Back-substitution with the identity profile proves that the bytes outside the anchors are identical to the original byte for byte.

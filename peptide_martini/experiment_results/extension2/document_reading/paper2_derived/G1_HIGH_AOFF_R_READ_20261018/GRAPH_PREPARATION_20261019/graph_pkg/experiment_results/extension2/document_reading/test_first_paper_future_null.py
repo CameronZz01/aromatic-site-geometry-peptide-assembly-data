@@ -1,4 +1,4 @@
-"""Local future-null tests. No real GROMACS, MD, SSH, or long null batch."""
+"""Tests of first_paper_future_null.py."""
 import copy
 import hashlib
 import json
@@ -171,8 +171,6 @@ class FutureNullTests(unittest.TestCase):
             req['assets']['GGGS'] = asset
             context = F.build_context(req, verify_files=False)['context']
             runtime = F._model_runtime(context, 'GGGS')
-            # 600 is accepted by the cloned old normalization, not a fake
-            # placed count. Every molecule is reconstructed by the old gates.
             wrapped = [row for _ in range(600) for row in coords]
             result = runtime['stream']._normalize_inserted_configuration(
                 'GGGS', wrapped, [20., 20., 20.], runtime['topology'], runtime['asset_binding'],
@@ -180,7 +178,7 @@ class FutureNullTests(unittest.TestCase):
             self.assertEqual(result['normalization']['n_molecules'], 600)
             self.assertEqual(len(result['frame']['peptides']), 600)
             self.assertEqual(result['normalization']['normalized_virtual_sites'], 0)
-            self.assertEqual(F.STREAM._N_MOLECULES, 1200)  # original unmodified
+            self.assertEqual(F.STREAM._N_MOLECULES, 1200)
             with self.assertRaises(F.STREAM.ActualNullStreamError):
                 runtime['stream']._normalize_inserted_configuration(
                     'GGGS', wrapped*2, [20., 20., 20.], runtime['topology'], runtime['asset_binding'],
@@ -252,7 +250,7 @@ class FutureNullTests(unittest.TestCase):
             self.assertEqual(seen[0]['placed'], 2)
             self.assertEqual(seen[0]['primary']['largest_n'], 2)
             self.assertTrue((work/'0000.stdout').is_file())
-            self.assertTrue((work/'null_0000.gro').is_file())  # sink failure preserves evidence
+            self.assertTrue((work/'null_0000.gro').is_file())
 
 
 if __name__ == '__main__':

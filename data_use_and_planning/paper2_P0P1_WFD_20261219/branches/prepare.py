@@ -1,4 +1,4 @@
-"""Build only common coordinates, never velocities, branches or MD."""
+"""Build the common starting coordinates of the branch simulations."""
 from pathlib import Path
 import sys
 sys.dont_write_bytecode=True
@@ -56,7 +56,6 @@ def export(row):
         d=closest(phys,box,a,b)
         need(d<=.8 and abs(d-float(row["trr_min_nm"]))<1e-10,arm)
         need(closest(u.x.astype(float),box,i,j)<=.8,arm)
-    # GRO uses n+5 columns for n digits after the decimal. Require exact float32 round-trip.
     for dec in (14,15,16,17):
         width=dec+5
         fmt="".join(["%"+str(width)+"."+str(dec)+"f"]*3)

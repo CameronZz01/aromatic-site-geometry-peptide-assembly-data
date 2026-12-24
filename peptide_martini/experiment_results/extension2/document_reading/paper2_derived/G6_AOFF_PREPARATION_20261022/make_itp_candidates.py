@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare four local G6 ITP candidates; no GROMACS, remote access, or MD authority.
-
-Preserve each A mother's bytes. OFF changes only the two registered periodic
-scFix force constants from 75 to 0. Existing equal outputs are verified, never
-overwritten. This is an input check, not effective-TPR or production acceptance.
-"""
+"""Write the four G6 topologies; OFF sets the two side-chain dihedral constants from 75 to 0."""
 import difflib
 import hashlib
 import json
@@ -137,7 +132,6 @@ def main():
                 raise ValueError("negative check accepted: " + label)
         report["rows"].append(row)
     outputs["INPUTS_REPORT.json"] = (json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode()
-    # Compute and validate everything before creating any candidate output.
     for rel, raw in outputs.items():
         write_or_verify(HERE / rel, raw)
     print(json.dumps({"status": report["status"], "ITPs": 4, "diffs": 2,

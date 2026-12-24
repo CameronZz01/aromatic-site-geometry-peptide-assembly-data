@@ -1,7 +1,4 @@
-"""SI Figure S1: unchanged 160 ns image plate, quantitative labels from original scene metadata.
-Rows: atomistic model. Columns: unrestrained, separated, near. Colours and box
-coordinates from the six original molecular renders. No selection or resampling of frames.
-"""
+"""SI Figure S1: boxes at 160 ns with labels from the scene metadata."""
 import json
 from pathlib import Path
 from hashlib import sha256

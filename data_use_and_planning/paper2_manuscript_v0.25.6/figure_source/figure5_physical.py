@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Render the physical-control figure from portable tables.
-
-Use --rebind with a local project archive to regenerate the tables and check
-the frozen numerical receipts. Plotting by itself does not need that archive.
-"""
+"""Render the physical-control figure from portable tables."""
 import argparse
 import csv
 import hashlib
@@ -79,7 +75,7 @@ def tsv_read(filename, fields):
 def rebind(archive):
     eng = archive / "PHYSICAL_VALUE_20261205"
     spring = read_bound(eng / "chain_extension/e7_physical_read/E7_MOMENTS.json",
-                       "160d66cf065d86a9cf6ae0ae1c512aee57b07daa3d72db4f09efabc86c120e39")
+                       "81cdde6f247fcd10bcf56a96c72b20f1037aa56e0a5f9ddb6e5907b546b66c56")
     old = read_bound(TABLES / "spring0_pair_effects.json",
                      "b1a4afa4b85987109566aef36d711a6a83ccb13cfed162433e13a770b58e6277")
     need(spring["windows_frame_half_open"]["primary"] == [50, 350] and
@@ -177,7 +173,6 @@ def marks(ax, vals, y, color, shape):
     offsets = (-.10, 0, .10) if len(vals) == 3 else (-.225, -.135, -.045, .045, .135, .225)
     base = -.13 if len(vals) == 3 else -.18
     summit = .14 if len(vals) == 3 else .23
-    # Open starts and filled mean use separate rows so no point is hidden by its mean.
     for i, (v, off) in enumerate(zip(vals, offsets)):
         dot, = ax.plot(v, y + base + off, marker=shape, ls="none", ms=3.35, mfc="white", mec=color, mew=.75)
         dot.set_gid(f"{ax.get_label()}-start-{y}-{i+1}")

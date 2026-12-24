@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Local coordinate/mapping engineering positive control, not a science read.
-
-Only the peptide coordinates in the 12 new ions.gro inputs are consumed. No AA
-trajectory, O/d comparison, partner rule, production or sampling test is run.
-"""
+"""Test of the atom-to-bead mapping on the twelve starting structures."""
 from functools import lru_cache
 import importlib.util
 import json
@@ -21,8 +17,8 @@ ITP_PINS = {
     "M3/WKW.itp": "f306e87cbc76274790fd566dfe14c9677d444b07c021ef8b394fa0f6010bb3d5",
 }
 SOURCE_PINS = {
-    "readiness_v0_1_20261007/mono_native_projection_v0_1.py": "74ff5123d1edbd065b5ab5a967cf1f03bd1dc748db815d3d9e501a39dce5c23a",
-    "readiness_v0_1_20261007/mono_physical_pbc_v0_1.py": "c15ef52be910f08fa058b52e0404ac16209f0533d028a04f12b6ecd26899b201",
+    "readiness_v0_1_20261007/mono_native_projection_v0_1.py": "d0677ad6b76bded0200e0e8b37635d7b3be2f2d4e086ff3ff2a28fbff812e431",
+    "readiness_v0_1_20261007/mono_physical_pbc_v0_1.py": "9b9b1ed68ed9e6b9a712fc024d0540a5d8631b782c5e7f6342e78c39d317f0f2",
 }
 
 
@@ -56,8 +52,6 @@ def check():
     pbc = load("g4_bound_physical_pbc", build.MONO / "readiness_v0_1_20261007/mono_physical_pbc_v0_1.py")
     alias_path = build.DER / "AAF_SCIENCE_READ_20261017/TERMINAL_ALIAS_RECOVERY/terminal_resname_alias.py"
     alias = load("g4_bound_terminal_alias", alias_path)
-    # Source/identity validation and source AST parsing are memoized only within
-    # this fixed-input engineering process; original math/files are untouched.
     projection.bound_modules = lru_cache(maxsize=1)(projection.bound_modules)
     mapper, identity = projection.bound_modules()
     identity.native_identity_for = lru_cache(maxsize=4)(identity.native_identity_for)
@@ -80,10 +74,6 @@ def check():
         row_projections = 0
         for mi in range(32):
             actual = all_atoms[mi*73:(mi+1)*73]
-            # insert-molecules preserves the mother's 1..3 residue numbers for
-            # each copy. Molecules are identified by topology blocks, not by a
-            # globally unique residue number. Also accept uniformly offset
-            # native numbering after a future coordinate-format rewrite.
             residue_offset = actual[0]["resid"] - 1
             native = [{"id": i+1, "resid": a["resid"] - residue_offset, "resname": a["resname"], "name": a["name"]} for i, a in enumerate(actual)]
             build.require([(a["resid"], a["resname"], a["name"]) for a in native] == expected_identity, "multipeptide_slice_identity")
@@ -94,8 +84,6 @@ def check():
                 terminal_alias_cases += 1
             coordinates = [a["position_nm"] for a in actual]
             whole, residual = pbc.whole_molecule(coordinates, edges, box)
-            # Move the first atom near a face and wrap atoms individually, so a
-            # bonded molecule is intentionally split across the periodic box.
             shift = [box[0] - .04 - whole[0][0], .37*box[1], -.29*box[2]]
             wrapped = [[(point[k] + shift[k]) % box[k] for k in range(3)] for point in whole]
             restored, restored_residual = pbc.whole_molecule(wrapped, edges, box)

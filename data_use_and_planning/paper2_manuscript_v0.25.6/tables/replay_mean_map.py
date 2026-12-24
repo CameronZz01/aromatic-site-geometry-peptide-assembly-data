@@ -1,8 +1,4 @@
-"""Reconstruct conditional edge co-occurrences; portable readout from counts.
-
-Input has one row per start, arm and window. Use scipy and Python 3.
-Arm code near/far also denotes short/middle for KWW/WKW.
-"""
+"""Rebuild the conditional edge co-occurrences from counts."""
 import csv
 from collections import defaultdict
 from math import prod, sqrt

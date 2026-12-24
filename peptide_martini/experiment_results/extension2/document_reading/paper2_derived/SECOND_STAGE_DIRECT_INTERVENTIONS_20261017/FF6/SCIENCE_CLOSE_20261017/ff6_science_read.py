@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""FF6 H-only science adapter. No MD; target decode requires exact ROOT READ GO."""
+"""Read the FF6 H runs."""
 from __future__ import annotations
 import argparse
 import ast
@@ -48,7 +48,6 @@ def read_pin(item, *, small=True):
     return raw
 
 def frozen():
-    """Only function definitions and literal scanner source are loaded; no old main."""
     manifest = json.loads((HERE/'READER_PACKAGE.json').read_bytes())
     for name, pin in manifest['files'].items():
         need(sha((HERE/name).read_bytes()) == pin['sha256'], 'reader_package_drift:'+name)
@@ -72,7 +71,6 @@ def frozen():
     return manifest, ns, scanner, counts
 
 def count_frame(xyz, box, ns, counts):
-    """Same distance pairs as old O; unchanged integer set-counter as sidecar."""
     n = len(xyz)//6
     mol, slot, _ = ns['site_layout'](n, (3,3))
     wrapped = np.mod(np.asarray(xyz, dtype=float), box)
@@ -140,7 +138,6 @@ def decode(row, ns, scanner, counter):
     from MDAnalysis.lib.formats.libmdaxdr import XTCFile
     select, natoms, gro, residues = bind_run(row, ns)
     path = Path(row['md.xtc']['path']); before = path.stat()
-    # Frozen scanner scans and hashes physical XTC once; sparse decode is read-only.
     wanted = list(range(25,17500,50))+[17500]
     scan_ns, frames = ns['scanner_namespace'](scanner, set(wanted))
     with path.open('rb', buffering=8<<20) as stream:
@@ -184,7 +181,6 @@ def decode(row, ns, scanner, counter):
             'association_and_R_read':False,'scientific_sampling_PASS':False}
 
 def read_worker(row):
-    # Every process owns one run and private frozen namespaces; only parent emits.
     _,ns,scanner,counter=frozen()
     begin=time.monotonic();result=decode(row,ns,scanner,counter)
     need(result['run']==row['run_id'],'worker_result_identity')

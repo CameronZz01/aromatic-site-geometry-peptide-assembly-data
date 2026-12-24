@@ -1,4 +1,4 @@
-"""Read back W and size-matched contrasts directly from saved bead counts and component labels."""
+"""Check the water contacts and the size-matched contrasts from the saved bead counts and component labels."""
 import numpy as np, csv, hashlib, json
 from pathlib import Path
 d=Path(__file__).resolve().parent

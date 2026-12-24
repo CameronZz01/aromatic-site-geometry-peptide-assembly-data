@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""E5 five-residue AA reader; one native pass, two matched CG projections.
-
-Frozen numerical kernels are reused without importing tripeptide topology gates.
-This is a new E5 diagnostic scope, not a transferred v2 sampling certificate.
-"""
+"""Read the atomistic pentapeptide runs, projected to both coarse-grained models."""
 from pathlib import Path
 import argparse, ast, hashlib, itertools, json, math, os, sys
 for key in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS'):
@@ -109,7 +105,6 @@ def physical_whole(coords,edges,box,cutoffs):
     whole,res=PBC.whole_molecule(coords.tolist(),edges,box);whole=np.asarray(whole)
     length=PBC.cubic_length(box);lower=float(np.min(length-np.ptp(whole,axis=0)))
     if lower>max(cutoffs.values()):return whole,res,lower,'rigorous_axis_span_lower_bound'
-    # Exact same 26 physical images as the inherited kernel; vectorized atom pairs.
     delta=whole[:,None,:]-whole[None,:,:];minimum=math.inf
     for shift in itertools.product((-1,0,1),repeat=3):
         if shift==(0,0,0):continue

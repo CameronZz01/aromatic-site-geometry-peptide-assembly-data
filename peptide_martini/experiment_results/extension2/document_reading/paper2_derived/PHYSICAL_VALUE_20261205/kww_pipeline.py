@@ -1,8 +1,4 @@
-"""Library for the pure, low-concentration KWW candidate. No CLI, scheduler or writes.
-
-The caller owns authorization and independent input/code pins. Inputs are one fresh,
-verified inventory.aa()/cg() row per box. Predictions are same-frame associations.
-"""
+"""Predictions for the low-concentration KWW boxes from the geometry of the same frame."""
 import hashlib
 import json
 import re
@@ -62,7 +58,6 @@ def _check_file(h, entry):
 
 
 def _pinned_json(root, entry):
-    # Parse exactly the bytes rehashed, not a second open or a second read after hashing.
     raw = _resolve(root, entry["path"]).read_bytes()
     _check_digest(hashlib.sha256(raw).hexdigest(), entry)
     return json.loads(raw)
@@ -79,7 +74,6 @@ def _array(z, name, shape, dtype):
 
 
 def _check_sites(s):
-    # Check counts BEFORE any conversion to ints; an NaN O is meaningful only if U == 0.
     counts = s[..., :5]
     need(np.isfinite(counts).all() and (counts >= 0).all() and (counts == np.floor(counts)).all(),
          "site counts must be finite nonnegative integers")
@@ -99,7 +93,6 @@ def _check_keys(z, sites, indices, n):
     keys = z["residue_keys"]
     need(keys.ndim == 1 and keys.dtype.str == "<i8" and offsets[0] == 0
          and offsets[-1] == len(keys) and (np.diff(offsets) >= 0).all(), "invalid site key offsets")
-    # Replay same-molecule order and the original 0.60 nm M3 edge cache independently.
     for t in indices:
         k = keys[offsets[t]:offsets[t+1]]
         l, r = np.divmod(k, 64)
@@ -153,7 +146,6 @@ class Box:
 
 
 def decode_box(root, row):
-    """Consume an INVENTORY ROW, not an unbound archive. Only the 290 common instants leave here."""
     root = Path(root).resolve()
     model, batch, rep = row["configuration"], row["batch"], row["replicate"]
     rid = signature(model, batch, rep)
@@ -232,7 +224,6 @@ def _validate_panel(boxes):
              "common window shape")
         need(np.isfinite(r.d).all() and (r.d >= 0).all()
              and r.y.dtype == r.u_zero.dtype == bool and not (r.y & r.u_zero).any(), "invalid common data")
-    # This routine validates exact arm/batch/packing completeness and physical parent sharing.
     summarize_q([BoxScore(r.model, r.batch, r.packing, r.parent, 0.) for r in boxes])
 
 
@@ -297,9 +288,9 @@ class _Cells:
     model: str
     batch: str
     parent: str
-    n: np.ndarray        # d bin × in/out; bin 30 is out-of-range
-    pos: np.ndarray      # same-frame integer number with Y == 1
-    times: np.ndarray    # number of distinct occupied time points, not peptide-frames
+    n: np.ndarray  # d bin × in/out; bin 30 is out-of-range
+    pos: np.ndarray  # same-frame integer number with Y == 1
+    times: np.ndarray
 
 
 def _cells(r):
@@ -329,7 +320,6 @@ def _train(rows, min_times, min_train_boxes):
                 if not conditioned:
                     count, pos = count.sum(1, keepdims=True), pos.sum(1, keepdims=True)
                 fits.append(np.divide(pos, count, where=count > 0, out=np.full(count.shape,np.nan)))
-            # All arm/cells on training support have observations; absent box/cells are not fitted as 0.
             groups.append(np.nanmean(fits, axis=0))
         return np.mean(groups, axis=0)
     return usable, eligible, estimate(False), estimate(True)
@@ -356,7 +346,6 @@ def _fold(cells, test, gates, detail):
                 "all_out_in":r.n.sum(0).tolist(), "retained_out_in":n.sum(0).tolist(),
                 "removed_by_d_bin":np.where(retained, 0, r.n.sum(1)).tolist()}
         def brier(p):
-            # Exact sum of per-peptide-frame squared residuals for binary labels; same n in M0/M1.
             return _ratio(np.sum(pos*(1-p)**2+(n-pos)*p**2), nk)
         diag["Brier_M0"], diag["Brier_M1"] = brier(p0), brier(p1)
         diag["gain"] = diag["Brier_M0"]-diag["Brier_M1"] if nk else None
@@ -378,7 +367,6 @@ def _fold(cells, test, gates, detail):
                        "removed_by_d_bin":np.sum([q["removed_by_d_bin"] for q in group],axis=0).tolist(),
                        **{key:_mean([q[key] for q in scored]) if scored else None
                           for key in ("Brier_M0","Brier_M1","gain")}}
-    # Fold gate applies to the four-configuration comparison. No numeric partial fold substitute.
     if not passed:
         for r in (*arms.values(), *by_box.values()):
             r.update(Brier_M0=None, Brier_M1=None, gain=None)
@@ -401,13 +389,6 @@ def _pooled(folds):
 
 
 def analyze_panel(boxes, *, min_times=10, min_train_boxes=2, min_test_boxes=2, min_retained=.5):
-    """Pure computation, JSON-safe. No automatic scientific decision or invented precision line.
-
-    Fits divide each arm's weight equally over contributing boxes within each cell.
-    Fold scoring divides weight equally over arms and represented boxes; retained mass
-    and prevalences are explicit peptide-frame counts. Leave-one removes a CG pair
-    together and refits the support/predictors using only the remaining training boxes.
-    """
     boxes = tuple(boxes)
     _validate_panel(boxes)
     need(all(type(k) is int and 1 <= k <= hi for k, hi in ((min_times,290),(min_train_boxes,3),

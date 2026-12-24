@@ -1,13 +1,4 @@
-"""Future-arm matched null: explicit physical context, old statistics/mechanics.
-
-No MD, SSH, scheduler, or automatic execution. build_context reports missing
-physical inputs; it never substitutes nominal boxes or a legacy null. A READY
-context can execute gmx insert-molecules through execute_sequence in a fresh
-work directory. Six boxes cycle by ordinal; every sequence has 1000 samples.
-Model-specific coordinate/reconstruction kernels are reused, not simulated by
-a geometric random-number substitute. Evaluator functions are cloned with only
-N and the explicitly declared sequence domain changed; old modules stay intact.
-"""
+"""Random-placement reference for additional runs."""
 from __future__ import annotations
 
 import hashlib
@@ -116,8 +107,6 @@ def _validate_request(request):
     require(packing['radius_nm'] == .21 and packing['rotation'] == 'xyz'
             and packing['tries'] == 10 and packing['scale'] in (.57, 1.),
             'null_packing_not_explicit_supported_policy')
-    # This is explicit, not an implicit GROMACS default; the selected policy is
-    # part of the context digest and may differ between historical/new cohorts.
     require(isinstance(request['assets'], dict) and isinstance(request['boxes'], dict),
             'null_assets_or_boxes_not_dict')
     require(set(request['assets']) <= set(seqs) and set(request['boxes']) <= set(seqs),
@@ -125,15 +114,6 @@ def _validate_request(request):
 
 
 def build_context(request, *, verify_files=True):
-    """Return READY or MISSING_INPUTS, with exact request-bound context.
-
-    assets[seq]: template/itp/raw_template file identities, registry_beads ordered
-    rows, topology_digest, normalization_digest and (M3 only) the original
-    template_normalization receipt. Each box row is {replicate, box_nm, source}
-    where source identifies a real NPT GRO or production-first-frame GRO.
-    radii is the exact vdwradii file identity. gromacs is {file, version, env}.
-    verify_files=False is for synthetic tests/preview ONLY; it cannot execute.
-    """
     _validate_request(request)
     missing = []
     identities = []
@@ -231,14 +211,6 @@ def _check_radii_coverage(raw, assets):
 
 def prepare_template(pipeline, sequence, *, raw_template, itp, registry_beads,
                      output_path=None, materialize=False):
-    """Preview/materialize the existing normalization for a new sequence.
-
-    Returned value is directly assets[sequence] in build_context. M2 retains
-    its byte-identical preproduction monomer. M3 reuses the old virtual-site
-    normalization and serializer; output is O_EXCL only on explicit request.
-    The registry is caller's already authenticated ordered topology table;
-    here it is cross-checked against the real native ITP and monomer identity.
-    """
     require(pipeline in ('M2', 'M3'), 'null_template_pipeline_invalid')
     raw, itp_bytes = _file_bytes(raw_template), _file_bytes(itp)
     cg = GENERATOR.assets.parse_cg_mono_pdb(raw)
@@ -302,7 +274,6 @@ def plan_items(context, sequence):
 
 
 def evaluate_outcomes(context, outcomes):
-    """Strict real-result consumer; N/cohort/seed/box cannot be spliced."""
     validate_context(context)
     require(isinstance(outcomes, list), 'null_outcomes_not_list')
     require(len(outcomes) == len(context['sequences'])*SAMPLES, 'null_outcome_count_ne')
@@ -371,14 +342,6 @@ def prepare_graph_frame(graph_frame, maximum_cutoff_nm=.6):
 
 
 def evaluate_graph_frame(graph_frame, registry_beads, rule, cutoff=.6, *, prepared=None):
-    """Future M3 real/null frame association with original rule/component math.
-
-    Returns components with string member IDs and finite_lattice_offsets, the
-    deterministic largest finite component, and complete edge evidence. Primary
-    uses the exact accelerated graph backend. Backup uses the original actual-
-    null residue-disjoint reducer, NOT the M2 anchor reconstruction. Neither
-    path creates historical exact38 source authentication for a future cohort.
-    """
     require(rule in (VERIFIER.PRIMARY_RULE, VERIFIER.BACKUP_RULE), 'null_graph_rule_unknown')
     require(cutoff in (.5, .55, .6), 'null_graph_cutoff_not_predeclared')
     require(isinstance(registry_beads, list) and registry_beads, 'null_graph_registry_empty')
@@ -411,7 +374,6 @@ def evaluate_graph_frame(graph_frame, registry_beads, rule, cutoff=.6, *, prepar
 
 
 def _model_runtime(context, sequence):
-    """Bind physical ITP/template rows, reuse original per-model reducers."""
     asset = context['assets'][sequence]
     itp = _file_bytes(asset['itp'])
     template_raw = _file_bytes(asset['template'])
@@ -444,8 +406,6 @@ def _model_runtime(context, sequence):
                 'residues': [r['residue_index'] for r in beads]}
     stream = clone_module(STREAM, {'_CANON': tuple(context['sequences']),
                                     '_N_MOLECULES': context['n_molecules']})
-    # Existing reducer calls the normalizer without N; the cloned function's
-    # default must change alongside its checked N, not remain 1200 silently.
     stream._normalize_inserted_configuration.__defaults__ = (context['n_molecules'],)
     topology = GENERATOR.adapter.derive_itp_topology(itp, beads)
     require(digest(topology) == asset['topology_digest'], 'null_m3_topology_digest_ne')
@@ -475,17 +435,6 @@ def _model_runtime(context, sequence):
 
 def execute_sequence(context, sequence, *, work_root, association_contract_bytes, outcome_sink,
                      command_runner=None, branch_contexts=None):
-    """Explicit sequential no-retry physical generator; never MD.
-
-    work_root must be a caller-created fresh directory containing only the
-    byte-bound vdwradii.dat. Files/streams use O_EXCL; a failure leaves evidence.
-    Successful transient GRO is removed only after the outcome sink accepts its
-    evidence. For production supply no command_runner: subprocess executes the
-    declared insert-molecules command. An injected runner is for bounded tests.
-    branch_contexts can supply the three cutoff contexts: one actual insertion,
-    one decoding and one normalization are then shared, with a distinct outcome
-    row for each context. Other context fields must be identical.
-    """
     validate_context(context)
     require(context['physical_files_verified'] is True, 'null_execute_requires_physical_context')
     require(callable(outcome_sink), 'null_outcome_sink_missing')
@@ -570,4 +519,4 @@ def execute_sequence(context, sequence, *, work_root, association_contract_bytes
                    'normalization_digest': normalization_digest}}
             row['outcome_digest'] = digest(row)
             outcome_sink(row)
-        output.unlink()  # only this validated, newly created transient item
+        output.unlink()

@@ -1,4 +1,4 @@
-"""Cross-reconcile S15 with the matching, run-level, size and time data."""
+"""Check the data of Figure S15 against the matching, run-level, size and time tables."""
 import csv
 import json
 from collections import Counter

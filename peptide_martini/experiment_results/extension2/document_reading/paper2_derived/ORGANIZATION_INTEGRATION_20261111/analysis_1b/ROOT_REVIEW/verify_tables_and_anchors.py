@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
-"""Check existing long-table renderings and previously collated block anchors.
-Consumes only the existing results and cited records; not a new estimator.
-"""
+"""Check the long tables and block averages against the stored results."""
 import csv,json,hashlib
 from pathlib import Path
 from collections import Counter

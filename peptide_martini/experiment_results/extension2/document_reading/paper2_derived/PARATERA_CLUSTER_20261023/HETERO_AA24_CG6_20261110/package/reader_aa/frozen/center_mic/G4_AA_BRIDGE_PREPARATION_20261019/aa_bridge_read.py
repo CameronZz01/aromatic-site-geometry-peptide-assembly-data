@@ -1,9 +1,4 @@
-"""Whole-projected-site guard derivative of the pinned G4 AA bridge adapter.
-
-Only the final centre separation domain guard changes. All numerical operations,
-mapping, residue contacts and frame-level local_d regression remain original.
-G4AA_ORIGINAL_ADAPTER must name the unchanged original aa_bridge_read.py.
-"""
+"""Variant of aa_bridge_read.py that measures the site separation on whole projected sites."""
 from __future__ import annotations
 
 from functools import lru_cache
@@ -16,13 +11,13 @@ import sys
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-ORIGINAL_SHA = 'c98fdd9d5643cd7c131c0ffca945f65db1066be060d778c85b2970d59a387509'
+ORIGINAL_SHA = '520d502b60f7d67ccc72145313003e06ecb67bddb7b5410e617bfdfd50c650a1'
 BOOTSTRAP_PINS = {
-    'build_inputs.py': 'ab20c49c391756dc47f74ef3e4980b6dedb96aee8a39c72dbf592c37ef0a6456',
-    'check_multipeptide_mapping.py': '5b6d13280157433b2f59e75e0772c2062a72c041b328227fa4e0c55e8b624197',
+    'build_inputs.py': '783bc800a7ef46b3a315135df535e599cd1a8643d62b71917c1924c9871f01ac',
+    'check_multipeptide_mapping.py': '61d4a871666f3243951646f7d103564c9cfd29e6b80ce4b37e41fccb77fc06e0',
 }
 CONTRACT = HERE / 'WHOLE_CENTER_GUARD_CONTRACT.json'
-CONTRACT_SHA = 'f1043feb1633963b5b56962892ca60098a4c39254445c7a353057bb9b4d463eb'
+CONTRACT_SHA = 'd8fc63b510da474e1d6d0df2c2e0c684783cfc2cd4f656b9db2128aea21400ba'
 
 
 def digest(path):
@@ -53,7 +48,6 @@ def _load_original():
         spec.loader.exec_module(module)
     finally:
         sys.path.pop(0)
-    # Original dependency loader checks all source SHA values before any replacement.
     deps = module.dependencies()
     return path, module, deps
 
@@ -63,12 +57,6 @@ _original_site_center_distances = _deps[2].site_center_distances
 
 
 def site_center_distances_whole(xyz, box, n_molecules, site_counts):
-    """Original distance arithmetic, admitted only for whole projected sites.
-
-The first ring reconstruction and MIC distance are intentionally byte-equivalent
-operations to the original. The direct means test detects relative image shifts;
-strict half-box excludes the ambiguous boundary, while ring guards stay intact.
-"""
     n = int(n_molecules); s0, s1 = (int(site_counts[0]), int(site_counts[1])); total = s0 + s1
     xyz = np.asarray(xyz, dtype=float); box = np.asarray(box, dtype=float)
     require(xyz.shape == (n * total, 3), 'site_coordinate_shape')
@@ -97,7 +85,6 @@ strict half-box excludes the ambiguous boundary, while ring guards stay intact.
     return distances
 
 
-# This is a process-local derivative; no original file or source manifest changes.
 _deps[2].site_center_distances = site_center_distances_whole
 build = original.build
 GEOMETRY_FIELDS = original.GEOMETRY_FIELDS
@@ -119,7 +106,6 @@ def dependencies():
 
 
 class FrameReader(original.FrameReader):
-    # Inherit mapped_frame and frame verbatim, including local_d_ne_site_d.
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.source_pins.update(dependencies()[-1])

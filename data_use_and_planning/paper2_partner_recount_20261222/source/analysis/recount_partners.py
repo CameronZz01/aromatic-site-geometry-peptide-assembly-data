@@ -1,6 +1,4 @@
-"""Exact partner counts for every tripeptide in the public 1 ns trajectories. Reads only; writes one TSV.
-Definitions follow the Experimental Section: aromatic contact = any pair of aromatic side-chain beads <= 0.60 nm;
-direct link = two bead pairs <= 0.60 nm with no bead in common; window 50.5-349.5 ns, 300 frames."""
+"""Exact partner counts for every tripeptide in the public 1 ns trajectories."""
 import csv, hashlib, json, sys
 from pathlib import Path
 from multiprocessing import Pool
@@ -10,14 +8,13 @@ from scipy.sparse import coo_matrix, csr_matrix
 from scipy.sparse.csgraph import connected_components
 from MDAnalysis.lib.formats.libmdaxdr import XTCFile
 ROOT, OUT = Path(sys.argv[1]), Path(sys.argv[2])
-R = float(sys.argv[3]) if len(sys.argv) > 3 else 0.60      # contact cutoff, nm; both contact criteria use it
+R = float(sys.argv[3]) if len(sys.argv) > 3 else 0.60  # contact cutoff, nm; both contact criteria use it
 SITE = {"FFK": [-1, 0, 0, 0, -1, 1, 1, 1, -1, -1, -1], "KFF": [-1, -1, -1, -1, 0, 0, 0, -1, 1, 1, 1], "FKF": [-1, 0, 0, 0, -1, -1, -1, -1, 1, 1, 1],
         "WFD": [-1, 0, 0, 0, 0, 0, -1, 1, 1, 1, -1, -1], "WDF": [-1, 0, 0, 0, 0, 0, -1, -1, -1, 1, 1, 1],
         "KWW": [-1, -1, -1, -1, 0, 0, 0, 0, 0, -1, 1, 1, 1, 1, 1], "WKW": [-1, 0, 0, 0, 0, 0, -1, -1, -1, -1, 1, 1, 1, 1, 1]}
 
 
 def one(path):
-    # accepts RUN/E1_peptide_1ns_grid.xtc or RUN__E1_peptide_1ns_grid.xtc with E_meta.json beside it
     flat = "__" in path.name; run = path.name.split("__")[0] if flat else path.parent.name
     seq, start, arm = run.split("_"); start = int(start[-1])
     meta = json.loads((path.with_name(run + "__E_meta.json") if flat else path.with_name("E_meta.json")).read_text())
@@ -42,7 +39,6 @@ def one(path):
             key = np.unique((focal * n + other) * 2 + s); pair, cnt = np.unique(key // 2, return_counts=True)
             U = np.bincount(pair // n, minlength=n); I = np.bincount(pair[cnt == 2] // n, minlength=n)
             has = U > 0; O = (I[has] / U[has]).mean()
-            # direct links: not all bead pairs share a bead
             code = pa * n + pb
             da = np.unique(code * nb + a % nb) // nb; db = np.unique(code * nb + b % nb) // nb
             ua, ca = np.unique(da, return_counts=True); ub, cb = np.unique(db, return_counts=True); assert (ua == ub).all()

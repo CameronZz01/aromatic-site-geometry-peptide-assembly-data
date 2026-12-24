@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Split the target-contact matrix from the all-peptide formation study.
-
-Run with python3 -B in the original project tree. The saved ensemble data,
-common-grid loader, plate geometry helpers and rendered scenes stay read-only.
-All outputs are local to this directory.
-"""
+"""Split the target-contact matrix from the all-peptide formation study."""
 from pathlib import Path
 from statistics import mean
 import json
@@ -55,8 +50,6 @@ def figure5():
     import n200_and_transfer as n2
     root = next(path for path in PAPER.parents if (path / n2.REL).is_dir())
     rows = n2.data(root / n2.REL)
-    # The two disjoint-edge layouts (SAME, CROSS) also use both sites on
-    # both molecules. Keep the original three- or four-edge subset visible.
     archive = json.loads(n2.pinned(root / n2.REL / "RESULTS.json", n2.PINS["RESULTS.json"]))
     part, = [q for q in archive["parts"] if "earlier WFD term-operation four-cell design" in q["label"]]
     all_cells = {(r["cell"], r["batch"], r["metric"]): r["values"]
@@ -70,7 +63,6 @@ def figure5():
         if len(fields) != 6 or fields[1] not in cellmap:
             continue
         printed.setdefault(cellmap[fields[1]], []).append(fields[2:])
-    # Table S4a prints every arm twice: the four exclusive multi-edge classes, then the totals M, X2, Y2.
     assert set(printed) == set(cellmap.values()) and all(len(v) == 2 for v in printed.values())
     for c, (classes, totals) in printed.items():
         for idx, b in enumerate(("A","B")):
@@ -117,8 +109,6 @@ def figure5():
         for batch, off, shape, fill in (("A", 0.155, "o", INK), ("B", -0.155, "^", "white")):
             ax.plot(rows[cell, batch], [3 + off, 2 + off, 1 + off, off], ls="none", marker=shape, ms=4.6, mfc=fill, mec=INK, mew=0.8,
                     zorder=4)
-    # one layout of every class a row counts, drawn as in Figure 1g (circles: sites of the target; squares: sites of a
-    # neighbour). The two joint rows share their first two icons: all joint use = three or four edges + two disjoint edges.
     row_masks = {3: (5,), 2: (3,), 1: (11, 15), 0: (11, 15, 9)}
     for top in f_tops:
         ov = p.axes(f_left - icon_w - 0.07, top, icon_w, f_h)
@@ -168,7 +158,7 @@ def figureS13():
     s_left, s_gap = t_left + t_w + 0.28, 0.05
     tile_w = (W_IN - 0.03 - s_left - 2 * s_gap) / 3
     tile_h = tile_w * (crop[3] - crop[1]) / (crop[2] - crop[0])
-    key_pt = 12.0                       # one line for the A / H / OFF key between the title of a and its axes
+    key_pt = 12.0
     r_top = 0.32 + key_pt / 72
     r_tops = (r_top, r_top + tile_h + 0.36)
     p = Plate(r_tops[1] + tile_h + 0.46)
@@ -207,7 +197,6 @@ def figureS13():
             im = p.axes(s_left + c * (tile_w + s_gap), r_tops[r], tile_w, tile_h)
             im.imshow(picture(f"cg_{seq}_{arm}.png", crop), interpolation="antialiased")
             im.set_axis_off()
-            # each frame names its own arm (in the colour of its curve) and the size of its largest component
             tag = HPacker(children=[TextArea(arm, textprops=dict(color=ARM[arm][0], fontweight="bold", fontsize=7.5)),
                                     TextArea(f"{counts[seq, arm]}/600", textprops=dict(color=INK, fontsize=7.5))],
                           align="baseline", pad=0, sep=3)

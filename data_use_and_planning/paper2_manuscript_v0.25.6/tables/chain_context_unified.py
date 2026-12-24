@@ -1,22 +1,5 @@
 #!/usr/bin/env python3
-"""Chain-context panel: all 68 isomer contrasts in one direction (1,3 arrangement minus adjacent).
-
-Reads the full-precision batch-level contrasts generated on 2026-11-15 from the accepted
-per-run tables (`chain_context_contrasts_source.tsv`, a byte copy of
-`tables_v0.6.1/scope_contrasts_data.tsv`; 3,522 regression checks against the accepted
-judge tables at that time).  No trajectory is read and nothing is simulated.
-
-The source writes KWW- and KFF-family contrasts as 1,3 minus adjacent but keeps WFD minus WDF
-(adjacent minus 1,3).  Here every contrast is 1,3 minus adjacent.
-
-Checks before anything is written:
-  1. every batch-level contrast and separation label is recomputed from the stored run lists;
-  2. every rounded entry is compared with the table printed in the v0.10 SI (source direction);
-  3. pooled contrasts are recomputed from the merged per-run file of 366 runs where it holds
-     both sequences (an independent path to the same accepted values).
-
-Run:  python3 -I -B chain_context_unified.py
-"""
+"""Chain-context panel: all 68 isomer contrasts in one direction (1,3 arrangement minus adjacent)."""
 import csv
 import hashlib
 import json
@@ -96,7 +79,6 @@ def load():
                     checks += 2
                     entry.update(focal=focal, reference=reference)
                 else:
-                    # tripeptide WKW minus WWK: carried from the accepted table, which holds the run lists
                     assert row["context"] == "tri" and row["reference"] == "WWK", row
                     carried += 1
             cells[key][(row["window"], row["quantity"], row["batch"])] = entry
@@ -140,7 +122,6 @@ def unify(cells):
 
 
 def check_printed(cells):
-    """Compare every rounded entry with the table printed in the v0.10 SI (source direction)."""
     model_name = {"Martini 2.1": "M2", "adapted-M3": "M3"}
     printed, compared = {}, 0
     for line in PRINTED.read_text(encoding="utf-8").split("\n"):
@@ -168,7 +149,6 @@ def check_printed(cells):
 
 
 def check_merged(cells):
-    """Recompute pooled contrasts from the merged per-run file of 366 runs, where both sequences are present."""
     runs = defaultdict(list)
     for record in json.loads(MERGED.read_text()):
         runs[(record["sequence"], record["model"], record["condition"], record["window"])].append(record)

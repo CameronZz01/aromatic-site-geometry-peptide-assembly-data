@@ -1,20 +1,4 @@
-"""WP2 bundle science-contract reference total functions (DRAFT v0.7).
-
-Frozen kernels are imported, never reimplemented. This module adds the
-bundle-layer glue + support 2x2 + Clopper-Pearson + threshold-parameterized
-block reason + arcsin ordering + k-partition sensitivity + window/support
-context guards + seed-bound repeatability wrappers.
-
-v0.7 (mechanical closure, no science-design change):
- - run_support accepts m in {1..6}; total_blocks strict == 6; rejects bool/float.
- - aggregation helpers validate strict-finite-[0,1] kappa2 (reject bool) and a
-   formal bundle is exactly the 3 predefined run IDs; only 2 or 3 qualified runs
-   yield an endpoint; extra/dup/wrong id -> STOP.
- - k=1/2/3 partitions + integer support criterion 3*count >= 2*k + layer summary.
- - support_context digest + assert_matching_support (window/cell/ids/digest).
- - run_shape_repeatability binds the seed and passes the two per-sequence bundle
-   ENDPOINTS to the frozen stat core (arcsin applied INSIDE, after medianing).
-"""
+"""Statistics shared by the analysis cells: support, end points, intervals and ordering."""
 from __future__ import annotations
 
 import hashlib
@@ -32,14 +16,13 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 _SCRIPTS = os.path.join(os.path.dirname(_HERE), "scripts")
 if _SCRIPTS not in sys.path:
     sys.path.insert(0, _SCRIPTS)
-import gate1b_late_marks_reduce as FROZEN  # noqa: E402
-import gate1_analysis as GA  # noqa: E402
-from gate1b_late_marks_reduce import Gate1bLateMarksReduceError  # noqa: E402
+import gate1b_late_marks_reduce as FROZEN
+import gate1_analysis as GA
+from gate1b_late_marks_reduce import Gate1bLateMarksReduceError
 
-# --- constants ---
 PANEL_N = 38
-RAW_BUNDLE_BOOTSTRAP_SEED = 2776564144      # int(sha256("WP2_BUNDLE_BOOTSTRAP_V1")[:8],16)
-ARCSIN_SENSITIVITY_SEED = 2776564145        # raw + 1 (separate transform layer)
+RAW_BUNDLE_BOOTSTRAP_SEED = 2776564144
+ARCSIN_SENSITIVITY_SEED = 2776564145
 N_BOOTSTRAP = 2000
 MIN_VALID_BOOTSTRAP = 1600
 MIN_COMMON_SUPPORT = 3
@@ -49,15 +32,12 @@ B2_RUNS = ("s4", "s5", "s6")
 CANONICAL_FINAL_STATES = frozenset(FROZEN.CANONICAL_TRIPLES.values())
 SUPPORT_INTERVAL_METHOD = "clopper_pearson_analytic"
 
-# frame-representation reasons that keep the D/F/P state + sustained event intact
-# (computed=False, mark=None). A trace at/below tolerance lives HERE, NOT NA_technical.
 VALID_MARK_NONCOMPUTABLE_REASONS = frozenset({
     "fewer_than_2_points", "nonfinite_shape_tensor", "nonfinite_eigendecomposition",
     "nonfinite_trace", "trace_at_or_below_tolerance", "nonfinite_shape_mark",
 })
 
 
-# ---------- strict scalar guards ----------
 def _strict_int(v, name):
     if isinstance(v, bool) or not isinstance(v, int):
         raise Gate1bLateMarksReduceError(f"{name}_not_strict_int:{v!r}")
@@ -73,7 +53,6 @@ def _strict_unit_kappa2(v):
     return x
 
 
-# ---------- Clopper-Pearson (UNCHANGED; passed exhaustive N=38 audit) ----------
 def cp_u95(x: int, n: int):
     if isinstance(x, bool) or isinstance(n, bool) or not isinstance(x, int) or not isinstance(n, int):
         raise TypeError("cp_u95 requires strict integers")
@@ -86,7 +65,6 @@ def cp_u95(x: int, n: int):
     return float(beta.ppf(0.95, x + 1, n - x))
 
 
-# ---------- support 2x2 (UNCHANGED; passed exhaustive N=38 audit) ----------
 def support_2x2(n11: int, n10: int, n01: int, n00: int, *, N: int = PANEL_N) -> dict:
     for v in (n11, n10, n01, n00):
         if isinstance(v, bool) or not isinstance(v, int) or v < 0:
@@ -121,14 +99,13 @@ def support_2x2(n11: int, n10: int, n01: int, n00: int, *, N: int = PANEL_N) -> 
     }
 
 
-# ---------- threshold-parameterized run support (cells + m-curve) ----------
 def run_support(observed_qualified_blocks: int, required_blocks: int, *, total_blocks: int = TOTAL_BLOCKS) -> dict:
     _strict_int(observed_qualified_blocks, "observed_qualified_blocks")
     _strict_int(required_blocks, "required_blocks")
     _strict_int(total_blocks, "total_blocks")
     if total_blocks != TOTAL_BLOCKS:
         raise Gate1bLateMarksReduceError(f"total_blocks_must_be_{TOTAL_BLOCKS}:{total_blocks}")
-    if required_blocks not in (1, 2, 3, 4, 5, 6):          # curve uses 1..6; formal cells call 2/3/4
+    if required_blocks not in (1, 2, 3, 4, 5, 6):
         raise Gate1bLateMarksReduceError(f"required_blocks_out_of_1_6:{required_blocks}")
     if not (0 <= observed_qualified_blocks <= total_blocks):
         raise Gate1bLateMarksReduceError(f"observed_out_of_range:{observed_qualified_blocks}")
@@ -139,7 +116,6 @@ def run_support(observed_qualified_blocks: int, required_blocks: int, *, total_b
             "total_blocks": total_blocks}
 
 
-# ---------- three-level median aggregation (guarded) ----------
 def block_value(qualified_frame_kappa2):
     vals = [_strict_unit_kappa2(v) for v in qualified_frame_kappa2]
     return median(vals) if vals else None
@@ -151,8 +127,6 @@ def run_summary(qualified_block_values):
 
 
 def bundle_endpoint(runs, expected_run_ids) -> dict:
-    """runs: list of {run_id, supported: bool, summary: float|None}. A formal bundle
-    is EXACTLY the 3 predefined run ids; only 2 or 3 qualified runs yield an endpoint."""
     expected = tuple(expected_run_ids)
     if len(expected) != 3 or len(set(expected)) != 3:
         raise Gate1bLateMarksReduceError(f"bundle_expects_3_distinct_run_ids:{expected}")
@@ -174,7 +148,6 @@ def bundle_endpoint(runs, expected_run_ids) -> dict:
             "reason": "fewer_than_2_qualified_runs"}
 
 
-# ---------- arcsin ordering ----------
 def arcsin_endpoint(raw_bundle_endpoint_value):
     if raw_bundle_endpoint_value is None:
         return None
@@ -186,11 +159,6 @@ def _arcsin_vec(arr):
 
 
 def run_shape_repeatability(sequence_to_raw_endpoints: dict, *, arcsin: bool = False) -> dict:
-    """Pass the two per-sequence RAW bundle endpoints to the frozen stat core. Seed and
-    n_bootstrap are FIXED INTERNALLY so the implementation cannot bypass the frozen
-    estimand: arcsin=False -> raw seed 2776564144; arcsin=True -> arcsin seed 2776564145
-    (arcsin(sqrt(.)) applied INSIDE the kernel via transform=, i.e. AFTER medianing).
-    Each sequence must supply EXACTLY two finite [0,1] B1/B2 endpoints."""
     if not isinstance(arcsin, bool):
         raise Gate1bLateMarksReduceError(f"arcsin_must_be_bool:{arcsin!r}")
     for seq, eps in sequence_to_raw_endpoints.items():
@@ -206,7 +174,6 @@ def run_shape_repeatability(sequence_to_raw_endpoints: dict, *, arcsin: bool = F
     )
 
 
-# ---------- k-partition sensitivity ----------
 def subbundle_supported(support_count: int, k: int) -> bool:
     _strict_int(support_count, "support_count")
     _strict_int(k, "k")
@@ -214,14 +181,14 @@ def subbundle_supported(support_count: int, k: int) -> bool:
         raise Gate1bLateMarksReduceError(f"k_out_of_1_3:{k}")
     if not (0 <= support_count <= k):
         raise Gate1bLateMarksReduceError(f"support_count_out_of_0_{k}:{support_count}")
-    return 3 * support_count >= 2 * k          # k1:1; k2:2; k3:2/3
+    return 3 * support_count >= 2 * k
 
 
 def partitions_cross_half(k: int):
     if k not in (1, 2, 3):
         raise Gate1bLateMarksReduceError(f"k_out_of_1_3:{k}")
     b1, b2 = list(combinations(B1_RUNS, k)), list(combinations(B2_RUNS, k))
-    parts = [(a, b) for a in b1 for b in b2]     # 9 / 9 / 1
+    parts = [(a, b) for a in b1 for b in b2]
     assert len(parts) == {1: 9, 2: 9, 3: 1}[k]
     if len(parts) != len(set(parts)):
         raise Gate1bLateMarksReduceError("non_unique_partitions")
@@ -241,7 +208,6 @@ def layer_summary(estimable_values, n_not_estimable: int) -> dict:
             "n_estimable": len(vals), "n_not_estimable": n_not_estimable}
 
 
-# ---------- window / support context guards ----------
 def common_support_digest(ordered_common_sequence_ids) -> str:
     ids = list(ordered_common_sequence_ids)
     canon = json.dumps(ids, separators=(",", ":"), ensure_ascii=False)
@@ -257,15 +223,11 @@ def support_context(window: str, cell_id: str, ordered_common_sequence_ids) -> d
 
 
 def assert_matching_support(repeatability_ctx: dict, representation_ctx: dict) -> None:
-    """A repeatability result and its representation result MUST share the same
-    window/cell/ordered-ids/digest -- else main repeatability was mixed with late
-    representation (or cell mismatch) -> STOP."""
     for f in ("window", "cell_id", "ordered_common_sequence_ids", "common_support_digest"):
         if repeatability_ctx.get(f) != representation_ctx.get(f):
             raise Gate1bLateMarksReduceError(f"support_context_mismatch:{f}")
 
 
-# ---------- conditional-shape state via FROZEN chain (UNCHANGED) ----------
 def conditional_shape(raw_scale_primary: dict, agreement: dict) -> dict:
     est, rep = FROZEN.derive_repeatability_states(raw_scale_primary)
     representation_state = FROZEN.derive_representation_state(rep, agreement)

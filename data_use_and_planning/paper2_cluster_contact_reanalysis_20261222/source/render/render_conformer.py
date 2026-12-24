@@ -1,4 +1,7 @@
-"""PyMOL: one WFD conformer of Figure 1a.  PyMOL -cq render_conformer.py -- IN.pdb OUT.png SIZE"""
+"""PyMOL: one WFD conformer of Figure 1a.
+
+Usage: PyMOL -cq render_conformer.py -- IN.pdb OUT.png SIZE
+"""
 import sys
 from pymol import cmd
 pdb, png, size = [a for a in sys.argv[1:] if a != '--'][-3:]
@@ -14,7 +17,6 @@ for k, v in dict(ray_trace_mode=1, ray_trace_gain=0.05, ray_trace_color='grey20'
                  specular=0.15, ray_opaque_background=1, antialias=2, depth_cue=0).items():
     cmd.set(k, v)
 cmd.png(png, width=int(size), height=int(size), dpi=600, ray=1)
-# same camera, two small markers only: gives the pixel positions of the two site centres for the drawn distance line
 for name, sel, rgb in (('mt', 'resn TRP', [1, 0, 0]), ('mp', 'resn PHE', [0, 0, 1])):
     xyz = cmd.get_coords('p and %s and not name BB' % sel).mean(axis=0)
     cmd.pseudoatom(name, pos=[float(v) for v in xyz], vdw=0.7); cmd.show('spheres', name)

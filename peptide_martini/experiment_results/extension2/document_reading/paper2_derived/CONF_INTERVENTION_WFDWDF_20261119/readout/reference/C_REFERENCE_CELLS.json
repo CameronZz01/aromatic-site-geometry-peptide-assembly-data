@@ -3,12 +3,12 @@
  "status": "CANDIDATE: not fixed by ROOT; made from registered, unblinded C arrays under design v0.4 section 8",
  "source": {
   "registered_reading": "PARATERA_CLUSTER_20261023/HETERO_WFDWDF_AA24_20261114/DEPLOY/READ_C_AA/readout_AA/RESULTS.json",
-  "registered_reading_sha256": "da173bb015b3faa5e61cd8459e73a4fd1d837b22bf58ae154b542f13d01aacc1",
+  "registered_reading_sha256": "940e15e590dc9c5e11bb23bdb3d3ab40b7a31e5f0326daeffbbdb17e405ad968",
   "registered_programs": {
-   "hetero_tables.py": "e902cfbee083a5875c8e75e00c9ba19daeef30116f2bb1cae266329758e6f87c",
-   "hetero_readout.py": "6d0baec223e7e7eef360d7f09cb12ac47370216e8ece692365a582674fb94505"
+   "hetero_tables.py": "b8011b91d0b46a17836ad68030de45fb6034e7b73df166d78e2c0a6a1b709aef",
+   "hetero_readout.py": "426fb25c1e7033e83ca77f5e16620dd18b13fac84b7751898de4743e118ec5a3"
   },
-  "builder_sha256": "4849487f691249493da9960a1108d3865a03986875f3de1f7202c1702fdb9993"
+  "builder_sha256": "7983b63c6b6ac19ff4256cea80d5505f8c1485a2c77419a687dc26bc32ddffc6"
  },
  "record": "(time point of the static window, one WFD, one WDF) with a non-zero contact mask; the full registered pool of the window",
  "cell": "0 = below 0.30 nm; 1..24 = 0.05-nm cells from 0.30 nm; 25 = 1.50 nm and above; by the ring-centre distance of the WFD of the record",

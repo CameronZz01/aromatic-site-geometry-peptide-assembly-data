@@ -17,7 +17,6 @@ def check(number, reference, replacements, dpi):
         assert src_svg.count(old) == dst_svg.count(new) == 1
         src_svg = src_svg.replace(old, new)
     if number in (6, 7):
-        # This includes every embedded image, vector, colour, anchor and marker.
         assert src_svg == dst_svg
     with Image.open(OUT / f"{stem}.png") as image, Image.open(base.with_suffix(".png")) as prior:
         assert image.size == prior.size and abs(image.info["dpi"][0] - dpi) < 0.1

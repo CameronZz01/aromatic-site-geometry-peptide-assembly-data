@@ -1,5 +1,4 @@
-"""Largest / other / isolated shares for KWW (adapted beads), from the saved all-bead links of the first 350 ns.
-KWW is absent from SI Table S88. G must reproduce the published window means before anything is written."""
+"""Largest / other / isolated shares for KWW (adapted beads), from the saved all-bead links of the first 350 ns."""
 import csv
 import numpy as np
 from scipy.sparse import coo_matrix

@@ -1,4 +1,4 @@
-"""Run: /opt/anaconda3/bin/python3 -B match.py. See SCOPE.md."""
+"""Compare bridges with other edges matched on contact type."""
 from pathlib import Path
 import sys, json, csv
 from statistics import mean

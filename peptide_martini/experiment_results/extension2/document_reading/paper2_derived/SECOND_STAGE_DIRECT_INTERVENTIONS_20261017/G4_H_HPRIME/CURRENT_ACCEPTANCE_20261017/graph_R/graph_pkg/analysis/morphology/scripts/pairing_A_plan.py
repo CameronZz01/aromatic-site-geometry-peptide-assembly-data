@@ -1,19 +1,5 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-Step ⑦A plan structure (2026-07-25) — pure functions (no mda), producing an auditable 12-run manifest / 4828-row frame table / 220-guard schedule / plan_id.
-
-★Contract source: follow_up.md §7.1–§7.4 [frozen]. This module makes the code obey the frozen contract; never the reverse, changing the document to accommodate the code.
-  The §7.2 guard key selection algorithm (policy/salt/phase/canonical_json/digest, lexicographic minimum) is implemented here verbatim.
-
-Main layer 12 runs = {the sequences to which [all and only] the 600ns (30001-frame) s1 runs in rev5 belong} × 3 replicates; s1 additionally contributes the 300–600ns extension.
-Frame grid: main 0.5…299.5ns midpoints (300/run) + ext 300.5…599.5 (300/4 s1) + QC t=0/300/[600]. In total 4800 analysis + 28 QC = 4828 rows.
-
-fail-hard admission: resolve_twelve_runs rejects passed=False / n_ok≠114 / duplicate run / wrong frame count / support-domain failure;
-              validate_A_frame_table locks 4828/unique keys/grid/overlap identity; freeze_A_plan freezes plan_id.
-★replicate wording (conservative, see the user's ruling): the 12 gro files only prove [that the input files differ in byte identity], not automatically that the coordinate configurations differ
-  (rev5's seed is parsed from the path, not read from the meta seed field). Proper wording = "3 replicate trajectories, input GRO files differ in byte identity, labelled s1–s3".
-"""
+"""Run list, frame table and schedule for comparing the two graph codes (12 runs, 4,828 frames)."""
 import os
 import re
 import sys
@@ -21,22 +7,19 @@ import json
 import hashlib
 from collections import Counter
 
-# ───────────────────────── constants (some are the §7.2 frozen contract, must not change) ─────────────────────────
-DT_PS = 20.0                                   # measured dt (rev5: measured_median)
+DT_PS = 20.0
 BLOCK_NS = 50.0
 MAIN_MAX_NS = 300
 EXT_MAX_NS = 600
 GRID_EPS = 1e-6
-LONG_FRAMES = 30001                            # 600ns
-SHORT_FRAMES = 15001                           # 300ns
+LONG_FRAMES = 30001  # 600ns
+SHORT_FRAMES = 15001  # 300ns
 
-# §7.2 frozen: guard key selection policy/salt (fixed before implementation, enters plan_id)
 GUARD_POLICY = 'pair07A-guard-v1'
 GUARD_SALT = 'pair07A_guard_v1_20260725'
 
 PLAN_SCHEMA = 'pair07A-plan-v1'
 
-# ⑦.0 used integer-ns frames on these three runs; ⑦A's same-valued QC endpoints are marked overlap_070 (preregistered, not blind)
 _070_SENTINELS = {'runs_panel38/cg_FYI_martini21_path_s2': (0, 300),
                   'runs_panel38/cg_IYF_martini21_path_s3': (0, 300),
                   'runs_panel38/cg_KYY_martini21_path_s1': (0, 300, 600)}
@@ -44,7 +27,6 @@ _070_SENTINELS = {'runs_panel38/cg_FYI_martini21_path_s2': (0, 300),
 _RUN_RE = re.compile(r'runs_panel38/cg_([A-Za-z0-9]+)_martini\d+_path_s(\d+)$')
 
 
-# ───────────────────────── small utilities ─────────────────────────
 def _seq_seed(run):
     m = _RUN_RE.match(run)
     return (m.group(1), int(m.group(2))) if m else (None, None)
@@ -60,7 +42,6 @@ def frame_key(ft):
 
 
 def _canon_json(obj):
-    """§7.2: UTF-8, key names in ascending order, separators (',',':'), NaN forbidden."""
     return json.dumps(obj, sort_keys=True, separators=(',', ':'),
                       ensure_ascii=False, allow_nan=False).encode('utf-8')
 
@@ -81,7 +62,6 @@ def _is_hex64(s):
 
 
 def _canon_row(f):
-    """Frame row [canonical identity] (strict integer frame_idx / integer ps); rejects float/bool frame_idx (prevents a 25 vs 25.0 bypass)."""
     fi = f['frame_idx']
     if isinstance(fi, bool) or not isinstance(fi, int):
         raise ValueError(f"frame_idx must be strictly int (float/bool rejected): {fi!r} @ {f.get('run')}")
@@ -94,7 +74,6 @@ def _canon_row(f):
 
 
 def _ordinal(t_ns):
-    """§7.2: phase is defined by the ordinal in this run's 1ns main-analysis sequence (0-based), not by a floating-point modulo of absolute time."""
     o = t_ns - 0.5
     oi = int(round(o))
     if abs(o - oi) > GRID_EPS:
@@ -107,14 +86,10 @@ def block_start_ns(t_ns):
     return int(t_ns // BLOCK_NS) * int(BLOCK_NS)
 
 
-# ───────────────────────── ① result-independent selection rule (fail-hard) ─────────────────────────
 def resolve_twelve_runs(rev5_report_path):
-    """★Result-independent rule: [all and only] the 600ns (30001-frame) s1 runs in rev5 → their sequences → all 3 replicates. Resolves uniquely to 12.
-    fail-hard: rejects passed=False / count≠114 / duplicate run / wrong frame count / support-domain failure (self-proven by the production generator; top-level flags not trusted)."""
     with open(rev5_report_path) as f:
         d = json.load(f)
 
-    # —— top-level report completeness (no fail-open) ——
     if d.get('passed') is not True:
         raise ValueError(f"rev5 report passed is not True: {d.get('passed')}")
     n_exp, n_found, n_ok = d.get('n_expected'), d.get('n_found'), d.get('n_ok')
@@ -134,7 +109,6 @@ def resolve_twelve_runs(rev5_report_path):
         raise ValueError('rev5 has error rows')
     by_run = {r['run']: r for r in rows}
 
-    # —— selection rule expansion (triggered only by 600ns s1, independent of any scientific result) ——
     long_seqs = sorted({_seq_seed(r['run'])[0] for r in rows
                         if r.get('n_raw_frames') == LONG_FRAMES and _seq_seed(r['run'])[1] == 1})
     twelve = []
@@ -156,13 +130,12 @@ def resolve_twelve_runs(rev5_report_path):
                 dt_ps=r['dt_ps']))
     if len(twelve) != 12:
         raise ValueError(f'rule should resolve 12 runs, actual {len(twelve)}')
-    if len({t['gro_sha'] for t in twelve}) != 12:            # the 12 input GROs differ pairwise in byte identity (not "configuration", see module docstring)
+    if len({t['gro_sha'] for t in twelve}) != 12:
         raise ValueError('12 gro byte identities not all distinct (replicate input files duplicated)')
     return twelve
 
 
 def _assert_row_supported(run, r, sd, seq):
-    """Single-row fail-hard: correct frame count + all support-domain checks pass + fields self-consistent."""
     seq_p, sd_p = _seq_seed(run)
     if r.get('seq') != seq_p or r.get('seed') != f's{sd_p}':
         raise ValueError(f'{run}: report seq/seed fields do not match the path parsing ({r.get("seq")}/{r.get("seed")})')
@@ -180,7 +153,6 @@ def _assert_row_supported(run, r, sd, seq):
     cs = r.get('contour_support', {})
     if cs.get('cond1_intramolecular') is not True or cs.get('cond2_multiimage') is not True:
         raise ValueError(f'{run}: contour support-domain condition failed')
-    # —— 5.0 hardening: dt / dedup / segment / full 64-hex identity fail-hard (any None/invalid rejected) ——
     dt = r.get('dt_ps')
     if not isinstance(dt, (int, float)) or isinstance(dt, bool) or abs(dt - DT_PS) > 1e-6:
         raise ValueError(f'{run}: dt_ps should be {DT_PS}, actual {dt!r}')
@@ -203,11 +175,9 @@ def _assert_row_supported(run, r, sd, seq):
         raise ValueError(f'{run}: segment.integrity_level missing')
 
 
-# ───────────────────────── ② 4828-row frame table + validator ─────────────────────────
 def generate_A_frame_table(twelve, dt_ps=DT_PS):
-    """4828-row frame table: main 0.5…299.5 (midpoints) + ext 300.5…599.5 (s1 only) + QC t=0/300/[600]. Marks overlap_070 (7 frames)."""
-    main_pts = [i + 0.5 for i in range(MAIN_MAX_NS)]                           # 0.5..299.5 (300)
-    ext_pts = [MAIN_MAX_NS + i + 0.5 for i in range(EXT_MAX_NS - MAIN_MAX_NS)]  # 300.5..599.5 (300)
+    main_pts = [i + 0.5 for i in range(MAIN_MAX_NS)]
+    ext_pts = [MAIN_MAX_NS + i + 0.5 for i in range(EXT_MAX_NS - MAIN_MAX_NS)]
     tbl = []
 
     def add(r, t, layer, is_qc):
@@ -227,12 +197,9 @@ def generate_A_frame_table(twelve, dt_ps=DT_PS):
 
 
 def validate_A_frame_table(tbl, twelve):
-    """★5.0 hardening: item-by-item equality with the [canonical 4828 records] (locks exact layer/QC endpoints/7 overlap/seq/replicate/metadata).
-    strict integer frame_idx (rejects 25 vs 25.0 bypassing deduplication); frame indices within the trajectory range. Any mismatch raises."""
     by_run = {t['run']: t for t in twelve}
     if len(tbl) != 4828:
         raise ValueError(f'frame table should have 4828 rows, actual {len(tbl)}')
-    # —— structural pre-check (clear errors) ——
     lay = Counter(f['layer'] for f in tbl)
     if not (lay['main'] == 3600 and lay['extension'] == 1200 and lay['qc'] == 28):
         raise ValueError(f'layer counts wrong: {dict(lay)}')
@@ -243,7 +210,6 @@ def validate_A_frame_table(tbl, twelve):
         exp = 603 if t['is_long'] else 302
         if per[run] != exp:
             raise ValueError(f'{run}: should have {exp} rows, actual {per[run]}')
-    # —— frame index range + strict integers (range depends on int) ——
     for f in tbl:
         if f['run'] not in by_run:
             raise ValueError(f"{f['run']}: run not in the 12-run manifest")
@@ -253,7 +219,6 @@ def validate_A_frame_table(tbl, twelve):
         n = by_run[f['run']]['n_frames']
         if not (0 <= fi <= n - 1):
             raise ValueError(f"{f['run']}#{fi}: frame_idx out of range (n_frames={n})")
-    # —— ★core backstop: item-by-item equality with the canonical 4828 multiset (subsumes layer/overlap/QC endpoints/seq/replicate/dedup) ——
     canon_rows = sorted(_canon_row(f) for f in generate_A_frame_table(twelve))
     input_rows = sorted(_canon_row(f) for f in tbl)
     if len(set(input_rows)) != len(input_rows):
@@ -266,10 +231,8 @@ def validate_A_frame_table(tbl, twelve):
     return True
 
 
-# ───────────────────────── ③ §7.2 guard key selection (verbatim contract) ─────────────────────────
 def guard_digest(run_id, block_start, phase, frame_idx,
                  policy=GUARD_POLICY, salt=GUARD_SALT):
-    """§7.2: SHA256(UTF8(canonical_json({policy,salt,run_id,block_start_ns,phase,frame_idx})))."""
     payload = {'policy': policy, 'salt': salt, 'run_id': run_id,
                'block_start_ns': int(block_start), 'phase': int(phase),
                'frame_idx': int(frame_idx)}
@@ -277,10 +240,8 @@ def guard_digest(run_id, block_start, phase, frame_idx,
 
 
 def _guard_schedule(tbl, policy, salt):
-    """§7.2 implementation: for each (run,block,phase) select the candidate with the lexicographically smallest full 64-hex digest (ties: smaller frame_idx); +28 QC.
-    Result-independent (the digest inputs are only run/block/phase/frame_idx, no scientific result of any kind). Returns the set of frame_keys of the scheduled guards."""
     qc_keys = {frame_key(f) for f in tbl if f['is_qc']}
-    groups = {}                                                 # (run, block_start, phase) → [(digest, frame_idx, key)]
+    groups = {}
     for ft in tbl:
         if ft['is_qc']:
             continue
@@ -290,9 +251,8 @@ def _guard_schedule(tbl, policy, salt):
         groups.setdefault((ft['run'], blk, phase), []).append((dg, ft['frame_idx'], frame_key(ft)))
     analysis_keys = set()
     for cands in groups.values():
-        cands.sort(key=lambda x: (x[0], x[1]))                  # lexicographically smallest digest; ties take the smaller frame_idx
+        cands.sort(key=lambda x: (x[0], x[1]))
         analysis_keys.add(cands[0][2])
-    # —— contract hard assertion: each (run,block) covers two complementary ordinal phases; exactly 96×2=192 analysis; 220 total ——
     blocks = {}
     for (run, blk, phase) in groups:
         blocks.setdefault((run, blk), set()).add(phase)
@@ -308,28 +268,22 @@ def _guard_schedule(tbl, policy, salt):
 
 
 def guard_schedule(tbl):
-    """★Frozen entry point: uses the §7.2 fixed policy/salt. Triggering sampling on scientific results such as L1/rank/winding flips/charge is strictly forbidden."""
     return _guard_schedule(tbl, GUARD_POLICY, GUARD_SALT)
 
 
 def guard_keys_digest(sched):
-    """Golden digest of the 220 keys after sorting — locks the exact algorithm output (changes if any of phase/selection/salt drifts)."""
     return hashlib.sha256(_canon_json(sorted(sched))).hexdigest()
 
 
-# ───────────────────────── ④ plan_id freeze (input identity/source/environment/frame table/guard keys) ─────────────────────────
-# complete source closure (all modules of the computation chain); freeze rejects any None (missing means invalid)
 _SRC_FILES = ('pairing_A_plan.py', 'morphology_pairing.py',
               'morphology_engine_v21.py', 'morphology_engine_v2.py',
               'morphology_verifier.py', 'box_dmol_audit.py',
               'pairing_driver.py', 'gauge_scan.py',
               'pairing_asset.py', 'pairing_registry.py')
-# orchestrator/reducer: the production freeze requires them to exist (not yet written → production correctly raises, forced HOLD)
 _ORCH_SRC = ('pairing_orchestrator.py', 'pairing_reducer.py')
 
 
 def source_shas(files=_SRC_FILES, require=True):
-    """Source closure SHA; with require=True any missing entry (None) → raise (no plan is produced with missing source)."""
     here = os.path.dirname(os.path.abspath(__file__))
     out = {}
     for fn in files:
@@ -342,7 +296,6 @@ def source_shas(files=_SRC_FILES, require=True):
 
 
 def _env_versions():
-    """python + production computation/asset dependency versions (best-effort, heavy libraries not imported)."""
     import importlib.metadata as im
     out = {'python': sys.version.split()[0]}
     for pkg in ('numpy', 'scipy', 'MDAnalysis', 'pyarrow'):
@@ -354,7 +307,6 @@ def _env_versions():
 
 
 def _registry_identity(registry_manifest_path, rev5_report_path, twelve):
-    """Validate and bind the authoritative Martini type registry; a production plan does not accept guessed types or a free-floating manifest."""
     if not registry_manifest_path:
         raise ValueError('production freeze must provide registry_manifest_path')
     path = os.path.abspath(os.fspath(registry_manifest_path))
@@ -395,14 +347,12 @@ def _registry_identity(registry_manifest_path, rev5_report_path, twelve):
 
 
 def frame_table_digest(tbl):
-    """Compact frame-table digest (matches the independently verified golden; definition unchanged)."""
     rows = [[f['run'], f['frame_idx'], round(f['time_ns'], 6), f['layer'], f['is_qc']]
             for f in sorted(tbl, key=lambda f: (f['run'], f['frame_idx']))]
     return hashlib.sha256(_canon_json(rows)).hexdigest()
 
 
 def frame_table_asset(tbl):
-    """Complete 4828-row execution asset (canonical identity, including layer/overlap/seq/replicate; strict integers)."""
     return [list(r) for r in sorted(_canon_row(f) for f in tbl)]
 
 
@@ -412,11 +362,6 @@ def frame_table_asset_sha(tbl):
 
 def freeze_A_plan(rev5_report_path, stage='pre-production',
                   registry_manifest_path=None):
-    """★Freeze the ⑦A plan: resolve 12 → validate 4828 → guard → bind rev5 input identity/complete source closure/environment/complete frame-table asset → plan_id.
-    stage='pre-production' (default): validate the existing source closure (reject None) + best-effort env + persist the complete frame-table asset.
-    stage='production': additionally requires the authoritative registry and orchestrator/reducer to exist +
-    a complete numpy/scipy/mda/pyarrow environment (raise if not ready, forced HOLD).
-    Pure function (does not open XTC): input identity inherited from rev5's segment digest / small_file_hashes; per-frame ts.time checked by the driver at run time."""
     if stage not in ('pre-production', 'production'):
         raise ValueError("stage should be pre-production|production")
     twelve = resolve_twelve_runs(rev5_report_path)
@@ -428,7 +373,7 @@ def freeze_A_plan(rev5_report_path, stage='pre-production',
     env = _env_versions()
     registry_identity = None
     if stage == 'production':
-        src.update(source_shas(_ORCH_SRC, require=True))       # orchestrator/reducer not written → raise (HOLD)
+        src.update(source_shas(_ORCH_SRC, require=True))
         registry_identity = _registry_identity(
             registry_manifest_path, rev5_report_path, twelve)
         missing = [
@@ -450,9 +395,9 @@ def freeze_A_plan(rev5_report_path, stage='pre-production',
         'n_analysis': sum(1 for f in tbl if not f['is_qc']),
         'n_qc': sum(1 for f in tbl if f['is_qc']),
         'twelve': [dict(sorted(t.items())) for t in twelve],
-        'frame_table_digest': frame_table_digest(tbl),          # golden compact (independently verified)
-        'frame_table_asset_sha': frame_table_asset_sha(tbl),    # binds the complete 4828 execution asset
-        'guard_keys': sorted(sched),                            # complete 220-key table enters plan_id (§7.2)
+        'frame_table_digest': frame_table_digest(tbl),
+        'frame_table_asset_sha': frame_table_asset_sha(tbl),
+        'guard_keys': sorted(sched),
         'guard_keys_digest': guard_keys_digest(sched),
         'rev5_report_sha': _sha256_file(rev5_report_path),
         'source_shas': src,
@@ -463,12 +408,11 @@ def freeze_A_plan(rev5_report_path, stage='pre-production',
     plan_id = hashlib.sha256(_canon_json(body)).hexdigest()
     plan = dict(body)
     plan['plan_id'] = plan_id
-    plan['frame_table'] = frame_table_asset(tbl)                # persists the complete execution asset (bound by asset_sha)
+    plan['frame_table'] = frame_table_asset(tbl)
     return plan
 
 
 def verify_plan_asset(plan):
-    """Source-free consumer: verify that the complete frame-table asset in the plan matches its bound SHA."""
     got = hashlib.sha256(_canon_json(plan['frame_table'])).hexdigest()
     if got != plan['frame_table_asset_sha']:
         raise ValueError('frame_table asset SHA mismatch')
@@ -477,7 +421,6 @@ def verify_plan_asset(plan):
     return True
 
 
-# ───────────────────────── CLI: freeze and write to disk ─────────────────────────
 if __name__ == '__main__':
     import argparse
     ap = argparse.ArgumentParser()

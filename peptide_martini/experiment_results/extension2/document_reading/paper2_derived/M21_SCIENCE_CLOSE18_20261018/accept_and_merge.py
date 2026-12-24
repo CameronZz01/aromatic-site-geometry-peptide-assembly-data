@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""Frozen tables, independent block arithmetic, immutable 534+18 union.
-
-Reads only completed small JSONL output and prior accepted local records.
-"""
+"""Check the tables of 18 further runs and merge them with the 534 earlier records."""
 import argparse, ast, collections, math, sys
 sys.dont_write_bytecode = True
 from read_candidate import *
@@ -44,8 +41,6 @@ def raw_prior(cohort):
     return out
 
 def parser():
-    # Original parser with its previously accepted source-locator/gate discovery
-    # adaptation, selecting only this directory and the actual node label.
     m = load('m21_prior_transport_parser', HELPERS)
     return m.parser(HERE, 'm2.1')
 
@@ -96,8 +91,6 @@ def tables(parsed):
     return out
 
 def independent_new(parsed, tabledir):
-    # Independent route uses native means and six blocks directly, not parser
-    # endpoint values. Prior helper is used only for the old union's audit.
     rows, seen, checks, proof = [], set(), 0, {}
     for key in SPECS:
         out = outpath(key)

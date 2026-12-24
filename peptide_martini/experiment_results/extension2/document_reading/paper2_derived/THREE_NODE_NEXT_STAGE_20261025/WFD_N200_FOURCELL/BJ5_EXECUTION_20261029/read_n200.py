@@ -1,12 +1,5 @@
 #!/usr/bin/env python3
-"""Finite N200 single-target trajectory reading; never sampling certification.
-
-Uses the unchanged registered adapter and frozen contact/geometry kernel.  The
-low-level XTC reader does not create MDAnalysis offsets beside immutable inputs.
-Scientific grid: 0.5, 1.5, ..., 599.5 ns; main and late windows are 300 frames.
-Only six independently prepared common boxes are independent replicates, not
-these 600 frames or the 199 neighbours. Whole-box companions remain separate.
-"""
+"""Read the target peptide of the 200-peptide WFD and WDF runs (1-ns grid from 0.5 ns)."""
 from __future__ import annotations
 
 import os
@@ -219,7 +212,6 @@ def read_production(run_dir, row_json, out):
 
 
 def independent_counts(keys, n, target):
-    """Independent sparse-key decoder, not the frozen producer/reduction code."""
     first = [set() for _ in range(n)]
     second = [set() for _ in range(n)]
     edge_degree = [0] * n
@@ -274,7 +266,6 @@ def replay_arrays(out, verify_sources=True):
     factor = 1000 / (AVOGADRO_NM3_PER_MOLAR * volume)
     expected_environment = np.column_stack([volume, n * factor, 441 * factor, 241 * factor, 241 * factor, 200 * factor])
     require(np.allclose(environment, expected_environment, rtol=0, atol=1e-10), "environment_replay_mismatch")
-    # Independently recompute window means rather than invoke producer reduction.
     for name, begin, end in summary["window_indices"]:
         for label, matrix, names in (("target_run_mean", target, FIELDS), ("whole_box_companion_run_mean", whole, WHOLE_FIELDS), ("environment_run_mean", environment, ENV_FIELDS)):
             for j, field in enumerate(names):
@@ -300,7 +291,6 @@ def replay_arrays(out, verify_sources=True):
 
 
 def smoke_gro(run_dir, row_json, gro, out):
-    """One real unbalanced initial frame through output/replay; no MD implied."""
     run_dir, out = Path(run_dir), Path(out)
     row = identity(row_json, run_dir)
     counts = molecule_counts(run_dir / "topol.top", row)

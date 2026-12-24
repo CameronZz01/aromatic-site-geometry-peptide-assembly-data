@@ -1,10 +1,7 @@
 """Aggregation propensity, AP = SASA(first production frame) / SASA(later), as used to screen short peptides.
 
-gmx sasa on the peptide beads only. Probe radius 0.14 nm (gmx default, used in the Martini 3 short-peptide study) and
-0.191 nm (a tiny bead). Bead radii follow the Martini 3 size classes: regular 0.264, small 0.230, tiny 0.191 nm.
-
-  python aggregation_propensity.py JOBS.json WORKDIR OUT.tsv
-JOBS.json: list of {system, arm, start, xtc, itp, n}. Reads trajectories; writes only to WORKDIR and OUT.tsv."""
+Usage: python aggregation_propensity.py JOBS.json WORKDIR OUT.tsv
+"""
 import csv, json, re, subprocess, sys
 from multiprocessing import Pool
 from pathlib import Path

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""KWW/WKW coordinate-to-layout candidate; CLI accepts only frozen legacy fixtures."""
+"""Contact layout of a KWW/WKW pair from coordinates."""
 import argparse
 import hashlib
 import importlib.util
@@ -44,7 +44,6 @@ def keys_to_masks(keys, offsets, nx):
 
 
 def masks_from_positions(sites, box, nx=24, cutoff=0.60):
-    """Independent minimum-image distances for two ordered five-bead aromatic sites."""
     sites, box = np.asarray(sites, dtype=float), np.asarray(box, dtype=float)
     check(0 < nx < 32 and cutoff in (.55, .60, .65), "unregistered grouping/cutoff")
     check(sites.shape == (32, 10, 3) and box.shape == (3,) and np.isfinite(sites).all()

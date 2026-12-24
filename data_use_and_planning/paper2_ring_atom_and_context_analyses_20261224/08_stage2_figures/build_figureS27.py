@@ -1,15 +1,5 @@
 #!/usr/bin/env python3
-"""Stage 2.1: Build corrected SI Figure S27 — P0-AA Full 4-Cutoff Sensitivity (Main & Shift Windows)
-and Contact-Layout Reclassification Matrices (map 0.60 -> atom 0.45 and atom 0.40 nm).
-
-Key Stage 2.1 fixes:
-  - Panels a-d place 8 strictly distinct non-overlapping horizontal slots per cutoff (verified >= 4.0 pt
-    minimum center-to-center spacing in figure coordinates!).
-  - Panels e-f format cells truthfully using exact integer counts: '0' ONLY when count == 0,
-    '<0.05' when 0 < pct < 0.05 (flagging the 102 atom-only pair-frames in (None, E1) at 0.45 nm!),
-    and '>99.95' when 99.95 < pct < 100 (so (None, None) at 0.45 nm prints '>99.95', not '100.0').
-  - Replaces internal project codes (H1, H2, H3, Rule 1, transition) with clear physical panel titles.
-"""
+"""Draw SI Figure S27: ring-atom contacts at four cutoffs and reclassification of the contact layouts."""
 import csv
 import json
 from pathlib import Path
@@ -75,9 +65,8 @@ def main():
     xlabs = ["0.40", "0.45*", "0.50", "0.55", "0.60\nmap"]
     xs = np.arange(len(crits), dtype=float)
 
-    # 8 strictly non-overlapping horizontal slots per cutoff (paired main/shift per series)
     slot_step = 0.105
-    slots_8 = (np.arange(8) - 3.5) * slot_step  # [-0.3675, ..., +0.3675]
+    slots_8 = (np.arange(8) - 3.5) * slot_step
     xlim_ab = (-0.58, 4.58)
     ax_w_pt = 208.0
     min_pt_gap = slot_step * ax_w_pt / (xlim_ab[1] - xlim_ab[0])
@@ -114,7 +103,6 @@ def main():
     ax_l.plot(440, 8, marker="o", ms=4.3, mfc="white", mec=INK, mew=0.9)
     ax_l.text(447, 8, "Shift", va="center", fontsize=7.3)
 
-    # 2x2 Sensitivity panels (a, b, c, d) with physical titles (NO internal H1/H2/H3 codes)
     panels = [
         ("a", "Single-molecule coexistence (shared + other, pp)", "h1_shared_plus_other_pct", 36, 36, ax_w_pt, 94, (0, 68)),
         ("b", "Disjoint two-site state (pp)", "h1_disjoint_pct", 286, 36, ax_w_pt, 94, (-28, 7)),
@@ -161,7 +149,6 @@ def main():
         row_sums = tot.sum(axis=1)
         pct = 100.0 * tot / row_sums[:, None]
 
-        # Integrity check: exact non-zero reporting
         if cl == "atom_0.45":
             assert tot[0, 1] == 102, f"Expected 102 atom-only (None->E1), got {tot[0, 1]}"
 
@@ -184,7 +171,6 @@ def main():
                 cnt = int(tot[i, j])
                 val = float(pct[i, j])
                 label = fmt_cell(cnt, val, int(row_sums[i]))
-                # Verify zero-truthfulness invariant
                 if cnt > 0:
                     assert label != "0", f"Non-zero count {cnt} formatted as 0!"
                 if cnt < row_sums[i]:
@@ -194,7 +180,7 @@ def main():
                 elif cnt == 0:
                     txt_col = "#B0BAC2"
                 elif val < 0.05:
-                    txt_col = BLUE  # subtly highlights genuine non-zero <0.05% (e.g., 102 atom-only pair-frames)
+                    txt_col = BLUE
                 else:
                     txt_col = INK
                 ax.text(j, i, label, ha="center", va="center",

@@ -1,22 +1,5 @@
 #!/usr/bin/env python3
-"""1b read program: connectivity organisation, graph-definition sensitivity, cross-component pre-contacts and their successors, local readings and conformation.
-
-Definitions are in the pre-read note READ_NOTE_1B (v4; section numbers refer to that note). Uses only the standard library and numpy.
-
-  Regression (the only thing allowed on the real arrays before locking; only reproduces signed-off values and the internal self-consistency of the arrays, produces no new reading of any kind):
-      python3 -I -B org_read_1b.py --regress-only --arrays DIR [DIR ...] [--early DIR ...]
-                                   [--collation EVAL_COLLATION.json] [--report FILE]
-  Full read (requires a lock that matches the sha of the pre-read note and of this program; otherwise exits before loading any array, exit code 3):
-      python3 -I -B org_read_1b.py --lock READ_NOTE_1B_LOCK.json --arrays DIR [DIR ...] [--early DIR ...] --out OUTDIR
-  Regenerate the human-readable results page from existing results:
-      python3 -I -B org_read_1b.py --render OUTDIR
-
-Input is the arrays written by org_arrays_extract.py / org_arrays_early.py / org_arrays_g6.py (one .npz and a .json of the same name per run).
-The unit is the run; the arms of one sequence are paired by common start (common_id). No significance test is done and no effect threshold is set.
-
-The expected runs are a fixed set of 36 (EXPECTED_RUNS). A run outside the list, a run whose identity does not match the list, and the same run or the same comparison identity appearing twice
-are all refused before any array is read. A run on the list with missing arrays or with arrays of unacceptable status keeps its row in every table with its status stated; rows are not silently dropped.
-"""
+"""Connectivity, graph-definition sensitivity, contacts between components and conformation, from per-frame arrays."""
 import argparse
 import datetime
 import hashlib
@@ -31,49 +14,48 @@ sys.dont_write_bytecode = True
 SCHEMA = 'p2-org-read-1b-v1'
 LOCK_SCHEMA = 'p2-read-note-1b-lock-v1'
 EXIT_NO_LOCK = 3
-N_BOX = 600                                   # component size bins are fixed for 600 peptides per box (section 4)
-GRID_FRAMES = 350                             # 1 ns grid: 0.5, 1.5, ..., 349.5 ns
-FINE_FRAMES = 501                             # fine grid: 0, 0.1, ..., 50.0 ns
+N_BOX = 600
+GRID_FRAMES = 350  # 1 ns grid: 0.5, 1.5, ..., 349.5 ns
+FINE_FRAMES = 501  # fine grid: 0, 0.1, ..., 50.0 ns
 BLOCKS = (('E0', 0, 50),) + tuple(('B%d' % k, 50 * k, 50 * k + 50) for k in range(1, 7))
 BLOCK_NAMES = tuple(b[0] for b in BLOCKS)
 MAIN, COMPANION = (50, 350), (0, 300)
 SIZE_BINS = ((1, 1), (2, 9), (10, 59), (60, 299), (300, N_BOX))
 SIZE_LABELS = ('1', '2-9', '10-59', '60-299', 'ge300')
-NEAR_UPPER_BOUND = 0.95                       # labelling line for "near the upper bound", used only for labelling (section 5)
+NEAR_UPPER_BOUND = 0.95
 CLASSES = ('E1', 'DUAL', 'TWO_BY_TWO', 'E3', 'E4')
-CLASS_ZH = {'E1': 'one edge', 'DUAL': 'strict dual', 'TWO_BY_TWO': 'two-by-two', 'E3': 'three-edge', 'E4': 'four-edge'}
+CLASS_LABEL = {'E1': 'one edge', 'DUAL': 'strict dual', 'TWO_BY_TWO': 'two-by-two', 'E3': 'three-edge', 'E4': 'four-edge'}
 CLASS_MASKS = {'E1': (1, 2, 4, 8), 'DUAL': (3, 12, 5, 10), 'TWO_BY_TWO': (6, 9), 'E3': (7, 11, 13, 14), 'E4': (15,)}
 CLASS_OF_MASK = np.full(16, -1, dtype=np.int64)
 for _i, _c in enumerate(CLASSES):
     CLASS_OF_MASK[list(CLASS_MASKS[_c])] = _i
 OUTCOMES = ('DIRECT_EDGE', 'SAME_COMPONENT', 'SEPARATE_CONTACT_KEPT', 'SEPARATE_CONTACT_LOST')
-OUTCOME_ZH = {'DIRECT_EDGE': 'direct link formed', 'SAME_COMPONENT': 'entered the same component via other links',
+OUTCOME_LABEL = {'DIRECT_EDGE': 'direct link formed', 'SAME_COMPONENT': 'entered the same component via other links',
               'SEPARATE_CONTACT_KEPT': 'pre-contact kept', 'SEPARATE_CONTACT_LOST': 'contact not kept at the later endpoint'}
-SUPPORT = 1000                                # reporting line (sections 6.1, 7), counted per run
-D_BINS, PHI_BINS = 300, 72                    # d: 0.01 nm × 300; dihedral: 5° × 72
-PARTNER_CAP = 40                              # partner-count histogram 0..39, plus one bin for ≥40
+SUPPORT = 1000
+D_BINS, PHI_BINS = 300, 72  # d: 0.01 nm × 300; dihedral: 5° × 72
+PARTNER_CAP = 40  # partner-count histogram 0..39, plus one bin for ≥40
 DISPLAY_NS = (0.0, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0, 30.0, 40.0, 50.0)
 FAMILY = {'KWW': 'G4', 'WKW': 'G4', 'WFD': 'G6', 'WDF': 'G6'}
 ARMS = ('A', 'H', 'HPRIME', 'OFF')
-# fixed expected list (sections 1, 11): (sequence, tag in the start name, arms); three common starts per arm. run name = common start_arm.
 EXPECTED_SEQUENCES = (('KWW', 'slo', ('A', 'H', 'HPRIME', 'OFF')), ('WKW', 'slo', ('A', 'OFF')),
                       ('WFD', 'r', ('A', 'H', 'HPRIME', 'OFF')), ('WDF', 'r', ('A', 'OFF')))
 START_NUMBERS = (1, 2, 3)
 START_TAG = {seq: tag for seq, tag, _ in EXPECTED_SEQUENCES}
 EXPECTED_RUNS = {'%s_%s%d_%s' % (seq, tag, k, arm): {'family': FAMILY[seq], 'sequence': seq, 'arm': arm, 'common_id': '%s_%s%d' % (seq, tag, k)}
                  for seq, tag, arms in EXPECTED_SEQUENCES for arm in arms for k in START_NUMBERS}
-EXPECTED_CONTRASTS = tuple((seq, arm) for seq, _, arms in EXPECTED_SEQUENCES for arm in arms if arm != 'A')     # eight: the arm versus A of the same sequence
-POOL_CLASSES = ('E1', 'DUAL')                 # the two classes that can enter the pool by definition (section 6.1); the other three classes serve only as a consistency diagnostic
+EXPECTED_CONTRASTS = tuple((seq, arm) for seq, _, arms in EXPECTED_SEQUENCES for arm in arms if arm != 'A')  # eight: the arm versus A of the same sequence
+POOL_CLASSES = ('E1', 'DUAL')
 GOOD_GRID, GOOD_FINE = ('REGRESSION_EXACT', 'CACHE_EXACT'), ('OVERLAP_EXACT',)
 COARSE = ('both_identical', 'both_partial', 'both_disjoint', 'one_site', 'no_site')
-COARSE_ZH = {'both_identical': 'same partner set at both sites', 'both_partial': 'partial overlap', 'both_disjoint': 'fully disjoint',
+COARSE_LABEL = {'both_identical': 'same partner set at both sites', 'both_partial': 'partial overlap', 'both_disjoint': 'fully disjoint',
              'one_site': 'only one site has partners', 'no_site': 'neither site has partners'}
 POOL_GRIDS = ('lag1ns_grid1ns', 'lag1ns_fine', 'lag100ps_fine')
-POOL_ZH = {'lag1ns_grid1ns': '1 ns grid, 1 ns lag (primary reading)', 'lag1ns_fine': 'fine grid, 1 ns lag (sensitivity)',
+POOL_LABEL = {'lag1ns_grid1ns': '1 ns grid, 1 ns lag (primary reading)', 'lag1ns_fine': 'fine grid, 1 ns lag (sensitivity)',
            'lag100ps_fine': 'fine grid, 100 ps lag'}
 POOL_CELLS = {'lag1ns_grid1ns': BLOCK_NAMES + ('MAIN',), 'lag1ns_fine': ('S0', 'S1', 'S2', 'S3', 'S4', 'ALL'),
               'lag100ps_fine': ('S0', 'S1', 'S2', 'S3', 'S4', 'ALL')}
-POOL_WINDOWS = {'lag1ns_grid1ns': ('E0', 'MAIN'), 'lag1ns_fine': ('ALL',), 'lag100ps_fine': ('ALL',)}     # the "run windows" of section 6.1
+POOL_WINDOWS = {'lag1ns_grid1ns': ('E0', 'MAIN'), 'lag1ns_fine': ('ALL',), 'lag100ps_fine': ('ALL',)}
 
 
 def expected_starts(sequence):
@@ -97,15 +79,10 @@ def file_sha(path):
     return h.hexdigest()
 
 
-# ------------------------------------------------------------------ basic operations (all can be checked by hand on small systems)
+# basic operations (all can be checked by hand on small systems)
 
 def fold_keys(keys, n):
-    """aromatic residue contact keys -> unordered molecule pairs and their four-bit layout masks.
-
-    key = low residue index * (2n) + high residue index, residue index = 2 * peptide index + site index. Contacts are only between different peptides, so the peptide index on the low side is always the smaller one.
-    pair index = a * n + b (a < b); mask: a1-b1 = 1, a1-b2 = 2, a2-b1 = 4, a2-b2 = 8.
-    Returns (pair indices, ascending and deduplicated, corresponding masks).
-    """
+    """aromatic residue contact keys -> unordered molecule pairs and their four-bit layout masks."""
     keys = np.asarray(keys, dtype=np.int64)
     if keys.size == 0:
         return np.empty(0, np.int64), np.empty(0, np.uint8)
@@ -119,7 +96,7 @@ def fold_keys(keys, n):
 
 
 def components(n, u, v):
-    """Connected components of an undirected graph. Returns, for each node, the smallest node index of its component."""
+    """Connected components of an undirected graph."""
     lab = np.arange(n, dtype=np.int64)
     u, v = np.asarray(u, dtype=np.int64), np.asarray(v, dtype=np.int64)
     if u.size == 0:
@@ -129,7 +106,7 @@ def components(n, u, v):
         new = lab.copy()
         np.minimum.at(new, u, low)
         np.minimum.at(new, v, low)
-        while True:                                # pointer jumping
+        while True:  # pointer jumping
             nxt = new[new]
             if np.array_equal(nxt, new):
                 break
@@ -157,13 +134,12 @@ def second_largest(sizes):
 
 
 def site_counts_from_keys(keys, n):
-    """Rebuilds, from the aromatic residue contact keys, each peptide's (site 0 partner count, site 1 partner count, shared partner count). Written the same way as the signed-off site kernel."""
     keys = np.asarray(keys, dtype=np.int64)
     if keys.size == 0:
         z = np.zeros(n, dtype=np.int64)
         return z, z.copy(), z.copy()
     ru, rv = keys // (2 * n), keys % (2 * n)
-    directed = np.unique(np.concatenate((ru * n + rv // 2, rv * n + ru // 2)))      # (own residue, other peptide)
+    directed = np.unique(np.concatenate((ru * n + rv // 2, rv * n + ru // 2)))  # (own residue, other peptide)
     source, partner = directed // n, directed % n
     per_site = np.bincount(source, minlength=2 * n)
     pairs, multiplicity = np.unique((source // 2) * n + partner, return_counts=True)
@@ -172,7 +148,7 @@ def site_counts_from_keys(keys, n):
 
 
 def coarse_counts(n0, n1, ns):
-    """Peptide counts of the five coarse layout classes (summed along the last axis). Order as in COARSE."""
+    """Peptide counts of the five coarse layout classes (summed along the last axis)."""
     n0, n1, ns = (np.asarray(x, dtype=np.int64) for x in (n0, n1, ns))
     both = (n0 > 0) & (n1 > 0)
     identical = both & (ns == n0) & (ns == n1)
@@ -184,11 +160,6 @@ def coarse_counts(n0, n1, ns):
 
 
 def first_sampled_spanning(fine_t_ps, fine_p, grid_t_ps, grid_p):
-    """First grid point sampled as spanning (section 4, item 2). When a fine grid exists the union is used: all fine-grid points, followed by the later points of the 1 ns grid.
-
-    This is a sampled observation. Between any two adjacent grid points there may be brief spanning that was not sampled, so the two times given here
-    (the first grid point sampled as spanning, and the last grid point before it not sampled as spanning) do not bound the true time of first occurrence.
-    """
     grid_t_ps, grid_p = np.asarray(grid_t_ps, dtype=np.float64), np.asarray(grid_p)
     if fine_t_ps is None:
         t, p, union = grid_t_ps, grid_p, False
@@ -207,7 +178,7 @@ def first_sampled_spanning(fine_t_ps, fine_p, grid_t_ps, grid_p):
         out['status'] = 'SPANNING_AT_0PS' if t[0] == 0 else 'SPANNING_AT_FIRST_AVAILABLE_POINT'
         out['first_sampled_spanning_point_ns'] = float(t[0] / 1000)
     else:
-        i = int(hit[0])                            # first spanning grid point; by definition none of the grid points before it was sampled as spanning
+        i = int(hit[0])
         out.update(status='SAMPLED', first_sampled_spanning_point_ns=float(t[i] / 1000),
                    last_sampled_nonspanning_point_before_ns=float(t[i - 1] / 1000),
                    sampling_step_there_ns=float(round((t[i] - t[i - 1]) / 1000, 6)))
@@ -224,11 +195,6 @@ def direction(deltas):
 
 
 def classify_block(q_arm, q_a, a_arm, a_a):
-    """Per-block classification of section 5. Each of the four arguments holds the block means in the three start slots (qualified graph: this arm, A arm; aromatic graph: this arm, A arm); a missing start is None.
-
-    Order: first check whether the starts are complete; if complete, check whether near the upper bound; classify only if neither. "Incomplete starts" and "near the upper bound" are two different states:
-    with incomplete starts the upper bound is not assessed and no direction is judged; only the differences of the available starts are listed. For blocks near the upper bound the raw values and differences are still listed; they just do not enter the two-graph direction classification.
-    """
     lists = [list(x) for x in (q_arm, q_a, a_arm, a_a)]
 
     def deltas(x, y):
@@ -252,10 +218,6 @@ def classify_block(q_arm, q_a, a_arm, a_a):
 
 
 def overall_category(categories):
-    """Statement for the whole contrast, summarised only over the blocks not near the upper bound: if these blocks fall in the same row, that row is used; otherwise "varies by time segment".
-
-    Incomplete starts is a state of the whole contrast (all seven blocks incomplete at once); it is listed separately and not merged with "all blocks near the upper bound".
-    """
     if any(c == 'INCOMPLETE_STARTS' for c in categories):
         return 'INCOMPLETE_STARTS'
     used = [c for c in categories if not c.startswith('NEAR_UPPER_BOUND')]
@@ -265,12 +227,6 @@ def overall_category(categories):
 
 
 def pool_step(lab0, ids0, masks0, lab1, ids1, edges1, n):
-    """Cross-component pre-contact pool on one pair of time endpoints, and its successors (sections 6, 6.1).
-
-    lab0, lab1: qualified-graph component label of each peptide at the two endpoints; ids0/masks0, ids1: molecule pairs with an aromatic contact at the two endpoints (and the masks at the earlier endpoint);
-    edges1: qualified edges at the later endpoint (pair indices, ascending).
-    Returns (table of record counts, 5 layout classes × 4 outcomes, number of newly formed cross-component qualified edges, number of these whose earlier endpoint was in the pool).
-    """
     table = np.zeros((len(CLASSES), len(OUTCOMES)), dtype=np.int64)
     a0, b0 = ids0 // n, ids0 % n
     in_pool = lab0[a0] != lab0[b0]
@@ -288,7 +244,6 @@ def pool_step(lab0, ids0, masks0, lab1, ids1, edges1, n):
 
 
 def conformation_tables(d, phi, n0, n1, ns):
-    """Integer tables of section 7. d: (F, n) nm; phi: (F, n, 2) degrees; n0, n1, ns: (F, n). Converted to double precision before binning."""
     d = np.asarray(d, dtype=np.float64).ravel()
     phi = np.asarray(phi, dtype=np.float64).reshape(-1, 2)
     n0, n1, ns = (np.asarray(x, dtype=np.int64).ravel() for x in (n0, n1, ns))
@@ -303,7 +258,7 @@ def conformation_tables(d, phi, n0, n1, ns):
         p = phi[:, k]
         ok_p = np.isfinite(p) & (p >= -180.0) & (p <= 180.0)
         pi = np.where(ok_p, np.floor((np.where(ok_p, p, 0.0) + 180.0) / 5.0), -1).astype(np.int64)
-        pi[pi == PHI_BINS] = 0                                    # exactly 180° is merged into the first bin
+        pi[pi == PHI_BINS] = 0
         out['phi_hist'][k] = np.bincount(pi[ok_p], minlength=PHI_BINS)
         out['phi_missing'][k] = (~ok_p).sum()
         both = in_d & ok_p
@@ -320,11 +275,8 @@ def has_value(count):
 
 
 def reportable(counts):
-    """One cell of one arm: reported only if at least two starts have a value."""
     return sum(1 for c in counts if c is not None and has_value(c)) >= 2
 
-
-# ------------------------------------------------------------------ array reading
 
 def load_npz(path):
     with np.load(path, allow_pickle=False) as z:
@@ -382,7 +334,6 @@ def normal_arm(arm):
 
 
 def check_identity(m, where):
-    """The identity in the array metadata must be exactly the identity of this run in the expected list; runs outside the list are not accepted."""
     want = EXPECTED_RUNS.get(m['run'])
     need(want is not None, 'run_not_in_the_expected_list:%s (%s)' % (m['run'], where))
     got = {'sequence': m['sequence'], 'arm': normal_arm(m['arm']), 'common_id': m['common_id']}
@@ -391,11 +342,7 @@ def check_identity(m, where):
 
 
 def discover(array_dirs, early_dirs):
-    """Finds the 1 ns array and the fine-grid array of each run. Reads only their small metadata files, not the arrays.
-
-    Refuses (raises, does not continue): a run outside the list; metadata identity not matching the list; the 1 ns array or the fine-grid array of the same run appearing twice;
-    the same comparison identity (sequence, arm, common start) appearing twice.
-    """
+    """Finds the 1 ns array and the fine-grid array of each run."""
     runs = {}
     for d in array_dirs or []:
         for p in sorted(Path(d).glob('*.npz')):
@@ -421,10 +368,6 @@ def discover(array_dirs, early_dirs):
 
 
 def admit(runs):
-    """Admission conditions of sections 2 and 11 of the pre-read note; gives a status for each entry of the fixed 36-run expected list.
-
-    Returns (readable runs, notes on runs not admitted or without a fine grid, 36-row status table). The status table has one row per expected run, missing ones included.
-    """
     good, notes, table = {}, [], []
     for name, want in EXPECTED_RUNS.items():
         row = dict(run=name, **want)
@@ -453,8 +396,6 @@ def admit(runs):
     need(set(runs) <= set(EXPECTED_RUNS) and len(table) == len(EXPECTED_RUNS), 'expected_list_bookkeeping')
     return good, notes, table
 
-
-# ------------------------------------------------------------------ readings of each run (called only after locking)
 
 def initial_state(grid, source):
     if grid is None:
@@ -493,7 +434,7 @@ def pool_summary(tables, fresh, from_pool):
     return {'start_frames': frames, 'pool_records': total, 'pool_mean_per_frame': (total / frames) if frames else None,
             'outcomes': [int(x) for x in outcomes], 'outcome_fractions': [float(x / total) for x in outcomes] if total else None,
             'class_records': [int(x) for x in table.sum(axis=1)],
-            'class_shares': [float(x / total) for x in table.sum(axis=1)] if total else None,      # layout composition of the pool (section 6.1)
+            'class_shares': [float(x / total) for x in table.sum(axis=1)] if total else None,
             'by_class': [[int(x) for x in row] for row in table],
             'new_cross_component_edges': int(fresh.sum()), 'new_cross_component_edges_from_pool': int(from_pool.sum()),
             'from_pool_share': float(from_pool.sum() / fresh.sum()) if fresh.sum() else None}
@@ -523,7 +464,7 @@ def local_window(z, rows):
 
 
 def analyse_run(z1, ze):
-    """All readings of one run. z1: 1 ns array; ze: fine-grid array or None. Returns (summary that can be written to JSON, large tables)."""
+    """All readings of one run. z1: 1 ns array; ze: fine-grid array or None."""
     n = int(z1['comp_label'].shape[1])
     need(n == N_BOX, 'size_bins_are_defined_for_600_peptides')
     t1 = z1['time_ps'].astype(np.float64)
@@ -536,7 +477,6 @@ def analyse_run(z1, ze):
         fine = Grid(ze, np.arange(FINE_FRAMES))
     out, tab = {'n': n, 'has_fine_grid': fine is not None}, {}
 
-    # section 3
     if t1[0] == 0.0:
         out['initial_0ps'] = initial_state(Grid(z1, [0]), 'grid_array')
     elif fine is not None:
@@ -544,7 +484,6 @@ def analyse_run(z1, ze):
     else:
         out['initial_0ps'] = initial_state(None, 'absent')
 
-    # sections 4, 5 (1 ns grid)
     lcc_q = z1['lcc'][rows].astype(np.float64)
     p = z1['P'][rows].astype(np.int64)
     bins = np.zeros((GRID_FRAMES, len(SIZE_BINS)), np.int64)
@@ -576,7 +515,6 @@ def analyse_run(z1, ze):
     tab.update(grid_time_ps=grid.t_ps, grid_lcc_qualified=lcc_q, grid_lcc_aromatic=lcc_a, grid_P=p.astype(np.int8),
                grid_size_bin_molecules=bins, grid_second_largest_molecules=second)
 
-    # sections 6, 6.1
     pool = {}
     tables, fresh, from_pool = pool_series(grid, 1)
     cells = {name: pool_summary(tables[a:min(b, len(tables))], fresh[a:min(b, len(tables))], from_pool[a:min(b, len(tables))]) for name, a, b in BLOCKS}
@@ -601,7 +539,6 @@ def analyse_run(z1, ze):
             tab.update({'pool_%s_tables' % key: tables, 'pool_%s_new_edges' % key: fresh, 'pool_%s_new_edges_from_pool' % key: from_pool})
     out['pool'] = pool
 
-    # section 7
     out['local'] = {}
     for name, (a, b) in (('MAIN', MAIN), ('E0', (0, 50))):
         summary, tables = local_window(z1, rows[a:b])
@@ -610,10 +547,9 @@ def analyse_run(z1, ze):
     return out, tab
 
 
-# ------------------------------------------------------------------ summaries of arms and contrasts
+# summaries of arms and contrasts
 
 def scalar_readings(res):
-    """Per-run numerical readings (used for the contrast tables of section 8)."""
     out = {}
     org, aro = res['organisation'], res['aromatic_graph']
     for b in BLOCK_NAMES:
@@ -645,10 +581,6 @@ def scalar_readings(res):
 
 
 def build_contrasts(results):
-    """The fixed eight contrasts: within one sequence, each non-A arm versus the A arm, with one slot for each of the three common starts (sections 5, 8).
-
-    A slot with a missing run is left None and the contrast still keeps its row; "same sign" and the per-block classification are judged only when all three starts are present.
-    """
     contrasts = []
     for sequence, arm in EXPECTED_CONTRASTS:
         starts = expected_starts(sequence)
@@ -681,10 +613,6 @@ def build_contrasts(results):
 
 
 def layout_support(results):
-    """Section 6.1: compares only the two classes that can enter the pool by definition (one edge, strict dual). The reporting line is counted per run window; reported only if at least two starts have a value.
-
-    The fixed twelve arms and three start slots all keep rows; a slot with a missing run or without a fine grid is recorded as None.
-    """
     out = []
     for sequence, _, arms in EXPECTED_SEQUENCES:
         starts = expected_starts(sequence)
@@ -712,11 +640,6 @@ def layout_support(results):
 
 
 def layout_consistency(results):
-    """Consistency diagnostic of section 6.1: record counts in the pool of the three classes that by definition should not enter the pool (two-by-two, three-edge, four-edge).
-
-    By definition these should be 0. If not 0 they are still listed and first investigated as a consistency problem of the contact definition and periodic handling; they are not a scientific reading, and no successor fractions are given.
-    One row per expected run and per set of time pairs (summed over all earlier endpoints of that set of time pairs).
-    """
     rows = []
     for name, want in EXPECTED_RUNS.items():
         for grid_name in POOL_GRIDS:
@@ -726,7 +649,7 @@ def layout_consistency(results):
                 rows.append(dict(row, state='NOT_READ' if name not in results else 'NO_FINE_GRID', pool_records=None,
                                  records={c: None for c in CLASSES}, consistent_with_definition=None))
                 continue
-            whole = [cells[c] for c in (('E0', 'MAIN') if grid_name == 'lag1ns_grid1ns' else ('ALL',))]     # non-overlapping; together they are all time pairs
+            whole = [cells[c] for c in (('E0', 'MAIN') if grid_name == 'lag1ns_grid1ns' else ('ALL',))]  # non-overlapping; together they are all time pairs
             records = {c: int(sum(w['class_records'][k] for w in whole)) for k, c in enumerate(CLASSES)}
             rows.append(dict(row, state='READ', pool_records=int(sum(w['pool_records'] for w in whole)), records=records,
                              consistent_with_definition=all(records[c] == 0 for c in CLASSES if c not in POOL_CLASSES)))
@@ -734,7 +657,6 @@ def layout_consistency(results):
 
 
 def same_bin_rows(results, tables):
-    """Same-distance-bin comparison of section 7: each of the fixed eight contrasts keeps one summary row; within one bin a contrast lists only the starts where both arms have a value."""
     rows, summary = [], []
     for sequence, arm in EXPECTED_CONTRASTS:
         starts = expected_starts(sequence)
@@ -770,8 +692,6 @@ def same_bin_rows(results, tables):
     return rows, summary
 
 
-# ------------------------------------------------------------------ output
-
 def fmt(x, nd=3):
     if x is None:
         return '—'
@@ -790,7 +710,6 @@ def write_tsv(path, header, rows):
 
 
 def write_tables(out, results):
-    """Long tables. Every expected run and every expected contrast keeps a row; rows without values state their status and leave the value columns empty."""
     runs, expected = results['runs'], results['expected_runs']
     write_tsv(out / 'RUNS.tsv', ['run', 'family', 'sequence', 'arm', 'start', 'state', 'fine_grid'],
               [dict(e, start=e['common_id']) for e in expected])
@@ -854,17 +773,17 @@ def write_tables(out, results):
               + ['consistent_with_definition'], rows)
 
 
-CATEGORY_ZH = {'SAME_DIRECTION': 'two graphs in the same direction (first row of the table)',
+CATEGORY_LABEL = {'SAME_DIRECTION': 'two graphs in the same direction (first row of the table)',
                'QUALIFIED_SAME_SIGN_AROMATIC_NOT_REPRODUCED': 'qualified graph same sign at three starts, aromatic graph did not reproduce this consistent direction (second row of the table)',
                'OPPOSITE_DIRECTION': 'two graphs in opposite directions (third row of the table)', 'UNRESOLVED': 'unresolved',
                'NEAR_UPPER_BOUND_QUALIFIED': 'qualified graph near the upper bound', 'NEAR_UPPER_BOUND_AROMATIC': 'aromatic graph near the upper bound', 'NEAR_UPPER_BOUND_BOTH': 'both graphs near the upper bound',
                'INCOMPLETE_STARTS': 'incomplete starts', 'VARIES_BY_BLOCK': 'varies by time segment', 'ALL_BLOCKS_NEAR_UPPER_BOUND': 'all blocks near the upper bound'}
-SPAN_ZH = {'SPANNING_AT_0PS': 'already spanning at the first grid point', 'SPANNING_AT_FIRST_AVAILABLE_POINT': 'already spanning at the first available grid point', 'SAMPLED': 'sampled', 'NOT_SAMPLED': 'no sampled grid point spanning'}
-ARM_ZH = {'A': 'A', 'H': 'H', 'HPRIME': 'H′', 'OFF': 'OFF'}
-STATE_ZH = {'READ': 'admitted', 'READ_WITHOUT_FINE_GRID': 'admitted, no fine-grid readings', 'NOT_READ_ARRAY_MISSING': 'not admitted: array missing',
+SPAN_LABEL = {'SPANNING_AT_0PS': 'already spanning at the first grid point', 'SPANNING_AT_FIRST_AVAILABLE_POINT': 'already spanning at the first available grid point', 'SAMPLED': 'sampled', 'NOT_SAMPLED': 'no sampled grid point spanning'}
+ARM_LABEL = {'A': 'A', 'H': 'H', 'HPRIME': 'H′', 'OFF': 'OFF'}
+STATE_LABEL = {'READ': 'admitted', 'READ_WITHOUT_FINE_GRID': 'admitted, no fine-grid readings', 'NOT_READ_ARRAY_MISSING': 'not admitted: array missing',
             'NOT_READ_ARRAY_STATUS_OR_SHA': 'not admitted: array status or sha not acceptable'}
-FINE_ZH = {'READ': 'present', 'ABSENT': 'none', 'NOT_READ_STATUS_OR_SHA': 'status or sha not acceptable, not used', None: '—'}
-CONTRAST_STATE_ZH = {'COMPLETE': 'all three starts present', 'INCOMPLETE_STARTS': 'incomplete starts', 'NO_PAIRED_START': 'no start that can be paired'}
+FINE_LABEL = {'READ': 'present', 'ABSENT': 'none', 'NOT_READ_STATUS_OR_SHA': 'status or sha not acceptable, not used', None: '—'}
+CONTRAST_STATE_LABEL = {'COMPLETE': 'all three starts present', 'INCOMPLETE_STARTS': 'incomplete starts', 'NO_PAIRED_START': 'no start that can be paired'}
 
 
 def signed(values, pattern='%+.3f'):
@@ -872,7 +791,6 @@ def signed(values, pattern='%+.3f'):
 
 
 def render(out):
-    """Generates the human-readable RESULTS.md from RESULTS.json. Only typesets; computes no new quantity. Every expected run and every expected contrast keeps a row."""
     out = Path(out)
     res = json.loads((out / 'RESULTS.json').read_bytes())
     runs, expected = res['runs'], res['expected_runs']
@@ -880,7 +798,7 @@ def render(out):
     state = {e['run']: e['state'] for e in expected}
 
     def absent(name, cells):
-        return '| %s | %s |' % (name, STATE_ZH[state[name]]) + ' — |' * (cells - 1)
+        return '| %s | %s |' % (name, STATE_LABEL[state[name]]) + ' — |' * (cells - 1)
     L = ['# 1b read results', '',
          'Pre-read note `%s` (sha %s); program sha %s; locked at %s; computed at %s.' % (res['read_note']['file'], res['read_note']['sha256'][:16], res['program_sha256'][:16],
                                                            res['lock'].get('locked_utc'), res['computed_utc']),
@@ -890,7 +808,7 @@ def render(out):
          '`SAME_BIN.tsv` (same distance bin), `LAYOUT_CHECK.tsv` (layout consistency diagnostic); per-frame series and histograms are in `TABLES.npz`.', '',
          '## Expected list and admission status', '', '| run | Status | Fine-grid array |', '|---|---|---|']
     for e in expected:
-        L.append('| %s | %s | %s |' % (e['run'], STATE_ZH[e['state']], FINE_ZH[e['fine_grid']]))
+        L.append('| %s | %s | %s |' % (e['run'], STATE_LABEL[e['state']], FINE_LABEL[e['fine_grid']]))
     L.append('')
 
     L += ['## Initial state (0 ps, section 3)', '', '| run | Source | Components | Singleton components | Largest component | Fraction of peptides with an aromatic partner |', '|---|---|---:|---:|---:|---:|']
@@ -929,7 +847,7 @@ def render(out):
             L.append(absent(name, 5))
             continue
         s = runs[name]['organisation']['first_sampled_spanning']
-        L.append('| %s | %s | %s | %s | %s | %s |' % (name, SPAN_ZH[s['status']], fmt(s['first_sampled_spanning_point_ns'], 1), fmt(s['last_sampled_nonspanning_point_before_ns'], 1),
+        L.append('| %s | %s | %s | %s | %s | %s |' % (name, SPAN_LABEL[s['status']], fmt(s['first_sampled_spanning_point_ns'], 1), fmt(s['last_sampled_nonspanning_point_before_ns'], 1),
                                                     fmt(s['sampling_step_there_ns'], 1), 'union' if s['union_grid'] else '1 ns grid only'))
     L += ['', 'This is a sampled observation. Between any two adjacent grid points there may be brief spanning that was not sampled, so the two times in the table do not bound the true time of first occurrence; the sampling step only states how far apart these two grid points are. '
           '"No sampled grid point spanning" means that up to 349.5 ns no sampled grid point was spanning; it does not mean there was no brief spanning in between, nor that spanning cannot occur.', '',
@@ -956,18 +874,18 @@ def render(out):
     for c in res['contrasts']:
         g = c['graph_sensitivity']
         missing = [x for x, ok in zip(c['starts'], c['paired']) if not ok]
-        L += ['### %s: %s versus A (%s%s)' % (c['sequence'], ARM_ZH[c['arm']], CONTRAST_STATE_ZH[c['state']], '; missing ' + ', '.join(missing) if missing else ''), '',
+        L += ['### %s: %s versus A (%s%s)' % (c['sequence'], ARM_LABEL[c['arm']], CONTRAST_STATE_LABEL[c['state']], '; missing ' + ', '.join(missing) if missing else ''), '',
               '| Block | Qualified-graph difference | Aromatic-graph difference | Classification |', '|---|---|---|---|']
         for b in BLOCK_NAMES:
             k = g['blocks'][b]
-            L.append('| %s | %s | %s | %s |' % (b, signed(k['delta_qualified']), signed(k['delta_aromatic']), CATEGORY_ZH[k['category']]))
+            L.append('| %s | %s | %s | %s |' % (b, signed(k['delta_qualified']), signed(k['delta_aromatic']), CATEGORY_LABEL[k['category']]))
         if g['overall'] == 'INCOMPLETE_STARTS':
             L += ['', 'Whole contrast: incomplete starts. The upper bound is not assessed and no direction is judged; only the differences of the available starts are listed.', '']
         elif g['overall'] == 'ALL_BLOCKS_NEAR_UPPER_BOUND':
             L += ['', 'Whole contrast: all blocks near the upper bound; no direction summary is made; raw values and differences are above.', '']
         else:
             near = '; blocks near the upper bound, not entering the summary: ' + ', '.join(g['blocks_near_upper_bound']) if g['blocks_near_upper_bound'] else ''
-            L += ['', 'Whole contrast, over the blocks not near the upper bound (%s): %s%s.' % (', '.join(g['blocks_classified']), CATEGORY_ZH[g['overall']], near), '']
+            L += ['', 'Whole contrast, over the blocks not near the upper bound (%s): %s%s.' % (', '.join(g['blocks_classified']), CATEGORY_LABEL[g['overall']], near), '']
     L += ['### Fixed display times on the fine grid', '', '| run | Graph | ' + ' | '.join('%g ns' % t for t in DISPLAY_NS) + ' |', '|---|---|' + '---:|' * len(DISPLAY_NS)]
     for name in order:
         if name not in runs:
@@ -984,12 +902,12 @@ def render(out):
     L += ['## Cross-component pre-contacts and their successors (section 6)', '', 'The pool only describes cross-component molecule pairs that already have an aromatic contact; it is not all collision opportunities or clustering pathways. The three sets of time pairs are reported separately and not compared with each other.', '']
     for grid_name in POOL_GRIDS:
         cells = POOL_WINDOWS[grid_name]
-        L += ['### ' + POOL_ZH[grid_name], '', '| run | Window | Earlier-endpoint frames | Per-frame pool mean | ' + ' | '.join(OUTCOME_ZH[o] for o in OUTCOMES) + ' | Newly formed cross-component qualified edges | Of which earlier endpoint in pool |',
+        L += ['### ' + POOL_LABEL[grid_name], '', '| run | Window | Earlier-endpoint frames | Per-frame pool mean | ' + ' | '.join(OUTCOME_LABEL[o] for o in OUTCOMES) + ' | Newly formed cross-component qualified edges | Of which earlier endpoint in pool |',
               '|---|---|---:|---:|' + '---:|' * len(OUTCOMES) + '---:|---:|']
         for name in order:
             for cell in cells:
                 if name not in runs:
-                    L.append('| %s | %s | %s | — |' % (name, cell, STATE_ZH[state[name]]) + ' — |' * (len(OUTCOMES) + 2))
+                    L.append('| %s | %s | %s | — |' % (name, cell, STATE_LABEL[state[name]]) + ' — |' * (len(OUTCOMES) + 2))
                     continue
                 c = runs[name]['pool'].get(grid_name, {}).get(cell)
                 if c is None:
@@ -1008,9 +926,9 @@ def render(out):
             text = '; '.join('not estimable' if f is None else ' / '.join(fmt(x) for x in f) for f in s['outcome_fractions'])
         else:
             text = 'not estimable'
-        L.append('| %s | %s | %s | %s | %s | %s | %s | %s |' % (s['sequence'], ARM_ZH[s['arm']], POOL_ZH[s['grid']], s['window'], CLASS_ZH[s['class']],
+        L.append('| %s | %s | %s | %s | %s | %s | %s | %s |' % (s['sequence'], ARM_LABEL[s['arm']], POOL_LABEL[s['grid']], s['window'], CLASS_LABEL[s['class']],
                                                              ' / '.join('—' if x is None else str(x) for x in s['start_records']), fmt(s['reportable']), text))
-    L += ['', 'Order of the four outcomes: ' + ', '.join(OUTCOME_ZH[o] for o in OUTCOMES) + '. Temporal order is not a mediation relation.', '',
+    L += ['', 'Order of the four outcomes: ' + ', '.join(OUTCOME_LABEL[o] for o in OUTCOMES) + '. Temporal order is not a mediation relation.', '',
           '### Consistency diagnostic: the three classes that by definition should not enter the pool', '',
           'Two-by-two, three-edge and four-edge are by definition necessarily already qualified edges and do not appear in the pool. The following only checks this: records that appear are still listed and first investigated as a consistency problem of the contact definition and periodic handling; they are not a scientific reading. '
           'The record counts of every expected run and every set of time pairs are in `LAYOUT_CHECK.tsv`.', '']
@@ -1021,12 +939,12 @@ def render(out):
     if odd:
         L += ['', '| run | Time pairs | Pool records | Two-by-two | Three-edge | Four-edge |', '|---|---|---:|---:|---:|---:|']
         for x in odd:
-            L.append('| %s | %s | %d | %d | %d | %d |' % (x['run'], POOL_ZH[x['grid']], x['pool_records'], x['records']['TWO_BY_TWO'], x['records']['E3'], x['records']['E4']))
+            L.append('| %s | %s | %d | %d | %d | %d |' % (x['run'], POOL_LABEL[x['grid']], x['pool_records'], x['records']['TWO_BY_TWO'], x['records']['E3'], x['records']['E4']))
     L.append('')
 
     L += ['## Local readings and conformation (section 7)', '']
     for window, label in (('MAIN', 'Primary window (50.5–349.5 ns, 300 frames)'), ('E0', 'Early segment E0 (0.5–49.5 ns, 50 frames)')):
-        L += ['### ' + label, '', '| run | Site 0 partners | Site 1 partners | Shared partners | Distinct partners | d mean / nm | ' + ' | '.join(COARSE_ZH[k] for k in COARSE)
+        L += ['### ' + label, '', '| run | Site 0 partners | Site 1 partners | Shared partners | Distinct partners | d mean / nm | ' + ' | '.join(COARSE_LABEL[k] for k in COARSE)
               + ' | Identical (conditional) | Partial overlap (conditional) | Fully disjoint (conditional) | Frames with a definition |', '|---|' + '---:|' * (5 + len(COARSE) + 4)]
         for name in order:
             if name not in runs:
@@ -1042,7 +960,7 @@ def render(out):
           '### Site use within the same distance bin', '', 'The same distance bin is not the same conformation. Values per bin and per start are in `SAME_BIN.tsv`.', '',
           '| Sequence | Arm (versus A) | Window | Contrast state | Reportable bins in this arm | Reportable bins in the A arm | Bins reportable in both arms | Start rows listed |', '|---|---|---|---|---:|---:|---:|---:|']
     for s in res['same_bin_summary']:
-        L.append('| %s | %s | %s | %s | %d | %d | %d | %d |' % (s['sequence'], ARM_ZH[s['arm']], s['window'], CONTRAST_STATE_ZH[s['state']], s['bins_reportable_in_arm'],
+        L.append('| %s | %s | %s | %s | %d | %d | %d | %d |' % (s['sequence'], ARM_LABEL[s['arm']], s['window'], CONTRAST_STATE_LABEL[s['state']], s['bins_reportable_in_arm'],
                                                               s['bins_reportable_in_A'], s['bins_reportable_in_both'], s['start_rows_listed']))
     L += ['', '## All contrasts relative to A (section 8)', '', 'The fixed eight contrasts are all in `CONTRASTS.tsv`: for each per-run numerical reading, the three same-start differences and whether they share a sign are listed; with incomplete starts only the differences of the available starts are listed and same sign is not judged. '
           '"Same sign" is only a description, not a test: when the two arms are exchangeable it has a chance of about one in eight in each direction, and about one in four in either direction combined. The blocks share the same set of trajectories, are not independent repeats, and are not multiplied or voted on by number of occurrences. '
@@ -1051,10 +969,7 @@ def render(out):
     return out / 'RESULTS.md'
 
 
-# ------------------------------------------------------------------ lock
-
 def check_lock(lock_path, program_path=__file__):
-    """Hard gate for the full computation. Any mismatch exits (exit code 3), at which point no array has yet been loaded."""
     def stop(why):
         sys.stderr.write('LOCK_GATE: %s — full read not executed. Before locking only --regress-only may be used.\n' % why)
         raise SystemExit(EXIT_NO_LOCK)
@@ -1073,8 +988,6 @@ def check_lock(lock_path, program_path=__file__):
         stop('this program does not match the sha registered in the lock')
     return lock, note
 
-
-# ------------------------------------------------------------------ regression (allowed before locking)
 
 class Tally:
     def __init__(self):
@@ -1099,7 +1012,6 @@ class Tally:
 
 
 def regress_frames(tally, z, meta, tag):
-    """Per-frame internal self-consistency, and the per-frame rows already checked against the signed-off summary. Only reproduces existing quantities."""
     n = int(z['comp_label'].shape[1])
     grid = Grid(z, np.arange(len(z['time_ps'])))
     kernel, cross = meta.get('kernel_rows'), meta.get('crosslayer_rows')
@@ -1155,7 +1067,6 @@ def regress_overlap(tally, z1, ze, tag):
 
 
 def regress_blocks(tally, z1, signed, tag):
-    """Spanning frame counts, largest-component block means, etc. of the six primary-window blocks, against the signed-off block-level values."""
     t = z1['time_ps'].astype(np.float64)
     rows = np.flatnonzero(t > 0)
     if not tally.check('grid_is_0.5_to_349.5_ns', len(rows) == GRID_FRAMES and np.array_equal(t[rows], 500.0 + 1000.0 * np.arange(GRID_FRAMES)), tag):
@@ -1210,13 +1121,11 @@ def regress(runs, collation_path):
     return report
 
 
-# ------------------------------------------------------------------ entry point
-
 def full(args):
-    lock, note = check_lock(args.lock)                         # pass the lock first; no array has been read before this
+    lock, note = check_lock(args.lock)
     out = Path(args.out)
     need(not out.exists(), 'output_directory_exists:' + str(out))
-    runs, notes, expected = admit(discover(args.arrays, args.early))     # runs outside the list, with mismatched identity or duplicated are refused here, before the output directory is created
+    runs, notes, expected = admit(discover(args.arrays, args.early))
     need(runs, 'no_admitted_run')
     out.mkdir(parents=True, exist_ok=False)
     results, tables = {}, {}

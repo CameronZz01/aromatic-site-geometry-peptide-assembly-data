@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Finite free-pentapeptide reader and six-start descriptive diagnostics.
-
-Core r2-r4 observables match the tripeptide mathematical definitions. There is
-no tripeptide atom-count guard, no equilibrium certificate, and no automatic MD
-extension. Native coordinates are nm from low-level XTC, not MDA Angstrom units.
-"""
+"""Read the free pentapeptide runs, with six-start diagnostics."""
 from __future__ import annotations
 import argparse
 from collections import deque
@@ -101,7 +96,6 @@ def whole_frame(coordinates, box, template):
             if np.isnan(whole[j]).any():whole[j]=proposed;queue.append(j)
             else:residual=max(residual,float(np.linalg.norm(whole[j]-proposed)))
     need(np.isfinite(whole).all() and residual<=1e-7,'whole_graph_closure')
-    # Reconstruct zero-mass sites from the actual ITP constructor masses.
     for v in template.get('virtual',[]):
         masses=np.array([template['atoms'][i-1]['mass']for i in v['constructors']],dtype=float)
         whole[v['site']-1]=np.average(whole[np.array(v['constructors'])-1],axis=0,weights=masses)
@@ -121,7 +115,6 @@ def observables(whole, box, template):
     thetas=[angle(bb[i:i+3])for i in range(3)]
     sites=template['aromatic_sites'];centres=[whole[np.array(s['ordered_ids'])-1].mean(axis=0)for s in sites]
     R=centres[1]-centres[0];lengths=np.asarray(box);mic=R-lengths*np.rint(R/lengths)
-    # This is a physical-box agreement check, never a fictitious giant-box bypass.
     need(np.max(np.abs(R-mic))<1e-10,'aromatic_pair_image_inconsistent_with_whole_molecule')
     d=float(np.linalg.norm(R));independent=math.dist(centres[0].tolist(),centres[1].tolist())
     need(abs(d-independent)<1e-12,'independent_distance')
@@ -288,7 +281,6 @@ def summarize_root(root):
     for model in ('M2','M3'):
         for adjacent in ('SKWWS','SWWKS'):
             left=units[('SWKWS',model)];right=units[(adjacent,model)]
-            # Cross-sequence starts are not paired; d/theta differences use independent run means.
             row={'direction':'SWKWS-minus-'+adjacent,'model':model,'sequence_starts_not_paired':True,'mean_contrasts':{},'distribution_TVD':{}}
             for metric in ('d','theta_BBB'):
                 a=[r[metric]for r in left['run_means']];b=[r[metric]for r in right['run_means']];diff=[x-y for x in a for y in b]

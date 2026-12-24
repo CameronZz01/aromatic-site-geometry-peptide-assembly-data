@@ -1,6 +1,4 @@
-"""Same-start WFD: the footprint is defined once, before any target comparison.
-Original run IDs, native tpr/trajectory identities, and six-packing unit are required.
-"""
+"""Contact interface of WFD encounters that start from the same frame."""
 import os, sys, csv, json, itertools, statistics, hashlib
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor

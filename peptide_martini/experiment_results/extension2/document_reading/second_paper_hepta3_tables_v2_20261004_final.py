@@ -1,46 +1,4 @@
-"""Judge and tables for the first heptapeptide round (hepta3), reading frame v2, 2026-10-04. Implements §3-§5 of
-paper2_heptapeptide_first_round_preread_note_2026-10-04.md (NOTE_SHA '__NOTE_SHA__' until final; written from the v2 draft paper2_heptapeptide_first_round_preread_note_draft_v2_2026-10-04.md)
-and nothing else: no test, no threshold, no p value, no gate, no label across windows. Input: the readouts of
-second_paper_hepta3_readout_payload_20261004_final.py (PAYLOAD_SHA '__PAYLOAD_SHA__' until final) and its candidate. Build refuses while
-either sha is a placeholder; paper2_derived/HEPTA3_source_20261004/readout/finalize_hepta3_judge.py replaces exactly those two lines into a new
-_final file. Derived by explicit replacement (readout/derive_hepta3_tables_v2.py) from second_paper_hepta3_tables_20261004.py (e4844dfa...,
-v1 frame with the tripeptide layer as main; not modified): readout loading, missing codes, holds, the re-derivation and cross-checks of the
-two frozen layers, the TPR check receipts, the run receipt copies and the companion tables are v1's. The reading frame is the user's 10-04f
-(§3, §4): the heptapeptides are compared within themselves first, the pentapeptide layer is the main transfer reference, the tripeptide
-layer the whole-process reference.
-
-Per model (M2, M3) x window (main 0.5-299.5 ns primary; late 300.5-599.5 ns reported separately) x reference (SSKFFSS, SSFFKSS) x quantity
-(O, d, U = aromatic partner degree, A = residue contact degree); focus SSFKFSS; C7 = mean(SSFKFSS) - mean(ref) per batch (A r1-r3, B r4-r6)
-and pooled 6 v 6; C5 = SFKFS - SKFFS / SFFKS (penta3 A / B) and C3 = FKF - KFF / FFK (B3 / B4) from the pinned tables. Batches of different
-lengths are not paired, and equal batch names are not paired samples:
-  - within the heptapeptides first (no reference): per batch strict range separation at full precision -> SSFKFSS higher / lower (d: longer /
-    shorter) (range separated) or unresolved (ranges overlap); cross-batch both batches <word> or the batch pair;
-  - main transfer layer = pentapeptide direction (re-derived; asserted equal to PENTA_DIR and, row by row, to the note): per batch
-    same-direction range separated / reverse range separated / unresolved, cross-batch names as penta3; no pentapeptide direction (M2 O vs SSFFKSS) -> no pentapeptide direction, the cell
-    reported against the tripeptide direction only;
-  - whole-process layer = tripeptide direction (= penta3 judge REF_DIR): the same categories tagged ·tripeptide direction (A, U also ·post-hoc direction); no
-    tripeptide direction (M3 U vs SSKFFSS) -> no tripeptide direction;
-  - derived label (note §4.4), defined before data, description only, never a gate: pentapeptide relation continues / returns to tripeptide direction / reverse to pentapeptide / unresolved /
-    not evaluable; the cell without a pentapeptide direction: same direction as tripeptide (no pentapeptide direction) / reverse to tripeptide (no pentapeptide direction) / unresolved / not evaluable;
-  - magnitudes (note §4.5): C3, C5, C7 (batches, pooled); C5 - C3, C7 - C5, C7 - C3 (pooled, unpaired, always reported); batch scales s3,
-    s5, s7; the batch-value resolution of each shift (both batch C of the later length strictly above / below both of the earlier, else
-    shift unresolved); |C7| - |C5| and |C7| - |C3| only where that layer has a direction and the pooled values share a non-zero sign (larger / smaller);
-  - model level: the four main-window O, d labels listed (late beside); no joint sentence;
-  - embedding-shift check (note §4.6; pre-declared description, not a test): sign of C7 - C5 against C5 - C3 per cell with both
-    resolutions, counted per window over 16 cells; the post-hoc G1 / G4 pattern with its denominators is disclosed in the output;
-  - companions: per-run and per-block tables; batch offsets; level shifts (hepta - penta, hepta - tri; confounder label = note §4.5);
-    concentration per run x window (c, 2c, 7c, 19c, c*M/1000 g/L with M from passing production TPR check receipts, NA / CL from local
-    copies of the readout-bound run receipts, equivalent cubic edge, residue 7c beside the tripeptide high package residue 3c) and per length
-    (tripeptide low, pentapeptide, heptapeptide: c, aromatic residues 2c, residues, beads, mass, composition): a fixed molecular
-    concentration design, reported quantity by quantity, never as one 'same' or 'higher' concentration.
-Missing codes TECHNICAL_STOP / NOT_READ (upstream cause quoted) / SUPPORT_INSUFFICIENT (O, run x window) and RELEASE_HOLD (600 ns QC A9;
-a node's transport anomaly) as penta3, four nodes with one batch each, propagated to every category, label, resolution, magnitude, scale,
-the embedding check, level shifts, batch offsets and both concentration tables. Never filled with 0, never re-judged on fewer runs.
-
-  --build --readout NODE=FILE ... --candidate F --out NEW_DIR [--allow-incomplete] [--tpr-check F ...] [--receipts DIR ...]
-  --check-note FILE      the §4.3 row check of a note text against the re-derived layers (e.g. the final note before NOTE_SHA is filled)
-  --self-test [--tmp DIR]
-"""
+"""Contrasts and tables of the first heptapeptides."""
 from __future__ import annotations
 import argparse, csv, datetime, hashlib, io, json, math, os, re, sys, tempfile
 from pathlib import Path
@@ -48,10 +6,10 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 D2 = HERE / "paper2_derived"
 NOTE = HERE / "paper2_heptapeptide_first_round_preread_note_2026-10-04.md"
-NOTE_SHA = "f5f310469d3098e7b618586e963d9bfdea7409932f53921c02c85c67d900d8df"                                    # filled once the note is final; build refuses until then
+NOTE_SHA = "f5f310469d3098e7b618586e963d9bfdea7409932f53921c02c85c67d900d8df"
 PAYLOAD = HERE / "second_paper_hepta3_readout_payload_20261004_final.py"
-PAYLOAD_SHA = "b7865e9a350a07e71964a0a9ddcd78d73c85ae8ace8597a76dc59f671406fffd"                              # the _final payload carrying the final NOTE_SHA; build refuses until filled
-DRAFT_NOTE = HERE / "paper2_heptapeptide_first_round_preread_note_draft_v2_2026-10-04.md"   # self-test only (same §4.3 rows as the final)
+PAYLOAD_SHA = "b7865e9a350a07e71964a0a9ddcd78d73c85ae8ace8597a76dc59f671406fffd"
+DRAFT_NOTE = HERE / "paper2_heptapeptide_first_round_preread_note_draft_v2_2026-10-04.md"
 DRAFT_SHA = "e6a4adc8cca20b8c7ac7a79b1796c3bd3d0836e1f94c9aaba3bafbabeff91b79"
 TRI_TABLE = D2 / "LOW_B34_full_table_20260928.tsv"
 P3R = D2 / "PENTA3_READOUT_20261002"
@@ -72,7 +30,7 @@ PINS = {TRI_TABLE: "3c129e97d8e5bcaaaf255adcb5aa926006ce9f86d5ec086c69cd826ec5d5
         LOW_RESULT: "912d53d4ad59488446a13f254f704c448babf9cba8e2ac6d135ff2c0c1ae203f",
         M3B2_RESULT: "741fc9536bf7798b9ff77bab8fa2bb0dae25d9718e3ada097b3cefe64aa75e8d",
         TPR_CHECKER: "03989906eefa95abbf8a89a9f572cf5479af61cd12fe40eb0927e1ce829b7a19"}
-NODES = ("m2.1", "bj2", "xb1n", "xb3n")                     # H3/PRODUCTION_CONFIG.md :167-170; one batch per node (note §5)
+NODES = ("m2.1", "bj2", "xb1n", "xb3n")
 NODE_ARM = {"m2.1": "M2_HEPTA3_LOW_A", "bj2": "M2_HEPTA3_LOW_B", "xb1n": "M3_HEPTA3_LOW_A", "xb3n": "M3_HEPTA3_LOW_B"}
 NODE_MODEL = {"m2.1": "M2", "bj2": "M2", "xb1n": "M3", "xb3n": "M3"}
 MODELS = ("M2", "M3")
@@ -88,8 +46,6 @@ P3_COL = {"O": "O", "d": "d_mean_nm", "U": "U", "A": "A"}
 SOURCE_TRI = {"O": "09-10 prespecified (retained in both windows at low concentration)", "d": "09-10 prespecified (retained in both windows at low concentration)", "U": "09-28 readout, post-hoc description in the 09-29 cross-layer side-by-side comparison",
               "A": "09-28 readout, post-hoc description in the 09-29 cross-layer side-by-side comparison"}
 SOURCE_PENTA = "10-04 pentapeptide readout (pentapeptide results :43–81), seen before this note was finalized"
-# frozen layer directions of SSFKFSS - ref (note §4.3: penta = main transfer layer, tri = whole-process layer); None = no direction in that
-# layer; re-derived and asserted at every build
 TRI_DIR = {("M2", "O"): {"SSKFFSS": "below", "SSFFKSS": "below"}, ("M2", "d"): {"SSKFFSS": "above", "SSFFKSS": "above"},
            ("M2", "U"): {"SSKFFSS": "above", "SSFFKSS": "above"}, ("M2", "A"): {"SSKFFSS": "below", "SSFFKSS": "below"},
            ("M3", "O"): {"SSKFFSS": "above", "SSFFKSS": "above"}, ("M3", "d"): {"SSKFFSS": "below", "SSFFKSS": "below"},
@@ -101,25 +57,22 @@ PENTA_DIR = {("M2", "O"): {"SSKFFSS": "above", "SSFFKSS": None}, ("M2", "d"): {"
 RELATION_COUNTS = {"both layers same direction": 11, "both layers opposite direction": 3, "tripeptide layer only": 1, "pentapeptide layer only": 1}
 E_ITP = {"SSKFFSS": "d6a4fe6be6b76fc83ba92aead64de3fc668cf4d5b092ea414faf0a18e9167961",
          "SSFKFSS": "e3599a84bc7dcb8d420f442e57cc10727c976970437bd5d1d7be1a497cef2330",
-         "SSFFKSS": "22621cfdac15a23b838bad17741a3cc19619642de013d03bbd9ac6a080ce920d"}   # 10-03 E adapted-M3 PEP_0.itp (H3 config :133-135)
+         "SSFFKSS": "22621cfdac15a23b838bad17741a3cc19619642de013d03bbd9ac6a080ce920d"}
 M2_ITP_PREDICTED = {"SSKFFSS": "4ce7f6f95003468a3368d8321ab9b5bd0019a20ef4e5945dc61f3e95a099872b",
                     "SSFKFSS": "0590c16f9e8205ec28b1ad36f5ef2138233b07c4ff452c541b96f980993a900d",
-                    "SSFFKSS": "7cb6a28504f37cfb63a279d4c013ac9f4d1a2f2af23816981d936627af3bed03"}   # H3 config :124-126 (fact only; checked at TPR (i))
+                    "SSFFKSS": "7cb6a28504f37cfb63a279d4c013ac9f4d1a2f2af23816981d936627af3bed03"}
 N_PEP, BEADS, RESIDUES, AROMATIC = 600, 19, 7, 2
 AVOGADRO_NM3 = 0.602214076
 MASS_EXPECTED = {"M2": 1206.0, "M3": 1080.0}
 TPR_SCHEMA, TPR_PASS = "second-paper-hepta3-tpr-check-receipt-v0.1", "HEPTA3_TPR_CHECK_PASS"
 NA_NAMES, CL_NAMES = ("NA", "NA+"), ("CL", "CL-")
-# tripeptide high package (note §3): c per model, the cited line must still carry these tokens
 TRI_HIGH = {"M2": {"c_mM": (276.0, 299.0), "approx": True, "file": LOW_RESULT, "line": 378, "tokens": ("276", "299"),
                    "cite": "paper2_low_concentration_readout_2026-09-28.md:378(approx. 276 / 299 mM)"},
             "M3": {"c_mM": (318.2, 324.5), "approx": False, "file": M3B2_RESULT, "line": 27, "tokens": ("318.2", "324.5"),
                    "cite": "paper2_M3-B2_test_results_2026-09-27.md:27(318.2–324.5 mM)"}}
-# per-length facts (note §3, §4.5): residues and beads per peptide; per-peptide masses of the penta / tri rows from the note's level-shift
-# label (the penta one also checked against penta3_runs.tsv); the hepta mass comes from passing production TPR check receipts only
 LENGTH_FACTS = {"tri": {"residues": 3, "beads": 11}, "penta": {"residues": 5, "beads": 15}, "hepta": {"residues": RESIDUES, "beads": BEADS}}
 MASS_LENGTH = {"tri": {"M2": 630.0, "M3": 648.0}, "penta": {"M2": 918.0, "M3": 864.0}}
-CAT_ZH = {"same_direction_separated": "same-direction range separated", "reverse_separated": "reverse range separated", "unresolved": "unresolved"}
+CAT_LABEL = {"same_direction_separated": "same-direction range separated", "reverse_separated": "reverse range separated", "unresolved": "unresolved"}
 WITHIN_WORDS = {"O": ("higher", "lower"), "d": ("longer", "shorter"), "U": ("higher", "lower"), "A": ("higher", "lower")}
 POSTHOC = {"A", "U"}; POSTHOC_TAG = "·post-hoc direction"; TRI_TAG = "·tripeptide direction"
 NO_PENTA, NO_TRI = "no pentapeptide direction (reported against the tripeptide direction only)", "no tripeptide direction"
@@ -171,7 +124,6 @@ def sep(f, g):
     return "overlap"
 
 
-# ---------------------------------------------------------------- frozen reference layers (re-derived from the pinned tables)
 def _tsv(path):
     with open(path, encoding="utf-8", newline="") as fh: return list(csv.DictReader(fh, delimiter="\t"))
 
@@ -239,8 +191,6 @@ def relation(t, p):
 
 
 def reference_layers():
-    """Both layers per (model, quantity, reference) with per-window batch contrasts, separations, pooled C, batch scale and dC1; plus the
-    tripeptide and pentapeptide per-sequence bases of the level shifts and batch offsets. Every cross-check refuses on mismatch."""
     tr, pt, full = tri_runs(), penta_table(), penta_full()
     cells_p3 = {(q["model"], q["window"], q["reference"], q["quantity"]): q for q in _tsv(P3_CELLS)}
     require(len(cells_p3) == 32, "penta3_cells_ne_32")
@@ -262,7 +212,7 @@ def reference_layers():
                         require(x["separation"] == y["separation"] and "%+.4f" % x["C"] == "%+.4f" % y["C"], f"penta_table_ne_full_precision:{m}:{w}:{ref}:{q}:{b}")
                         if basis is not None:
                             s = y["separation"]; cat = "unresolved" if s == "overlap" else ("same_direction_separated" if s == basis else "reverse_separated")
-                            require(c["category_" + b].startswith(CAT_ZH[cat]), f"penta3_category_ne_rederived:{m}:{w}:{ref}:{q}:{b}")
+                            require(c["category_" + b].startswith(CAT_LABEL[cat]), f"penta3_category_ne_rederived:{m}:{w}:{ref}:{q}:{b}")
                     require("%+.4f" % P[w]["pooled"] == "%+.4f" % PF[w]["pooled"], f"penta_pooled_table_ne_full:{m}:{w}:{ref}:{q}")
                     n_cells += 1
                 t, p = _direction(T), _direction(P)
@@ -273,7 +223,6 @@ def reference_layers():
     require({k: {r: layers[(k[0], k[1], r)]["penta_dir"] for r in REFS} for k in PENTA_DIR} == PENTA_DIR, "penta_directions_ne_frozen_constant")
     rel = [L["relation"] for L in layers.values()]
     require({k: rel.count(k) for k in RELATION_COUNTS} == RELATION_COUNTS and len(rel) == 16, "layer_relation_counts_ne_note")
-    # per-sequence bases (pooled six runs; batch offsets) == the pinned penta3 tables
     lv = {(q["model"], q["window"], q["sequence"], q["quantity"]): q for q in _tsv(P3_LEVEL)}
     off = {(q["model"], q["window"], q["sequence"], q["quantity"]): q for q in _tsv(P3_OFFSETS)}
     bases = {}
@@ -293,7 +242,6 @@ def reference_layers():
     return layers, bases, {"penta3_cells_rechecked": n_cells, "level_and_offset_bases_rechecked": len(bases)}
 
 
-# ---------------------------------------------------------------- the note's frozen rows (§4.2), checked at the printed precision
 NUM_CELL = re.compile(r"([+−-])(\d+\.\d+)\((\+|−|overlap)\)")
 NUM = re.compile(r"([+−-])(\d+\.\d+)")
 SYM = {"above": "+", "below": "−", "overlap": "overlap"}
@@ -311,26 +259,18 @@ UNUM = re.compile(r"(\d+\.\d+)")
 
 
 def resolution(later, earlier):
-    """Batch-value resolution of a shift between two lengths (note §4.5; unpaired, two batch values against two, description only): 'above'
-    when both batch C of the later length are strictly above both of the earlier, 'below' when strictly below, else 'overlap'; None when a
-    batch value is missing. Signed C, not |C|."""
     if later is None or earlier is None or None in later or None in earlier: return None
     if min(later) > max(earlier): return "above"
     if max(later) < min(earlier): return "below"
     return "overlap"
 
 
-def resolution_zh(r, a, b):
+def resolution_label(r, a, b):
     if r is None: return UNJUDGEABLE
     return {"above": f"{a} above {b} (batch values separated)", "below": f"{a} below {b} (batch values separated)", "overlap": f"{a}−{b} shift unresolved (batch values overlap)"}[r]
 
 
 def check_note_text(text, layers):
-    """Each (model, quantity, reference) has exactly one direction row '| M | q | ref |' (10 columns: pentapeptide direction word in column 4,
-    tripeptide direction word in column 7, layer relation in column 10; 8 value cells penta main A, B, penta late A, B, tri main B3, B4, tri
-    late B3, B4 equal at the printed digits, with the re-derived range symbol) and exactly one pooled row '| pooled | M | q | ref |' (10 columns;
-    per window C3 / C5 / C5 - C3, the batch scales s3 / s5 and the batch-value resolution word of C5 against C3); the label names, tags,
-    category words, the level-shift label and the denominator sentence of the embedding disclosure are present verbatim. Any mismatch refuses."""
     lines = text.splitlines()
     for (m, q, ref), L in layers.items():
         rows = [x for x in lines if x.startswith(f"| {m} | {q} | {ref} |")]
@@ -352,18 +292,16 @@ def check_note_text(text, layers):
             sc = UNUM.findall(pc[isc]); require(len(sc) == 2 and not set("+−-") & set(pc[isc]), f"note_scales_ne_2:{m}:{q}:{ref}:{w}")
             for dg, v in zip(sc, (T["scale"], P["scale"])): require(("%." + str(len(dg.split(".")[1])) + "f") % v == dg, f"note_scale_ne_rederived:{m}:{q}:{ref}:{w}")
             r = resolution([P["batches"][b]["C"] for b in BATCHES], [T["batches"][b]["C"] for b in TRI_BATCHES])
-            require(pc[ir] == resolution_zh(r, "C5", "C3"), f"note_shift_word_ne_rederived:{m}:{q}:{ref}:{w}")
+            require(pc[ir] == resolution_label(r, "C5", "C3"), f"note_shift_word_ne_rederived:{m}:{q}:{ref}:{w}")
     for s in REQUIRED_NOTE_STRINGS: require(s in text, "note_required_string_missing:" + s)
 
 
-# ---------------------------------------------------------------- hepta readouts (penta3 loader, four nodes with one batch each)
 def arm_runs(node):
     half = NODE_ARM[node][-1]
     return [f"{s}_{r}" for s in SEQS for r in BATCHES[half]]
 
 
 def load_readouts(paths, cand, csha, note_sha, payload_sha, allow_incomplete=False):
-    """Every node of the candidate is accounted for: read runs, excluded runs (quoted status), missing readouts, stops, holds."""
     require(cand.get("declaration", {}).get("sha256") == note_sha, "candidate_declaration_ne_note")
     require(cand.get("payload", {}).get("sha256") == payload_sha, "candidate_payload_ne_pin")
     require(set(cand.get("programs", {})) == set(NODES) and set(cand.get("runs", {})) == set(NODES), "candidate_nodes_ne_four")
@@ -448,44 +386,39 @@ def collect(runs, missing, holds, model, seqs, reps, w, q):
 
 
 def batch_cell(runs, missing, holds, model, ref, w, q, reps):
-    """One batch (or the pooled six v six): C7, the strict range separation and the within-heptapeptide word; a missing run -> codes."""
     vals, miss, held = collect(runs, missing, holds, model, (FOCAL, ref), reps, w, q)
     f, g = vals[FOCAL], vals[ref]
     if miss: return {"separation": None, "missing_codes": sorted({m["code"] for m in miss}), "missing": miss, "release_hold": held, "focus_values": f, "ref_values": g}
     s = sep(f, g)
-    return {"C_hepta": mean(f) - mean(g), "separation": s, "within_zh": within_zh(q, s), "focus_values": f, "ref_values": g,
+    return {"C_hepta": mean(f) - mean(g), "separation": s, "within_label": within_label(q, s), "focus_values": f, "ref_values": g,
             "focus_range": [min(f), max(f)], "ref_range": [min(g), max(g)], "release_hold": held}
 
 
-def within_zh(q, s):
+def within_label(q, s):
     if s == "overlap": return "unresolved (ranges overlap)"
     hi, lo = WITHIN_WORDS[q]; return "SSFKFSS " + (hi if s == "above" else lo) + " (range separated)"
 
 
 def within_cross(a, b):
-    """Within the heptapeptides (note §4.2 step 1): both batches <word> when both batches separate the same way, else the batch pair."""
-    name = lambda x: x["within_zh"] if x["separation"] else "/".join(x["missing_codes"])
-    if a["separation"] and a["separation"] == b["separation"] and a["separation"] != "overlap": return "both batches " + a["within_zh"]
+    name = lambda x: x["within_label"] if x["separation"] else "/".join(x["missing_codes"])
+    if a["separation"] and a["separation"] == b["separation"] and a["separation"] != "overlap": return "both batches " + a["within_label"]
     return f"A {name(a)} / B {name(b)}"
 
 
 def against(b, basis, tag):
-    """One batch against a layer direction: the pentapeptide (main transfer) layer, or the tripeptide (whole-process) layer with its tag."""
     if b["separation"] is None: return {"category": None, "missing_codes": b["missing_codes"]}
     s = b["separation"]; cat = "unresolved" if s == "overlap" else ("same_direction_separated" if s == basis else "reverse_separated")
-    return {"category": cat, "category_zh": CAT_ZH[cat] + (tag if cat != "unresolved" else ""), "separation": s}
+    return {"category": cat, "category_label": CAT_LABEL[cat] + (tag if cat != "unresolved" else ""), "separation": s}
 
 
 def cross(a, b, tag=""):
-    name = lambda x: x["category_zh"] if x["category"] else "/".join(x["missing_codes"])
+    name = lambda x: x["category_label"] if x["category"] else "/".join(x["missing_codes"])
     if a["category"] == b["category"] == "same_direction_separated": return "both batches same-direction range separated" + tag
     if a["category"] == b["category"] == "reverse_separated": return "both batches reverse range separated" + tag
     return f"A {name(a)} / B {name(b)}"
 
 
 def derived_label(t, p, a, b):
-    """Note §4.4, defined before data, description only, never a gate: relative to the pentapeptide (main transfer) direction p; the cell
-    without one (M2 O vs SSFFKSS) against the tripeptide direction t only. a, b: the two batches (separation None = a batch missing)."""
     require(t is not None or p is not None, "cell_without_any_layer_direction")
     if a["separation"] is None or b["separation"] is None: return NOT_EVALUABLE
     sa, sb = a["separation"], b["separation"]
@@ -496,7 +429,6 @@ def derived_label(t, p, a, b):
 
 
 def magnitude(c, cref, has_direction):
-    """|C7| - |C_ref| only where that layer has a direction and the pooled values share a non-zero sign (note §4.5)."""
     if c is None: return None, "not_computed"
     if not has_direction: return None, "no_direction_in_layer_no_comparison"
     if c != 0 and cref != 0 and (c > 0) == (cref > 0): return abs(c) - abs(cref), "same_sign"
@@ -513,8 +445,6 @@ def sign_relation(a, b):
 
 
 def judge(runs, missing, holds, layers):
-    """Note §4: within the heptapeptides first, then the pentapeptide (main transfer) layer with the derived label, then the tripeptide
-    (whole-process) layer; C3 / C5 / C7, the three shifts with their batch-value resolutions, scales and |C| comparisons; embedding check."""
     cells, models, shifts = [], {}, []
     for model in MODELS:
         od = {}
@@ -550,16 +480,16 @@ def judge(runs, missing, holds, layers):
                             "C5_minus_C3": L["dC1"][w], "C7_minus_C5": None if c7 is None else c7 - c5, "C7_minus_C3": None if c7 is None else c7 - c3,
                             "scales": {"s7_C7_A_minus_B_abs": None if None in c7b else abs(c7b[0] - c7b[1]), "s5_C5_A_minus_B_abs": P["scale"],
                                        "s3_C3_B3_minus_B4_abs": T["scale"]},
-                            "resolution": res, "resolution_zh": {"C5_vs_C3": resolution_zh(res["C5_vs_C3"], "C5", "C3"),
-                                                                 "C7_vs_C5": resolution_zh(res["C7_vs_C5"], "C7", "C5"),
-                                                                 "C7_vs_C3": resolution_zh(res["C7_vs_C3"], "C7", "C3")},
+                            "resolution": res, "resolution_label": {"C5_vs_C3": resolution_label(res["C5_vs_C3"], "C5", "C3"),
+                                                                 "C7_vs_C5": resolution_label(res["C7_vs_C5"], "C7", "C5"),
+                                                                 "C7_vs_C3": resolution_label(res["C7_vs_C3"], "C7", "C3")},
                             "abs_C7_minus_abs_C5": m75, "magnitude_rule_penta": r75, "size_word_penta": size_word(m75),
                             "abs_C7_minus_abs_C3": m73, "magnitude_rule_tri": r73, "size_word_tri": size_word(m73),
                             "release_hold": held, "missing": pooled.get("missing", [])}
                     cells.append(cell)
                     shifts.append({"model": model, "window": w, "reference": ref, "quantity": q, "dC1_C5_minus_C3": L["dC1"][w],
                                    "dC2_C7_minus_C5": cell["C7_minus_C5"], "relation": sign_relation(L["dC1"][w], cell["C7_minus_C5"]),
-                                   "resolution_C5_vs_C3": cell["resolution_zh"]["C5_vs_C3"], "resolution_C7_vs_C5": cell["resolution_zh"]["C7_vs_C5"],
+                                   "resolution_C5_vs_C3": cell["resolution_label"]["C5_vs_C3"], "resolution_C7_vs_C5": cell["resolution_label"]["C7_vs_C5"],
                                    "release_hold": held, "missing": cell["missing"]})
                     if q in ("O", "d"): od[(w, ref, q)] = cell
         key = lambda r, q: f"{r}:{q}"
@@ -575,10 +505,7 @@ def judge(runs, missing, holds, layers):
             "release_hold": {f"{k[0]}:{k[1]}_{k[2]}": v for k, v in sorted(holds.items())}}
 
 
-# ---------------------------------------------------------------- concentration inputs (TPR check receipts; local run-receipt copies)
 def load_tpr_checks(paths):
-    """Per pipeline the per-peptide mass from passing production TPR check receipts (all rows passing, one mass, = expectation). A receipt that
-    is not PASS is recorded and not used; a wrong schema / checker or two different masses refuse."""
     mass, facts = {}, []
     for p in paths:
         doc = json.loads(Path(p).read_text(encoding="utf-8"))
@@ -624,8 +551,6 @@ def composition(seq, beads):
 
 
 def concentration_table(runs, missing, holds, mass, idx):
-    """Per run x window (note §3): c, 2c, 7c, 19c, mass, NA / CL, equivalent edge, composition; residue 7c beside the tripeptide high package
-    residue 3c (a residue-concentration comparison only)."""
     rows = []
     for node in NODES:
         model = NODE_MODEL[node]; lo, hi = tri_high_range(model)
@@ -655,9 +580,6 @@ def concentration_table(runs, missing, holds, mass, idx):
 
 
 def concentration_by_length(runs, missing, holds, mass):
-    """Note §3: per model x window x heptapeptide sequence, the tripeptide-low, pentapeptide and heptapeptide rows (six runs each): peptide
-    concentration c, aromatic residues 2c, residues and beads per length, mass and composition, side by side and never merged into one
-    'concentration'. Tripeptide and pentapeptide values from the pinned tables; the pentapeptide mass is checked against the note's label."""
     tr, pt = tri_runs(), penta_table(); rows = []
     for model in MODELS:
         for w in WINDOWS:
@@ -687,7 +609,6 @@ def concentration_by_length(runs, missing, holds, mass):
     return rows
 
 
-# ---------------------------------------------------------------- companion tables
 def companion_tables(runs, missing, holds, bases):
     per_run, per_block, offsets, level = [], [], [], []
     for (model, seq, rep), r in sorted(runs.items()):
@@ -722,7 +643,6 @@ def companion_tables(runs, missing, holds, bases):
     return per_run, per_block, offsets, level
 
 
-# ---------------------------------------------------------------- output
 def fmt(v):
     if v is None: return ""
     if isinstance(v, bool): return "true" if v else "false"
@@ -747,8 +667,8 @@ MAG_TEXT = {"not_computed": UNJUDGEABLE, "no_direction_in_layer_no_comparison": 
 def cell_rows(j):
     out = []
     u = lambda v: UNJUDGEABLE if v is None else v
-    wz = lambda x: x["within_zh"] if x["separation"] else "/".join(x["missing_codes"])
-    catn = lambda x: x.get("category_zh") or "/".join(x["missing_codes"])
+    wz = lambda x: x["within_label"] if x["separation"] else "/".join(x["missing_codes"])
+    catn = lambda x: x.get("category_label") or "/".join(x["missing_codes"])
     for c in j["cells"]:
         a, b, ml, wl, s = c["batch_A"], c["batch_B"], c["main_layer"], c["whole_process_layer"], c["scales"]
         mag = lambda key, rule: c[key] if c[rule] == "same_sign" else MAG_TEXT[c[rule]]
@@ -767,8 +687,8 @@ def cell_rows(j):
                     "C5_minus_C3": c["C5_minus_C3"], "C7_minus_C5": u(c["C7_minus_C5"]), "C7_minus_C3": u(c["C7_minus_C3"]),
                     "s7_C7_A_minus_B_abs": u(s["s7_C7_A_minus_B_abs"]), "s5_C5_A_minus_B_abs": s["s5_C5_A_minus_B_abs"],
                     "s3_C3_B3_minus_B4_abs": s["s3_C3_B3_minus_B4_abs"],
-                    "resolution_C5_vs_C3": c["resolution_zh"]["C5_vs_C3"], "resolution_C7_vs_C5": c["resolution_zh"]["C7_vs_C5"],
-                    "resolution_C7_vs_C3": c["resolution_zh"]["C7_vs_C3"],
+                    "resolution_C5_vs_C3": c["resolution_label"]["C5_vs_C3"], "resolution_C7_vs_C5": c["resolution_label"]["C7_vs_C5"],
+                    "resolution_C7_vs_C3": c["resolution_label"]["C7_vs_C3"],
                     "abs_C7_minus_abs_C5": mag("abs_C7_minus_abs_C5", "magnitude_rule_penta"), "size_word_penta": c["size_word_penta"] or "",
                     "magnitude_rule_penta": c["magnitude_rule_penta"],
                     "abs_C7_minus_abs_C3": mag("abs_C7_minus_abs_C3", "magnitude_rule_tri"), "size_word_tri": c["size_word_tri"] or "",
@@ -842,14 +762,10 @@ def build(paths, candidate, out, allow_incomplete=False, tpr_checks=(), receipt_
     return meta, j
 
 
-# ---------------------------------------------------------------- self-test (synthetic readouts; real pinned tables and the v2 draft note)
 _BASE = {"M2": {"O": {"SSKFFSS": 0.30, "SSFKFSS": 0.25, "SSFFKSS": 0.31}, "d": {"SSKFFSS": 0.70, "SSFKFSS": 0.85, "SSFFKSS": 0.95},
                 "U": {"SSKFFSS": 9.0, "SSFKFSS": 9.5, "SSFFKSS": 9.0}, "A": {"SSKFFSS": 12.0, "SSFKFSS": 12.5, "SSFFKSS": 12.0}},
          "M3": {"O": {"SSKFFSS": 0.15, "SSFKFSS": 0.35, "SSFFKSS": 0.16}, "d": {"SSKFFSS": 1.00, "SSFKFSS": 0.62, "SSFFKSS": 0.99},
                 "U": {"SSKFFSS": 9.8, "SSFKFSS": 9.5, "SSFFKSS": 10.0}, "A": {"SSKFFSS": 11.0, "SSFKFSS": 12.0, "SSFFKSS": 11.5}}}
-# (model, sequence, batch, quantity) overrides. Baseline: one batch overlapping (M2 A vs SSFFKSS) and two batches separated in opposite
-# directions (M3 A vs SSFFKSS). Variant: reverse to tripeptide (no pentapeptide direction) (M2 O vs SSFFKSS), returns to tripeptide direction for A (M2 A vs SSKFFSS), and an unresolved
-# C7 - C5 shift in the main window with a resolved one in the late window (M3 O vs SSKFFSS).
 _OVR = {("M2", "SSFFKSS", "B", "A"): 12.5, ("M3", "SSFFKSS", "B", "A"): 12.5}
 _VARIANT = {("M2", "SSFFKSS", "A", "O"): 0.20, ("M2", "SSFFKSS", "B", "O"): 0.20, ("M2", "SSKFFSS", "A", "A"): 13.0, ("M2", "SSKFFSS", "B", "A"): 13.0,
             ("M3", "SSKFFSS", "A", "O"): 0.10, ("M3", "SSKFFSS", "B", "O"): 0.093}
@@ -888,7 +804,6 @@ def self_test(tmp_root=None):
        and abs(L("M3", "O", "SSKFFSS")["tri"]["main"]["batches"]["B3"]["C"] - 0.2416) < 5e-5 and abs(L("M2", "A", "SSKFFSS")["penta"]["main"]["batches"]["A"]["C"] - 1.689) < 5e-4
        and L("M3", "U", "SSKFFSS")["relation"] == "pentapeptide layer only" and L("M2", "O", "SSFFKSS")["relation"] == "tripeptide layer only"
        and abs(L("M2", "U", "SSKFFSS")["dC1"]["main"] - 0.660) < 5e-4)
-    # the note's frozen rows: the v2 draft (pinned) passes; mutations are refused
     require(sha(DRAFT_NOTE) == DRAFT_SHA, "draft_note_drifted"); draft = DRAFT_NOTE.read_text(encoding="utf-8")
     check_note_text(draft, layers); ok("note_rows_check_passes_on_v2_draft", True)
     muts = {"digit": ("| M2 | O | SSKFFSS | higher | +0.0214(+)", "| M2 | O | SSKFFSS | higher | +0.0215(+)", "note_value_ne_rederived:M2:O:SSKFFSS"),
@@ -909,7 +824,6 @@ def self_test(tmp_root=None):
     dup = draft + "\n" + next(x for x in draft.splitlines() if x.startswith("| M2 | d | SSKFFSS |"))
     res["duplicate_row"] = refused(lambda: check_note_text(dup, layers), "note_direction_row_not_unique:M2:d:SSKFFSS")
     ok("note_rows_check_refuses_mutations_%d" % len(res), all(res.values()) and len(res) == 11)
-    # the label table of note §4.4, every label and the missing case, and the shift / magnitude rules of §4.5
     T_, B_, O_ = "above", "below", "overlap"
     cases = [(T_, T_, T_, T_, LABEL_CONT), (T_, T_, B_, B_, LABEL_REV), (B_, T_, B_, B_, LABEL_BACK), (B_, T_, T_, T_, LABEL_CONT),
              (T_, B_, T_, T_, LABEL_BACK), (None, T_, B_, B_, LABEL_REV), (None, T_, T_, T_, LABEL_CONT), (B_, None, B_, B_, LABEL_TRI_SAME),
@@ -920,12 +834,11 @@ def self_test(tmp_root=None):
        and refused(lambda: lab(None, None, T_, T_), "cell_without_any_layer_direction"))
     ok("shift_resolution_rule", resolution([2.0, 3.0], [0.0, 1.0]) == "above" and resolution([0.0, 0.5], [1.0, 2.0]) == "below"
        and resolution([0.5, 1.5], [1.0, 2.0]) == "overlap" and resolution([1.0, 2.0], [2.0, 3.0]) == "overlap" and resolution([None, 1.0], [0.0, 0.1]) is None
-       and resolution(None, [0.0, 0.1]) is None and resolution_zh(None, "C7", "C5") == UNJUDGEABLE
-       and resolution_zh("overlap", "C7", "C5") == "C7−C5 shift unresolved (batch values overlap)" and resolution_zh("above", "C7", "C3") == "C7 above C3 (batch values separated)")
+       and resolution(None, [0.0, 0.1]) is None and resolution_label(None, "C7", "C5") == UNJUDGEABLE
+       and resolution_label("overlap", "C7", "C5") == "C7−C5 shift unresolved (batch values overlap)" and resolution_label("above", "C7", "C3") == "C7 above C3 (batch values separated)")
     ok("magnitude_rule", magnitude(None, 1.0, True) == (None, "not_computed") and magnitude(0.5, 1.0, False) == (None, "no_direction_in_layer_no_comparison")
        and magnitude(-0.5, 1.0, True) == (None, "sign_differs_or_zero_category_only") and magnitude(0.0, 1.0, True)[1] == "sign_differs_or_zero_category_only"
        and magnitude(-0.5, -1.0, True) == (-0.5, "same_sign") and size_word(-0.5) == "smaller" and size_word(0.2) == "larger" and size_word(0.0) == "equal")
-    # synthetic candidate, receipts, streams (baseline and variant share the candidate and the receipts)
     td = Path(tempfile.mkdtemp(prefix="hepta3_tables_v2_selftest_", dir=tmp_root)).resolve(); rdir = td / "receipts"; rdir.mkdir()
     note_sha, payload_sha = "f" * 64, "e" * 64
     cand = {"declaration": {"sha256": note_sha}, "payload": {"sha256": payload_sha}, "programs": {}, "runs": {}}; rs_by, rs_var = {}, {}
@@ -982,7 +895,7 @@ def self_test(tmp_root=None):
        and abs(o["abs_C7_minus_abs_C3"] - (0.05 - abs(o["C3"]["pooled"]))) < 1e-9 and o["size_word_tri"] == "smaller"
        and abs(o["C7_minus_C5"] - (-0.05 - o["C5"]["pooled"])) < 1e-9 and abs(o["C7_minus_C3"] - (-0.05 - o["C3"]["pooled"])) < 1e-9
        and abs(o["C5_minus_C3"] - (o["C5"]["pooled"] - o["C3"]["pooled"])) < 1e-12 and abs(o["scales"]["s7_C7_A_minus_B_abs"]) < 1e-9
-       and abs(o["scales"]["s3_C3_B3_minus_B4_abs"] - 0.0043) < 1e-4 and o["resolution_zh"] == {"C5_vs_C3": "C5 above C3 (batch values separated)",
+       and abs(o["scales"]["s3_C3_B3_minus_B4_abs"] - 0.0043) < 1e-4 and o["resolution_label"] == {"C5_vs_C3": "C5 above C3 (batch values separated)",
                                                                                                    "C7_vs_C5": "C7 below C5 (batch values separated)", "C7_vs_C3": "C7 above C3 (batch values separated)"}
        and e["magnitude_rule_tri"] == "no_direction_in_layer_no_comparison" and e["magnitude_rule_penta"] == "sign_differs_or_zero_category_only"
        and f2["magnitude_rule_penta"] == "no_direction_in_layer_no_comparison" and abs(f2["abs_C7_minus_abs_C3"] - (0.06 - abs(f2["C3"]["pooled"]))) < 1e-9
@@ -1000,7 +913,7 @@ def self_test(tmp_root=None):
                                                   and cell(jv, "M2", w, "SSKFFSS", "A")["derived_label"] == LABEL_BACK
                                                   and cell(jv, "M2", w, "SSFFKSS", "O")["whole_process_layer"]["cross_batch"] == "both batches reverse range separated·tripeptide direction" for w in WINDOWS)
        and v3("main")["derived_label"] == LABEL_CONT and v3("main")["resolution"]["C7_vs_C5"] == "overlap"
-       and v3("main")["resolution_zh"]["C7_vs_C5"] == "C7−C5 shift unresolved (batch values overlap)" and v3("late")["resolution"]["C7_vs_C5"] == "above"
+       and v3("main")["resolution_label"]["C7_vs_C5"] == "C7−C5 shift unresolved (batch values overlap)" and v3("late")["resolution"]["C7_vs_C5"] == "above"
        and abs(v3("main")["scales"]["s7_C7_A_minus_B_abs"] - 0.007) < 1e-9
        and next(s for s in jv["embedding_shift"]["rows"] if (s["model"], s["window"], s["reference"], s["quantity"]) == ("M3", "main", "SSKFFSS", "O"))["resolution_C7_vs_C5"]
        == "C7−C5 shift unresolved (batch values overlap)")
@@ -1010,7 +923,6 @@ def self_test(tmp_root=None):
        and abs(x["shift_hepta_minus_penta"] - (0.151 - bases[("M3", "main", "SSKFFSS", "O")]["penta_mean"])) < 1e-9
        and abs(x["shift_hepta_minus_tri"] - (0.151 - bases[("M3", "main", "SSKFFSS", "O")]["tri_mean"])) < 1e-9
        and all(abs(r["hepta_batch_offset_B_minus_A"]) < 1e-12 for r in off if (r["model"], r["sequence"], r["quantity"]) not in {("M2", "SSFFKSS", "A"), ("M3", "SSFFKSS", "A")}))
-    # concentration: TPR receipts (mass), local receipt copies (ions), box edge, residue 7c beside the tripeptide high 3c, per-length table
     def tdoc(pl, status="HEPTA3_TPR_CHECK_PASS", m=None, checker=None, rows=1):
         d = {"schema": TPR_SCHEMA, "status": status, "pipeline": pl, "checker": {"sha256": checker or PINS[TPR_CHECKER]}, "host": "h", "utc": "u", "argv": [],
              "tprs": [{"pass": status == TPR_PASS, "facts": {"mass_total": m or MASS_EXPECTED[pl], "n_atoms": BEADS}} for _ in range(rows)]}
@@ -1043,20 +955,17 @@ def self_test(tmp_root=None):
        and h0["n_runs"] == 6 and abs(h0["c_mM"] - 145.1) < 1e-9 and abs(h0["residue_mM"] - 7 * 145.1) < 1e-9 and abs(h0["aromatic_residue_2c_mM"] - 290.2) < 1e-9
        and abs(h0["mass_conc_g_per_L"] - 145.1 * 1.206) < 1e-9 and h0["mass_source"] == "production TPR check receipt" and not h0["missing"]
        and concentration_by_length(runs, missing, holds, {})[2]["mass_conc_g_per_L"] is None)
-    # identity / sha refusals
     ok("refuses_note_sha_in_readout_start", refused(lambda: load({**files, "xb1n": stream("xb1n", rs_by["xb1n"], start_sha="0" * 64)}), "readout_start_ne_candidate_or_note:xb1n"))
     ok("refuses_candidate_payload_sha", refused(lambda: load_readouts(files, cand, csha, note_sha, "0" * 64), "candidate_payload_ne_pin"))
     bad_c = json.loads(json.dumps(cand)); bad_c["runs"]["bj2"][0]["arm"] = "M2_HEPTA3_LOW_A"
     ok("refuses_node_arm_mismatch", refused(lambda: load_readouts(files, bad_c, csha, note_sha, payload_sha), "candidate_node_arm_or_model_ne:bj2"))
     bad_r = [dict(r) for r in rs_by["xb3n"]]; bad_r[0] = dict(bad_r[0], beads_per_peptide=15)
     ok("refuses_bead_count_ne_19", refused(lambda: load({**files, "xb3n": stream("xb3n", bad_r)}), "result_identity_ne:" + bad_r[0]["run"]))
-    # (a) a node's readout missing -> its 9 runs NOT_READ; within / layer cross names carry the code; labels not evaluable; resolutions and the
-    #     embedding check cannot be judged; level shift cannot be judged; both concentration tables carry the code
     r2 = load({n: files[n] for n in NODES if n != "xb3n"}, inc=True); j2 = judge(*r2[:3], layers); k2 = cell(j2, "M3", "main", "SSKFFSS", "O")
     ok("missing_readout_node", sum(1 for m in r2[1].values() if m["node"] == "xb3n" and m["code"] == "NOT_READ") == 9 and r2[3]["xb3n"]["status"] == "READOUT_MISSING"
        and k2["derived_label"] == NOT_EVALUABLE and k2["within_cross_batch"] == "A SSFKFSS higher (range separated) / B NOT_READ"
        and k2["main_layer"]["cross_batch"] == "A same-direction range separated / B NOT_READ" and k2["whole_process_layer"]["cross_batch"] == "A same-direction range separated·tripeptide direction / B NOT_READ"
-       and k2["resolution"]["C7_vs_C5"] is None and k2["resolution_zh"]["C7_vs_C3"] == UNJUDGEABLE and k2["scales"]["s7_C7_A_minus_B_abs"] is None
+       and k2["resolution"]["C7_vs_C5"] is None and k2["resolution_label"]["C7_vs_C3"] == UNJUDGEABLE and k2["scales"]["s7_C7_A_minus_B_abs"] is None
        and k2["magnitude_rule_penta"] == "not_computed" and k2["C7_minus_C5"] is None
        and set(j2["models"]["M3"]["main_labels"].values()) == {NOT_EVALUABLE} and j2["models"]["M2"]["main_labels"]["SSKFFSS:O"] == LABEL_BACK
        and j2["embedding_shift"]["counts_per_window"]["main"][UNJUDGEABLE] == 8
@@ -1069,20 +978,17 @@ def self_test(tmp_root=None):
        and g(cl2, "M3", "main", "SSKFFSS", "hepta")["c_mM"] is None and g(cl2, "M3", "main", "SSKFFSS", "hepta")["missing"].count(":NOT_READ") == 3
        and g(cl2, "M3", "main", "SSKFFSS", "penta")["c_mM"] is not None)
     ok("refuses_incomplete_without_flag", refused(lambda: load({n: files[n] for n in NODES if n != "xb3n"}), "readout_missing_refused_without_allow_incomplete:xb3n"))
-    # (b) stream break on bj2 after 4 runs: read runs held (transport anomaly), run 5 transport interrupted, the rest read not reached
     rb = rs_by["bj2"]; fb = stream("bj2", rb[:4], tail=[{"event": "RUN_START", "run": rb[4]["run"]}, {"event": "STREAM_CORRUPT"}, {"event": "SSH_CLOSED", "returncode": 0}])
     r3 = load({**files, "bj2": fb}, inc=True); j3 = judge(*r3[:3], layers)
     ok("transport_break", sum(1 for k, v in r3[2].items() if "TRANSPORT_ANOMALY_CHECK_UNDER_A9" in v) == 4 and r3[3]["bj2"]["status"] == "TRANSPORT_ANOMALY_CHECK_UNDER_A9"
        and r3[1][("M2",) + tuple(rb[4]["run"].split("_"))]["upstream_cause"] == "transport interrupted: no completion record after RUN_START"
        and sum(1 for m in r3[1].values() if m["node"] == "bj2" and m.get("upstream_cause") == "read not reached") == 4
        and "TRANSPORT_ANOMALY_CHECK_UNDER_A9" in cell(j3, "M2", "main", "SSKFFSS", "d")["release_hold"])
-    # (c) decode stop: TECHNICAL_STOP for that run only, rest read not reached (node read stopped: ...), no hold
     rx = rs_by["xb1n"]; stop_tail = [{"event": "RUN_START", "run": rx[5]["run"]}, {"event": "READOUT_STOP_NOT_PRODUCTION_FAILURE", "error": "RuntimeError:x"},
                                      {"event": "SSH_CLOSED", "returncode": 0}]
     r4 = load({**files, "xb1n": stream("xb1n", rx[:5], tail=stop_tail)}, inc=True)
     ok("decode_stop_is_technical_stop_of_that_run_only", [m["run"] for m in r4[1].values() if m["code"] == "TECHNICAL_STOP"] == [rx[5]["run"]]
        and sum(1 for m in r4[1].values() if m["code"] == "NOT_READ" and m["upstream_cause"].startswith("read not reached (node read stopped:")) == 3 and not r4[2])
-    # (d) excluded run (no PASS receipt): NOT_READ with the quoted status; batch A not evaluable everywhere, including the tripeptide-only cell
     c5 = json.loads(json.dumps(cand)); c5["excluded_not_bound"] = {"m2.1": {"SSFKFSS_r2": "B3_RUN_TECHNICAL_FAIL"}}
     c5["runs"]["m2.1"] = [c for c in c5["runs"]["m2.1"] if c["run"] != "SSFKFSS_r2"]; c5["programs"]["m2.1"]["n_runs"] = 8
     p5 = td / "candidate5.json"; p5.write_text(json.dumps(c5)); s5 = sha(p5)
@@ -1093,14 +999,12 @@ def self_test(tmp_root=None):
        and d5["within_cross_batch"] == "A NOT_READ / B SSFKFSS longer (range separated)" and d5["scales"]["s7_C7_A_minus_B_abs"] is None
        and cell(j5, "M2", "main", "SSFFKSS", "O")["derived_label"] == NOT_EVALUABLE and cell(j5, "M2", "late", "SSFFKSS", "O")["main_layer"] is None
        and set(j5["models"]["M2"]["main_labels"].values()) == {NOT_EVALUABLE})
-    # (e) SUPPORT_INSUFFICIENT: no O-covered frame in one run x window -> only that window's O cells; d, U, A unaffected
     rq = [dict(r) for r in rs_by["xb1n"]]; i0 = next(i for i, r in enumerate(rq) if r["run"] == "SSFKFSS_r1")
     rr = json.loads(json.dumps(rq[i0])); rr["layers"]["main"]["run_mean"]["O_frames_with_coverage"] = 0; rq[i0] = rr
     r6 = load({**files, "xb1n": stream("xb1n", rq)}); j6 = judge(*r6[:3], layers)
     ok("support_insufficient_only_O_of_that_window", cell(j6, "M3", "main", "SSKFFSS", "O")["derived_label"] == NOT_EVALUABLE
        and cell(j6, "M3", "main", "SSKFFSS", "O")["batch_A"]["missing_codes"] == ["SUPPORT_INSUFFICIENT"] and cell(j6, "M3", "late", "SSKFFSS", "O")["derived_label"] == LABEL_CONT
        and cell(j6, "M3", "main", "SSKFFSS", "d")["derived_label"] == LABEL_CONT and j6["models"]["M3"]["main_labels"]["SSKFFSS:O"] == NOT_EVALUABLE)
-    # (f) QC hold (A9) propagates to cells, model level, embedding rows, level shifts and both concentration tables
     rh = [dict(r) for r in rs_by["xb3n"]]; rh[0] = dict(rh[0], final_xtc_vs_GRO_qc={"agreement_within_0_002nm": False})
     r7 = load({**files, "xb3n": stream("xb3n", rh)}); j7 = judge(*r7[:3], layers); key = ("M3",) + tuple(rh[0]["run"].split("_"))
     lv7 = companion_tables(*r7[:3], bases)[3]; cc7 = concentration_table(*r7[:3], mass, idx); cl7 = concentration_by_length(*r7[:3], mass)
@@ -1110,7 +1014,6 @@ def self_test(tmp_root=None):
        and any("A9_qc_600ns" in s["release_hold"] for s in j7["embedding_shift"]["rows"])
        and next(r for r in lv7 if (r["model"], r["sequence"], r["quantity"], r["window"]) == ("M3", key[1], "O", "main"))["release_hold"] == "A9_qc_600ns"
        and row(cc7, *key)["release_hold"] == "A9_qc_600ns" and g(cl7, "M3", "main", key[1], "hepta")["release_hold"] == "A9_qc_600ns")
-    # outputs: rendered, written O_EXCL 0444, a second write refused
     meta, jj, texts = tabulate(runs, missing, holds, facts, layers, bases, mass, tf, idx, {"self_test": True})
     out = td / "out"; write_outputs(out, texts)
     modes = {p.name: oct(p.stat().st_mode & 0o777) for p in out.iterdir()}

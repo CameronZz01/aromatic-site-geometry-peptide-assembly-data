@@ -1,15 +1,5 @@
 #!/usr/bin/env python3
-"""Stage 2.1: Build corrected Figure 4 (178 mm wide, Arial >= 7 pt, editable SVG/PDF + 600 dpi PNG).
-
-Key Stage 2.1 scientific fixes:
-  - Panel a uses the EXACT frozen 24-trajectory probe library & seed 261219 from probe.py:
-    whole frame 38,185 -> 972; WFD mol #134 at 200.5 ns: 66/384 (17.2%) -> 3/384 (0.8%), 63 blocked.
-  - Embeds a dedicated miniature rigid-probe inset in the clean center column between the two 3D views,
-    showing one real rigid 12-bead WFD probe molecule, its highlighted anchor bead, and its straight
-    1.05 -> 0.55 nm approach path so readers immediately understand what translates along each ray.
-  - Panel c removes the grid-crossing baseline label and adds a clean dedicated right-hand 'Assembly base'
-    column reporting exact before -> after path share and relative % for all 4 rows (zero grid crossing!).
-"""
+"""Draw Figure 4 (178 mm wide; SVG, PDF and 600-dpi PNG)."""
 import csv
 import json
 import statistics as st
@@ -35,7 +25,7 @@ INK, MID, RULE, GRID = "#22303C", "#506174", "#C9D1D8", "#E1E7EC"
 BLUE, ORANGE, TEAL, BLK_RED, AMBER = "#205A80", "#B75225", "#188F6C", "#C74724", "#CC8224"
 
 W_PT = 178.0 * 72.0 / 25.4  # 504.57 pt
-H_PT = 456.0                # 160.9 mm (adds generous bottom clearance between x-labels & footnote)
+H_PT = 456.0
 
 font_manager.findfont("Arial", fallback_to_default=False)
 plt.rcParams.update({
@@ -122,7 +112,6 @@ def main():
     im_asm = Image.open(ASSETS / "fig4a_assembled.png").convert("RGBA")
     im_inset = trim_rgba(ASSETS / "fig4a_probe_inset.png", pad=10)
 
-    # Shared tight crop across BOTH 3D views so scale & target position stay 100% identical
     a1, a2 = np.asarray(im_iso)[:, :, 3] > 10, np.asarray(im_asm)[:, :, 3] > 10
     union_m = a1 | a2
     ys, xs = np.nonzero(union_m)
@@ -141,7 +130,6 @@ def main():
     def frule(x1, y, x2, col=RULE, lw=0.7):
         fig.add_artist(Line2D([x1 / W_PT, x2 / W_PT], [1.0 - y / H_PT] * 2, color=col, lw=lw))
 
-    # --- Panel a: Frozen 3D rigid-probe illustration + Center Rigid Probe Inset ---
     ftext(4, 15, "a", weight="bold", fontsize=11.0)
     ftext(17, 15, "Frozen WFD conformation: isolated vs assembled rigid-probe access", weight="bold", fontsize=9.0)
     ftext(499, 15, r"0.80 nm, $k$ = 5 kJ mol$^{-1}$ (200.5 ns)", ha="right", fontsize=7.6, color=MID)
@@ -170,7 +158,6 @@ def main():
     ax_asm.set_xlim(0, im_asm.width)
     ax_asm.set_ylim(im_asm.height, 0)
 
-    # Center column upper card: Real frozen rigid WFD probe schematic (not to scale)
     ax_in_box = pt_ax(fig, 203, 23, 98, 92)
     ax_in_box.set_xlim(0, 1)
     ax_in_box.set_ylim(0, 1)
@@ -189,7 +176,6 @@ def main():
     ftext(284, 97, "Target", ha="center", fontsize=6.6, color=BLUE, weight="bold")
     ftext(252, 108, "1.05 → 0.55 nm sweep", ha="center", fontsize=6.6, color=MID)
 
-    # Center column lower transition arrow: identical frozen trials, add 599 neighbours
     ax_mid = pt_ax(fig, 204, 118, 96, 56)
     ax_mid.set_xlim(0, 1)
     ax_mid.set_ylim(0, 1)
@@ -199,7 +185,6 @@ def main():
     ax_mid.text(0.50, 0.22, "same coords & 384\nfrozen library trials", ha="center", va="center",
                 fontsize=6.6, color=MID, linespacing=1.12)
 
-    # Compact legend strip under Panel a
     ax_la = pt_ax(fig, 6, 179, 494, 15)
     ax_la.set_xlim(0, 494)
     ax_la.set_ylim(0, 15)
@@ -223,7 +208,7 @@ def main():
 
     frule(4, 198, W_PT - 4, MID, 0.7)
 
-    # --- Bottom row: Panels b, c (+ dedicated Assembly base column), d ---
+    # Bottom row: Panels b, c (+ dedicated Assembly base column), d
     ftext(252, 213, "Mean and range of paired changes across six packings (600 WFD peptides; 4b,d: 50.5–349.5 ns; 4c: 30 frames)",
           ha="center", fontsize=7.8, color=MID)
 
@@ -254,7 +239,6 @@ def main():
             ax.plot(xf, 1.06, marker=sym, ms=4.3, color=col, transform=ax.transAxes, clip_on=False)
             ax.text(xf + 0.065, 1.06, lbl, transform=ax.transAxes, va="center", fontsize=7.3, color=INK, clip_on=False)
 
-    # Dedicated whitespace column to the right of Panel c for exact assembly baselines (ZERO grid crossing!)
     ftext(346, 241, "Assembly base", ha="center", weight="bold", fontsize=7.3, color=ORANGE)
     ftext(346, 249, "(before → after)", ha="center", fontsize=6.7, color=MID)
     frule(310, 252 + h_ax * (2.05 / 4.10), 382, MID, 0.55)
@@ -279,7 +263,6 @@ def main():
                 ax.errorbar([m], [yy], xerr=[[m - lo], [hi - m]], fmt=sym, ms=4.8, color=col,
                             capsize=2.2, elinewidth=1.2, zorder=5)
 
-        # Row-aligned assembly baseline in dedicated right-hand column (no grid overlap!)
         a_lo = float(lv[lo_key]["A"])
         a_hi = float(lv[hi_key]["A"])
         rel = 100.0 * (a_hi - a_lo) / a_lo
@@ -297,7 +280,6 @@ def main():
                   transform=ax_b.get_yaxis_transform(), fontsize=7.9, weight="bold", color=INK, linespacing=1.08)
 
     s_f25, s_n25 = float(lv[("25", "F")]["S"]), float(lv[("25", "N")]["S"])
-    # fontsize=7.3 keeps math superscript (-1) at 5.11 pt (> 5.0 pt) with +8 pt clearance below x-labels!
     ftext(252, 437,
           rf"Weaker torsion: 5 minus 25 kJ mol$^{{-1}}$.  Shorter spacing: 0.80 minus 0.95 nm.  Target-only bases ($k$ = 25): {s_f25:.1f}% (0.95 nm), {s_n25:.1f}% (0.80 nm).",
           ha="center", fontsize=7.3, color=MID)

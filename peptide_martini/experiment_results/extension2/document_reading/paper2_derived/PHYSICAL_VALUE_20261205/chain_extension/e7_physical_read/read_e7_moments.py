@@ -1,4 +1,4 @@
-"""Authorized single-pass E7 scalar geometry read. No access to trajectories or nodes."""
+"""Geometry moments of the pentapeptide runs without backbone springs."""
 import hashlib
 import io
 import json
@@ -23,7 +23,7 @@ N = BASE / "NODE_SOURCE_REVALIDATION_20261124"
 DEST = OUT / "E7_MOMENTS.json"
 MARK = OUT / "READ_STARTED.json"
 AUTH = "c03819fe62ac41ef9c9baebe03f82dd6d1ec3179b3240a8e73f699309b81a9eb"
-READER = "5ff7670c4e76ea2ec6c071206b22949e6a394dd96fb515f2ccf814a9efd17d93"
+READER = "6744fe76caab8b8524aa385710d35b22276d10103a0b9e811e9b61a43598d6cb"
 PINS = {
     OUT / "READ_AUTHORIZATION.md": AUTH,
     PV / "PHYSICAL_ANALYSIS_PLAN.md": "64c762e9005307bd55446e2864e69b437114003fe755c0f8df65da9ad8a47178",

@@ -1,14 +1,4 @@
-"""Offline P2a technical receipt only, no mdrun or scientific readout.
-
-python3 -B validation/thermo_prod.py --self-test
-python3 -B validation/thermo_prod.py s1_k5_N
-python3 -B validation/thermo_prod.py --all
-python3 -B validation/thermo_prod.py --summary
-
---raw-root is the experiment directory containing westc/ and weste/.
-Individual and summary reports are created exclusively. Never replaces an earlier
-report or writes to an input tree. Missing inputs block assessment, not a quality FAIL.
-"""
+"""Thermodynamic checks of the WFD production runs."""
 import argparse
 import datetime as dt
 import hashlib
@@ -42,9 +32,9 @@ PINS = {
     "trr/manifest.json": "c57fa1178dc364cf2bc2b9c1f00f097b970fadd3b62eabbceda1a4af4c8a97e8",
     "PROTOCOL.md": "1d07c7d08ebf99719b3ee3f1837af3c098ef5a9971887818318c86f010015977",
     "TRR_ADDENDUM.md": "d834561e58b95efb5dfad85c1385d4d6700f5ef29ef59ed19cfac068062ecf75",
-    "verify_input/audit.py": "4b1b2e9e22773cec9f59017f8cad5a1af78a304d79386a6f8b919302ae254c9c",
-    "verify_input/production_check.py": "e1f1277cdeddbfac5c925b1ac76460fe18cff0c4a961b8f097756f950a29d033",
-    "verify_trajectory/verify.py": "02e0a8ad59d37361d1947b37dba644d512d79bd004bb2e4a29c80357d45cf5ff",
+    "verify_input/audit.py": "eaca2a79629568c5ffd8dc0ab50184c55cf2a85d88b6e06062680721822d95f9",
+    "verify_input/production_check.py": "81c761c8ac11b9235d13cbc32eabacc7a3ed2638379092a6e7360abc40212b3c",
+    "verify_trajectory/verify.py": "2580bdc6223f4ec9c769e124d04c42777df618efcb748daab7b3ebce8ee484be",
 }
 STEPS = dict(em=30000,nvt=50000,npt=50000,md=17500000)
 PS = dict(nvt=500,npt=1000,md=350000)
@@ -141,9 +131,6 @@ def reference(tmp, arm, stage):
 
 
 def tpr_check(stage, text, baseline, entry):
-    # Compare the actual TPR to a local compile constrained to frozen inputs.
-    # Starting coordinates differ after EM. Dynamic Verlet buffer and auto-generated
-    # EM random seed are not treated as identity fields.
     n = entry["n"]
     def field(doc, key):
         return re.search(r"(?m)^\s*"+re.escape(key)+r"\s*=\s*(\S+)",doc)[1]
@@ -186,7 +173,6 @@ def tpr_check(stage, text, baseline, entry):
     need([ids for typ,ids,_ in terms if typ=="VSITE3"]==[(12,7,8,9)] and
          [ids for typ,ids,_ in terms if typ=="VSITEN"]==[(3,5),(3,4),(3,2),(3,1)],"virtual centers")
     if stage=="em":
-        # Bind EM to this packing, not just the same atom count.
         coord = lambda z: re.findall(r"\bx\[ *(\d+)\]=\{([^}]+)\}",z)
         start = coord(text)
         need(len(start)==n and start==coord(baseline),"EM packing mismatch")
@@ -197,7 +183,6 @@ def tpr_check(stage, text, baseline, entry):
 
 
 def energy_check(table, temperatures):
-    # EDR output order is not assumed: isolate temperature in a second selection.
     need(len(table)==len(temperatures)==3501,"energy record count")
     for rows, width in ((table,5),(temperatures,2)):
         for i,r in enumerate(rows):
@@ -344,7 +329,7 @@ def store(path, record):
         tmp.write(raw)
         tmp.flush()
         os.fsync(tmp.fileno())
-        os.link(tmp.name,path)  # atomic exclusive publish, no overwrite
+        os.link(tmp.name,path)
 
 
 def run(root, arm, entry):
@@ -399,7 +384,6 @@ def summary(root, meta):
 
 
 def self_test(meta):
-    # No experimental directories read by this path.
     negative = []
     def rejects(name, fn, *args):
         try:

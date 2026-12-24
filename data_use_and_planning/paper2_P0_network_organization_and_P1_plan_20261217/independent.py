@@ -1,4 +1,4 @@
-"""P0 spot checks from archived graph edges. No analysis outputs are read."""
+"""Spot checks from the archived graph edges with separate code."""
 import os
 
 for key in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
@@ -38,7 +38,7 @@ def child(receipt, path):
 
 def frames600(run):
     receipt = checked(ORG / "ROOT_ACCEPTANCE_1A_1B_20261119.json",
-                      "5b10d01a8a383f6798eb87feb40c57937e775355fcec50c7cdebcbbf1e61a7e1")
+                      "8ae3b3284e183fc3c5e47d851cd1a45ca18eed64e0bf5b7c3a9a85a725d49029")
     rel = "analysis_1b/ROOT_REVIEW/VERIFICATION.json"
     index = checked(ORG / rel, json.loads(receipt.read_text())["bindings"][rel])
     record = json.loads(index.read_text())["array_bindings"][run][0]

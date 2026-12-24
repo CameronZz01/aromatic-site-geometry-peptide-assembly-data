@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Batch A original low-condition AA bridge: locally re-fetched integer keys -> identity events from the accepted kernel -> independent recomputation (run by run).
-
-Processes only the runs under KEYS/ that passed checking. The kernel neighbor_events.py and the recomputer audit_m21.py are not changed by a single byte.
-Reads no trajectories, connects to no remote host, starts no MD; existing results are not overwritten; no group comparison of incomplete units (see READING_NOTE.md).
-Usage: python3 -B consume_a_batch.py (the script sets the numerical-library threads to 1).
-"""
+"""Partner-identity events of atomistic batch A from the saved contact keys, with a separate recomputation."""
 import os
 for _name in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMEXPR_NUM_THREADS'):
     os.environ[_name] = '1'
@@ -98,7 +93,6 @@ def prepare(receipt_path, avail):
             times.extend(t.tolist())
     need(len(idx['chunks']) == 227 and np.array_equal(times, np.arange(10000, 300001, 10)), 'full_10ps_grid:' + rid)
     need(sha(KERNEL) == avail['kernel']['sha256'], 'accepted_kernel_changed')
-    # give the byte-unchanged kernel a local source root: arrays point to the fetched keys, SMALL_RESULTS copied from the files received on 11-01.
     science = HERE / 'source' / rid / 'SCIENCE'
     science.mkdir(parents=True, exist_ok=True)
     link = science / 'arrays'

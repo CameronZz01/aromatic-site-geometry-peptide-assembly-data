@@ -1,4 +1,4 @@
-"""Contact composition for large graph cuts vs edges in exactly those frames."""
+"""Contact composition of the edges whose loss splits a cluster, against all edges of the same frames."""
 from fine import *
 from P0b.roles import classify,BIG
 def annotate(c,x,box,nb,site,resid,cut):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent raw-summary/four-arm replay, without the production consumer."""
+"""Recompute the graph and retention tables with separate code."""
 import argparse,json,math,pathlib,hashlib
 LAGS=(1,3,10,30,100);ARMS=('A','H','HPRIME','OFF')
 def near(a,b):

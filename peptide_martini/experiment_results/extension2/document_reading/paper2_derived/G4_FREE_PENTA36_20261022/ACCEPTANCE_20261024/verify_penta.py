@@ -1,4 +1,4 @@
-"""Independent saved-array review; no MD or trajectory decoding."""
+"""Check the pentapeptide arrays with separate code."""
 from pathlib import Path
 from decimal import Decimal
 import ast,datetime,hashlib,importlib.util,json,shlex,subprocess

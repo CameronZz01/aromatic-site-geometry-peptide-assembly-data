@@ -1,8 +1,4 @@
-"""Finite, one-process consumption of the eleven existing G4-low B sources.
-
-Uses only saved arrays and the unmodified accepted kernel through source_adapter.
-No scheduler, MD, raw-trajectory reader, source mutation, or automatic retry.
-"""
+"""Partner-identity events of eleven low-concentration Martini 2.1 runs."""
 from __future__ import annotations
 
 import argparse

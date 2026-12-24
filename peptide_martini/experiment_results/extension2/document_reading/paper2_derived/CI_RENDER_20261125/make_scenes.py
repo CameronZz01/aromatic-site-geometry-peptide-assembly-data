@@ -1,13 +1,5 @@
 #!/usr/bin/env python3
-"""Scenes for rendering the conformational-intervention boxes (execution line, 2026-11-25). Illustration only: single frames.
-Input (read only): the technical coordinate caches accepted by ROOT (GEOMETRIC_OPPORTUNITY_20261124/adequacy/coordinates/<run>/
-COORDINATES.npz: 12 saved time points of six runs, heavy atoms made whole, ring centres, registered contact masks). No XTC is decoded,
-no statistic of the paper is formed.
-Selection rules (fixed before looking at any picture):
-  box scene   = the saved time point closest to the middle of the primary window (154.5 ns), every run;
-  pair scene  = in that same frame, the FIRST WFD-WDF pair in index order whose registered mask is of the wanted layout class.
-Display criterion for 'connected' in the box scenes: any heavy-atom pair of two peptides within 0.45 nm (minimum image). This is NOT
-the registered contact (mapped aromatic sites within 0.60 nm); the registered pair counts of the frame are written next to it."""
+"""Scenes for rendering the boxes of the conformational intervention (illustration only)."""
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -39,7 +31,6 @@ for label, rid in RUNS.items():
     species = [str(s) for s in z['species']]
     resid = resid - resid.min(axis=1, keepdims=True) + 1 if resid.max() > 3 else resid
     n = len(species)
-    # display graph and the lattice shift that brings the closest atom pair of two molecules together
     adj, shift = np.zeros((n, n), bool), np.zeros((n, n, 3))
     for i in range(n):
         for j in range(i + 1, n):
@@ -65,7 +56,7 @@ for label, rid in RUNS.items():
         spans.append(wraps)
     x += placed[:, None, :]
     sizes = np.bincount(comp)
-    for c in range(len(sizes)):                              # put the centre of every piece back into the box
+    for c in range(len(sizes)):
         members = comp == c
         centre = x[members].reshape(-1, 3).mean(axis=0)
         x[members] -= box * np.floor(centre / box)
@@ -89,7 +80,7 @@ for label, rid in RUNS.items():
         pair = x[[i, j]].copy()
         d = pair[1].mean(axis=0) - pair[0].mean(axis=0)
         pair[1] -= box * np.round(d / box)
-        centres = np.stack([rc[i], rc[j]])                          # ring centres, moved with the same image as their molecule
+        centres = np.stack([rc[i], rc[j]])  # ring centres, moved with the same image as their molecule
         centres[0] += pair[0].mean(axis=0) - x[i].mean(axis=0) + (x[i].mean(axis=0) - z['whole_heavy_nm'][f][i].mean(axis=0))
         centres[1] += pair[1].mean(axis=0) - z['whole_heavy_nm'][f][j].mean(axis=0)
         m = int(masks[i, j])

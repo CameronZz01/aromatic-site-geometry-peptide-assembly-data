@@ -1,4 +1,4 @@
-"""Recompute S68a from separate arm means. No simulation or trajectory input."""
+"""Recompute Table S68a from the arm means."""
 from decimal import Decimal as D, ROUND_HALF_UP, ROUND_DOWN
 from pathlib import Path
 import csv
@@ -40,8 +40,6 @@ for r in rows:
     n = int(r['N'])
     assert n == (600 if s in ('KWW','WFD') else 1200)
     assert (r['lo_ns'],r['hi_ns'],r['frames']) == ('50.5','349.5','300')
-    # All means have exactly N*300 peptide–frame observations. Recover unique
-    # integer numerators, rejecting values off their physical grid.
     den = n * 300
     def count(field):
         x = D(r[field])*den

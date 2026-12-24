@@ -1,42 +1,5 @@
 #!/usr/bin/env python3
-"""Formal statistics entry of the conformational intervention (r1, 2026-11-20). No trajectory, no array, no contact table is opened here.
-
-The mathematics is that of ROOT_DESIGN_DECISIONS.md section 3 and of the reviewed numeric core intervention_stats.py (841f2c28):
-tau for question 1, H and J for question 2. This file adds what ROOT_REVIEW/STATS_ENTRY_REVIEW.md asked for (ST1 to ST5) and the
-outputs of design section 7 that the core did not print. The reviewed core is kept unchanged next to this file.
-
-  intervention_entry.py --values VALUES.json --gate GEOMETRY_GATE.json --out DIR
-  intervention_entry.py --self-test
-
-Input VALUES.json (written by read_intervention.py; one row per restrained run, identified, never positional):
-  {"schema": "ci-values-v1",
-   "runs": [{"run_id", "parent_run_id", "configuration": "AA-C"|"AA-F", "arm": "near"|"far", "batch": "A"|"B", "packing": 1..3,
-             "sites_sha256", "windows": {"main": {"delta_prime": float, "status": "REPORTABLE"|...}, "main_shift300": {...},
-                                         "main_h1": {...}, "main_h2": {...}}}, ...]}
-The unrestrained values U are NOT an input: they are taken, per parent run and per window, from the registered C reading
-(sha256 pinned below) and paired by parent identity through parents/PARENT_BINDING.json (sha256 pinned below).
-
-Refused (exit 3, nothing written): a value that is not a finite real number; a row that is repeated, that names a parent outside
-the twelve bound parents, or whose configuration, batch or packing differs from its parent; a caller-supplied U; a registered
-reference that is not the pinned file or does not reproduce the recorded G(U) > 0; a gate file that does not describe these runs.
-Reported as PLAN_INCOMPLETE (no label from fewer than six starts): a planned run that is absent or not REPORTABLE in the window.
-Reported as NOT_EVALUABLE_DEGENERATE_VARIANCE: an interval that cannot be formed because a group of six has zero variance.
-
-Sample unit: the six common starts of one configuration (A p1-p3, B p1-p3). Frames add no degrees of freedom.
-Question 1 (per configuration, primary window): tau_i = Delta_near(i) - Delta_far(i); mean, sd, two-sided 95 % t interval (df 5).
-  SUPPORTED  interval below 0 and at least 5 of 6 tau negative;  REVERSED  interval above 0 and at least 5 of 6 positive;
-  UNRESOLVED  interval contains 0;  MEAN_WITHOUT_START_CONSISTENCY  interval excludes 0 with fewer than 5 of 6 on its side.
-Question 2 (per arm a, primary window): G(a) = mean Delta_a(AA-F) - mean Delta_a(AA-C); G(U) the same on the parents.
-  z_minus = Delta_a - Delta_U and z_plus = Delta_a + Delta_U per start (pairing with the parent kept);
-  H = G(a) - G(U) and J = G(a) + G(U), each with a Welch 95 % interval over the two groups of six z.
-  ABSOLUTE_GAP_REDUCED only if the upper bound of H is below 0 and the lower bound of J is above 0; otherwise NOT_SHOWN_REDUCED
-  (values and intervals are given; this is not an equivalence statement and not evidence that the gap is unchanged).
-  The orientation is fixed by the recorded reference G(U) > 0; no automatic flip.
-  SIGN_AGREEMENT is a separate item. The comparability verdict of the geometry gate is carried next to every arm; a reduced gap
-  is described as "under comparable WFD distance populations" only when the gate of that arm says COMPARABLE.
-Report only, no label: the paired contrasts near - U and far - U, both batches listed separately, the shifted window with its own
-U (horizon check), and tau in the two halves of the primary window (no U exists for half windows, so no contrast with U there).
-"""
+"""Statistics of the conformational intervention from the stored run readings."""
 import argparse
 import hashlib
 import importlib.util
@@ -54,8 +17,8 @@ SCHEMA = 'ci-entry-v1'
 BINDING = HERE.parent / 'parents' / 'PARENT_BINDING.json'
 BINDING_SHA = 'f1b004486ff82b44227dacd5f9964ea8c9208e0c4f21025f2259326c8d479717'
 C_RESULTS = HERE.parents[1] / 'PARATERA_CLUSTER_20261023/HETERO_WFDWDF_AA24_20261114/DEPLOY/READ_C_AA/readout_AA/RESULTS.json'
-C_RESULTS_SHA = 'da173bb015b3faa5e61cd8459e73a4fd1d837b22bf58ae154b542f13d01aacc1'
-G_U_RECORDED = dict(value=0.1211, lo=0.0656, hi=0.1766)          # design v0.2 section 7, primary window
+C_RESULTS_SHA = '940e15e590dc9c5e11bb23bdb3d3ab40b7a31e5f0326daeffbbdb17e405ad968'
+G_U_RECORDED = dict(value=0.1211, lo=0.0656, hi=0.1766)
 CONFIGS, ARMS, STARTS = ('AA-C', 'AA-F'), ('near', 'far'), tuple((b, p) for b in 'AB' for p in (1, 2, 3))
 PRIMARY, HORIZON, HALVES = 'main', 'main_shift300', ('main_h1', 'main_h2')
 GATE_VERDICTS = ('COMPARABLE', 'NOT_COMPARABLE', 'PLAN_INCOMPLETE', 'NOT_ESTIMABLE')
@@ -80,13 +43,10 @@ def real(x, what):
 
 
 def six(values, what):
-    """Exactly six finite reals in a flat list or one-dimensional array. Nothing is broadcast."""
     refuse(isinstance(values, (list, tuple, np.ndarray)), 'not a sequence: ' + what)
     refuse(np.ndim(values) == 1 and len(values) == 6, 'needs exactly six values, got shape %s: %s' % (np.shape(values), what))
     return np.array([real(v.item() if isinstance(v, np.generic) else v, what) for v in values], float)
 
-
-# ---------------------------------------------------------------- numeric core
 
 def t_interval(v, what='sample'):
     v = six(v, what)
@@ -147,8 +107,6 @@ def paired(arm, u, what):
     return dict(values=[float(x) for x in d], **signs(d), **t_interval(d, what))
 
 
-# ---------------------------------------------------------------- identity: parents and the registered reference
-
 def parents(binding=BINDING, pin=BINDING_SHA):
     refuse(Path(binding).is_file() and sha(binding) == pin, 'parent binding file is not the pinned one')
     doc = json.loads(Path(binding).read_text())
@@ -164,7 +122,6 @@ def parents(binding=BINDING, pin=BINDING_SHA):
 
 
 def reference(window, results=C_RESULTS, pin=C_RESULTS_SHA):
-    """Delta' of the twelve unrestrained parents in one registered window, by parent run id."""
     refuse(Path(results).is_file() and sha(results) == pin, 'registered C reading is not the pinned file')
     doc = json.loads(Path(results).read_text())
     refuse(window in doc.get('windows', []), 'the registered C reading has no window ' + str(window))
@@ -193,10 +150,8 @@ def check_recorded_reference(u):
     return g
 
 
-# ---------------------------------------------------------------- assembling the 24 planned rows
-
 def assemble(doc, table):
-    """rows[(configuration, arm)][(batch, packing)] = row, after identity checks. Returns (rows, problems of the plan)."""
+    """rows[(configuration, arm)][(batch, packing)] = row, after identity checks."""
     refuse(isinstance(doc, dict) and doc.get('schema') == 'ci-values-v1' and isinstance(doc.get('runs'), list), 'VALUES.json: schema ci-values-v1 with a list of runs is required')
     refuse(not any(k in doc for k in ('U', 'reference', 'unrestrained')), 'VALUES.json must not carry unrestrained values; they come from the registered reading')
     by_parent = {v: k for k, v in table.items()}
@@ -228,7 +183,6 @@ def assemble(doc, table):
 
 
 def column(rows, cfg, arm, win):
-    """Six values in start order, or the reasons why the six are not all available."""
     out, why = [], []
     for b, p in STARTS:
         row = rows.get((cfg, arm), {}).get((b, p))
@@ -264,7 +218,7 @@ def gate_verdicts(gate, rows):
 
 
 def window_block(rows, u, win, labelled, verdicts):
-    """Questions 1 and 2 and the paired contrasts in one window. Labels only when `labelled`."""
+    """Questions 1 and 2 and the paired contrasts in one window."""
     out = dict(window=win, role='decision' if labelled else 'horizon check, values and intervals only', question1={}, question2={}, paired_with_parent={},
                reference=dict(source='registered C reading, window ' + win, values={c: [float(x) for x in u[c]] for c in CONFIGS}, G_U=welch(u['AA-F'], u['AA-C'], 'G(U)')))
     cols, reasons = {}, {}
@@ -343,8 +297,6 @@ def evaluate(values, gate, binding=BINDING, binding_pin=BINDING_SHA, results=C_R
     return result
 
 
-# ---------------------------------------------------------------- output
-
 def fmt(x, d=4):
     return '—' if x is None else ('%+.' + str(d) + 'f') % x
 
@@ -392,10 +344,7 @@ def markdown(r):
     return '\n'.join(L)
 
 
-# ---------------------------------------------------------------- self-test
-
 def fixture(table, near_shift, far_shift, u, extra=None):
-    """Synthetic rows: near = U + near_shift[configuration], far = U + far_shift[configuration], per start."""
     by = {v: k for k, v in table.items()}
     runs = []
     for c in CONFIGS:
@@ -427,7 +376,6 @@ def self_test():
         checks.append((name, bool(cond)))
 
     def rejected(fn, reason=None):
-        """True only when the call is refused, and (when given) refused for the stated reason."""
         try:
             with warnings.catch_warnings():
                 warnings.simplefilter('error')
@@ -450,7 +398,6 @@ def self_test():
     add = lambda a, b: {c: np.asarray(a[c]) + np.asarray(b[c]) for c in CONFIGS}
     const = lambda xc, xf: {'AA-C': np.full(6, xc), 'AA-F': np.full(6, xf)}
 
-    # 1. the reviewed numeric core gives the same numbers on ordinary input
     spec = importlib.util.spec_from_file_location('reviewed_core', HERE / 'intervention_stats.py')
     old = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(old)
@@ -462,31 +409,25 @@ def self_test():
     n1, n2 = rng.normal(-0.1, 0.05, 6), rng.normal(0.1, 0.05, 6)
     q1n, q1o = question1(n1, n2), old.question1(n1, n2)
     ok('question 1 equals the reviewed core', all(abs(q1n[k] - q1o[k]) < 1e-12 for k in ('mean', 'sd', 'lo', 'hi')) and q1n['label'] == q1o['label'])
-    # 2. intervals against a second code path (scipy's own confidence intervals)
     ci = stats.ttest_1samp(n1 - n2, 0).confidence_interval(0.95)
     ok('t interval equals scipy', abs(q1n['lo'] - ci.low) < 1e-12 and abs(q1n['hi'] - ci.high) < 1e-12)
     ci = stats.ttest_ind(a_f - np.asarray(u['AA-F']), a_c - np.asarray(u['AA-C']), equal_var=False).confidence_interval(0.95)
     ok('Welch interval of H equals scipy', abs(q_new['H']['lo'] - ci.low) < 1e-12 and abs(q_new['H']['hi'] - ci.high) < 1e-12)
     ok('H and J identities', abs(q_new['H']['value'] - (q_new['G_arm']['value'] - q_new['G_U']['value'])) < 1e-12
        and abs(q_new['J']['value'] - (q_new['G_arm']['value'] + q_new['G_U']['value'])) < 1e-12)
-    # 3. ST1 shape and missing runs
     ok('ST1 six against one is refused', rejected(lambda: question1(np.arange(6) / 100, [0])))
     ok('ST1 five values refused in the core', rejected(lambda: question2([.04] * 5, [.01] * 5, [.1] * 5, [-.1] * 5)))
     ok('ST1 two-dimensional input refused', rejected(lambda: question1(np.zeros((6, 1)), np.zeros(6))))
     ok('ST1 scalar refused', rejected(lambda: question1(0.1, np.zeros(6))))
-    # 4. ST2 non-finite and non-numeric
     for bad in (float('nan'), float('inf'), None, True, '0.1'):
         ok('ST2 %r refused in the core' % (bad,), rejected(lambda bad=bad: question1([bad, 0, 0, 0, 0, 0], [0.1, 0.2, 0.1, 0.3, 0.2, 0.1])))
-    # 5. ST3 degenerate variance has its own exit and writes no NaN
     q = question2([.0625] * 6, [.03125] * 6, [.25] * 6, [-.25] * 6)
     ok('ST3 zero variance has an explicit exit', q['absolute_gap'] == 'NOT_EVALUABLE_DEGENERATE_VARIANCE' and q['sign_agreement'] == 'NOT_EVALUABLE_DEGENERATE_VARIANCE' and no_nan(q))
     q = question1([0.1] * 6, [0.3] * 6)
     ok('ST3 identical tau has an explicit exit', q['label'] == 'NOT_EVALUABLE_DEGENERATE_VARIANCE' and no_nan(q))
-    # 6. ST5 no automatic flip
     ok('ST5 negative reference refused', rejected(lambda: question2([-.05, -.06, -.04, -.08, -.03, -.07], [.01, .03, .02, .04, .02, .05],
                                                                    [-.10, -.12, -.08, -.13, -.09, -.11], [.03, .04, .02, .06, .01, .05]), 'reference orientation'))
-    # 7. a legal fixed input with known verdicts, through the whole entry
-    shrink = fixture(table, add(const(0.0, -0.10), noise(0.01)), add(const(0.10, 0.02), noise(0.01)), u)   # near: AA-F moves down 0.10; far: AA-C up 0.10
+    shrink = fixture(table, add(const(0.0, -0.10), noise(0.01)), add(const(0.10, 0.02), noise(0.01)), u)  # near: AA-F moves down 0.10; far: AA-C up 0.10
     r = evaluate(shrink, gate_for(shrink, far='NOT_COMPARABLE'))
     ok('fixed input: question 1 supported in both configurations', all(r['primary']['question1'][c]['label'] == 'SUPPORTED' for c in CONFIGS))
     ok('fixed input: both arms reduced', all(r['primary']['question2'][a]['absolute_gap'] == 'ABSOLUTE_GAP_REDUCED' for a in ARMS))
@@ -503,7 +444,6 @@ def self_test():
     ok('fixed input: a larger gap is not labelled reduced', all(r2['primary']['question2'][a]['absolute_gap'] == 'NOT_SHOWN_REDUCED' for a in ARMS))
     over = fixture(table, add(const(0.0, -0.40), noise(0.01)), add(const(0.0, 0.0), noise(0.01)), u)
     ok('fixed input: an overshoot past zero is not labelled reduced', evaluate(over, gate_for(over))['primary']['question2']['near']['absolute_gap'] == 'NOT_SHOWN_REDUCED')
-    # 8. ST4 identity: order does not matter, pairing errors are refused
     shuffled = copy.deepcopy(shrink)
     rng.shuffle(shuffled['runs'])
     rs = evaluate(shuffled, gate_for(shuffled, far='NOT_COMPARABLE'))
@@ -527,7 +467,6 @@ def self_test():
     ok('ST4 gate of other arrays refused', rejected(lambda: evaluate(shrink, gate_for(fixture(table, const(0, 0), const(0, 0), u, lambda d: d['runs'][0].__setitem__('sites_sha256', '0' * 64)))), 'does not describe the array'))
     ok('gate file required', rejected(lambda: evaluate(shrink, None), 'geometry gate file'))
     ok('ST4 another reference file refused', rejected(lambda: evaluate(shrink, gate_for(shrink), results=BINDING), 'not the pinned file'))
-    # 9. plan incomplete: no label from fewer than six starts, other questions unaffected
     five = copy.deepcopy(shrink)
     gone = five['runs'].pop(0)
     r5 = evaluate(five, gate_for(five))

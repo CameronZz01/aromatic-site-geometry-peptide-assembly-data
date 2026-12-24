@@ -1,11 +1,4 @@
-"""Read-only WFD FAR source adapter for a gated caller, not a science CLI.
-
-feature_stage(inventory_row) -> {time_ps,step,WFD_index,d,S,G}.
-label_stage(inventory_row) -> ({time_ps,step,WFD_index,n,k}, parity_audit).
-Time-major grids have 580 frames x 24 zero-based WFDs. The caller must seal
-both windows for all parents BEFORE invoking label_stage, enforce approval and
-resource limits, and keep outputs private until the whole run passes.
-"""
+"""Geometry features and contact labels of WFD in the restrained runs."""
 import importlib.util
 import json
 import re
@@ -31,8 +24,8 @@ CLASSES = {"E1": [1, 2, 4, 8], "FOCAL2": [5, 10], "PARTNER2": [3, 12],
 REPLAY = inv.CI / "CUTOFF_CHECK_20261125/cutoff_replay.py"
 EXTRACT = inv.G / "extract_geometry.py"
 REFERENCE = inv.CI / "readout/READ_20261124/direction/PER_RUN.json"
-PINS = {inv.SRC: inv.SRC_PIN, EXTRACT: "98677bd33f62a2880f271c3613bc6e69f669eca91f571de48a1cd0604c3829dd",
-        REPLAY: "a056b05ca247d18a7a2ba83d06d1af2fdbe4ffdf892662956cf11e7a6f19ecae",
+PINS = {inv.SRC: inv.SRC_PIN, EXTRACT: "19ac90913b68f68403affeb3ae78bcd9690a34a0ddc31cc5062f5c99504f6331",
+        REPLAY: "dd2114989ece34976077a9ea88f554bff850f07f9273dafefe9000614fbc546a",
         REFERENCE: "9ec834778ef241b5d919ecca9c7207dfacfa5f4ef53112a729a743795551d67c"}
 
 
@@ -76,15 +69,12 @@ class _Source:
 
 
 def _open_source(row):
-    """Re-bind the given reviewed manifest entry to named paths, not caller paths."""
     rid = row["run_id"]
     match = re.fullmatch(r"ciaa__X24Y08__(AA_[CF])__FAR__([AB])__p([123])", rid)
     _require(match is not None and row["cohort"] == "WFD_FAR", "outside 12 FAR parents")
     cfg, batch, rep = match.groups()
     for rel, pin in PINS.items():
         _require(inv.sha(inv.ROOT / rel) == pin, f"source pin: {rel}")
-    # No result is read from PER_RUN above. Snapshot the canonical files
-    # BEFORE hashing, so replacements during validation also invalidate readout.
     parent = f"hetaa__X24Y08__{cfg}__N32__HIGH__{batch}__p{rep}"
     sci = inv.ROOT / inv.SITE / rid / "SCIENCE"
     files = (sci/"IDENTITY.json", inv.ROOT/inv.CI/"parents"/parent/"npt.gro",
@@ -102,15 +92,13 @@ def _open_source(row):
              "source changed while validating bytes")
     ident = json.loads(ip.read_bytes())
     geometry = _load_code(EXTRACT, "physical_wfd_geometry_source")
-    adapter, raw = geometry.frozen_modules_cached()  # verifies all original reader dependencies
+    adapter, raw = geometry.frozen_modules_cached()
     raw.check_row(adapter, ident)
     _require(ident["reader_sha256"] == geometry.PINS and ident["role"] == "production"
              and ident["site_residues"] == SITE_ORDER and ident["site_bead_indices_in_M3_peptide"] == BEAD_IDS
              and ident["window_ps"] == [10000, 600000] and ident["site_grid_ps"] == 100
              and ident["box_grid_ps"] == 10, "accepted reader, mapping or grid identity")
     reader = adapter.MixedFrameReader(gro, list(SPECIES), cfg.replace("_", "-"), models=("M3",))
-    # Construction checks every ordered GRO peptide atom/residue against its
-    # species- and configuration-specific topology before forming any features.
     meta = geometry.topology_metadata(reader)
     _require(reader.n == 32 and reader.peptide_atoms == 32 * 59
              and np.array_equal(meta["species"], SPECIES)
@@ -128,7 +116,6 @@ def _open_source(row):
 
 
 def _cache_axes(z, src):
-    """No partner masks, residue keys, or contact fields in this common path."""
     identity = src.identity
     _require(str(z["run_id"]) == src.row["run_id"] and str(z["composition"]) == "X24Y08"
              and str(z["label_gro_sha256"]) == identity["inputs"]["label_gro"]["sha256"]
@@ -139,13 +126,13 @@ def _cache_axes(z, src):
              and np.array_equal(z["site_residues"], [SITE_ORDER[s] for s in SPECIES]), "cache identity")
     _require(np.array_equal(z["time_ps"], CLOCK) and np.array_equal(z["step"], CLOCK * 500), "cache clock/step")
     box = z["box_nm"]
-    centers = z["ring_centers_nm"]  # compressed member also contains WDF; never sent to feature kernel
+    centers = z["ring_centers_nm"]
     _require(box.shape == (len(CLOCK), 3) and centers.shape == (len(CLOCK), 32, 2, 3), "cache coordinate shape")
     return box, centers
 
 
 def _selected_frames(src, boxes, checkpoint):
-    from MDAnalysis.lib.formats.libmdaxdr import XTCFile  # native x and box are already nm
+    from MDAnalysis.lib.formats.libmdaxdr import XTCFile
     pos = 0
     for t, step, frame in src.raw.native_frames(src.adapter, np, XTCFile, [src.xtc], src.reader, 10000, {}):
         if t < TIMES[pos]:
@@ -164,8 +151,6 @@ def _selected_frames(src, boxes, checkpoint):
 
 
 def _check_chiral(whole, ids):
-    # For a canonical L non-glycine CA the oriented triple (N,C,CB), all
-    # relative to CA, is positive. Reject mirror inversion/planar degeneracy.
     p = whole[:, ids]
     n, c, cb = (p[:, :, k] - p[:, :, 0] for k in (1, 2, 3))
     volume = np.einsum("nri,nri->nr", np.cross(n, c), cb)
@@ -173,7 +158,6 @@ def _check_chiral(whole, ids):
 
 
 def _feature_frame(src, focal_xyz, box, reference):
-    """Accept only 24 WFD blocks: no copy of WDF, labels or contact-dependent filtering."""
     reader = src.reader
     _require(focal_xyz.shape == (24 * 59, 3) and reference.shape == (24, 2, 3), "focal-only input")
     whole = np.asarray([reader.pbc.whole_molecule(block.tolist(), reader.edges[i], box.tolist())[0]
@@ -186,14 +170,13 @@ def _feature_frame(src, focal_xyz, box, reference):
     _require((np.abs(axis) < box / 2).all(), "chemical ring vector not in whole minimum image")
     mapping = context["models"]["M3"]
     beads = np.einsum("ba,nac->nbc", mapping["matrix"][mapping["select"]], whole)
-    reader.frozen.site_center_distances(beads.reshape(-1, 3), box, 24, (5, 3))  # whole/MIC domain guard
+    reader.frozen.site_center_distances(beads.reshape(-1, 3), box, 24, (5, 3))
     scores = [wfd_scores(centers[i], beads[i], SLOTS, chain[src.meta["heavy_atom_indices"][i]],
                          src.meta["heavy_elements"][i]) for i, chain in enumerate(whole)]
     return np.linalg.norm(axis, axis=1), *np.asarray(scores).T
 
 
 def feature_stage(row, *, checkpoint=None):
-    """No old counts/keys, masks, partner-derived values or fitted models."""
     tick = checkpoint or (lambda: None)
     tick()
     src = _open_source(row)
@@ -215,7 +198,6 @@ def _offsets(z):
 
 
 def _pair_masks_from_beads(beads, box):
-    """All 24x8 true XY pairs; independent of archived keys/neighbor algorithms."""
     _require(beads.shape == (32, 8, 3) and np.isfinite(beads).all(), "invalid mapped site coordinates")
     delta = beads[:24, None, :, None] - beads[None, 24:, None, :]
     delta -= box * np.rint(delta / box)
@@ -241,7 +223,6 @@ def _check_old(hist, ref):
 
 
 def label_stage(row, *, checkpoint=None):
-    """Call only AFTER all feature files are sealed. Return labels and parity diagnostics."""
     tick = checkpoint or (lambda: None)
     tick()
     src = _open_source(row)

@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Sparse aromatic keys -> single preselected-target endpoint identities.
-
-Generic N >= 2 decoder; production CLI enforces the original N200 interface.
-No trajectory reading, MD dispatch, all-bead graph, or sampling qualification.
-"""
+"""Partner identities of the target peptide at the two ends of a time lag."""
 from __future__ import annotations
 
 import os
@@ -42,11 +38,7 @@ def save_json(path, value):
 
 
 def decode_target(keys, n, target_id):
-    """Return site-by-partner booleans and sampled target static counts.
-
-    Partner residue slots remain encoded in input keys. Multiple aromatic edges
-    to one partner count once per target site, but each edge contributes to A.
-    """
+    """Return site-by-partner booleans and sampled target static counts."""
     need(isinstance(n, (int, np.integer)) and n >= 2, "bad_N")
     need(isinstance(target_id, (int, np.integer)) and 0 <= target_id < n, "bad_target_id")
     keys = np.asarray(keys)
@@ -74,7 +66,6 @@ def decode_target(keys, n, target_id):
 
 
 def exact_pairs(time_ps, lag_ps):
-    """Pair exact timestamps; missing samples never masquerade as fixed steps."""
     time_ps = np.asarray(time_ps)
     need(time_ps.ndim == 1 and np.isfinite(time_ps).all(), "time_vector_required")
     need(np.array_equal(time_ps, np.floor(time_ps)), "integer_ps_times_required")
@@ -102,7 +93,6 @@ def endpoint_events(neighbors, time_ps, target_id, lags_ps=LAGS_PS, windows=WIND
     need(neighbors.dtype == bool and neighbors.ndim == 3 and neighbors.shape[:2] == (len(time_ps), 2), "neighbor_dimensions_or_type")
     n = neighbors.shape[2]
     need(0 <= target_id < n and not neighbors[:, :, target_id].any(), "self_partner")
-    # Check the grid even if no lag has enough pairs.
     exact_pairs(time_ps, int(lags_ps[0]))
     state = np.asarray([0, 1, 3, 2], dtype=np.uint8)[neighbors[:, 0].astype(np.uint8) + 2 * neighbors[:, 1].astype(np.uint8)]
     partner_ids = np.asarray([i for i in range(n) if i != target_id], dtype=np.int64)

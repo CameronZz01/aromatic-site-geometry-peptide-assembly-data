@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce the independent JSON-only geometry review; print JSON to stdout.
-
-Reads three existing result JSON files next to this script and hashes the existing
-ROOT_ACCEPTANCE checker without importing it. Does not open NPZ/trajectory files,
-run scientific readers, or write files. Exit 0 means internal checks passed, not
-that raw geometric statistics have been independently reconstructed.
-"""
+"""Check the stored geometry results with separate code; prints JSON."""
 import hashlib
 import json
 import math
@@ -137,7 +131,6 @@ def inspect():
                     for p in POPS},
             })
 
-    # Descriptive readback only: these summaries do not add checks to the count.
     support_summary = []
     for arm, blocks in g["distance_resolved"]["plan"].items():
         for win, z in blocks.items():

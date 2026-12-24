@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
-"""Stage 1.4c: Measure actual NPT production-window molarities, box-volume ranges, and ion counts
-across all 600-peptide and 1,200-peptide CG ensembles from verified local XTCs, topologies, and JSON summaries.
-"""
+"""Molarities, box volumes and ion counts of the coarse-grained boxes in the production windows."""
 import csv
 import hashlib
 import json
@@ -15,7 +13,7 @@ from MDAnalysis.lib.formats.libmdaxdr import XTCFile
 
 OUT = Path(__file__).resolve().parent
 ROOT = Path("<project>/data_use_and_planning")
-RUNS_S1 = Path("<home>/paper2_release_build/github_v12/docs/RUNS.tsv")
+RUNS_S1 = Path("<project>/docs/RUNS.tsv")
 ZEN_CACHE = Path("<scratch>/zen")
 NA_AVOGADRO = 6.02214076e23
 
@@ -29,7 +27,6 @@ def sha256_file(p: Path) -> str:
 
 
 def molarity_mM(n_peptides: int, vol_nm3: np.ndarray) -> float:
-    # M = (N / N_A) / (V_nm3 * 1e-24 L) -> mM = 1e3 * N / (N_A * 1e-24 * V_nm3) = N * 1e27 / (N_A * V_nm3)
     conc_per_frame = (n_peptides * 1e27) / (NA_AVOGADRO * vol_nm3)
     return float(conc_per_frame.mean())
 
@@ -107,7 +104,6 @@ def main():
     runs_meta = list(csv.DictReader(RUNS_S1.open(), delimiter="\t"))
     by_sha = {r["main_trajectory_sha256"]: r for r in runs_meta if r.get("main_trajectory_sha256")}
 
-    # Index zen cache by SHA-256 so every E1_peptide_1ns_grid.xtc is unambiguously identified
     zen_by_run = {}
     for xp in sorted(ZEN_CACHE.rglob("*.xtc")):
         sh = sha256_file(xp)
@@ -115,7 +111,6 @@ def main():
             r = by_sha[sh]
             zen_by_run[r["run_id"]] = (xp, r)
 
-    # Also build Paper1 topology ion lookup for adapted-M3 N600 / N1200
     p1_top = ROOT / "Paper1_Zenodo_release_v1.0/release/simulation_inputs/runs/original38/adapted-M3"
     ion_lookup = {}
     for n_pep in (600, 1200):
@@ -126,7 +121,6 @@ def main():
 
     per_run = []
 
-    # 1. Collective term operation (60 runs: 36 at 600, 24 at 1200) + 6 intermediate k25/k5
     for rid, (xp, rmeta) in sorted(zen_by_run.items()):
         grp = rmeta["group"]
         if grp not in ("cg_collective_term_operation", "cg_orientation_strength"):
@@ -146,7 +140,6 @@ def main():
             source_path=str(xp),
         ))
 
-    # 1b. Intermediate WFD orientation strength (k=25, k=5; 6 runs in zen cache)
     for xp in sorted(ZEN_CACHE.rglob("WFD_r*_k*.xtc")):
         rid = xp.name.split("__")[0]
         if any(x["run_id"] == rid for x in per_run):
@@ -163,7 +156,6 @@ def main():
             source_type="measured_xtc_header", source_path=str(xp),
         ))
 
-    # 2. Original Martini 3 beads WFD (6 runs: Q5/TC5)
     p0p1 = ROOT / "paper2_P0P1_WFD_20261219"
     nat_top = parse_topol_molecules(p0p1 / "native/r1_A/topol.top")
     for arm_dir in sorted((p0p1 / "raw/experiments").rglob("native/r*_*")):
@@ -182,7 +174,6 @@ def main():
             source_type="measured_xtc_header", source_path=str(xtc),
         ))
 
-    # 3. Mixed Martini 3 beads WFD (12 runs: Q4/TC5 and Q5/SC4)
     mixed = ROOT / "paper2_mixed_beads_surface_and_probe_20261223/mixed"
     for xp in sorted((mixed / "raw/grid").glob("WFD_*.xtc")):
         rid = xp.stem
@@ -200,7 +191,6 @@ def main():
             source_type="measured_xtc_header", source_path=str(xp),
         ))
 
-    # 4. Crossed distance x orientation WFD (24 runs, 600 peptides)
     p2 = ROOT / "paper2_P2_WFD_20261218"
     p2_val = list(csv.DictReader((p2 / "validation/arms.tsv").open(), delimiter="\t"))
     p2_raw = p2 / "raw/experiments/2026.12.19_WFD_WFD-B-261219-001"
@@ -220,7 +210,6 @@ def main():
             source_type="measured_xtc_header", source_path=str(xtc),
         ))
 
-    # 5. Martini 2.1 pentapeptide springs (12 runs, 600 peptides) from verified BASIC_SITE.json
     p_spring = Path("<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/M2_PENTA_SPRING0_E7_20261024/COLLECTED/remote/runs")
     for rdir in sorted(p_spring.iterdir()):
         bs_p = rdir / "SCIENCE/SMALL_RESULTS/BASIC_SITE.json"
@@ -240,7 +229,6 @@ def main():
             source_type="verified_basic_site_json", source_path=str(bs_p),
         ))
 
-    # Check actual verified ion audit for M2 pentapeptide springs (INDEPENDENT_NATIVE_AUDIT.json)
     m2_audit = Path("<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/M2_PENTA_SPRING0_E7_20261024/ACCEPTANCE_20261025/INDEPENDENT_NATIVE_AUDIT.json")
     m2_na, m2_cl = 723, 1323
     if m2_audit.exists():
@@ -286,7 +274,6 @@ def main():
         w.writeheader()
         w.writerows(summary_rows)
 
-    # Write SUMMARY.md including both directly measured collective/intervention ensembles and Table S22 chain-context panel
     lines = [
         "# Stage 1.4c: Measured Production-Window Concentrations & Ion Conditions for 600- and 1,200-Peptide CG Boxes",
         "",

@@ -1,20 +1,4 @@
-"""WP2 adapted-M3 exact38 native-ITP CLOSURE ADAPTER (CANDIDATE v0.1) -- Lane B local; Lane A materialization
-awaits an independent narrow GO.
-
-ONE physical read of a native ITP derives, from that single source, everything the coordinator needs:
-  [atoms]                     -> ordered identity + effective model mass (cross-checked against registry)
-  [bonds] + [constraints]     -> the physical-particle bonded graph
-  [virtual_sitesn], funct = 2 -> dependent-site COM definitions (NEVER fabricated as bonded edges)
-  registry[seq]["beads"]      -> row_ordinals (must be row-consistent with the ITP atoms)
-
-The exact38 materialization established one supported virtual-site shape: a mass-zero TRP/SC3 site constructed
-by ``virtual_sitesn`` function 2 from four positive-mass physical beads. The site remains an ordered/contact
-particle, but is not a covalent edge or an independently integrated reconstruction node. Every other
-``virtual_sites*`` form fails closed. Also fixes the closure to a single source root with per-component
-non-symlink resolution and per-entry physical size/SHA re-read.
-
-No science value, no GROMACS execution -- byte parsing + graph derivation + physical re-hash only.
-"""
+"""Derive atoms, masses and virtual sites from the 38 native ITP files."""
 from __future__ import annotations
 
 import hashlib
@@ -27,7 +11,7 @@ _CPP_CONDITION_MACROS = frozenset({"POSRES_FC", "POSRES", "FLEXIBLE"})
 
 
 class Exact38ItpClosureError(Exception):
-    """Fail-closed refusal in the exact38 native-ITP closure adapter."""
+    pass
 
 
 def _require(cond, err):
@@ -36,21 +20,13 @@ def _require(cond, err):
 
 
 def _is_canonical_relpath(p):
-    """Canonical root-relative POSIX path: non-empty, not absolute, no backslash/NUL, no '.'/'..'/empty part."""
     if not (isinstance(p, str) and p) or p.startswith("/") or "\\" in p or "\x00" in p:
         return False
     return all(part and part not in (".", "..") for part in p.split("/"))
 
 
 def parse_native_itp(itp_bytes):
-    """Split the molecule ITP into its *default-preprocessed* sections.
-
-    The frozen production MDP does not define ``FLEXIBLE``.  Real martinize2 ITPs therefore select the
-    ``#ifndef FLEXIBLE`` constraints and exclude the alternative high-force bonds.  Merely dropping CPP lines
-    would silently combine both branches and authenticate a topology that GROMACS never runs.  This deliberately
-    small evaluator supports only the conditional grammar present in the byte-locked exact38 ITPs; unknown CPP,
-    an unbalanced stack, or any conditional particle/vsite identity fails closed.
-    """
+    """Split the molecule ITP into its *default-preprocessed* sections."""
     _require(isinstance(itp_bytes, (bytes, bytearray)), "itp_not_bytes")
     sections, current, defined, frames = {}, None, set(), []
 
@@ -103,13 +79,6 @@ def parse_native_itp(itp_bytes):
 
 
 def derive_itp_topology(itp_bytes, registry_beads):
-    """Derive one exact topology object from ONE ITP parse plus the registry beads.
-
-    Return ``{bonded_edges, bonded_graph, row_ordinals, virtual_sites}``. ``bonded_graph`` keeps the original
-    zero-based particle indices and therefore has an empty adjacency row for each dependent virtual site;
-    reconstruction gates traverse only the physical subset, then derive every site from its authenticated COM
-    definition. The ITP and registry identities, mass sources and particle roles are cross-checked row-for-row.
-    """
     sections = parse_native_itp(itp_bytes)
     for name in sections:
         _require(not name.startswith("virtual_sites") or name == "virtual_sitesn",
@@ -128,8 +97,6 @@ def derive_itp_topology(itp_bytes, registry_beads):
                       "cgnr": int(f[5]), "charge": float(f[6]), "explicit_mass": explicit_mass})
     n = len(atoms)
 
-    # registry beads are consumed in their ORIGINAL order (composition/topology/coords/identity share one
-    # ordered list); no sort tolerance -- a misordered [3,2,1] would misalign coordinate vs topology index.
     _require(len(registry_beads) == n, "itp_atom_count_ne_registry")
     _require([b["row_ordinal"] for b in registry_beads] == list(range(1, n + 1)),
              "registry_beads_not_canonical_order")
@@ -203,7 +170,7 @@ def derive_itp_topology(itp_bytes, registry_beads):
             seen_edge_pairs.add(pair)
             edges.append({"i": i, "j": j, "reference_length_nm": b0, "kind": kind})
 
-    adjacency = {i: set() for i in range(n)}                 # GENERATED from edges, not declared
+    adjacency = {i: set() for i in range(n)}
     for e in edges:
         adjacency[e["i"]].add(e["j"])
         adjacency[e["j"]].add(e["i"])
@@ -217,8 +184,6 @@ def derive_itp_topology(itp_bytes, registry_beads):
 
 
 def read_verified_itp(native_itp_manifest, sequence, itp_reader):
-    """Physically read the native ITP for `sequence` via itp_reader and re-verify size + sha256 against the
-    manifest entry (the same physical read the registry validator anchored)."""
     _require(isinstance(native_itp_manifest, dict) and sequence in native_itp_manifest,
              "manifest_missing_sequence")
     entry = native_itp_manifest[sequence]
@@ -232,8 +197,6 @@ def read_verified_itp(native_itp_manifest, sequence, itp_reader):
 
 
 def assert_no_symlink_components(source_root, relpath, islink=os.path.islink):
-    """Reject any symlink component when resolving relpath under the fixed source root (level by level). The
-    `islink` probe is injectable so this is testable without a real filesystem."""
     _require(isinstance(source_root, str) and source_root, "source_root_invalid")
     parts = relpath.split("/")
     acc = source_root

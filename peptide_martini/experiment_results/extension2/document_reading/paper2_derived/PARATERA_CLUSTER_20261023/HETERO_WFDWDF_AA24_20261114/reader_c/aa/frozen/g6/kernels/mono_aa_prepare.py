@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Narrow AA preparation candidate, never a production or NVT/NPT launcher.
-
-Default CLI only prints an input/command plan. Execution needs a separate
-root-owned preparation authorization bound to the plan and this program.
-Source captures, canonical starts, protocol and existing mapper are read only.
-"""
+"""Prepare the inputs of the single-peptide atomistic runs; prints the plan by default."""
 from __future__ import annotations
 
 import argparse
@@ -29,9 +24,6 @@ TOOL_SOURCE_SHA = "1c9a0266503241a5ac33c6294b54f51fe1e949634432e8de8aff2b4991839
 WATER_SOURCE_SHA = "641e3043da1d80576d868d8d3c9981fdda8b44b9dc09235b64df3327a256223b"
 WATER_SEED_SHA = "dcb2c65552058a5083fddc5a4bb3187b1eac6c46e3acf038643ec2ec9f147620"
 NOT_YET_BOUND = "__NOT_YET_BOUND__"
-# These two observed contracts deliberately remain unbound.  No preparation
-# execution may occur until a separate, narrow pdb2gmx qualification records
-# the real terminal menu and AMBER19SB/OPC generated ion include.
 PDB2GMX_MENU_CONTRACT_SHA256 = NOT_YET_BOUND
 AMBER_ION_INCLUDE_CONTRACT_SHA256 = NOT_YET_BOUND
 AUTH_SCHEMA = "mono-aa-preparation-authorization-v0.2"
@@ -47,7 +39,6 @@ CONFIGS = {
              "rc": "1.2", "disp": "no",
              "modifier": "Force-switch", "switch": "1.0", "c_oxygens": ["OT1", "OT2"]},
     "AA-F": {"ff": "amber19sb", "water": "opc", "ion_file": "ions_opc.itp",
-             # genion requires molecule names (NA/CL), never atom types.
              "positive": "NA", "negative": "CL",
              "positive_atom_type": "Na+_opc", "negative_atom_type": "Cl-_opc",
              "rc": "1.0", "disp": "EnerPres",
@@ -106,7 +97,6 @@ def parse_canonical_json(raw):
 
 
 def exact_regular_file_set(root, expected, role):
-    """Require an exact, symlink-free file tree rather than only listed hashes."""
     root = Path(root)
     require(root.is_dir() and not root.is_symlink(), role + "_root_not_directory")
     actual = set()
@@ -136,7 +126,6 @@ def checked_relative(root, name):
 
 
 def verify_sources(base=HERE, protocol=PROTOCOL):
-    """Verify captured bytes, not a claim that a runtime consumed them."""
     require(sha_file(protocol) == PROTOCOL_SHA, "protocol_sha")
     starts_root = base / "starts_v0_1"
     require(sha_file(starts_root / "MANIFEST.json") == STARTS_SHA, "starts_manifest_sha")
@@ -238,7 +227,6 @@ def norm(v):
 
 
 def water_geometry_from_itp(text):
-    """Only the rigid, real captured TIP3P/OPC definitions are supported."""
     section = ""
     settles = []
     sites = []
@@ -263,11 +251,6 @@ def water_geometry_from_itp(text):
 
 
 def adapt_solvent_box(source_gro, water_itp):
-    """Preserve a bound three-site seed box's O positions/orientations.
-
-    OH/HH geometry and OPC's fourth site are constructed from captured ITP,
-    never copied from an unbound default spc216 or mislabeled as SPC/OPC.
-    """
     atoms, box = parse_gro(source_gro)
     oh, hh, ab = water_geometry_from_itp(water_itp)
     require(len(atoms) % 3 == 0, "solvent_seed_not_three_site")
@@ -279,7 +262,6 @@ def adapt_solvent_box(source_gro, water_itp):
         require([a["name"] for a in aa] == ["OW", "HW1", "HW2"], "water_seed_names")
         o = aa[0]["xyz"]
         vecs = [tuple(a["xyz"][j]-o[j] for j in range(3)) for a in aa[1:]]
-        # Whole each original O-H bond by the actual solvent seed box.
         vecs = [tuple(v[j]-round(v[j]/box[j])*box[j] for j in range(3)) for v in vecs]
         bis = norm(tuple(vecs[0][j]+vecs[1][j] for j in range(3)))
         diff = tuple(vecs[0][j]-vecs[1][j] for j in range(3))
@@ -302,7 +284,6 @@ def em_mdp(config, amber_modifier):
     modifier = c["modifier"] or amber_modifier
     require(modifier in ("Potential-shift", "None") if config == "AA-F" else modifier == "Force-switch",
             "amber_modifier_binding_required")
-    # EM-only engineering choices approved for candidate preparation by root.
     pairs = [("integrator", "steep"), ("nsteps", "50000"), ("emtol", "1000"), ("emstep", "0.001"),
              ("pbc", "xyz"), ("cutoff-scheme", "Verlet"), ("nstlist", "20"),
              ("verlet-buffer-tolerance", "0.005"), ("coulombtype", "PME"), ("rcoulomb", c["rc"]),
@@ -330,7 +311,6 @@ def molecule_counts(text):
 
 
 def generated_peptide_topology(run_root):
-    """Read generated non-FF include tree only; no force-field name aliases."""
     collected = []
     includes = []
     seen = set()
@@ -431,7 +411,6 @@ def salt_counts(box, peptide_charge=1):
 
 
 def ion_molecule_contract(text, config):
-    """Bind genion molecule names to their real monoatomic atom types."""
     section = ""
     molecule = None
     rows = defaultdict(list)
@@ -471,9 +450,6 @@ def ion_molecule_contract(text, config):
 def patch_ion_include(topology, config):
     c = CONFIGS[config]
     if config == "AA-F":
-        # The captured AMBER19SB directory has no generic ions.itp.  Until the
-        # real GROMACS-2026 pdb2gmx output is captured, neither a replacement
-        # source token nor its menu-dependent output is invented here.
         require(AMBER_ION_INCLUDE_CONTRACT_SHA256 != NOT_YET_BOUND,
                 "amber_ion_include_contract_not_yet_bound")
     expected = f'#include "{c["ff"]}.ff/{c["ion_file"]}"'
@@ -484,7 +460,6 @@ def patch_ion_include(topology, config):
 
 
 def bounded_ion_warning(log):
-    """One deliberately bounded net-charge warning, not maxwarn forgiveness."""
     warnings = re.findall(r"WARNING[^\n]*\n(.*?)(?=\n\s*\n|\Z)", log, re.S)
     require(len(warnings) <= 1 and all("non-zero total charge" in w for w in warnings),
             "unregistered_ion_grompp_warning")
@@ -564,7 +539,6 @@ def plan(sequence, start, config, bindings, sources, base=HERE):
     ff = base / "aa_source_capture_v0_1/sources" / (c["ff"]+".ff")
     water = ff / (c["water"]+".itp")
     ion_contract = ion_molecule_contract((ff / c["ion_file"]).read_text(), config)
-    # Validate adaptation before producing any output directory.
     adapted = adapt_solvent_box(solvent.read_text(), water.read_text())
     e = next(x for x in sources["starts"]["entries"] if (x["sequence"], x["start"]) == (sequence, start))
     gmx = bindings["gmx"]
@@ -734,7 +708,6 @@ def create_execution_claim(output, authorization_raw, authorization, candidate, 
 
 
 def execute_preparation(sequence, start, config, bindings, output, authorization_path):
-    """One internally rendered, one-claim preparation; never accepts caller commands."""
     base = HERE
     src = verify_sources(base)
     candidate = plan(sequence, start, config, bindings, src, base)
@@ -742,7 +715,6 @@ def execute_preparation(sequence, start, config, bindings, output, authorization
     host_binding = observed_host_binding()
     authorization, authorization_raw = load_authorization(
         authorization_path, candidate, output, host_binding)
-    # No claim or output is written while the real menu/include contracts remain unbound.
     require_execution_contracts_bound(config)
     gmx = Path(candidate["bindings"]["gmx"])
     require(gmx.is_file() and not gmx.is_symlink()

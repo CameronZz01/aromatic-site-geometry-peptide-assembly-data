@@ -1,8 +1,4 @@
-"""Read-only independent audit: /opt/anaconda3/bin/python3 -B independent.py
-
-Uses integer component snapshots, not the means computed by the simulator;
-does not invoke the rewiring program or import either production script.
-"""
+"""Recompute the rewiring reference from the integer component snapshots with separate code."""
 import csv
 from collections import Counter
 from hashlib import file_digest

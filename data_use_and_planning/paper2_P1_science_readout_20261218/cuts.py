@@ -1,6 +1,4 @@
-"""Post hoc diagnostic, conditional on a connected graph of 600.
-Use an independent implementation of bridges and explicitly remove each in a copy.
-"""
+"""Bridges in frames where all 600 peptides are connected, checked by removing each edge (post hoc)."""
 from pathlib import Path
 import networkx as nx
 import numpy as np,pandas as pd

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fresh saved-integer replay, source/GO pins, and independently rebuilt 60 table cells."""
+"""Recompute the six H results and the 60 table cells from the saved integers."""
 from pathlib import Path
 import datetime
 import gzip
@@ -55,7 +55,6 @@ print(json.dumps(final,sort_keys=True))
     native=json.loads(p.stdout);assert native['n_runs']==6
     assert native['results']['sha256']==sha(out/'RESULTS6.json')
     (out/'FRESH_NATIVE_INTEGER_REPLAY_20261019.json').write_text(json.dumps(native,sort_keys=True,indent=2)+'\n')
-    # Rebuild from individual records, without using collector.tables or stored table arithmetic.
     allrows={}
     for seq in ('KFF','FKF','FFK'):
         for i in (1,2,3):

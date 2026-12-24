@@ -1,4 +1,4 @@
-"""Summarise a verified local Fig. 1 re-read. Columns with pct are percentages; differences are points."""
+"""Summarise the WFD partner counts of Figure 1 (pct columns are percentages; differences are points)."""
 from read import HERE, REV, N, digest
 import json,sys,csv
 from collections import defaultdict

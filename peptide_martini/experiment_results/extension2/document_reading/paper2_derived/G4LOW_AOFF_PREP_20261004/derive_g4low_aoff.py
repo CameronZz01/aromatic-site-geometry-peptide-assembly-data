@@ -1,44 +1,5 @@
 #!/usr/bin/env python3
-"""Low-concentration G4 A/OFF (adapted-M3, KWW / WKW): LOCAL render of the BUILD/LAUNCH package (2026-10-04).
-
-Authority: the user's GO, archived verbatim at paper1_batch_derived/rulings/AUTHOR_INPUT_20261004c_G4_lowconc_AOFF_go.md
-(sha 4125262a...; the user's words are only "Go"; the design summary and the executor's reading are quoted there).
-This script renders locally only: it opens no connection, runs no GROMACS, writes no GO file and deploys nothing.
-
-Design (GO archive :14-22, :24-30):
-  2 sequences (KWW, WKW) x 3 NEW common starts (labels slo1-slo3) x 2 arms = 12 runs x 350 ns = 4.2 us;
-  600 peptides per box, nominal 20 nm, 0.15 M NaCl (the B3/B4 low-concentration condition);
-  arm A   = the original adapted-M3 ITP (byte-identical to the B3/B4 production PEP_0.itp);
-  arm OFF = the same ITP with ONLY the k of the two registered SC1-BB-BB-SC1 dihedrals 75 -> 0
-            (phases, multiplicity, the four scFix angles and everything else unchanged).
-  Common starts are built once on one host; the two arms branch at the full-system EM (A/Z v3b layout).
-  Same-numbered starts of different sequences are not paired.
-
-Derivation (thin; explicit replacement tables below; every input pinned by sha256 in PINS):
-  reuse/build_az.py            byte-identical A/Z v3b BUILD program (6d916cbe...), imported, never edited
-  build_g4low.py               new thin BUILD: bind / common_start (A/Z text + COMMON_START_EDITS, executed in the
-                               reused namespace) / gate_modules / topology_pair (difference gate) / load_go / main
-  gate/g4low_aoff_gate.py      difference-gate pieces: GATE_EDITS-derived texts (M2 parse_atoms; OFF v2 dihedral_rows,
-                               itp_off_only and drop_pdihs) + the new a_side_check
-  gate/M2_..., gate/M3_...     byte-identical frozen parsers (the G1 phase module is not shipped)
-  launch_g4low.py              executed A/Z launcher launch_az.py (79bfb8fe...) + LAUNCH_EDITS
-  gate_rehearsal_g4low.py      new read-only pre-GO rehearsal on the target host
-  bin/wp2_m3_prep_pack_c600_v0_1.py   frozen formal helper (e73c65ea...) + HELPER_EDITS (600 peptides, B3 topol text)
-  bin/ (formats, adapter), inputs/ (FF, packing, registry, resolver, coverage)   byte-identical copies
-  inputs/native_itp/           reconstructed from the A ITP and the registry native types (sha = B3 config record)
-  itp/                         A = B3/B4 PEP_0.itp bytes; OFF = A with the two registered k tokens 75 -> 0
-  mdp/                         shared EM / monomer EM byte-identical; per common start NVT/NPT/production rendered from
-                               the B3 M3 templates with the B3 renderer, production nsteps 30000000 -> 17500000; one set
-                               per common start, used by both arms (common random numbers)
-  config/                      6 packing configs in the frozen config schema (the A/Z common_config construction)
-  seed_ledger.json             36 new seeds: c600 M3 roots reused, new run-id namespace, checked against every seed universe
-  candidate.json               build binding, arms, expectations, overrides, allowed differences
-  package_manifest.json        files + relay (the two cg_mono PDBs: sha and size known locally, bytes not held)
-
-  python3 -B derive_g4low_aoff.py --render     write package/, deployment_package.tar.gz, deployment_archive.json,
-                                               postbuild_fullkey_compare_g4low.py and MANIFEST.json into this directory
-                                               (O_EXCL; refuses if any target exists)
-"""
+"""Build the input package of the low-concentration KWW and WKW runs (A and OFF)."""
 from __future__ import annotations
 
 import argparse
@@ -59,11 +20,11 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 
-HERE = Path(__file__).resolve().parent                    # document_reading/paper2_derived/G4LOW_AOFF_PREP_20261004
-D2 = HERE.parent                                          # document_reading/paper2_derived
-DOCS = D2.parent                                          # document_reading
-X2 = DOCS.parent                                          # experiment_results/extension2
-PROJECT = DOCS.parents[2]                                 # peptide_martini
+HERE = Path(__file__).resolve().parent
+D2 = HERE.parent
+DOCS = D2.parent
+X2 = DOCS.parent
+PROJECT = DOCS.parents[2]
 WP2 = PROJECT / "analysis" / "morphology" / "wp2"
 AZ_DIR = D2 / "AZ_scfix_v3_20260930"
 AZ = AZ_DIR / "package_v3b"
@@ -115,7 +76,6 @@ AZ_LEDGER = AZ / "seed_ledger.json"
 M2_TECH_SEEDS = X2 / "M2_REFERENCE_PRODUCTION_SEED_DISJOINTNESS_EVIDENCE_v0.1.json"
 M3_SMOKE_SEEDS = X2 / "M3_SMOKE_SEED_PREREGISTRATION_v0.1.json"
 
-# Byte-identical copies into the package: package relpath -> source file.
 COPY = {
     "reuse/build_az.py": AZ / "build_az.py",
     "bin/wp2_m3_prep_physical_formats_v0_1.py": AZ / "bin" / "wp2_m3_prep_physical_formats_v0_1.py",
@@ -147,12 +107,12 @@ PINS = {
     AZ_README: "c49ba02d92fcfffecb453bb85c51c381212be81f1c27a13703bf1ac92018ea4a",
     AZ_COMPARATOR: "72e3a091fddac9a6db0df3ed415fd8581dfa3982d5e0e4a8c75ea658b3e2b5ad",
     AZ_PKG_MANIFEST: "878d137128770a6045b36ab52cda72420889c80fd75ca391017483f2e1426fd5",
-    AZ / "build_az.py": "854ba450be6d7274a89e5c95405228bcd42503b7d0a375868df30afe680bcc53",
+    AZ / "build_az.py": "b45118a0be4b9b9a9c341fb6b415492ce613cd01bfe867b3a0c4d2c9470ea576",
     AZ_LAUNCH: "79bfb8fe5c64e1e115ee477ae3311df8b61cc3743920374c3e9f8d95dc3efb66",
-    AZ_HELPER: "9174f15c1b995177aabc2bf70da2fff0ba36056c389eba20a80294edeaad9d68",
-    AZ / "bin" / "wp2_m3_prep_physical_formats_v0_1.py": "179ce0d0fd67833632e0d7d14270e193411b2afe0a90f1ed62752f51b442e4b4",
-    AZ / "bin" / "wp2_m3_topology_adapter_v0_1.py": "e1a0db95b8a6a862ccb7880047057b86c40b29ea5abfc02ff93f3cc1930b834e",
-    AZ / "gate" / "M2_effective_topology_summary_20260907.py": "811ca0ccd66f00061d28e498389867b48e8bbd95c2560966ad19ef8f305893a8",
+    AZ_HELPER: "d9583642357bfee6344b564ba8717ccee16ab2410ab91dd5e884245f2a9964ab",
+    AZ / "bin" / "wp2_m3_prep_physical_formats_v0_1.py": "6706ce3a06d85647b42649803ab297a3c0bd7636434f091b3733cf2f798e0aea",
+    AZ / "bin" / "wp2_m3_topology_adapter_v0_1.py": "f15b3e2116437120d7e9655216e971e7884fdcb549323cbf30fdb3e15970234a",
+    AZ / "gate" / "M2_effective_topology_summary_20260907.py": "a9ee1c6f9f3afa6d1df4112886ca5f88998e815e04bacf9663fe84933bf72bcb",
     AZ / "gate" / "M3_effective_topology_summary_20260907.py": "4e687ccdba988e2199eb2cd87f12e9665465f103e8575f107bfd08706252cc45",
     AZ / "inputs" / "forcefield" / "martini_v3.0.0.itp": "0ecbf0ff334b2ec21dc5e3151aca42167b977bc2aed41eb2a44bd8c997754894",
     AZ / "inputs" / "forcefield" / "martini_v3.0.0_ions_v1.itp": "699aba132755b0ef13a0d7b41e6230a27777781bdc8075507413b89499c2be4f",
@@ -198,7 +158,7 @@ PINS = {
     HEPTA_DIFF: "7a2fc6167df5a01ee8a56c3ac9a0ee3b01de46526e6cfa4e05937db8b4b34622",
     C600_PY: "ded82a5ecbce7e5ed98d5cc254d2461a47b76a433fb5fc761155b854bbfd78df",
     B2P_PY: "7c85086b05312a1ad2a1781293277304f2d263b30882017552bc3f99ab63b1b6",
-    SMOKE_PY: "bdb1ab09e5525c09aa58efdb77f43b16ae89da079c055d70c3aceb6ecb63df28",
+    SMOKE_PY: "630a7c5a5dd16376c7d4262f7e37b70beb3d0aa2e4fb5913a5643ea58ece8710",
     SEED_LEDGERS["new12"]: "a5e3251306dcf92f3e82eea0ab349780b4f8edeaacbe870221359abd757de01c",
     SEED_LEDGERS["new12_m2_high"]: "d518317c4898046386295372091ed908ee15562b18ab7d75fec50df99f795cec",
     SEED_LEDGERS["new12_m2_low"]: "73b9f0e03dab83195f1bacb4f4643d1ac398749bcb6d9bd3181ece3d1d027624",
@@ -210,21 +170,20 @@ PINS = {
     M3_SMOKE_SEEDS: "541bd1a8fccfb2f0b156096f9ed220b9254675586cda9ee18beaa8fb2a3ab60b",
 }
 
-# ------------------------------------------------------------------------------------------------------ design constants
 SEQUENCES = ("KWW", "WKW")
-LABELS = ("slo1", "slo2", "slo3")                 # frozen helper requires replicate.startswith("s") (pack :220)
+LABELS = ("slo1", "slo2", "slo3")
 ARM_NAMES = ("A", "OFF")
-N_PEPTIDES = 600                                  # B3/B4 low condition (B3_BUILD_SPEC :28; B3 pack.sh :56)
+N_PEPTIDES = 600
 NS_PER_RUN = 350
-NSTEPS = 17500000                                 # 350 ns at dt 0.02 ps
-B3_NSTEPS = 30000000                              # 600 ns in the B3 production template
+NSTEPS = 17500000  # 350 ns at dt 0.02 ps
+B3_NSTEPS = 30000000
 N_RUNS = len(SEQUENCES) * len(LABELS) * len(ARM_NAMES)
 REMOTE_ROOT = "<node>/second_paper_scfix_dihedral_off_low_v0_1"
 ALIAS = "Gromacs-m3"
-HOST = "<node-host>"     # m3: PENTA3_READOUT_20261002/readout_m3.jsonl lines 1-2 (2026-10-04 07:23Z)
+HOST = "<node-host>"
 BOOT_LAST_SEEN = "bc8f03b4-854a-4a46-a125-13d9d9c52069"
-BUILD_NTOMP = 16                                  # A/Z BUILD value (NVT/NPT mdrun of each arm), unchanged
-LAUNCH_NTOMP, RUNS_PER_GPU, MAX_LANES = 8, 3, 3   # ruling 10-01a (WFD) and the B3/B4 runner: 3 x 8 threads, -pin off
+BUILD_NTOMP = 16
+LAUNCH_NTOMP, RUNS_PER_GPU, MAX_LANES = 8, 3, 3
 DISK_MIN_BUILD = 200 * 10 ** 9
 DISK_MIN_LAUNCH = 150 * 10 ** 9
 POLL_SECONDS = 60
@@ -235,12 +194,11 @@ SEED_PREFIX = "second_paper/g4low_aoff/"
 SEED_NAMESPACE = SEED_PREFIX + "M3/low"
 COPY_FROM_COMMON = ("system.gro", "topol.top", "index.ndx", "martini_v3.0.0.itp",
                     "martini_v3.0.0_ions_v1.itp", "martini_v3.0.0_solvents_v1.itp")
-# Registered SC1-BB-BB-SC1 rows (ITP lines 109-110 of both A ITPs; G4 note 2026-10-03 :214-215 for the phases).
 DESIGN_ROWS = {"KWW": [([2, 1, 4, 5], "9.2"), ([5, 4, 10, 11], "16.5")],
                "WKW": [([2, 1, 7, 8], "15.7"), ([8, 7, 10, 11], "13.1")]}
-NATIVE_SHA = {"KWW": "3c62ecd702c803cebe2160cf720b6362ccbc4cc3808eb91b90e57e1aeb5893d3",   # B3 config adapted_itp.native_itp_sha256
+NATIVE_SHA = {"KWW": "3c62ecd702c803cebe2160cf720b6362ccbc4cc3808eb91b90e57e1aeb5893d3",
               "WKW": "ebd2d0f8323866449c17e959bf3ff8f805f1cf161e18f0895644ab39fb70bcaf"}
-REHEARSAL_RUN = {"KWW": "KWW_s7", "WKW": "WKW_s7"}         # existing B3 runs with the same A ITP (m3)
+REHEARSAL_RUN = {"KWW": "KWW_s7", "WKW": "WKW_s7"}
 MDP_HEADERS = {
     "nvt": "; adapted-M3 G4LOW-AOFF %s NVT (common random numbers: arms A and OFF share these preregistered seeds)",
     "npt": "; adapted-M3 G4LOW-AOFF %s NPT (common random numbers: arms A and OFF share this preregistered seed)",
@@ -292,9 +250,8 @@ ALLOWED_DIFFERENCES = [
      "check": "recorded as state_equal; the em.tpr state must be equal"}]
 
 
-# ------------------------------------------------------------------------------------------------------ small helpers
 class DeriveError(Exception):
-    """Fail-closed refusal of the local renderer."""
+    pass
 
 
 def require(condition, reason):
@@ -327,7 +284,6 @@ def check_pins():
 
 
 def rel(path):
-    """Path relative to document_reading when inside it, else relative to the folder that holds peptide_martini."""
     path = Path(path)
     return str(path.relative_to(DOCS)) if DOCS in path.parents else str(path.relative_to(PROJECT.parent))
 
@@ -341,7 +297,6 @@ def load_module(name, path):
 
 
 def source_of(path, name):
-    """Exact source text of one top-level function or assignment of a pinned file (ast, never retyped) + its line range."""
     text = read_pinned(path).decode("utf-8")
     found = []
     for node in ast.parse(text).body:
@@ -355,7 +310,6 @@ def source_of(path, name):
 
 
 def apply_edits(text, edits, where):
-    """Each edit is (label, old, new, count): old must occur exactly `count` times; every occurrence is replaced."""
     for label, old, new, count in edits:
         require(text.count(old) == count, "edit_anchor_count_ne:%s:%s:%d" % (where, label, text.count(old)))
         text = text.replace(old, new)
@@ -383,31 +337,25 @@ def write_once(path, raw, mode=0o444):
     require(path.read_bytes() == bytes(raw), "readback_ne:%s" % path)
 
 
-# ------------------------------------------------------------------------------------------------------ replacement tables
-# (label, old, new, expected count); old must occur exactly `count` times in the pinned source text.
-HELPER_EDITS = [   # reuse source: package_v3b/bin/wp2_m3_prep_pack_v0_1.py (e73c65ea...), lines 29, 313-314, 350
+HELPER_EDITS = [
     ("n_peptides_600", "N_PEPTIDES = 1200\n", "N_PEPTIDES = 600\n", 1),
     ("topol_system_line_and_count_as_B3",
      r'"adapted-M3 formal prep: 1200 peptides, 20 nm, 0.15 M\n\n[ molecules ]\n"' + "\n" + r'            "PEP_0 1200\n")',
      r'"adapted-M3 c600 prep: 600 peptides, 20 nm, 0.15 M in water\n\n[ molecules ]\n"' + "\n" + r'            "PEP_0 600\n")',
      1),
     ("finalize_message_600", '"packing_system_lt_1200_peptides"', '"packing_system_lt_600_peptides"', 1)]
-COMMON_START_EDITS = [   # reuse source: reuse/build_az.py:196-242 (function common_start)
+COMMON_START_EDITS = [
     ("c600_helper", 'helper = PKG + "/bin/wp2_m3_prep_pack_v0_1.py"', 'helper = PKG + "/bin/wp2_m3_prep_pack_c600_v0_1.py"', 1),
     ("nmol_600", '"-nmol", "1200",', '"-nmol", "600",', 1)]
 GATE_EDITS = {
-    # M2_effective_topology_summary_20260907.py:73-93 parse_atoms: virtual sites (ptype VSite) are recorded, not refused
     "parse_atoms": [("ptype_atom_or_vsite", "require(row['ptype'] == 'Atom', \"unexpected_particle_role\")",
                      "require(row['ptype'] in ('Atom', 'VSite'), \"unexpected_particle_role\")", 1)],
-    # OFF_scfix_PREP_v2_20261003/build_off.py:31-45 dihedral_rows
     "dihedral_rows": [("require", "az.require(", "require(", 1)],
-    # OFF_scfix_PREP_v2_20261003/build_off.py:48-67 itp_off_only (applied to the adapted ITPs written as PEP_0.itp)
     "itp_off_only": [("signature_targets", "def itp_off_only(native, off, sequence):", "def itp_off_only(native, off, targets):", 1),
                      ("require", "az.require(", "require(", 5),
                      ("targets", "TARGETS[sequence]", "targets", 2),
                      ("record_keys", '"native_A_sha256": az.sha(native.encode()), "native_OFF_sha256": az.sha(off.encode())}',
                       '"itp_A_sha256": sha(native.encode()), "itp_OFF_sha256": sha(off.encode())}', 1)],
-    # OFF_scfix_PREP_v2_20261003/selftest_off.py:139-151 drop_pdihs (validated byte-exact on the real v0_1 A/OFF dumps)
     "drop_pdihs": [("assert_block", "    assert gone and len(block.findall(excerpt)) == 1\n",
                     "    require(gone and len(block.findall(excerpt)) == 1, \"a_pdihs_block_ne_one\")\n", 1),
                    ("assert_ntypes", '    assert len(re.findall(r"(?m)^[ \\t]+ntypes=\\d+$", text)) == 1\n',
@@ -417,7 +365,6 @@ GATE_SOURCES = (("parse_atoms", AZ / "gate" / "M2_effective_topology_summary_202
 
 
 def launch_edits(old_binding_line, new_binding_line):
-    """Every change from launch_az.py (79bfb8fe..., executed: AZ_LAUNCH_COMPLETE_18_OF_18) to launch_g4low.py."""
     return [
         ("binding", old_binding_line, new_binding_line, 1),
         ("go_runs_12", 'go.get("runs") == 18', 'go.get("runs") == 12', 1),
@@ -458,7 +405,7 @@ def launch_edits(old_binding_line, new_binding_line):
          'return 0 if status == "G4LOW_LAUNCH_COMPLETE_12_OF_12" else 2', 1)]
 
 
-COMPARATOR_EDITS = [   # reuse source: AZ_scfix_v3_20260930/postbuild_check/postbuild_fullkey_compare.py (72e3a091...)
+COMPARATOR_EDITS = [
     ("docstring",
      '"""LAUNCH condition 3 (final execution note §4): full-key comparison of the 18 research production_mdout.mdp written by BUILD\n'
      'against the executed M3-B1 production_mdout.mdp of the same sequence (template shared across the nine runs; out_m3.jsonl).\n'
@@ -486,25 +433,7 @@ COMPARATOR_EDITS = [   # reuse source: AZ_scfix_v3_20260930/postbuild_check/post
      '       "references": {n: hashlib.sha256((src / n).read_bytes()).hexdigest() for n in REFS.values()}, "n_research": len(out),', 1)]
 
 
-# ------------------------------------------------------------------------------------------------------ new program texts
-GATE_HEADER = '''"""Topology difference gate of the low-concentration G4 (KWW / WKW) A/OFF BUILD: pure functions, no I/O, no GROMACS.
-
-Why a new gate: the frozen adapted-M3 verifier (M3_effective_topology_summary_20260907.verify_topology) accepts only the
-11-bead two-PHE tripeptides it was written for (11 atoms, seven bead types, two three-bead rings, ptype Atom only, no
-improper dihedral and no virtual site, one [ dihedrals ] section).  KWW and WKW have 15 beads with two zero-mass TRP SC3
-virtual sites, two improper dihedrals and two [ dihedrals ] sections, so that verifier is neither edited nor called.  Its
-general parsers are passed in by the caller unchanged: M2 parse_moltypes / interactions / display_check, M3
-parse_parameters.
-
-Derived texts (each is the source function with the listed asserted replacements; derive_g4low_aoff.py GATE_EDITS):
-  parse_atoms    M2_effective_topology_summary_20260907.py:73-93; one line: ptype may be VSite as well as Atom
-  dihedral_rows  OFF v2 build_off.py:31-45; az.require -> require
-  itp_off_only   OFF v2 build_off.py:48-67; az.require -> require, TARGETS[sequence] -> targets, record keys itp_*
-                 (applied to the adapted ITPs that each arm writes as PEP_0.itp; the type adapter changes atom types only)
-  drop_pdihs     OFF v2 selftest_off.py:139-151 (validated byte-exact on the real A -> OFF em.tpr and md.tpr pair of the
-                 2026-10-03 v0_1 BUILD, gmx 41bd8ba6); assert -> require
-New: a_side_check (the A excerpt against the registry beads and the ITP-derived expectations of candidate.json).
-"""
+GATE_HEADER = '''"""Compare the topologies of the A and OFF runs of KWW and WKW."""
 import hashlib
 import re
 from collections import Counter
@@ -522,12 +451,6 @@ def sha(raw):
 '''
 
 A_SIDE_CHECK = r'''def a_side_check(excerpt, expect, M2, M3):
-    """A TPR topology excerpt (em.tpr or md.tpr) against the registry beads and the expectations derived from the A ITP.
-
-    Checks: no intermolecular list; molecule types PEP_0/W/NA/CL; every PEP_0 atom (number, residue, residue number,
-    name, effective type, mass, charge, ptype Atom or VSite by registry role); interaction family counts of PEP_0 equal
-    the ITP-derived counts; the PDIHS rows are exactly the registered rows in order (phase and k at dump precision,
-    multiplicity); no PDIHS outside PEP_0; the PEP_0 molecule count; one '#atoms' line."""
     require(re.findall(r'bIntermolecularInteractions\s*=\s*(\w+)', excerpt) == ['false'], 'intermolecular_interactions_present')
     moltypes = M2.parse_moltypes(excerpt)
     require(set(moltypes) == {'PEP_0', 'W', 'NA', 'CL'}, 'molecule_type_domain_ne')
@@ -564,33 +487,14 @@ A_SIDE_CHECK = r'''def a_side_check(excerpt, expect, M2, M3):
             'family_counts': counts, 'registered_pdihs': checked, 'molecule_counts': molecules, 'natoms': natoms[0]}
 '''
 
-BUILD_TEMPLATE = r'''"""BUILD of the low-concentration G4 A/OFF diagnostic: adapted-M3, KWW / WKW, 600 peptides per box (nominal 20 nm,
-0.15 M NaCl), 6 new common starts x {A, OFF} = 12 runs x 350 ns.  Refuses to start without go/G4LOW_BUILD_GO.json.
-
-Thin derivation of the executed A/Z v3b BUILD program: reuse/build_az.py is byte-identical (sha bound in candidate.json
-and in the package manifest), imported and never edited.  Each common start is built once and the two arms branch at the
-full-system EM exactly as there (common start = packing rows 1-11; each arm = EM, NVT 0.5 ns, NPT 1 ns, production
-grompp; the pair gate then compares the em.tpr and md.tpr of the two arms).  Whole-function overrides, all bound in the
-reused namespace:
-  common_start   reuse/build_az.py:196-242 text with exactly two asserted replacements (helper -> the c600 helper;
-                 insert-molecules -nmol 600), executed in the reused module's namespace
-  gate_modules   reuse/build_az.py:370-380: frozen M2/M3 parsers + gate/g4low_aoff_gate.py, sha-bound; no phase module
-  topology_pair  reuse/build_az.py:390-407 replaced by the difference gate (candidate.json allowed_differences[0])
-  load_go        reuse/build_az.py:103-110: 12 runs; candidate and package manifest bound
-  main           reuse/build_az.py:478-531: same steps and records; arms A and OFF (Z is the reused gate's internal
-                 label of the OFF arm; every gate record carries "labels")
-Everything else (package and relay verification, resources, branch, mdout and TPR pair comparison, the rlist bound of
-ruling 30a, receipts, no cleanup and no retry) is the reused code.
-
-    <node-conda>/bin/python3 -B <root>/package/build_g4low.py
-"""
+BUILD_TEMPLATE = r'''"""Build the low-concentration KWW and WKW runs (A and OFF)."""
 import sys
 sys.dont_write_bytecode = True
-import copy  # noqa: E402
-import importlib.util  # noqa: E402
-import json  # noqa: E402
-import os  # noqa: E402
-from pathlib import Path  # noqa: E402
+import copy
+import importlib.util
+import json
+import os
+from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 _spec = importlib.util.spec_from_file_location("g4low_reused_build_az", str(HERE / "reuse" / "build_az.py"))
@@ -598,13 +502,11 @@ az = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(az)
 CANDIDATE = None
 
-# reuse/build_az.py:196-242 with exactly the two replacements of candidate.json overrides.common_start.edits
 COMMON_START = r"""@@COMMON_START@@"""
 exec(compile(COMMON_START, str(HERE / "build_g4low.py") + ":COMMON_START", "exec"), az.__dict__)
 
 
 def bind(candidate):
-    """Rebind every module-level name the reused program derived from its own (A/Z) binding."""
     global CANDIDATE
     CANDIDATE = candidate
     binding = copy.deepcopy(candidate["build_binding"])
@@ -618,7 +520,7 @@ def bind(candidate):
     az.NVSMI = binding["nvidia_smi"]
     az.ARMS = {}
     for arm in binding["arms"]:
-        key = arm["common_id"] + "_" + {"A": "A", "OFF": "Z"}[arm["arm"]]      # Z = internal label of the OFF arm
+        key = arm["common_id"] + "_" + {"A": "A", "OFF": "Z"}[arm["arm"]]  # Z = internal label of the OFF arm
         az.require(key not in az.ARMS, "arm_binding_duplicate:" + arm["run_id"])
         az.ARMS[key] = arm
     az.require(len(az.ARMS) == 2 * len(binding["commons"]), "arm_binding_count_ne")
@@ -626,7 +528,6 @@ def bind(candidate):
 
 
 def gate_modules():
-    """Frozen M2/M3 parsers and the G4LOW difference gate, each sha-bound in the build binding."""
     d = str(HERE / "gate")
     if d not in sys.path:
         sys.path.insert(0, d)
@@ -640,7 +541,6 @@ def gate_modules():
 
 
 def topology_pair(ea, eo, sequence):
-    """Difference gate of one pair (A excerpt ea, OFF excerpt eo) of em.tpr or md.tpr."""
     M2, M3, G = gate_modules()
     a_itp = az.read(str(HERE / "itp" / ("%s_A.itp" % sequence))).decode("utf-8")
     o_itp = az.read(str(HERE / "itp" / ("%s_OFF.itp" % sequence))).decode("utf-8")
@@ -740,26 +640,16 @@ if __name__ == "__main__":
     sys.exit(main())
 '''
 
-REHEARSAL_TEMPLATE = r'''"""Read-only pre-GO rehearsal of the low-concentration G4 A/OFF BUILD on the target host (prints one JSON line).
-
-Run once after the package is unpacked to <root>/package and the two relay cg_mono PDBs are in place, BEFORE any GO
-file exists:
-    <node-conda>/bin/python3 -B <root>/package/gate_rehearsal_g4low.py
-Writes nothing; runs no grompp and no mdrun.  Reports: host and gmx identity; root layout (package only); package
-manifest and relay files; interpreter; the BUILD resource preconditions; the lanes the launcher would use; and the
-A-side topology gate on the two existing B3 low-concentration runs that use the same A ITPs (candidate.json
-rehearsal_references): each md.tpr is sha-checked and read with `gmx dump -s <md.tpr> -param`; the OFF form is then
-derived from the A excerpt (smoke test of the transformation on a TRP topology).  A failed check is reported, not fixed.
-"""
+REHEARSAL_TEMPLATE = r'''"""Check the package on the target host before the build."""
 import sys
 sys.dont_write_bytecode = True
-import datetime  # noqa: E402
-import importlib.util  # noqa: E402
-import json  # noqa: E402
-import os  # noqa: E402
-import subprocess  # noqa: E402
-import time  # noqa: E402
-from pathlib import Path  # noqa: E402
+import datetime
+import importlib.util
+import json
+import os
+import subprocess
+import time
+from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 
@@ -843,7 +733,6 @@ if __name__ == "__main__":
 '''
 
 
-# ------------------------------------------------------------------------------------------------------ pinned modules
 def module_from_text(name, text, filename):
     import types
     module = types.ModuleType(name)
@@ -853,7 +742,6 @@ def module_from_text(name, text, filename):
 
 
 def frozen_helper():
-    """The frozen formal helper with its two byte-identical sibling modules (A/Z package bin/)."""
     for name in ("wp2_m3_prep_physical_formats_v0_1.py", "wp2_m3_topology_adapter_v0_1.py"):
         read_pinned(AZ / "bin" / name)
     if str(AZ / "bin") not in sys.path:
@@ -869,7 +757,7 @@ def c600_helper_text():
 
 
 def c600_helper():
-    frozen_helper()                                   # puts the pinned bin/ siblings on sys.path
+    frozen_helper()
     return module_from_text("g4low_c600_pack_helper", c600_helper_text(), "wp2_m3_prep_pack_c600_v0_1.py")
 
 
@@ -878,8 +766,8 @@ def seed_modules():
         read_pinned(path)
     if str(DOCS) not in sys.path:
         sys.path.insert(0, str(DOCS))
-    import first_paper_b3_seed_manifest as C600      # noqa: E402  (bytes pinned above)
-    import first_paper_b2prime_seed_manifest as B2P  # noqa: E402
+    import first_paper_b3_seed_manifest as C600
+    import first_paper_b2prime_seed_manifest as B2P
     require(Path(C600.__file__).resolve() == C600_PY and Path(B2P.__file__).resolve() == B2P_PY, "seed_module_path_ne")
     return C600, B2P
 
@@ -889,9 +777,7 @@ def family_map():
     return ast.literal_eval(text.split("=", 1)[1].strip())
 
 
-# ------------------------------------------------------------------------------------------------------ ITPs
 def native_from_adapted(adapted, beads):
-    """Undo the type adapter (same-length type tokens; registry native_type) on the [ atoms ] rows only."""
     out, section, i = [], None, 0
     for line in adapted.split("\n"):
         body = line.split(";", 1)[0].strip()
@@ -911,7 +797,6 @@ def native_from_adapted(adapted, beads):
 
 
 def registered_rows(a_text):
-    """Active func-1 dihedral rows of the A ITP (the two scFix SC1-BB-BB-SC1 rows), with line numbers and k / phase."""
     rows = []
     for no, line in enumerate(a_text.splitlines(), 1):
         body, _, comment = line.partition(";")
@@ -923,7 +808,6 @@ def registered_rows(a_text):
 
 
 def off_from_a(a_text, sequence):
-    """OFF ITP = A ITP with the k token of the two registered rows 75 -> 0; nothing else changes."""
     rows = registered_rows(a_text)
     require([[r["atoms_1based"], r["phase"]] for r in rows] == [list(x) for x in DESIGN_ROWS[sequence]]
             and all(r["k"] == "75" and r["mult"] == "1" for r in rows) and [r["itp_line_1based"] for r in rows] == [109, 110],
@@ -938,7 +822,6 @@ def off_from_a(a_text, sequence):
 
 
 def expectations(a_text, beads, n_peptides):
-    """A-side expectations from the A ITP (pinned parse_itp of the 09-30 E/C diff module and the hepta family map)."""
     PE = load_module("g4low_pe_diff", PE_MODULE)
     family = family_map()
     p = PE.parse_itp(a_text)
@@ -960,16 +843,13 @@ def expectations(a_text, beads, n_peptides):
             "virtual_sites_1based": [int(o["tokens"][0]) for o in vsites]}
 
 
-# ------------------------------------------------------------------------------------------------------ seeds
 def derive_seed(C600, root, seed_run_id, role):
-    """C600.derive arithmetic (signed31 of sha256(root\\0run_id\\0role)) with the run-id prefix guard retargeted."""
     require(bool(C600._HEX64.fullmatch(root)) and role in C600.SEED_FIELDS and seed_run_id.startswith(SEED_PREFIX),
             "seed_derivation_input_invalid")
     return C600.signed31("\0".join((root, seed_run_id, role)))
 
 
 def existing_universes(C600, B2P):
-    """Every seed universe found locally: {name: (set(seeds), set(run ids))}."""
     out = {}
     used, _ = C600.sealed_seed_universe()
     out["sealed_0p3M_M2B2_M3B1B2_plus_literals"] = (set(used), set(B2P._sealed_run_ids()))
@@ -1001,7 +881,7 @@ def existing_universes(C600, B2P):
 
 
 def seed_ledger(C600, B2P):
-    C600.verify()                                     # frozen formula self-tests (four published runs) before any row
+    C600.verify()
     B2P.verify()
     roots = {"packing": C600.ROOT[("M3", "packing")], "dynamics": C600.ROOT[("M3", "dynamics")]}
     commons, arms = [], []
@@ -1043,7 +923,6 @@ def seed_ledger(C600, B2P):
     return ledger
 
 
-# ------------------------------------------------------------------------------------------------------ MDPs and configs
 def render_mdps(R, cid, seeds):
     templates = {ph: read_pinned(B3_TEMPLATES[ph]) for ph in B3_TEMPLATES}
     out = {"nvt": R.render_bytes(templates["nvt"], "m3", {"HEADER_COMMENT": MDP_HEADERS["nvt"] % cid,
@@ -1064,8 +943,6 @@ def file_row(root, relpath, raw):
 
 
 def common_config(helper, seq, rep, six_seeds, mdp_rows, root, rows, beads, expected_n):
-    """The A/Z common_config construction (second_paper_scfix_az_package_v3b_20260930.py:538-573) with the helper,
-    root and peptide count as parameters; `rows` maps package relpaths to {path, size, sha256}."""
     assets = {"native_itp": rows["inputs/native_itp/%s.itp" % seq],
               "martini_ff": rows["inputs/forcefield/martini_v3.0.0.itp"],
               "ions_itp": rows["inputs/forcefield/martini_v3.0.0_ions_v1.itp"],
@@ -1098,7 +975,6 @@ def common_config(helper, seq, rep, six_seeds, mdp_rows, root, rows, beads, expe
     return config
 
 
-# ------------------------------------------------------------------------------------------------------ records read once
 def binding_line_of(text):
     lines = [line for line in text.splitlines() if line.startswith("BINDING = ")]
     require(len(lines) == 1, "binding_line_ne_once")
@@ -1106,8 +982,6 @@ def binding_line_of(text):
 
 
 def toolchain():
-    """gmx (41bd8ba6, same sm120 package on every node), env, interpreter, nvidia-smi and claim path of the executed
-    A/Z BUILD binding (package_v3b/build_az.py:4); only host, root and the plan change."""
     b = ast.literal_eval(binding_line_of(read_pinned(AZ / "build_az.py").decode("utf-8"))[len("BINDING = "):])
     require(b["gmx"]["sha256"] == "41bd8ba63a4a3bed9e3b869751181e2c03e4660b5a0116775108c3f30d253580", "gmx_ne")
     return {k: copy.deepcopy(b[k]) for k in ("gmx", "env", "interpreter", "nvidia_smi", "claim")}
@@ -1123,7 +997,6 @@ def host_evidence():
 
 
 def relay_rows():
-    """cg_mono PDBs of KWW/WKW: sha and size from the stage-2 cg_mono manifest (read 09-07) and the 12 B3 configs."""
     files = json.loads(read_pinned(MONO_READ))["result"]["files"]
     item = files["manifests/cg_mono_manifest.json"]
     require(sha(item["text"].encode("utf-8")) == item["sha256"] and len(item["text"].encode("utf-8")) == item["size"],
@@ -1142,8 +1015,6 @@ def relay_rows():
 
 
 def b3_consistency(a_itps, beads_of):
-    """The 12 B3/B4 configs of KWW and WKW: same adapted ITP and native sha, same bead facts, same packing parameters
-    and frozen asset shas, 600 peptides.  Returns the per-config adapted / native shas (all equal)."""
     out = {}
     for (seq, r), path in sorted(B3_CONFIGS.items()):
         cfg = json.loads(read_pinned(path))
@@ -1199,7 +1070,6 @@ def override_sources():
     return text, expected
 
 
-# ------------------------------------------------------------------------------------------------------ assembly
 def gate_module_text():
     parts = [GATE_HEADER, "TPR_FORM = " + repr(TPR_FORM) + "\n", source_of(OFF_SELFTEST, "FT")[0] + "\n\n\n"]
     for name, path in GATE_SOURCES:
@@ -1280,7 +1150,6 @@ def deterministic_tarball(members):
 
 
 def assemble():
-    """Everything of the package in memory: {package relpath: bytes}, plus metadata.  Writes nothing."""
     check_pins()
     go_lines = read_pinned(GO_ARCHIVE).decode("utf-8").splitlines()
     require(go_lines[7] == "> Go", "go_archive_quote_ne")
@@ -1413,7 +1282,6 @@ def assemble():
     return files, meta
 
 
-# ------------------------------------------------------------------------------------------------------ resolutions
 RESOLUTIONS = [
     {"choice": "build map 1: node and lanes",
      "resolution": ("single host m3 (<node-host>; 1 x RTX 5090, 25-core quota); BUILD as A/Z "

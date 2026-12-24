@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare the six-sequence Martini-3 stiffness input family.
-
-This module is deliberately narrower than a simulation builder.  It reads six
-SHA-pinned k=75 mother ITPs, validates the two registered SC-BB-BB-SC rows,
-and renders k=75/50/25/0 by changing only the force-constant token on those
-two rows.  It does not invoke GROMACS, create TPRs, or read trajectories.
-"""
+"""Prepare the Martini 3 inputs of six sequences for the stiffness series."""
 from __future__ import annotations
 
 import argparse
@@ -30,7 +24,7 @@ SHA_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
 class StiffnessPrepareError(RuntimeError):
-    """Fail-closed input preparation error."""
+    pass
 
 
 def require(condition: bool, reason: str) -> None:
@@ -359,8 +353,6 @@ def build_package(output_root: Path = DEFAULT_OUTPUT_ROOT) -> dict:
             _write_exclusive(output_root / relpath, rendered_by_relpath[relpath])
         _write_exclusive(output_root / "manifest.json", manifest_raw)
     except Exception:
-        # Keep any partial tree as a visible fail-closed tombstone.  A retry may
-        # not overwrite it and must use a reviewed new output root.
         raise
 
     return {

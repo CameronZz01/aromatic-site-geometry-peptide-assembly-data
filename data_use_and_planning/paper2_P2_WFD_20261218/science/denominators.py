@@ -1,4 +1,4 @@
-"""Post-read arithmetic only. Rates per eligible unordered original component-pair time are not kinetic rates."""
+"""Contact rates per eligible time of an unordered component pair (post hoc; not kinetic rates)."""
 from setup_io import *
 import numpy as np
 from statistics import mean

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bounded saved-summary analysis; no trajectory, fitting or sampling decision."""
+"""Site counts conditional on geometry, from saved summaries."""
 from __future__ import annotations
 
 import datetime as dt
@@ -15,7 +15,7 @@ BASE = HERE.parent
 REFERENCE = BASE / 'STATUS_CHECK_M3_20261023/AA_BRIDGE_AVAILABLE11_INTEGRATION.json'
 ACCEPTANCE = REFERENCE.with_name('ROOT_AVAILABLE11_INTEGRATION_CHECK.json')
 REFERENCE_SHA = '0bd1dcff8f8974b9b01e8e00966131ed60d648958ae3ec42bf90bf124004cc08'
-BIN_SHA = '3498379738871f0ffa443ae3f87f2f63a919a2ea14607172688e6af897ce978f'
+BIN_SHA = '716e2fda4e46215f8f54bb4c7d4d5c4f8eec2f1383a3fef3c615984b11a64138'
 TARGETS = ('n1', 'n2', 'I_site', 'U', 'A', 'O')
 LAYERS = ('d', 'd_phi_a', 'd_phi_b')
 WINDOWS = {'main': 29001, 'half_1': 14500, 'half_2': 14501}
@@ -202,8 +202,6 @@ def audit_sources(runs):
                 if np.issubdtype(value.dtype, np.integer):
                     require(np.array_equal(value, halves), 'half_window_integer_additivity_failed')
                 else:
-                    # Integer site totals are exact. O / random expectation are sequential float sums;
-                    # compare per-peptide-frame contributions, not a dimensionless effect threshold.
                     require(np.array_equal(value[:, :5], halves[:, :5]), 'half_window_site_count_additivity_failed')
                     error = float(np.max(np.abs(value - halves)))
                     max_half_additivity_sum_error = max(max_half_additivity_sum_error, error)

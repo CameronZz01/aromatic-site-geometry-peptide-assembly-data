@@ -1,20 +1,5 @@
 #!/usr/bin/env python3
-"""B: actual saved largest-component time courses, KWW and WFD.
-
-Contract: two horizontal panels; A/H/OFF, three starts per arm; N=600.
-Thin curves are individual saved 1-ns observations; thick curves are equal-start
-means at the same times. No smoothing, trajectory decode, graph reconstruction,
-confidence intervals, equilibrium inference, or terminal-category substitution.
-
-Data: ORGANIZATION_INTEGRATION_20261111/analysis_1b/RESULTS_1B_20261112/RESULTS.json
-and its ROOT-accepted per-run NPZ inputs. Only time_ps and lcc are loaded.
-The original 0-ps KWW point is excluded to match the common 0.5--349.5 ns grid.
-All seven stored block means are regressed before rendering.
-
-Visual grammar adapts the CCFA small-multiple-lines recipe to Matplotlib so that
-three arm styles and individual-start/mean weights can coexist on shared axes.
-Outputs are only build/04_formation.svg and build/04_formation.png.
-"""
+"""Time courses of the largest component, KWW and WFD."""
 import hashlib
 import json
 from pathlib import Path

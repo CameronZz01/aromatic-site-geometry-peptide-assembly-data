@@ -1,4 +1,4 @@
-"""Frozen P0-C: calculate SASA at fixed CG coordinates. Run without -O."""
+"""Solvent-accessible surface area at fixed coarse-grained coordinates (do not run with -O)."""
 import csv, hashlib, json, os, subprocess, sys, tempfile, time
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
@@ -15,8 +15,6 @@ RAW = P2 / "raw/experiments/2026.12.19_WFD_WFD-B-261219-001"
 RUNS = ROOT / "paper2_data_code_release_plan_20261214/zenodo_release_20261214/RUNS_SI_S1_20261216.tsv"
 E1 = Path(os.environ.get("SASA_E1","<scratch>/zen"))
 ITPS = ROOT / "Paper1_Zenodo_release_v1.0/release/simulation_inputs/runs/original38/adapted-M3"
-# Verbatim frozen reference from paper2_manuscript_v0.27.2/assets/data/aggregation_propensity.tsv.
-# Used only for the post-computation full-box check. It supplies no group areas.
 REF = HERE / "reference/aggregation_propensity.tsv"
 REF_SHA256 = "ca4293d207bc9685aa886577e9fe8f54faeb87c5024071e940f0a6ee048fc44e"
 MAIN = ("F25","F5","N25","N5")
@@ -42,7 +40,6 @@ def inputs():
     val={r["arm"]:r for r in read(P2/"validation/arms.tsv")}
     avail={}
     for path in E1.rglob("*E1_peptide_1ns_grid.xtc"):
-        # Cache file names are only locators: the full file hash must match the release manifest.
         name=path.name.split("__")[0] if "__" in path.name else path.parent.name
         if name in rows:
             avail.setdefault(name,[]).append(path)
@@ -137,7 +134,6 @@ def prep(d,src,main,n,seq,bb,nb):
                 if a=="W":
                     w=whole[:,bb[i]:bb[i]+6]
                     terr=max(terr,np.linalg.norm(w[:,3]-w[:,[1,2,4,5]].mean(1),axis=1).max())
-            # No rotation. Bound the separation to every other cell, including periodic images.
             isolated=whole-(lo+hi)/2+ctr
             for out,coords,L in ((vac,isolated,box0),(env,whole,r.box)):
                 out.write(coords.reshape(n*nb,3).astype(np.float32),None,None,L,r.step,r.time,0.,n*nb)

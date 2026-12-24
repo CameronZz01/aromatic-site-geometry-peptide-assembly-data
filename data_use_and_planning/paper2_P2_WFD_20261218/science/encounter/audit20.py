@@ -1,4 +1,4 @@
-"""Independent all-system cell-list recomputation at every requested instantaneous test."""
+"""Recompute every instantaneous contact test with a cell list over the whole system."""
 from trace import *
 from concurrent.futures import ProcessPoolExecutor
 sys.path.insert(0,str(D.parent/'audit'))

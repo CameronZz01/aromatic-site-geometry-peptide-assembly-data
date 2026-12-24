@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bounded E6 acceptance: independently check arithmetic and native byte identity."""
+"""Check arithmetic and file digests of the single-term G6 runs."""
 import datetime as dt
 import hashlib
 import json
@@ -42,7 +42,6 @@ def main():
                 assert abs(statistics.mean(expected)-actual['mean'])<1e-12
                 checks.append((win,metric,name))
             for r in (runs[f'WFD_r{i}_{a}'] for i in (1,2,3) for a in arms):
-                # Exact count identity remains valid under equal all-peptide weighting.
                 assert abs(v(r,'nW',win)+v(r,'nF',win)-v(r,'I_site',win)-v(r,'U',win))<1e-11
     script=r'''
 import datetime,hashlib,json,pathlib,re

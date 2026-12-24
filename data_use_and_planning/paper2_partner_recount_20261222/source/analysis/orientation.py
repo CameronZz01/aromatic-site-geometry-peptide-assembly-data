@@ -1,9 +1,7 @@
 """Orientation of the Trp and Phe side chains about the backbone in WFD, all saved 1 ns frames of 50.5-349.5 ns.
 
-Torsion SC1(Trp)-BB(Trp)-BB(Phe)-SC1(Phe), the angle that the removed term acts on. Same side: |torsion| < 60 deg;
-opposite sides: |torsion| > 120 deg. One row per run; packings are the replicates.
-
-  python orientation.py OUT.tsv  model:arm:start:trajectory.xtc ..."""
+Usage: python orientation.py OUT.tsv MODEL:ARM:START:TRAJECTORY.xtc ...
+"""
 import csv, sys
 import numpy as np
 from MDAnalysis.lib.formats.libmdaxdr import XTCFile

@@ -1,6 +1,4 @@
-"""Re-extract two archived frames; run with -B and path to the P1 analysis folder.
-No trajectory or GROMACS is needed to replot from scene.npz with interface.py.
-"""
+"""Extract the two frames of Figure S8."""
 import os
 from pathlib import Path
 import sys
@@ -71,9 +69,6 @@ def mic(d, b):
 
 
 def graph(x, b, expected):
-    """Independent of the cached tree and its edge criterion: exhaustive pairs
-    screened by a rigorous centre-distance bound, explicit bead matchings.
-    """
     y = x[:, :1] + mic(x - x[:, :1], b)
     centers = y.mean(axis=1)
     radii = np.linalg.norm(y - centers[:, None], axis=-1).max(axis=1)

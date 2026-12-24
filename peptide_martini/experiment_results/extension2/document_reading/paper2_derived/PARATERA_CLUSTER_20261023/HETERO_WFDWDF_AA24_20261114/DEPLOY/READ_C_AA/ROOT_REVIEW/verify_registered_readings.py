@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""ROOT verification of already registered C readings. No registered code imported.
-Rebuilds saved-contact masks, static/old endpoint tables and existing numerical
-readings. Does not extract contacts from trajectories or implement the new
-strict-dual successor supplement. Writes only this review's VERIFICATION.json.
-"""
+"""Check the registered readings of the WFD/WDF boxes with separate code."""
 from pathlib import Path
 from collections import Counter, defaultdict
 import hashlib, json
@@ -69,7 +65,7 @@ for rid, row in sorted(plan.items()):
         for win,(lo,hi) in WINDOWS.items():
             full=mask[(t>=lo)&(t<=hi)]
             assert full.shape[0]==2901
-            static=full[:-10]  # earlier endpoints of 1 ns
+            static=full[:-10]
             reg=got["windows"][win]
             q={};g={};two={};D={};hist=[]
             for k,pool in zip(PAIR_NAMES,pools):
@@ -107,7 +103,6 @@ for rid, row in sorted(plan.items()):
             eq(list(report.values()),[reg["report_only"][k] for k in report],"report_only")
             assert reg["status"]=="REPORTABLE" and den>=2891
             derived[(rid,win)]=delta
-            # Existing, registered transitions only. No new five-outcome comparison.
             for step,tag in [(10,"tau1000ps"),(100,"tau10000ps")]:
                 matrices=[]
                 for pool in pools:

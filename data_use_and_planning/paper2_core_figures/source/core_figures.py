@@ -1,4 +1,4 @@
-"""Paper 2 figure proofs from accepted saved outputs and fixed technical snapshots."""
+"""Figures drawn from saved results and single snapshots."""
 import hashlib
 import json
 from pathlib import Path

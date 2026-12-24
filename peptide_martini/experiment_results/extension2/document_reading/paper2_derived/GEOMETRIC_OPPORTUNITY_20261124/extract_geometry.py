@@ -1,12 +1,5 @@
 #!/usr/bin/env python3
-"""Coordinate extraction engineering; no MD, poses, null values or population tables.
-
-The command line supports technical GRO snapshots or at most 32 explicit-time
-XTC replay frames. XTC replay requires the accepted SITE_FRAMES cache, its identity
-receipt, a registered run row and exact input hashes. Production
-population extraction is deliberately not enabled before the protocol is frozen.
-All output coordinates are float64 nm in each molecule's whole image.
-"""
+"""Extract peptide coordinates from structures and trajectory frames."""
 import argparse
 import hashlib
 import importlib.util
@@ -26,9 +19,9 @@ HERE = Path(__file__).resolve().parent
 D2 = HERE.parent
 READER = D2 / "PARATERA_CLUSTER_20261023/HETERO_WFDWDF_AA24_20261114/reader_c/aa"
 PINS = {
-    "read_hetaa.py": "bc210c8307d169829e6c821e6f0afcb0a4aee17110faed732b124c4fb70e06f9",
-    "hetero_adapter.py": "ffb9f815eb019f38e21f93b292d0107a54c0ea29abad89dda8c9134c01f45213",
-    "SOURCE_LOCK.json": "bcf9f1dfed8723e381c885c136cfc16eb3e44d20c1f216680ba187e030c9abee",
+    "read_hetaa.py": "5311ce970a9f3deda0c8b61eec4db3142d5f5bf78c66fedcedcf572f8b35009d",
+    "hetero_adapter.py": "9384e86e231adba69dadcb4edf231f8ed26eb47361ac5e5216da9677acd1468a",
+    "SOURCE_LOCK.json": "9ac958181071001093d3b501e977752d8fdb67fe4f9794b4a44a2955e3a324ed",
 }
 SCHEMA = "geometry-coordinate-manifest-v1"
 CUTOFF_NM = 0.60
@@ -58,18 +51,12 @@ def frozen_modules():
     for name, expected in PINS.items():
         require(sha(READER / name) == expected, "frozen_reader_hash:" + name)
     adapter = load_module(READER / "hetero_adapter.py", "geometry_frozen_adapter")
-    adapter.load()  # verifies every file of SOURCE_LOCK, not just the outer reader
+    adapter.load()
     raw = load_module(READER / "read_hetaa.py", "geometry_frozen_raw")
     return adapter, raw
 
 
 def topology_metadata(reader):
-    """Elements from native peptide atom names, checked against topology masses.
-
-    Only CHNO exists in the pinned peptide topology. CA here means carbon-alpha,
-    not calcium. Unknown symbols/masses fail; no radius or steric convention is
-    inferred here. All-atom COM includes the actual topology hydrogen masses.
-    """
     top = {s: reader.pbc.peptide_graph(reader.itp[s].read_bytes())[0]
            for s in set(reader.species)}
     mass_bounds = {"H": (0.9, 2.1), "C": (11.9, 12.2), "N": (13.9, 14.2), "O": (15.8, 16.2)}
@@ -123,7 +110,6 @@ def keys_to_pair_masks(keys, n):
 
 
 def independent_pair_masks(sites, slots, box, cutoff=CUTOFF_NM):
-    """Slow exact all-pair checker, independent of the frozen neighbor search."""
     sites, slots, box = np.asarray(sites), np.asarray(slots), np.asarray(box)
     require(sites.ndim == 3 and sites.shape[-1] == 3, "site_shape")
     require(slots.shape == sites.shape[:2], "slot_shape")
@@ -146,12 +132,10 @@ def independent_pair_masks(sites, slots, box, cutoff=CUTOFF_NM):
 
 
 def extract_frame(reader, metadata, coordinates_nm, box_nm, check_independent=True):
-    """No randomization: preserve one actual whole-molecule conformation."""
     box = np.asarray(box_nm, dtype=np.float64)
     whole, projected, _ = reader.mapped_frame(coordinates_nm, box)
     site_indices = metadata["site_bead_indices"]
     sites = np.asarray([projected["M3"][i, ids] for i, ids in enumerate(site_indices)])
-    # The same frozen <= 0.60-nm kernel, with the same Trp/Phe site counts.
     _, keys = reader.site_values(sites.reshape(-1, 3), box, "M3", CUTOFF_NM)
     H, _ = frozen_modules_cached()
     _, from_keys = H.kernels(reader.n)
@@ -190,12 +174,6 @@ def assemble(metadata, frames, times, steps):
 
 
 def verify_saved_frames(arrays, accepted_sites, expected_sha256):
-    """Exact per-frame original-mask replay; this is not a scientific summary.
-
-    The cache hash is mandatory. Frames must match time and step exactly; no
-    nearest-time selection, no missing-frame drop. Also checks ring coordinates
-    at a tolerance accounting only for numeric evaluation (no XTC quantization).
-    """
     require(sha(accepted_sites) == expected_sha256, "accepted_cache_hash")
     with np.load(accepted_sites, allow_pickle=False) as z:
         require(np.array_equal(z["species"], arrays["species"]), "cache_species")
@@ -221,11 +199,6 @@ def verify_saved_frames(arrays, accepted_sites, expected_sha256):
 
 def extract_selected_xtc(gro, xtc, row, explicit_times_ps, accepted_sites,
                          label_sha256, xtc_sha256, accepted_sites_sha256):
-    """Bounded technical replay API (at most 32 explicit times), not population extraction.
-
-    Not called during this implementation's parent-GRO tests. No random poses,
-    scientific rates or protocol selection is performed here.
-    """
     requested = [float(t) for t in explicit_times_ps]
     require(0 < len(requested) <= 32 and requested == sorted(set(requested)), "explicit_times_required_max32")
     require(all(10000 <= t <= 600000 and t % 100 == 0 for t in requested), "registered_100ps_grid")

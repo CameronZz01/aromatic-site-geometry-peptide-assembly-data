@@ -1,8 +1,4 @@
-"""Descriptive E2 C/F integration on the original common measurement contract.
-
-Reads only local saved arrays and previously accepted scientific records.
-Never estimates IAT/bootstrap, accesses a remote service, or changes MD.
-"""
+"""Combine the free WFD and WDF runs of both atomistic configurations."""
 from pathlib import Path
 from datetime import datetime, timezone
 import hashlib

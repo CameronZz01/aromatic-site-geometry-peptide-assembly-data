@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare the 132-run low/E plan locally; never deploy, create GO, or run MD."""
+"""Prepare the run plan of the 132 low-concentration runs."""
 from __future__ import annotations
 
 import argparse
@@ -77,11 +77,9 @@ def recursive_seed_ids(value, path=()):
 
 
 def exclusion(base):
-    # Frozen universe enumeration, called rather than reimplemented.
     base.C600.verify()
     base.B2P.verify()
     universes = dict(base._wide_universes())
-    # Supplement it with the present project's later seed/manifest JSON artifacts.
     cmd = ['rg', '--files', str(PROJECT), '-g', '*seed*.json', '-g', '*manifest*.json',
            '-g', '*pre_registration*.json', '-g', '*prereg*.json']
     scan = subprocess.run(cmd, check=True, capture_output=True, text=True)
@@ -177,7 +175,6 @@ def products(payload):
     for arm in sorted({r['arm'] for r in payload['rows']}):
         rr = [r for r in payload['rows'] if r['arm'] == arm]
         wave_rep = 'r1' if arm.endswith('_A') else 'r4'
-        # At most three concurrent MD: tetra6 first wave is split into subwaves of 3, not 6 at once.
         wave1 = [r for r in rr if r['replicate'] == wave_rep]
         rest = [r for r in rr if r['replicate'] != wave_rep]
         for tag, selected in [('wave1', wave1), ('rest', rest)]:

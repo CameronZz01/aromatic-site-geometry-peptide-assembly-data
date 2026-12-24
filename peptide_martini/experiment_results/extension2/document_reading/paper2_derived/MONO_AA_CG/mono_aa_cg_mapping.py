@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Source-derived heavy-start AA→CG mapper, not an AA trajectory reader.
-
-Actual legacy M2 groups and actual vermouth 0.15.0 groups/weights are parsed
-from captured bytes. Raw mapping and topology-evaluated virtual sites are
-separate outputs. AA-with-hydrogen nomenclature remains a separate hard gate.
-"""
+"""Map heavy atoms to the beads of both coarse-grained models."""
 from __future__ import annotations
 
 import argparse
@@ -49,10 +44,7 @@ def verify_sources(source: Path = SOURCE) -> dict:
 
 
 def m2_rules(source: Path = SOURCE) -> dict:
-    """Read three actual nsplit definitions by AST, never execute martinize."""
     text = (source / "m2/martinize_v_2_6_py3.py").read_text(encoding="utf-8")
-    # The historical file contains unrelated Python-2 syntax. Parse only the
-    # verbatim, unexecuted mapping class, not a rewritten/ported whole program.
     fragments = re.findall(r"(?ms)^class CoarseGrained:\n.*?(?=^def aver\()", text)
     if len(fragments) != 1:
         raise ValueError("legacy_mapping_class_fragment_count")
@@ -86,7 +78,6 @@ def m2_rules(source: Path = SOURCE) -> dict:
 
 
 def m3_rules(source: Path = SOURCE, from_ff: str = "charmm36") -> dict:
-    """Implement captured map_input._compute_weights, including repeats/!zero."""
     if from_ff not in ("charmm36", "amber"):
         raise ValueError("unknown_native_mapping_from_ff")
     root = source / "m3/vermouth/data/mappings/martini3001"
@@ -125,7 +116,6 @@ def m3_rules(source: Path = SOURCE, from_ff: str = "charmm36") -> dict:
                   and any(isinstance(t, ast.Name) and t.id == "ATOM_MASSES" for t in n.targets))
     if any(float(masses[element]) != value for element, value in MASS.items()):
         raise ValueError("native_mapping_mass_changed")
-    # C-ter explicitly adds OXT to BB, unlike the unmodified residue map.
     mods = (root / f"modifications.{from_ff}.mapping").read_text()
     first = mods.split("[modification]", 1)[0]
     if "C-ter" not in first or not re.search(r"^OXT\s+BB\s*$", first, re.MULTILINE):
@@ -305,7 +295,6 @@ def compare_baseline(mapping: dict, cg_pdb: bytes, tolerance_nm: float = 0.001) 
 
 
 def render_cg_pdb(mapping: dict, *, coordinate_semantics: str) -> bytes:
-    """Pure serializer; caller must explicitly choose raw or virtual-evaluated."""
     if coordinate_semantics not in ("raw_initialization", "topology_evaluated"):
         raise ValueError("CG_coordinate_semantics_must_be_explicit")
     position_key = "raw_position_A" if coordinate_semantics == "raw_initialization" else "topology_evaluated_position_A"

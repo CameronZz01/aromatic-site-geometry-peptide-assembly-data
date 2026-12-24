@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""Last original 18 assembly sources: frozen math, two single-CPU arms.
-
-prepare and capture do not open target XTC; dry/execute need separate ROOT GO.
-"""
+"""Read the last 18 Martini 2.1 runs."""
 import argparse, ast, base64, datetime, hashlib, importlib.util, json, pathlib, subprocess, sys
 sys.dont_write_bytecode = True
 P = pathlib.Path
@@ -172,14 +169,12 @@ def physics(key):
     ns['physics'](key)
 
 def fresh_tpr(key):
-    """Reuse original checker with RAM-only output; reads TPR, never XTC."""
     assert key == 'pentaG4A'
     _, binds, _, _, meta = definition(key)
     checker = P(meta['source_dir']) / 'bin/penta8h_tpr_check.py'
     src = (DER / 'XB1N_SCIENCE_CLOSE_20261017/source_check.py').read_text()
     tree = ast.parse(src)
     old = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == 'fresh_tpr')
-    # Extract the literal base of the original two chained .replace calls.
     assignment = next(n for n in old.body if isinstance(n, ast.Assign)
         and any(isinstance(t, ast.Name) and t.id == 'code' for t in n.targets))
     literal = assignment.value
@@ -202,7 +197,6 @@ def fresh_tpr(key):
     physics(key)
 
 def dry(key):
-    """Prepared, not invoked by this source-only work; opens frame-0 header."""
     b, binds, _, _, _ = definition(key)
     out = outpath(key)
     cp = subprocess.run(['ssh', '-T', '-o', 'BatchMode=yes', ALIAS, b.REMOTE_PY],
@@ -214,7 +208,6 @@ def dry(key):
     save(out / 'DRY_PASS.json', {'status': 'PASS', 'n': len(binds), 'sha256': sha(out / 'dry.jsonl')})
 
 def execute(key):
-    """Original once-claim read transport, only after exact ROOT approval."""
     b, binds, _, _, meta = definition(key)
     out = outpath(key)
     go = json.loads((out / 'ROOT_READ_GO.json').read_text())

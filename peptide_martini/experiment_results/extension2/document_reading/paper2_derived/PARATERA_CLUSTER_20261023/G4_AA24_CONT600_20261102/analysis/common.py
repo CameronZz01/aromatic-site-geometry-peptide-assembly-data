@@ -1,4 +1,4 @@
-"""Fixed original-run/finite-window definitions for G4 AA 300->600 ns."""
+"""Run list and time windows of the G4 atomistic runs extended from 300 to 600 ns."""
 from pathlib import Path
 import hashlib,importlib.util,json
 import numpy as np

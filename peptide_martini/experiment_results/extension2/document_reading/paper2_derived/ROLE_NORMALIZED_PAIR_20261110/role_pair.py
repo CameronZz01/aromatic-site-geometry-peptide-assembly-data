@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Role-normalized pair diagnostic. Definitions in READING_NOTE.md (locked before computation, LOCK.json).
-
-Reads only the signed-off 16×16 integer layout tables (mixed four-cell LAYOUT_COUNTS.npz; the fold of the old potential-term four-cell COUNTS.npz),
-plus the raw site keys of 6 preselected runs for one independent spot check. Does not read trajectories, does not run MD, does not modify any signed-off file.
-Usage: python3 -I -B role_pair.py        output is written exclusively; refuses to recompute when RESULTS.json already exists.
-"""
+"""Contact layouts with the two peptides ordered by role."""
 import csv
 import hashlib
 import json
@@ -60,7 +55,6 @@ def ratio(a, b):
 
 
 def canon(C, cell):
-    """Y|X cell: the earlier and the later endpoint are both relabelled by π; the other cells are unchanged."""
     if cell != 'Y|X':
         return C.copy()
     out = np.zeros_like(C)
@@ -69,14 +63,12 @@ def canon(C, cell):
 
 
 def fold(C):
-    """Fold the 16×16 mask table into the 8×8 canonical class table."""
     T = np.zeros((8, 8), np.int64)
     np.add.at(T, (CLASS_OF[:, None].repeat(16, 1), CLASS_OF[None, :].repeat(16, 0)), C)
     return T
 
 
 def metrics(C, lag):
-    """C is the 16×16 table in canonical orientation. Returns the scalar dict and support counts."""
     T = fold(C)
     n = T.sum(1)
     M = int(n[1:].sum())
@@ -113,7 +105,7 @@ def metrics(C, lag):
 
 
 def summarise(ref, alt):
-    """ref and alt are each the values of three runs (same batch, aligned by block). Difference = alt − ref."""
+    """ref and alt are each the values of three runs (same batch, aligned by block)."""
     full = all(v is not None for v in ref + alt)
     diff = [a - r if (a is not None and r is not None) else None for r, a in zip(ref, alt)]
     valid = [d for d in diff if d is not None]
@@ -174,7 +166,6 @@ def load_old(prefix, seq):
 
 
 def regress_mixed(tables):
-    """Regression to the signed-off values in the original orientation (READING_NOTE §8.2)."""
     global maxerr
     signed = {}
     with (MIX / 'ANALYSIS/ENDPOINT_RUN_VALUES.tsv').open() as f:
@@ -212,7 +203,6 @@ def analyse(tables, label):
         need(np.array_equal(Cc.sum(1)[PI] if cell == 'Y|X' else Cc.sum(1), C.sum(1)), 'row_marginal_permuted')
         need(np.array_equal(Cc.sum(0)[PI] if cell == 'Y|X' else Cc.sum(0), C.sum(0)), 'col_marginal_permuted')
         m = metrics(Cc, lag)
-        # canonical classes match the signed-off target-view quantities
         ML, MC = int(C[SINGLE].sum()), int(C[SHARED].sum())
         if cell == 'Y|X':
             need(m['n.E1'] + m['n.ROW2'] == ML, 'canon_single_origin_YX')
@@ -237,8 +227,8 @@ def analyse(tables, label):
             for lag in LAGS:
                 names = (names_q if lag == 1 else []) + names_p
                 for name in names:
-                    ref = [val('Y|X', b, win, lag, name) for b in blocks]   # X medium (after normalization)
-                    alt = [val('X|Y', b, win, lag, name) for b in blocks]   # Y medium
+                    ref = [val('Y|X', b, win, lag, name) for b in blocks]  # X medium (after normalization)
+                    alt = [val('X|Y', b, win, lag, name) for b in blocks]  # Y medium
                     medium.append(dict(window=win, batch=batch, lag_ns=lag, metric=name, headline=name in HEAD_Q + HEAD_P,
                                        **summarise(ref, alt)))
                     for cell in CELLS:
@@ -261,7 +251,6 @@ def analyse(tables, label):
 
 
 def spot_check(tables):
-    """Independent path: build the 2×2 contact matrix key by key, physically transpose for the Y|X cell, then encode and count; does not use the PI lookup or bitwise accumulation."""
     n = 0
     lookup = {t['rid']: k[0] for k, t in tables.items()}
     for rid in SPOT:
@@ -270,16 +259,16 @@ def spot_check(tables):
         with np.load(MIX / 'COLLECTED/runs' / rid / 'science/TARGET_FRAMES.npz', allow_pickle=False) as z:
             keys, off = z['residue_keys'], z['residue_key_offsets']
         need(len(off) == 601, 'spot_frames:' + rid)
-        contact = np.zeros((600, 200, 2, 2), bool)          # [frame, molecule, target site, partner site]
+        contact = np.zeros((600, 200, 2, 2), bool)  # [frame, molecule, target site, partner site]
         for f in range(600):
             for key in keys[off[f]:off[f + 1]].tolist():
                 left, right = divmod(int(key), 400)
                 if left < 2:
                     contact[f, right // 2, left, right % 2] = True
         need(not contact[:, 0].any(), 'spot_no_self:' + rid)
-        mats = contact[:, 1:]                                # 199 partners
+        mats = contact[:, 1:]  # 199 partners
         if cell == 'Y|X':
-            mats = np.swapaxes(mats, 2, 3)                   # rows become the sites of X (partner)
+            mats = np.swapaxes(mats, 2, 3)  # rows become the sites of X (partner)
         mask = mats[..., 0, 0] * 1 + mats[..., 0, 1] * 2 + mats[..., 1, 0] * 4 + mats[..., 1, 1] * 8
         for win, (a, b) in {'primary': (0, 300), 'late': (300, 600)}.items():
             for lag in LAGS:

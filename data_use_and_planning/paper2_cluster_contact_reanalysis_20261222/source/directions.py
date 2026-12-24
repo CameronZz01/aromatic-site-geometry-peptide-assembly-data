@@ -1,9 +1,4 @@
-"""Every matched change of an orientation term or of the site spacing in single-sequence boxes of 200 or more tripeptides.
-
-Six local measures and the largest cluster, 50.5-349.5 ns, one value per run. A direction is reported only if every
-matched packing has the same sign. Figure 4 shows the comparisons in which the largest cluster itself has a direction;
-data/directions.tsv lists all of them. The 32-peptide boxes are left out because one cluster holds 96-100% of the
-peptides in every condition (data/small_box_runs.tsv). Reads the paper's own tables plus the exact recount of the public trajectories."""
+"""Every matched change of an orientation term or of the site spacing in single-sequence boxes of 200 or more tripeptides."""
 import csv
 import numpy as np
 from style import *
@@ -51,7 +46,6 @@ def few(seq, arm):
 
 
 THREE, SIX, BATCHES = (1, 2, 3), (1, 2, 3, 4, 5, 6), ("A1", "A2", "A3", "B1", "B2", "B3")
-# group, sequence, note, before, after, packings
 ROWS = [("one", "WFD", "original beads", original("A"), original("H"), THREE)]
 ROWS += [("one", q, "", tri(q, "A"), tri(q, "H"), THREE) for q in ("WFD", "KWW", "KFF", "FFK")]
 for q in ("WFD", "KWW", "KFF", "FFK", "WDF", "WKW", "FKF"):
@@ -75,7 +69,6 @@ def table():
 
 
 def resolved(t):
-    """Comparisons in which the largest cluster changes in one direction in every packing, in the order of ROWS."""
     keys = list(dict.fromkeys((r["group"], r["sequence"], r["note"]) for r in t))
     look = {(r["group"], r["sequence"], r["note"], r["measure"]): r for r in t}
     return [k for k in keys if look[(*k, "G")]["direction"] != "mixed"], look

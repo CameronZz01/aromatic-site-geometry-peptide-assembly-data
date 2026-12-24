@@ -1,4 +1,4 @@
-"""Unit: one independently packed box followed through all four settings."""
+"""Average over frames, then over boxes; each packed box is followed through all four settings."""
 from setup_io import *
 import numpy as np
 from scipy.stats import t

@@ -1,4 +1,4 @@
-"""Independent array-based recomputation; never reads production coordinates."""
+"""Recompute the small-box results from the arrays and write the tables."""
 import hashlib,json,math
 from functools import lru_cache
 from pathlib import Path

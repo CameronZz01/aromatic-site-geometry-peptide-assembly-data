@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Frozen same-window summaries + original range helpers; preserve absent arms."""
+"""Check and tabulate 33 runs with the range rules of each batch; absent arms stay missing."""
 import argparse,ast,csv,io,json,math,pathlib,sys
 from penta_existing_entry import HERE,DOC,load,save,sha
 from existing33_entry import SPECS,FAMILIES,LOW
@@ -71,7 +71,7 @@ def build(keys):
   else:
    for focus,ref in FAMILIES[cohort]:
     b.FOCAL=focus
-    text=fixed.BASE.read_text();node=next(n for n in ast.parse(text).body if isinstance(n,ast.FunctionDef)and n.name=='within_zh')
+    text=fixed.BASE.read_text();node=next(n for n in ast.parse(text).body if isinstance(n,ast.FunctionDef)and n.name=='within_label')
     label=ast.get_source_segment(text,node);assert label.count('"SSFKFSS "')==1
     exec(compile(label.replace('"SSFKFSS "','FOCAL + " "'),'<actual fixed focus label>','exec'),b.__dict__)
     for q in QUANT:

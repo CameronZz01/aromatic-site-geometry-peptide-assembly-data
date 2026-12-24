@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent bounded acceptance of E3/E9 received arrays, not coordinates."""
+"""Check the received E3 and E9 arrays with separate code."""
 import hashlib
 import importlib.util
 import json

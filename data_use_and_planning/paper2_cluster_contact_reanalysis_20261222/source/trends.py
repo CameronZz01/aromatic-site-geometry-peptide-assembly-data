@@ -1,7 +1,4 @@
-"""Local counts against the time that clusters stay joined, one mean per condition, under several definitions of a contact.
-
-Writes data/conditions.tsv (32 conditions, main definition), data/trend_correlations.tsv and data/partner_balance.tsv (the
-23 comparisons of figure 4b).  python trends.py"""
+"""Local counts against the time that clusters stay joined, one mean per condition, for several contact definitions."""
 import csv
 import numpy as np
 from scipy import stats
@@ -32,7 +29,7 @@ for limit, gap, follow in (("5%", "10", "20"), ("2.5%", "10", "20"), ("10%", "10
     C = conditions(limit, gap, follow); new = [k for k in C if k[0] == "adapted"]; y, ally = (np.array([C[k][-1] for k in s]) for s in (new, C)); q = np.array([k[2] for k in new])
     for m in ("one", "O", "U", "degree", "closure", "linked"):
         x, allx = (np.array([C[k][COL[m]] for k in s]) for s in (new, C)); r = lambda a, b: stats.pearsonr(a, b)[0]
-        inside = lambda v: np.concatenate([v[q == s] - v[q == s].mean() for s in SEQ])          # differences between conditions of one sequence only
+        inside = lambda v: np.concatenate([v[q == s] - v[q == s].mean() for s in SEQ])
         rows.append(dict(size_limit=limit, gap_ns=gap, follow_ns=follow, measure=m, conditions=len(new), pearson=r(x, y), spearman=stats.spearmanr(x, y)[0], weakest_without_one_sequence=min((r(x[q != s], y[q != s]) for s in SEQ), key=abs),
                          within_sequences=r(inside(x), inside(y)), spearman_with_original_beads=stats.spearmanr(allx, ally)[0], pearson_with_original_beads=r(allx, ally)))
 write("trend_correlations.tsv", rows); C = conditions("5%", "10", "20")

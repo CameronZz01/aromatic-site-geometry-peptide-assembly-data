@@ -1,4 +1,4 @@
-"""Equal-batch pooling and all applicable previously published same-window references."""
+"""Pool the two batches and compare them with the larger boxes in the same windows."""
 import hashlib,json,math
 from pathlib import Path
 HERE=Path(__file__).resolve().parent

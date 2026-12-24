@@ -6,7 +6,7 @@
     "sha256": "aa351f1fe585fb526111ee005817860b15a3a37638e1bb64fc2a599cb2aa4b08",
     "size": 2203
    },
-   "normalization_digest": "f8e3d93b919037a52ae63a28adf20d6a533156d4248b6c3c713afca7077b4e08",
+   "normalization_digest": "fe3b1277d78d58b5e0c56a84a13a18070aea7ed84612cb8e41add47d05b18da8",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/AMF/cg_mono.pdb",
     "sha256": "3b866eec1d76f93b99284fdf8ec8815be5dc9f4df6f38647190332a378c17df1",
@@ -138,13 +138,13 @@
      "cg_mono_sha256": "3b866eec1d76f93b99284fdf8ec8815be5dc9f4df6f38647190332a378c17df1",
      "n_molecules": 1,
      "native_itp_sha256": "aa351f1fe585fb526111ee005817860b15a3a37638e1bb64fc2a599cb2aa4b08",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "3f906e3224007c50e9d3c7adf83bfda2ea9283a8a795ebc37a1a7eea08ee2926",
      "sequence": "AMF",
      "topology_digest": "7e77e5845fbe72f03b0b1ed312b519dd80e0cb15ced2344e6fed9553b90090e7",
      "virtual_sites_per_molecule": 0
     },
-    "binding_digest": "4e1df63bd0e9c180c7e3a49daab478e4148831735c984d243033102d318c3ac5",
+    "binding_digest": "5b472e8f9da7b992fdf12a73ceb67fc337cfaa2cfe2fd52f65b9741192debf6f",
     "canonical_work_box_nm": [
      3.4424,
      3.5636,
@@ -157,7 +157,7 @@
     "raw_coordinate_digest": "c576d4810e49f2810638f603577fde5f3d136052069ec0995be9a860bff7eca7",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "AMF",
-    "template_normalization_digest": "f8e3d93b919037a52ae63a28adf20d6a533156d4248b6c3c713afca7077b4e08",
+    "template_normalization_digest": "fe3b1277d78d58b5e0c56a84a13a18070aea7ed84612cb8e41add47d05b18da8",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 0
    },
@@ -169,7 +169,7 @@
     "sha256": "fca180949625d47c9d03189f1ed018dffa356a04fa144957d04fc7374827fc57",
     "size": 3034
    },
-   "normalization_digest": "d58781c4b84411722dfb310a8e63ff52a9a90d4971e89910f38046794707136e",
+   "normalization_digest": "bf7014d210b205b87a369b4a91bf64dbb89d0e9290add04784e1b07b409e0aec",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/DWW/cg_mono.pdb",
     "sha256": "db2910454689791a1ba0e0319b983810c7649fe86fa0942ea3a32bf097d1e11d",
@@ -385,13 +385,13 @@
      "cg_mono_sha256": "db2910454689791a1ba0e0319b983810c7649fe86fa0942ea3a32bf097d1e11d",
      "n_molecules": 1,
      "native_itp_sha256": "fca180949625d47c9d03189f1ed018dffa356a04fa144957d04fc7374827fc57",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "8d42f212194919c7bbb432ba8cc6d53935c1144d1cd80726cbf3f30168bdeae3",
      "sequence": "DWW",
      "topology_digest": "8fb13fed100d1c61fd0d1e9588eb0a0e43856da1dcbe2a7aff67d6b1289ab92f",
      "virtual_sites_per_molecule": 2
     },
-    "binding_digest": "a8fec2c1b4cc8d29779e227827ba9c9a29ace610238a30437fad5d9f7a81dc23",
+    "binding_digest": "72a9013cced54222688446fb4d842534b8adbe06e741cea19bf99558069cb5ba",
     "canonical_work_box_nm": [
      3.7452,
      4.447,
@@ -404,7 +404,7 @@
     "raw_coordinate_digest": "1bb251bba66d409ee9c07c857edd12f8c759e3a8be95c555e8433a4cec8f91e8",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "DWW",
-    "template_normalization_digest": "d58781c4b84411722dfb310a8e63ff52a9a90d4971e89910f38046794707136e",
+    "template_normalization_digest": "bf7014d210b205b87a369b4a91bf64dbb89d0e9290add04784e1b07b409e0aec",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 2
    },
@@ -416,7 +416,7 @@
     "sha256": "b77433bd7facf79a3278dd8a755e8ad382455836f23e83a02468dbad563a2d3f",
     "size": 2525
    },
-   "normalization_digest": "a7d53e5d8edfa947ade3c70298b1e07921c98351a210acb5f3a3ce59293bf60c",
+   "normalization_digest": "32174a9d403b08d10c8e019ecf61a16288f016cd5102e1bb9eed6946b1619009",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/FFE/cg_mono.pdb",
     "sha256": "7f8f8c249661914dcfe17e16f106ea5457a23b34b23406ca46fbfcaef80c600e",
@@ -576,13 +576,13 @@
      "cg_mono_sha256": "7f8f8c249661914dcfe17e16f106ea5457a23b34b23406ca46fbfcaef80c600e",
      "n_molecules": 1,
      "native_itp_sha256": "b77433bd7facf79a3278dd8a755e8ad382455836f23e83a02468dbad563a2d3f",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "481aa7079bcc8f9686fa7cd1fcbc95aecf509e63d63fd1deca5170801b0ea75c",
      "sequence": "FFE",
      "topology_digest": "54d9b6ab4b53957e7eb971ae3efd64dfe5d6428e9a15eb98f48bd1e9295e7824",
      "virtual_sites_per_molecule": 0
     },
-    "binding_digest": "a92c5ad2fdfffabb6883d6225c25b73207279c4b7c80aee86efe5b49821887cf",
+    "binding_digest": "c9ca072f029fd82fa5a64bfed2910626d88139a0fde3b3aaf12b0f73fa7c7445",
     "canonical_work_box_nm": [
      4.1186,
      3.8018,
@@ -595,7 +595,7 @@
     "raw_coordinate_digest": "c2ea3e085150abe081bd9ed9d9313f6c086e6aa1626e244b3dbd23980918c733",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "FFE",
-    "template_normalization_digest": "a7d53e5d8edfa947ade3c70298b1e07921c98351a210acb5f3a3ce59293bf60c",
+    "template_normalization_digest": "32174a9d403b08d10c8e019ecf61a16288f016cd5102e1bb9eed6946b1619009",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 0
    },
@@ -607,7 +607,7 @@
     "sha256": "9bbffe777aed28a1e25901c5a5b59f5bf422a591d3f8c53879ce23927b3672fc",
     "size": 2594
    },
-   "normalization_digest": "9e2831226742999cca79a57852db70de2291f5c8eb89e649408871d37ff23aa8",
+   "normalization_digest": "57f10298807d774350cfadda1b6a00075abd799758f5ae530bcf7e9e714243cf",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/FFK/cg_mono.pdb",
     "sha256": "8afa0ddb9cfb682acf45e7909e68c0bbf7af0adcd88c54ae883fdb9f9a445615",
@@ -781,13 +781,13 @@
      "cg_mono_sha256": "8afa0ddb9cfb682acf45e7909e68c0bbf7af0adcd88c54ae883fdb9f9a445615",
      "n_molecules": 1,
      "native_itp_sha256": "9bbffe777aed28a1e25901c5a5b59f5bf422a591d3f8c53879ce23927b3672fc",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "49603979fb94f627a696478e3b3ae931d32f482d8b58f9e2ac811986311bec94",
      "sequence": "FFK",
      "topology_digest": "d5cb2bfd303fceee8c0d182cda93498e05010241afb4dd96fda916016b1a937f",
      "virtual_sites_per_molecule": 0
     },
-    "binding_digest": "f1d5b0e37460db0d0e1294532e6418e49c650c9acd2b57f4ef2e045aa527ae61",
+    "binding_digest": "fb1ebe09f5e74a9f2aaaea72a07fe3fbd02708892374fc77f78535198d87393f",
     "canonical_work_box_nm": [
      4.1188,
      3.9586,
@@ -800,7 +800,7 @@
     "raw_coordinate_digest": "17fc07bad3bcb9e9af5791d8fdc1230557eb434309730c95f656f97333f198dd",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "FFK",
-    "template_normalization_digest": "9e2831226742999cca79a57852db70de2291f5c8eb89e649408871d37ff23aa8",
+    "template_normalization_digest": "57f10298807d774350cfadda1b6a00075abd799758f5ae530bcf7e9e714243cf",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 0
    },
@@ -812,7 +812,7 @@
     "sha256": "afa1e9ce59113264752210f70d0eb03f8c30f964b80d380dbf9ca08b51f1197e",
     "size": 2594
    },
-   "normalization_digest": "0f231189f39d314576a942ef26d26b33c81073a98bfa8b07e58f0690c15a6cb8",
+   "normalization_digest": "ba23ee222038e17a4966d8193e5b56a1d60ab40d6b012c765fe226ed1bdf9a71",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/FKF/cg_mono.pdb",
     "sha256": "26a6bb6d6d1c0fbf4c226725591eac54a493ebef2dbc102742a694ce39833192",
@@ -986,13 +986,13 @@
      "cg_mono_sha256": "26a6bb6d6d1c0fbf4c226725591eac54a493ebef2dbc102742a694ce39833192",
      "n_molecules": 1,
      "native_itp_sha256": "afa1e9ce59113264752210f70d0eb03f8c30f964b80d380dbf9ca08b51f1197e",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "ac118917e456b23dcf3b816d02581f90e3f9580082561c272adee95961facc2f",
      "sequence": "FKF",
      "topology_digest": "fce3ff6da64e4d3ee03335b5a922dfc5efa021e91072e690f418fcddb281b6ea",
      "virtual_sites_per_molecule": 0
     },
-    "binding_digest": "5060ab4877b99943d1820237d074d42046ec74ce39ed669559e2679f762a930b",
+    "binding_digest": "0c552661ae5cf72efb664ace1d91216ad3ddfb7c8069e1e4e7162d1fee8d9dc2",
     "canonical_work_box_nm": [
      4.122,
      4.0402000000000005,
@@ -1005,7 +1005,7 @@
     "raw_coordinate_digest": "84785af4feb2b7b8053c782e9725fab6171ea957cbc2a6d1b725b77ad37e5693",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "FKF",
-    "template_normalization_digest": "0f231189f39d314576a942ef26d26b33c81073a98bfa8b07e58f0690c15a6cb8",
+    "template_normalization_digest": "ba23ee222038e17a4966d8193e5b56a1d60ab40d6b012c765fe226ed1bdf9a71",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 0
    },
@@ -1017,7 +1017,7 @@
     "sha256": "0e1a38b318265ffd441dac652f36ed662c05576f5f835f189b725a43a5a7ee7e",
     "size": 2515
    },
-   "normalization_digest": "b292c61af9cc5dfb4ac2feef0d588ccdfe6d13aa7cce09c7920c8eae04dd16d5",
+   "normalization_digest": "549a3953bd5f2fbcf5ef06b85ae99577255d6946be973d573d8aa25f3c52744f",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/FQF/cg_mono.pdb",
     "sha256": "387a8d9589314632712d2c8b44e4fc1a010e5ce240d631eb5af8a1e16e95c70d",
@@ -1177,13 +1177,13 @@
      "cg_mono_sha256": "387a8d9589314632712d2c8b44e4fc1a010e5ce240d631eb5af8a1e16e95c70d",
      "n_molecules": 1,
      "native_itp_sha256": "0e1a38b318265ffd441dac652f36ed662c05576f5f835f189b725a43a5a7ee7e",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "aaa4b2e741ae4dc31a7e3e859cf334001ba3550b80351f1f00c16d96b25330b0",
      "sequence": "FQF",
      "topology_digest": "efe18f86e2cf0cf2d312a23c8f11e2ea4ac122878bdf532d931fd28fd412a77b",
      "virtual_sites_per_molecule": 0
     },
-    "binding_digest": "89c347cce582ae9ef1d552a07e9e2cc43bef8dcb8832eadf6d57345c65534d5f",
+    "binding_digest": "ed020051d0b1bf875c4936ba2c03a3b8ef4e3e15d7775fbbca51f8d956101bfa",
     "canonical_work_box_nm": [
      4.122,
      3.565,
@@ -1196,7 +1196,7 @@
     "raw_coordinate_digest": "6f89b9f93478028ad145091f999be98678809a72a9ba41f25891766b47c17029",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "FQF",
-    "template_normalization_digest": "b292c61af9cc5dfb4ac2feef0d588ccdfe6d13aa7cce09c7920c8eae04dd16d5",
+    "template_normalization_digest": "549a3953bd5f2fbcf5ef06b85ae99577255d6946be973d573d8aa25f3c52744f",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 0
    },
@@ -1208,7 +1208,7 @@
     "sha256": "1dfe5583405cd6c526f8f7534910db1c4e3da0f9006f4e6614b234f392fa2f0f",
     "size": 2685
    },
-   "normalization_digest": "b93ab00e20b546d5a732c0ad996c0a86597c918a92ec826edba7e2809c4eed22",
+   "normalization_digest": "01a85489e0bc86b56f92a12f91e9ff83e1840633af1a096d6b22e9501f8c6337",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/FYI/cg_mono.pdb",
     "sha256": "d7ae191c90a258e4ede09478852b253b0217fd07f53652d5a7db392760afbb21",
@@ -1382,13 +1382,13 @@
      "cg_mono_sha256": "d7ae191c90a258e4ede09478852b253b0217fd07f53652d5a7db392760afbb21",
      "n_molecules": 1,
      "native_itp_sha256": "1dfe5583405cd6c526f8f7534910db1c4e3da0f9006f4e6614b234f392fa2f0f",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "112158224a35061c02d38af915f296a38ef0890b5a28a8db4316e51ce5c97f7e",
      "sequence": "FYI",
      "topology_digest": "c96cc5297a576b4f206088e7a946f715a404770160e8907c2060af5f5bf59750",
      "virtual_sites_per_molecule": 0
     },
-    "binding_digest": "0dcab33715ae4de203ea29f08e31422f4a716002d3f4852ac0c53cc562ebab8f",
+    "binding_digest": "7d88615577cc153e73545131a079bd24aafbc7273fe907f93717df3a139b8e1d",
     "canonical_work_box_nm": [
      4.1204,
      3.9562,
@@ -1401,7 +1401,7 @@
     "raw_coordinate_digest": "e177f69c73639fcc553f5e374def5ae3465ef76f271f6e6ed5c122e6d5934668",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "FYI",
-    "template_normalization_digest": "b93ab00e20b546d5a732c0ad996c0a86597c918a92ec826edba7e2809c4eed22",
+    "template_normalization_digest": "01a85489e0bc86b56f92a12f91e9ff83e1840633af1a096d6b22e9501f8c6337",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 0
    },
@@ -1413,7 +1413,7 @@
     "sha256": "81d525d2ac9a1ed5b1ee58db45ee3aa3adb6770010439be72a473639484a614c",
     "size": 1357
    },
-   "normalization_digest": "cc4922290d7980668cde2ae53bfb4be9e91389a84966d770a271ba64d56c080d",
+   "normalization_digest": "9deeb9931786cb82ae640923d0c204c108173032f473a0e1ebbcba0e40f4a039",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/GGG/cg_mono.pdb",
     "sha256": "cf61d194999e74ec2b494eb97b4da1e81c3155e4b1a2c06b985d0758a0857da9",
@@ -1475,13 +1475,13 @@
      "cg_mono_sha256": "cf61d194999e74ec2b494eb97b4da1e81c3155e4b1a2c06b985d0758a0857da9",
      "n_molecules": 1,
      "native_itp_sha256": "81d525d2ac9a1ed5b1ee58db45ee3aa3adb6770010439be72a473639484a614c",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "4756c6e6d526f7ee502bc63275412d892ef1f4258095147bacc7cecc8d39e865",
      "sequence": "GGG",
      "topology_digest": "56fc051b470b3e2724c472d0f9ac31fc605cbc9d4c571b031983646b932c2ff3",
      "virtual_sites_per_molecule": 0
     },
-    "binding_digest": "ae2abd529c6e2da323c2ad06b04bd55dc87b238c8036ada675af16de3a3779b2",
+    "binding_digest": "99e1e17f61e3e02ea75cd15969c39ffce37821e6c4d504d8f562eefc4344488d",
     "canonical_work_box_nm": [
      3.1728,
      2.8834,
@@ -1494,7 +1494,7 @@
     "raw_coordinate_digest": "ebf0e06e74302c0139637daa19f1a130cc667f6b21f803cd7554d058b3f95b46",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "GGG",
-    "template_normalization_digest": "cc4922290d7980668cde2ae53bfb4be9e91389a84966d770a271ba64d56c080d",
+    "template_normalization_digest": "9deeb9931786cb82ae640923d0c204c108173032f473a0e1ebbcba0e40f4a039",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 0
    },
@@ -1506,7 +1506,7 @@
     "sha256": "3813e948880ed9e6d9a6c218b5d3c87d760477ea617abb4683542c1da6b0fa02",
     "size": 2686
    },
-   "normalization_digest": "a0576f7d2c2ea5de3230573bbcf0794a9c9df6007bd0b7657c136db7ce96380b",
+   "normalization_digest": "0dd1d3eacdfbd34ebdf8de0ec478a8ad520a5d2b1b6c3c949df0d338a9fdefa5",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/IYF/cg_mono.pdb",
     "sha256": "daa5d506bc17226ed31a65cad0d982e0546afe9d1689f2f555e89e26f18488f9",
@@ -1680,13 +1680,13 @@
      "cg_mono_sha256": "daa5d506bc17226ed31a65cad0d982e0546afe9d1689f2f555e89e26f18488f9",
      "n_molecules": 1,
      "native_itp_sha256": "3813e948880ed9e6d9a6c218b5d3c87d760477ea617abb4683542c1da6b0fa02",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "2cd3a9774ffefc39f555fff82e9dc4cb6b5f221f230b6efb51ac1e8b474d6ce7",
      "sequence": "IYF",
      "topology_digest": "0c57d517a2d42d478ddfe5920db82b3e1dc48a4b68e7628a48d856464ec6c375",
      "virtual_sites_per_molecule": 0
     },
-    "binding_digest": "baaaeca863bf8bb5a10253a7262a37c51a1f6dbd6a61bbd7a3feba7917cb9ebc",
+    "binding_digest": "c184db8fb7e5722e624f33818dcc3911d452338b4ab706d23e334202b31bbca4",
     "canonical_work_box_nm": [
      3.4863999999999997,
      4.2036,
@@ -1699,7 +1699,7 @@
     "raw_coordinate_digest": "28070a870a835f1746830543cda25cf082a69968234c3ceae3019899e58b9ca7",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "IYF",
-    "template_normalization_digest": "a0576f7d2c2ea5de3230573bbcf0794a9c9df6007bd0b7657c136db7ce96380b",
+    "template_normalization_digest": "0dd1d3eacdfbd34ebdf8de0ec478a8ad520a5d2b1b6c3c949df0d338a9fdefa5",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 0
    },
@@ -1711,7 +1711,7 @@
     "sha256": "944aaa36f9c78da633e6b3fd37de1f09cb09ee09632e7f383479a37cfce28692",
     "size": 2593
    },
-   "normalization_digest": "34c2cd6858b88b72f8bba8ebb0c95e788168d0a4fac1b8ac94be039cb65f7451",
+   "normalization_digest": "8796ec379e1d9d05633d62f3bb6a7d0558a03167ddca2f48bd34e80e471e6ca6",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/KFF/cg_mono.pdb",
     "sha256": "297a82ca240d553e2d69fcc511bfe83e9272fd73fc56d6b7409059ccc3e7d05a",
@@ -1885,13 +1885,13 @@
      "cg_mono_sha256": "297a82ca240d553e2d69fcc511bfe83e9272fd73fc56d6b7409059ccc3e7d05a",
      "n_molecules": 1,
      "native_itp_sha256": "944aaa36f9c78da633e6b3fd37de1f09cb09ee09632e7f383479a37cfce28692",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "ed6087ba781837351780ec9b9a095bda77634017c9ad32084e051da7d54f1940",
      "sequence": "KFF",
      "topology_digest": "b4d6ac9a982fbe4e475e0e6bec6c52a7dc700f1b8ee844a4bdb5053d1e5d42cf",
      "virtual_sites_per_molecule": 0
     },
-    "binding_digest": "3eea6412dd03506799b8d0db9af2f9b75472c32a9a0d4f6f69477e76386c093a",
+    "binding_digest": "fcceddf3aad975c7906ac68e1f1033b7e8ef3077ba5bb6718d18c7ab146cbe2c",
     "canonical_work_box_nm": [
      4.1932,
      3.8728,
@@ -1904,7 +1904,7 @@
     "raw_coordinate_digest": "ffa4750f67b80e848e0519452ceabc9991d88c6d97108fb1e8aec69fe9583908",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "KFF",
-    "template_normalization_digest": "34c2cd6858b88b72f8bba8ebb0c95e788168d0a4fac1b8ac94be039cb65f7451",
+    "template_normalization_digest": "8796ec379e1d9d05633d62f3bb6a7d0558a03167ddca2f48bd34e80e471e6ca6",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 0
    },
@@ -1916,7 +1916,7 @@
     "sha256": "60449702bec49d9af1439ffd2797eb33118084ef8f2c48309a0637d8356d4801",
     "size": 2882
    },
-   "normalization_digest": "8a05b3282563b564bffdd4b1f9b43478ebe2329a74aa330ecd89c2a5ddb119df",
+   "normalization_digest": "227da3f043b4cada4f8acf91dc38a615737bfae409015eedd530d4f50a88bd44",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/KFW/cg_mono.pdb",
     "sha256": "9f26acb2d28b0c46c9aefcff55e8f1ddba50dcf574e6f3ce8ae39a9f6ce83452",
@@ -2118,13 +2118,13 @@
      "cg_mono_sha256": "9f26acb2d28b0c46c9aefcff55e8f1ddba50dcf574e6f3ce8ae39a9f6ce83452",
      "n_molecules": 1,
      "native_itp_sha256": "60449702bec49d9af1439ffd2797eb33118084ef8f2c48309a0637d8356d4801",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "03d6afb1ebe1565c7a665b327da469543f07eb0df9710af6ee5419b23e13bc9f",
      "sequence": "KFW",
      "topology_digest": "65db4fda1daeb01afd07f8daff4be5031552c3e56c3b1f02020bf7234c3b8bc8",
      "virtual_sites_per_molecule": 1
     },
-    "binding_digest": "a8216cafc5515ad5a4a4ce93edfee0ffbc5a094081fce8e7b27f9c84d5c0cc12",
+    "binding_digest": "1ce64407d73a564182b145e6110d29fb9258341c6665b8f611ee085360745c0b",
     "canonical_work_box_nm": [
      4.1932,
      4.1812000000000005,
@@ -2137,7 +2137,7 @@
     "raw_coordinate_digest": "a60a1f07770a316e4a2108228dcd9f4da3e47eb82939dc591b719e1d4b927c09",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "KFW",
-    "template_normalization_digest": "8a05b3282563b564bffdd4b1f9b43478ebe2329a74aa330ecd89c2a5ddb119df",
+    "template_normalization_digest": "227da3f043b4cada4f8acf91dc38a615737bfae409015eedd530d4f50a88bd44",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 1
    },
@@ -2149,7 +2149,7 @@
     "sha256": "adb0ddb5f1a1db2ae47b3b4701ee3992953efde05fa7caf17e1ccd5dfd5a1eca",
     "size": 2052
    },
-   "normalization_digest": "fa5a125de5264b016d4db36892c6dd06927fb56052dbc8aacbda73dfcdb34712",
+   "normalization_digest": "21f29799904b674839aa6dbc91eadc3b45ec91ffc470e1deac4a9d0365540240",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/KTS/cg_mono.pdb",
     "sha256": "fb69689bd5246cc73332de548b88c3ef7fd84ef1404abce4c94bdbf472af4c48",
@@ -2267,13 +2267,13 @@
      "cg_mono_sha256": "fb69689bd5246cc73332de548b88c3ef7fd84ef1404abce4c94bdbf472af4c48",
      "n_molecules": 1,
      "native_itp_sha256": "adb0ddb5f1a1db2ae47b3b4701ee3992953efde05fa7caf17e1ccd5dfd5a1eca",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "c966eb6d1ca738de47d8634740ac607cfaced4016871cc2a6e069788dd996e96",
      "sequence": "KTS",
      "topology_digest": "8726103d2b0ace32cbd641a32e105cd736e5da51178e530b3c2cec1832025895",
      "virtual_sites_per_molecule": 0
     },
-    "binding_digest": "a99114cc5fcc6e0b743b322462bc2ce1525a8224b0d36727ef732f5335fa0d13",
+    "binding_digest": "e71d3567d05f226ea81236e075d669647ec3e1cd06b68f79733db056dab4af95",
     "canonical_work_box_nm": [
      4.1926000000000005,
      3.1151999999999997,
@@ -2286,7 +2286,7 @@
     "raw_coordinate_digest": "09812247780f509266387c75a3e4d913f0de74f0fe080da1f200ea49287bc2ad",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "KTS",
-    "template_normalization_digest": "fa5a125de5264b016d4db36892c6dd06927fb56052dbc8aacbda73dfcdb34712",
+    "template_normalization_digest": "21f29799904b674839aa6dbc91eadc3b45ec91ffc470e1deac4a9d0365540240",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 0
    },
@@ -2298,7 +2298,7 @@
     "sha256": "157c0098192054b277fded3d1e8c8a40ad5351bfd2eaa6f91af00afec436ab34",
     "size": 2636
    },
-   "normalization_digest": "4379dac2e391c57aa9447c87ff81441008eabaf7dda216611939bfe16d63ecf4",
+   "normalization_digest": "89dd6fd0361f26b1a0239274b042c83d6cf59c3dc938353b9f866642361c4f5f",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/KWS/cg_mono.pdb",
     "sha256": "23dce0d342ba2cf5ae722d5aabf6809470ecaa3bdc3f5ecb4f258b0d8db390ff",
@@ -2472,13 +2472,13 @@
      "cg_mono_sha256": "23dce0d342ba2cf5ae722d5aabf6809470ecaa3bdc3f5ecb4f258b0d8db390ff",
      "n_molecules": 1,
      "native_itp_sha256": "157c0098192054b277fded3d1e8c8a40ad5351bfd2eaa6f91af00afec436ab34",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "ddd16dd336ab49ef4b4356dcc5f452e721ab7ec997fc559831de3b6eef74fdef",
      "sequence": "KWS",
      "topology_digest": "62e9b1f7b00fcb3fe1fd1b119bd66d0dd1e72083749e26d70b36bbdcfb386ee3",
      "virtual_sites_per_molecule": 1
     },
-    "binding_digest": "136c849adc340eeed469712b45ba0af8da174ef1bcff21c6ef1f04732643075a",
+    "binding_digest": "f6051f36d15c6521d1e538a169b68d9f46afd9218427c15456b615fe9713cc93",
     "canonical_work_box_nm": [
      4.194599999999999,
      3.9112,
@@ -2491,7 +2491,7 @@
     "raw_coordinate_digest": "d34aabf4bac59b4666618833f984d6b4812f19792acbfe600f19f6759f47012e",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "KWS",
-    "template_normalization_digest": "4379dac2e391c57aa9447c87ff81441008eabaf7dda216611939bfe16d63ecf4",
+    "template_normalization_digest": "89dd6fd0361f26b1a0239274b042c83d6cf59c3dc938353b9f866642361c4f5f",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 1
    },
@@ -2503,7 +2503,7 @@
     "sha256": "9a55f20b9205cd6e0a6dcaf7941cb011c7dce8af3b4177d824c0faaf3eff89d3",
     "size": 2653
    },
-   "normalization_digest": "8d048f738875a3ee4e57eef401c19d77e32ac747b0373e80a18f2705cfc4c5ee",
+   "normalization_digest": "a77fb2826d27b772c579499d6081e997b43d9fa7161aad2f6281877281fe63b6",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/KWT/cg_mono.pdb",
     "sha256": "371d63a9a266d19914bbad0e9d8dd9eb4d7fddd0fb3b291e6eb2f8687e60427b",
@@ -2677,13 +2677,13 @@
      "cg_mono_sha256": "371d63a9a266d19914bbad0e9d8dd9eb4d7fddd0fb3b291e6eb2f8687e60427b",
      "n_molecules": 1,
      "native_itp_sha256": "9a55f20b9205cd6e0a6dcaf7941cb011c7dce8af3b4177d824c0faaf3eff89d3",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "0a490f68b6be1bd4032656285a2208e7e4dd2f9ad46cf0b2926cfe33f23126a0",
      "sequence": "KWT",
      "topology_digest": "6d282f0cf2acb4fd12a99d8a4292422f1365c3dfbc63ab6f909edac1f51e2325",
      "virtual_sites_per_molecule": 1
     },
-    "binding_digest": "51df7f1c3f99105849fff0b045bd862afa64401645ac6cdcee4f54629ea8e1e0",
+    "binding_digest": "d0f1ff303f78dfe87cfa8a2172a61ad20ca3ea650a5423acf7be4ead25f6303f",
     "canonical_work_box_nm": [
      4.194599999999999,
      3.857,
@@ -2696,7 +2696,7 @@
     "raw_coordinate_digest": "b5d22c792a57815070c4b668d1356dcb6c22d175ccd0a1f5576b3e52396dc4e2",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "KWT",
-    "template_normalization_digest": "8d048f738875a3ee4e57eef401c19d77e32ac747b0373e80a18f2705cfc4c5ee",
+    "template_normalization_digest": "a77fb2826d27b772c579499d6081e997b43d9fa7161aad2f6281877281fe63b6",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 1
    },
@@ -2938,7 +2938,7 @@
      "cg_mono_sha256": "2bcfa8d69887a63620d93932d34d0d9ff592f4672cc46cc4f3ec0d9ddf6a4e79",
      "n_molecules": 1,
      "native_itp_sha256": "3c62ecd702c803cebe2160cf720b6362ccbc4cc3808eb91b90e57e1aeb5893d3",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "69483aa2ddc1d288920106b900bdda8036a4925ea99786cf0b241395a8837063",
      "sequence": "KWW",
      "topology_digest": "17459ec4727c609b6f46f2bbb8164100a1da64ca54c4e2faa4a95ccc9501cfc0",
@@ -2969,7 +2969,7 @@
     "sha256": "f0e536239052d79fac1145d344100e3610b34356c08421387075ede73f1d880c",
     "size": 3025
    },
-   "normalization_digest": "2583356dbfc12630184fe0ec219ade55caa3a0dad1d41f31b113e8b7d981e699",
+   "normalization_digest": "19551d9f25d1147373ff546852be332d53d736de0bf2b1b41bed20ccf6377635",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/KWY/cg_mono.pdb",
     "sha256": "6e65c8297904d241d333dd4a0c271d049276ba5b5ab032a5db9f5bb0919b1d0e",
@@ -3185,13 +3185,13 @@
      "cg_mono_sha256": "6e65c8297904d241d333dd4a0c271d049276ba5b5ab032a5db9f5bb0919b1d0e",
      "n_molecules": 1,
      "native_itp_sha256": "f0e536239052d79fac1145d344100e3610b34356c08421387075ede73f1d880c",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "689b3c235951bd2c1ca7f7f6ce8d59edf5d087344ad1a9015e4611c46dcc548e",
      "sequence": "KWY",
      "topology_digest": "d4b15a942c186f46635d631fbdd3bcb6056013e2fdda6a18828ae216797617db",
      "virtual_sites_per_molecule": 1
     },
-    "binding_digest": "36d12df47e307f0c00d414eba9c479b775cb6e68d9f790c827db8c25be797a27",
+    "binding_digest": "c53814823f863326122d6b56b36615d08cd6800c9d6343d91af5c3ae49bff34a",
     "canonical_work_box_nm": [
      4.194599999999999,
      4.1654,
@@ -3204,7 +3204,7 @@
     "raw_coordinate_digest": "2636c9bf20caa8ac468aadcad822c33e51f01df309dcafc1174fd9fdd5bb3901",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "KWY",
-    "template_normalization_digest": "2583356dbfc12630184fe0ec219ade55caa3a0dad1d41f31b113e8b7d981e699",
+    "template_normalization_digest": "19551d9f25d1147373ff546852be332d53d736de0bf2b1b41bed20ccf6377635",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 1
    },
@@ -3216,7 +3216,7 @@
     "sha256": "a98d333196053996b4abd2d1bff0daba6fcbc4d416ca2a7b04bee33d1c062dc5",
     "size": 2747
    },
-   "normalization_digest": "9b19bf1116354d050aa6cdd627b7afb9521b02c6777bcd0079e69d8b873f174c",
+   "normalization_digest": "4465a64a2e6f31088d2047c17e6db0ac6f8a4281a583cabe406c7b9301176f64",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/KYF/cg_mono.pdb",
     "sha256": "badd8d420b069a4a52614afc8e1747b6e02df009f44f2761dd564f55388bc632",
@@ -3404,13 +3404,13 @@
      "cg_mono_sha256": "badd8d420b069a4a52614afc8e1747b6e02df009f44f2761dd564f55388bc632",
      "n_molecules": 1,
      "native_itp_sha256": "a98d333196053996b4abd2d1bff0daba6fcbc4d416ca2a7b04bee33d1c062dc5",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "0544aa873a370fa42b5b705ff83277509b945f305396d62325fc4ab0a6cd758c",
      "sequence": "KYF",
      "topology_digest": "77e4e932e015dde9bd6fac5b947cce42fd60f1b612e2af8c691296d5e6ffebbe",
      "virtual_sites_per_molecule": 0
     },
-    "binding_digest": "6845d60fa94efa07d7d16c7c32ee2a4f4bb7cfed105a8245ebe03181ffd04e46",
+    "binding_digest": "e88adc9bd0443f984c16a22e8bcea46f4ff6e8565fed54ebfc73e675a9f72e81",
     "canonical_work_box_nm": [
      4.195,
      4.2036,
@@ -3423,7 +3423,7 @@
     "raw_coordinate_digest": "9ce8d5f7bf19febed0594bc5ec32719ccce64c4df933c9508e43112716a3eb1e",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "KYF",
-    "template_normalization_digest": "9b19bf1116354d050aa6cdd627b7afb9521b02c6777bcd0079e69d8b873f174c",
+    "template_normalization_digest": "4465a64a2e6f31088d2047c17e6db0ac6f8a4281a583cabe406c7b9301176f64",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 0
    },
@@ -3435,7 +3435,7 @@
     "sha256": "a0639ba45004f0e6013bf917f4853d9091778e4db736be1cf2dcf2b4e896e963",
     "size": 3025
    },
-   "normalization_digest": "6b567fe4a4493480ad665e15893d7e153436f6204b6151c10d6466fc36698571",
+   "normalization_digest": "60e476afe06fb98df8bd22b0fd41deaeb5f2119bac9031e6a1f077984a7ca7de",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/KYW/cg_mono.pdb",
     "sha256": "fc4d45006b803a536b757b7a9d8f032a79ea540d8c895ecd183b204e643f95af",
@@ -3651,13 +3651,13 @@
      "cg_mono_sha256": "fc4d45006b803a536b757b7a9d8f032a79ea540d8c895ecd183b204e643f95af",
      "n_molecules": 1,
      "native_itp_sha256": "a0639ba45004f0e6013bf917f4853d9091778e4db736be1cf2dcf2b4e896e963",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "02ec721e01c034e6684795676db6b3a5e8075de17fd0df618ecac0936c5eb6b3",
      "sequence": "KYW",
      "topology_digest": "0f30f784988d1566beea0ce631ba84f5bb4935bd6c4004a5340e82d97149c0a1",
      "virtual_sites_per_molecule": 1
     },
-    "binding_digest": "7502cca213eb867fe106dfd41562d8c1a55fd29418a2de9ff949851a7fe01258",
+    "binding_digest": "204b80d4541d7ef42ee05059e26e3f5d12beacd31231bb89a90e9063044f0dc8",
     "canonical_work_box_nm": [
      4.195,
      4.5116,
@@ -3670,7 +3670,7 @@
     "raw_coordinate_digest": "df106d1dd80ff28c9df3d3e815091ffbb286b1ea1c0374b024cafd7bb3ffe719",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "KYW",
-    "template_normalization_digest": "6b567fe4a4493480ad665e15893d7e153436f6204b6151c10d6466fc36698571",
+    "template_normalization_digest": "60e476afe06fb98df8bd22b0fd41deaeb5f2119bac9031e6a1f077984a7ca7de",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 1
    },
@@ -3682,7 +3682,7 @@
     "sha256": "171bdc353400b3a03d2a4dcaa14fe1d33305d05c6329754815d95bc5460b9716",
     "size": 2886
    },
-   "normalization_digest": "f51ef0df12031300541950af4f0b2e3fbc96da8daeb95bb91427a7b1cc2e00a8",
+   "normalization_digest": "c4f833d57ebd32b4a8f6c9eecda8d6780bac9c3ef13266f014ac83095d6f4114",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/KYY/cg_mono.pdb",
     "sha256": "76aead30bf940e5a948e355f336e5407c5590e42dac7f7717cabaa8ffd2ed3c3",
@@ -3884,13 +3884,13 @@
      "cg_mono_sha256": "76aead30bf940e5a948e355f336e5407c5590e42dac7f7717cabaa8ffd2ed3c3",
      "n_molecules": 1,
      "native_itp_sha256": "171bdc353400b3a03d2a4dcaa14fe1d33305d05c6329754815d95bc5460b9716",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "22e229b46092fc0135678bbf2e23ca87e39272e31142ae00c5a5f57665db4d3d",
      "sequence": "KYY",
      "topology_digest": "b667b5d31be47262d0f8f3c90d3beed925d4cc9d591953375f5e6e4e3edd48df",
      "virtual_sites_per_molecule": 0
     },
-    "binding_digest": "738127472976eb52fe2de5736af7a1ab0443a1e21e7ab82dee163e7dbc8a58d1",
+    "binding_digest": "0669c1a966a4791e069e6298d91c94ebc94463fcedfe91284fcb2c30a2d3ce83",
     "canonical_work_box_nm": [
      4.195,
      4.2302,
@@ -3903,7 +3903,7 @@
     "raw_coordinate_digest": "9ecdc1d27ecea6ad20fd795c57c7a68633cc35ad4688588c0b6ae44257c8e21e",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "KYY",
-    "template_normalization_digest": "f51ef0df12031300541950af4f0b2e3fbc96da8daeb95bb91427a7b1cc2e00a8",
+    "template_normalization_digest": "c4f833d57ebd32b4a8f6c9eecda8d6780bac9c3ef13266f014ac83095d6f4114",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 0
    },
@@ -3915,7 +3915,7 @@
     "sha256": "ef8ba52c36664fc23918816268a6336f23b817d6fbcb230e5b6615f80b140172",
     "size": 2564
    },
-   "normalization_digest": "5f0698ad14345e49714508ff99b5c1f9ab64f0b4083bd7c6d5a9113c449aedd3",
+   "normalization_digest": "d07f0cf33a3685bcdf1bec9e7ae5858d483acd55fe1e5e8496184e967edab9e1",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/LLW/cg_mono.pdb",
     "sha256": "f14e594b8281ffee01eab3d3b660e70bf9df5410d37babcb32ad861c90748381",
@@ -4075,13 +4075,13 @@
      "cg_mono_sha256": "f14e594b8281ffee01eab3d3b660e70bf9df5410d37babcb32ad861c90748381",
      "n_molecules": 1,
      "native_itp_sha256": "ef8ba52c36664fc23918816268a6336f23b817d6fbcb230e5b6615f80b140172",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "5c674675d4d84264b939e3b49d6fb4690c069d2d73b14b0fb20b633350532279",
      "sequence": "LLW",
      "topology_digest": "a251ff4c126e56b4d8ab71aad49d2d6012be9db4d4b65080c5c3d485cc77feeb",
      "virtual_sites_per_molecule": 1
     },
-    "binding_digest": "fdf5684caa18946b3dfca94d90fab493c41eaa759b028de299c4ce3cfab31b99",
+    "binding_digest": "3f64d817c085b310eb8bbfc25dfadff09d56cd9d00d134e70e8d31c3a9c5a7b4",
     "canonical_work_box_nm": [
      3.7203999999999997,
      3.7786,
@@ -4094,7 +4094,7 @@
     "raw_coordinate_digest": "43dd0964b00018a2ad6784f2bd791abea1661ec054f4b113e73b0761e708c175",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "LLW",
-    "template_normalization_digest": "5f0698ad14345e49714508ff99b5c1f9ab64f0b4083bd7c6d5a9113c449aedd3",
+    "template_normalization_digest": "d07f0cf33a3685bcdf1bec9e7ae5858d483acd55fe1e5e8496184e967edab9e1",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 1
    },
@@ -4106,7 +4106,7 @@
     "sha256": "7bd2e7ed7bcf24b79e5fac6420b431c95e50c54783f2f652cc2746580309692a",
     "size": 2325
    },
-   "normalization_digest": "0887781284d4f6839ef7d52ee871b10c42f8cadbfd6314952b467ad7a43a3278",
+   "normalization_digest": "e9124ed150a4845f362b8680e61a65abcdb2141e3f0a70124e4c9bccfb4be57f",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/QYQ/cg_mono.pdb",
     "sha256": "5a0ef65f4578eb81243a18b7d8317141b82250da9d71ab2828b7402ebb20b513",
@@ -4252,13 +4252,13 @@
      "cg_mono_sha256": "5a0ef65f4578eb81243a18b7d8317141b82250da9d71ab2828b7402ebb20b513",
      "n_molecules": 1,
      "native_itp_sha256": "7bd2e7ed7bcf24b79e5fac6420b431c95e50c54783f2f652cc2746580309692a",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "fb7e8e8de62db57120db4f29085763250426fcde6b141971f789aa5529fb414f",
      "sequence": "QYQ",
      "topology_digest": "30ef1511442eae4a7af1cdbfeb535e77bceca54d1ed5488a86ee736acdeaf8e8",
      "virtual_sites_per_molecule": 0
     },
-    "binding_digest": "3709f428606966454be1bf01b347fe042b2783b147bd093fec9e31db71c1ef7d",
+    "binding_digest": "cf6d94551e01904b0cbe9acffee5ba469aebc585b80f4d5dd51568472ad126e2",
     "canonical_work_box_nm": [
      3.7802,
      4.1238,
@@ -4271,7 +4271,7 @@
     "raw_coordinate_digest": "227da26011f44ab0f63987c5f5c4c1b5c3301530eadae3721820c90403a89aac",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "QYQ",
-    "template_normalization_digest": "0887781284d4f6839ef7d52ee871b10c42f8cadbfd6314952b467ad7a43a3278",
+    "template_normalization_digest": "e9124ed150a4845f362b8680e61a65abcdb2141e3f0a70124e4c9bccfb4be57f",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 0
    },
@@ -4283,7 +4283,7 @@
     "sha256": "c2d655487be22905f197a7a25ac77b15a131f2a7b4456511d0dc66ffae15ad87",
     "size": 2953
    },
-   "normalization_digest": "1c0932f754d553b31bab51b652d2242254a58647f50e7042a4ff73aa404dc67f",
+   "normalization_digest": "ed99bd436e185180d1c328ba359f840bdd1647f33ec1a9d6e998428a180c7380",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/QYW/cg_mono.pdb",
     "sha256": "4ddb6e4fdfd21ad5c640ddce0c2ffaa365975107d10de4e457dc8b5e19b64024",
@@ -4485,13 +4485,13 @@
      "cg_mono_sha256": "4ddb6e4fdfd21ad5c640ddce0c2ffaa365975107d10de4e457dc8b5e19b64024",
      "n_molecules": 1,
      "native_itp_sha256": "c2d655487be22905f197a7a25ac77b15a131f2a7b4456511d0dc66ffae15ad87",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "ad950aa11afafd3d3abfc10038fe978bae03c3f10de7803391b83593594e1e24",
      "sequence": "QYW",
      "topology_digest": "6d3dff7317d246848a50ba9afd9d354ee9ef54a8e3e86d291ac6b6da659c7097",
      "virtual_sites_per_molecule": 1
     },
-    "binding_digest": "05c1c1e7bfd8c8c8c52ebfff71681df32aa33e5b7f4cba75ea6197cab7b5074f",
+    "binding_digest": "a3ad744134de1fe416c0f25dd9887da49aa1146306c38615bcc636d9034e0bce",
     "canonical_work_box_nm": [
      3.7802,
      4.5116,
@@ -4504,7 +4504,7 @@
     "raw_coordinate_digest": "15655dcc10b9dae206c740e57def1da58f0426440661e321888f292c8bee9706",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "QYW",
-    "template_normalization_digest": "1c0932f754d553b31bab51b652d2242254a58647f50e7042a4ff73aa404dc67f",
+    "template_normalization_digest": "ed99bd436e185180d1c328ba359f840bdd1647f33ec1a9d6e998428a180c7380",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 1
    },
@@ -4516,7 +4516,7 @@
     "sha256": "4f38c0d47fd88d2c1dededab884ed0fc58cd52a0a73dbfe3b1366261edf5296a",
     "size": 2747
    },
-   "normalization_digest": "4788e19a300b8719637689f469acd0fb76734dfd2c850b3b4ecff267729df8b1",
+   "normalization_digest": "03efe27047f739f1064f8f147107af8f4e4edfdc8968efcf51c63b71ef90c335",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/RYF/cg_mono.pdb",
     "sha256": "200ad2d086183d5b29c703325dbcb806a500631adb23d1f847ec10ee121fbc0b",
@@ -4704,13 +4704,13 @@
      "cg_mono_sha256": "200ad2d086183d5b29c703325dbcb806a500631adb23d1f847ec10ee121fbc0b",
      "n_molecules": 1,
      "native_itp_sha256": "4f38c0d47fd88d2c1dededab884ed0fc58cd52a0a73dbfe3b1366261edf5296a",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "047d440212cfd190126ba29e2ad220bc7754bb042235b9f66ad88fc5b05cb8e5",
      "sequence": "RYF",
      "topology_digest": "71cf06993948c3e42b5f786d56e21b0551a9cae3753d95278833308a8faa2947",
      "virtual_sites_per_molecule": 0
     },
-    "binding_digest": "45583712ee15ab94346b50e763c579fc3feafcee82c79df5fdedabb121c5de1c",
+    "binding_digest": "12185c606a57162bed5e437d4ce23a65f61671a780ed4c8245395cb0df7c76b8",
     "canonical_work_box_nm": [
      4.2574000000000005,
      4.2036,
@@ -4723,7 +4723,7 @@
     "raw_coordinate_digest": "297127d7f04c5db0f7e611a5f247f5ce54515de71bd6207b1b383aed10fed5b4",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "RYF",
-    "template_normalization_digest": "4788e19a300b8719637689f469acd0fb76734dfd2c850b3b4ecff267729df8b1",
+    "template_normalization_digest": "03efe27047f739f1064f8f147107af8f4e4edfdc8968efcf51c63b71ef90c335",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 0
    },
@@ -4735,7 +4735,7 @@
     "sha256": "f55177f277e9fc3b20c6cd83c1761b15615404ac0f7a70f704a30cd5c9712d25",
     "size": 1935
    },
-   "normalization_digest": "fec9a0e4a45cf31978bedf920aa28ecf5f3cc72a10073b05ffa584f2d0cfbabb",
+   "normalization_digest": "f91d77527058a419ffda3eb5b66bd1f15e2b6e93f1edd25a47a506bc7b00ce7e",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/SKS/cg_mono.pdb",
     "sha256": "7dc1f8020e7640514fc62b64563b02b22ac092973dc766b206d30621d95f3b31",
@@ -4853,13 +4853,13 @@
      "cg_mono_sha256": "7dc1f8020e7640514fc62b64563b02b22ac092973dc766b206d30621d95f3b31",
      "n_molecules": 1,
      "native_itp_sha256": "f55177f277e9fc3b20c6cd83c1761b15615404ac0f7a70f704a30cd5c9712d25",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "cf84910544da63e89787be7b7e3b2ecb056f9c80902d24a2f14c7a17f72ef5f5",
      "sequence": "SKS",
      "topology_digest": "d52469dab097f5b1eef4215c3fe5c90a21cad59cbb84ebc7d52ae18be015c5e2",
      "virtual_sites_per_molecule": 0
     },
-    "binding_digest": "d7b9dcd58fc7ff9cec07c853cff22efdb5c16b38e56f257e6034e3ecbb19d4f2",
+    "binding_digest": "5a904c572f123d54cd8063cb3d1b741d2c7d9f8a858e1961d67e9da117067fd6",
     "canonical_work_box_nm": [
      3.6046,
      3.811,
@@ -4872,7 +4872,7 @@
     "raw_coordinate_digest": "fac8e8385a23e4b3c57525b273662df6dc5150cc1e5c02ef6573ae875233dcb0",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "SKS",
-    "template_normalization_digest": "fec9a0e4a45cf31978bedf920aa28ecf5f3cc72a10073b05ffa584f2d0cfbabb",
+    "template_normalization_digest": "f91d77527058a419ffda3eb5b66bd1f15e2b6e93f1edd25a47a506bc7b00ce7e",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 0
    },
@@ -5072,7 +5072,7 @@
      "cg_mono_sha256": "1ee210fd0b9dc4d8f9593edbc5f0dc47083efb6ca2dd215d63a38c7370fc654d",
      "n_molecules": 1,
      "native_itp_sha256": "230f673e0f92c9b16890987d91d296bc3e337f8a353cb7a31c60a3303cf31008",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "b9cae2497cd2d4a89406cbc47f7bdf0b0f2967738ed38b90ab554062cd01bc48",
      "sequence": "WDF",
      "topology_digest": "6e77b80df443e24fb2ca2309d7f03e18728c6a0b3ee0447e7d5d4e232fd4e171",
@@ -5291,7 +5291,7 @@
      "cg_mono_sha256": "ea9d4dbeb3f3f1c6f94527840d2cbff132e3c9aa0ab625fd1b19ef6619af8a92",
      "n_molecules": 1,
      "native_itp_sha256": "a21d7168e38dbd364fd6799c9895b0063326a70e572cd562483be3a174ac8154",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "81f85686d4f09d041951aa3f8e016a9b25f61da7bbc6a55a1c1b66bf56e62949",
      "sequence": "WFD",
      "topology_digest": "1c3eaa8a0a0b4a1703b2f1112f9e60f5d3741f86c8ec16a9846e9cb50282f8a2",
@@ -5322,7 +5322,7 @@
     "sha256": "e18a8e8b988b1f721cdfa4a6fae7ffa6c11397d92087306b49106dece192903c",
     "size": 2822
    },
-   "normalization_digest": "44f1ffec4d318aaffd297e0baffe33f46ad67e46705fc8990ad1c8f56e8e8c35",
+   "normalization_digest": "836c5b36d578cee93ad4c20d44507bcb2d043cb853fc0e6364515f85f3d3bf71",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/WFE/cg_mono.pdb",
     "sha256": "f555e79c8c7ada9685337ed85717b2ae25bd83ffa3c55137522a3115f1723d9a",
@@ -5510,13 +5510,13 @@
      "cg_mono_sha256": "f555e79c8c7ada9685337ed85717b2ae25bd83ffa3c55137522a3115f1723d9a",
      "n_molecules": 1,
      "native_itp_sha256": "e18a8e8b988b1f721cdfa4a6fae7ffa6c11397d92087306b49106dece192903c",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "e63a3a538ac58492ea7cde4d2a9796824521220fcefa71f582dd52d41075e30c",
      "sequence": "WFE",
      "topology_digest": "c5befcaaf376968220bba7bb706706bf170165e8a6c0e15f6c5cae41e6a872c5",
      "virtual_sites_per_molecule": 1
     },
-    "binding_digest": "e117616392c63fe044455349675d721aaa27d0868f1ed4b095abfacdb592e382",
+    "binding_digest": "f004f566d12fdf0dbd25607e240b45de16e2c2f1b2a8965f629c131dbded93af",
     "canonical_work_box_nm": [
      4.2796,
      3.8018,
@@ -5529,7 +5529,7 @@
     "raw_coordinate_digest": "db64296c3a5ee17e4a8508522c79b811c6a27a9cf2ee10a96b6eef7c941dbb67",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "WFE",
-    "template_normalization_digest": "44f1ffec4d318aaffd297e0baffe33f46ad67e46705fc8990ad1c8f56e8e8c35",
+    "template_normalization_digest": "836c5b36d578cee93ad4c20d44507bcb2d043cb853fc0e6364515f85f3d3bf71",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 1
    },
@@ -5771,7 +5771,7 @@
      "cg_mono_sha256": "c71722d5940da6a4f5ca0fda925819fd78f6935b1163636e4ece38423e493237",
      "n_molecules": 1,
      "native_itp_sha256": "ebd2d0f8323866449c17e959bf3ff8f805f1cf161e18f0895644ab39fb70bcaf",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "ffd8b7df4f27e7a6bc1b8dc8204886ec7e94ab5d15426659162286c9a3888b21",
      "sequence": "WKW",
      "topology_digest": "7422dff2e56ca1d1213ea8454746d69fe94ca334dd868ec450ea54f518d41b8a",
@@ -5802,7 +5802,7 @@
     "sha256": "61fefe66a9acf45803dd0ad34707295912f1ae8eae6339e099ca214d5b2784e3",
     "size": 2564
    },
-   "normalization_digest": "1e0631a88bd451a5c66527393c226aa55032a0ff964f7d6988bbe1450056287c",
+   "normalization_digest": "b013c137aab09ad5783b84b22fda17c3d726f1ec46f45ffbf533a8b63e1491a0",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/WLL/cg_mono.pdb",
     "sha256": "e6bc59b3a4d0901556cea34bf22932447f3c38959c7a50d471f52c00cc78f17b",
@@ -5962,13 +5962,13 @@
      "cg_mono_sha256": "e6bc59b3a4d0901556cea34bf22932447f3c38959c7a50d471f52c00cc78f17b",
      "n_molecules": 1,
      "native_itp_sha256": "61fefe66a9acf45803dd0ad34707295912f1ae8eae6339e099ca214d5b2784e3",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "8c298690a453b29d5ba84d53ffc56b51b61e822eca82f2442acddd0987d292a1",
      "sequence": "WLL",
      "topology_digest": "501e4864b9dbd78457f63b3fd1951c00ebded3a770f63fb1292e5daf983efa31",
      "virtual_sites_per_molecule": 1
     },
-    "binding_digest": "f6071f6006445a4548709ffc1fd08405760d093f32b6cbca598b8b97be5cd63d",
+    "binding_digest": "98977b42ec01836aef37a8e4e54ae0be275d834418573527209b1293088d1c1f",
     "canonical_work_box_nm": [
      4.2806,
      3.2204,
@@ -5981,7 +5981,7 @@
     "raw_coordinate_digest": "437015080836b6a287988840513f023607f74135fa9c805952778a98cc3e5724",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "WLL",
-    "template_normalization_digest": "1e0631a88bd451a5c66527393c226aa55032a0ff964f7d6988bbe1450056287c",
+    "template_normalization_digest": "b013c137aab09ad5783b84b22fda17c3d726f1ec46f45ffbf533a8b63e1491a0",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 1
    },
@@ -5993,7 +5993,7 @@
     "sha256": "213cb468ec51786ad46a8fbf2311aef7e8307e5cbdedc7836d26e31b61c34bc7",
     "size": 2810
    },
-   "normalization_digest": "64c892854521a1611898f6ab90dea292f5a65ac25836864a43b4cd9478767a01",
+   "normalization_digest": "fa6fcea729bf4f030a59ffea6cd2e687b6c9719d3c0ed65be11e72cb8fd40fc8",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/WQF/cg_mono.pdb",
     "sha256": "7cff9d0cf6d3b81c91bb261a59fe7fcbfc1330fef2f50db39b1ec88c2c8e644c",
@@ -6181,13 +6181,13 @@
      "cg_mono_sha256": "7cff9d0cf6d3b81c91bb261a59fe7fcbfc1330fef2f50db39b1ec88c2c8e644c",
      "n_molecules": 1,
      "native_itp_sha256": "213cb468ec51786ad46a8fbf2311aef7e8307e5cbdedc7836d26e31b61c34bc7",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "a166724ea51606b45f04986b1a005f0e4f3b747d1c0cc62aa6c8607f5a5e0065",
      "sequence": "WQF",
      "topology_digest": "d0d07db9f986c5b690525240c77133df4eea8ed0f7c3380104bb3921ae75a033",
      "virtual_sites_per_molecule": 1
     },
-    "binding_digest": "836607d7b341fbca44bd1ea7c95bfef495468eedeb34b63f0f842c56b3f7a3b1",
+    "binding_digest": "239e2dc7e346189e85d4aa9ba27ea7ed59e0b352cad768e0e2b0b211bea6f232",
     "canonical_work_box_nm": [
      4.283,
      3.565,
@@ -6200,7 +6200,7 @@
     "raw_coordinate_digest": "4afe6526636a80b4190c38a2c5c84b73b3c9f771443c46687e4043a3a17dae40",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "WQF",
-    "template_normalization_digest": "64c892854521a1611898f6ab90dea292f5a65ac25836864a43b4cd9478767a01",
+    "template_normalization_digest": "fa6fcea729bf4f030a59ffea6cd2e687b6c9719d3c0ed65be11e72cb8fd40fc8",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 1
    },
@@ -6212,7 +6212,7 @@
     "sha256": "369f020da3df781908cf29ad19c59eb0cd72bf932c0387d73541a76cc8be73a3",
     "size": 3020
    },
-   "normalization_digest": "f6f45bf204e901b81939f89287a955239f7c6dd3dea026e06d9bd0abe9163fdc",
+   "normalization_digest": "c3c4278492df7fb5620191da3e88dc919a5b88e5019a4ca905464325ea72f80e",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/WQW/cg_mono.pdb",
     "sha256": "5d71a53a214ee6f24774c5e81c7bbcfd739dbaaaa332a9b1c47ec658b7ca6328",
@@ -6428,13 +6428,13 @@
      "cg_mono_sha256": "5d71a53a214ee6f24774c5e81c7bbcfd739dbaaaa332a9b1c47ec658b7ca6328",
      "n_molecules": 1,
      "native_itp_sha256": "369f020da3df781908cf29ad19c59eb0cd72bf932c0387d73541a76cc8be73a3",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "7d780af85ed3730e9e184e57ff2f8f633e6975735627ff59d0eb4eafa400281c",
      "sequence": "WQW",
      "topology_digest": "9ef963842e856b3a186714bdd4efd24102d28b2662abd11fbd5db04b0e202ace",
      "virtual_sites_per_molecule": 2
     },
-    "binding_digest": "6869e810c87539a44d8e8eafc47571ce497cffcff660524aecbfc253c4610107",
+    "binding_digest": "bec348c68e7c494af1c3336c1225359b13621a650bc1f23e25f1861455ffee67",
     "canonical_work_box_nm": [
      4.283,
      3.8724,
@@ -6447,7 +6447,7 @@
     "raw_coordinate_digest": "caaab97778664de211a298762e2cbc67886ffabf7a7e8753f9216bffcbc8b51b",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "WQW",
-    "template_normalization_digest": "f6f45bf204e901b81939f89287a955239f7c6dd3dea026e06d9bd0abe9163fdc",
+    "template_normalization_digest": "c3c4278492df7fb5620191da3e88dc919a5b88e5019a4ca905464325ea72f80e",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 2
    },
@@ -6459,7 +6459,7 @@
     "sha256": "b5d0bc9662ebd5f8da3308e72d9c43f7fa126bb77b2902e7e2680484e062a1f1",
     "size": 3036
    },
-   "normalization_digest": "ed9112bb4d0de41b0d4aca9017c71b7a719b71b5a2e26441f88686f14aaba22b",
+   "normalization_digest": "29e9a9e4445bff600ce832dc330c33667f0843a12db1dc61bffe9a03c32cfe6a",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/WTW/cg_mono.pdb",
     "sha256": "18eacd6e733119dcc692bd382f5277de98aeb4d0d637a856fc5a54c3b03b3059",
@@ -6675,13 +6675,13 @@
      "cg_mono_sha256": "18eacd6e733119dcc692bd382f5277de98aeb4d0d637a856fc5a54c3b03b3059",
      "n_molecules": 1,
      "native_itp_sha256": "b5d0bc9662ebd5f8da3308e72d9c43f7fa126bb77b2902e7e2680484e062a1f1",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "cab36217c322357e0a97f51c7b5bf56032129ae62719c05430c604d63bfb99a9",
      "sequence": "WTW",
      "topology_digest": "772f25227e95bf8ab45efcefdb0af9ccabb41b6dceac4ceea644bfbdc72b1fd0",
      "virtual_sites_per_molecule": 2
     },
-    "binding_digest": "04511ddbc1686ecbf2fd5f0a47db7f5811a09501c0773969d9935b9bce92e374",
+    "binding_digest": "63c50c086281a9747f7ed77037d80da324e9eed34bd0d4f2a7dd5275ee4d4e64",
     "canonical_work_box_nm": [
      4.279,
      3.6502,
@@ -6694,7 +6694,7 @@
     "raw_coordinate_digest": "306da03775c352db8ae2381f45c1b6b9440929964a9e5d1d7cca8e28430005a5",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "WTW",
-    "template_normalization_digest": "ed9112bb4d0de41b0d4aca9017c71b7a719b71b5a2e26441f88686f14aaba22b",
+    "template_normalization_digest": "29e9a9e4445bff600ce832dc330c33667f0843a12db1dc61bffe9a03c32cfe6a",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 2
    },
@@ -6706,7 +6706,7 @@
     "sha256": "73efcfa66cb89b6901273f6d1e8fe4f4d4b30d0c333494b46bbdeb38a254acb5",
     "size": 3034
    },
-   "normalization_digest": "752633e0f4055e9bdc1e9739b6d3e2370e4c23b9ce513d4bf110d0b8c975a577",
+   "normalization_digest": "49fa0065c2c3984329c7b17aca1b38854833985d88cfb28279a206ef9d735c53",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/WWD/cg_mono.pdb",
     "sha256": "3e1c214b849decc14d07cf2e275f3f511d2f3e47e7b22d746c2c0a7b1bba7b48",
@@ -6922,13 +6922,13 @@
      "cg_mono_sha256": "3e1c214b849decc14d07cf2e275f3f511d2f3e47e7b22d746c2c0a7b1bba7b48",
      "n_molecules": 1,
      "native_itp_sha256": "73efcfa66cb89b6901273f6d1e8fe4f4d4b30d0c333494b46bbdeb38a254acb5",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "167a28e8fd4e516deb622e0c40e4ee58c09f7fbc002808b9b5071c799e4ad788",
      "sequence": "WWD",
      "topology_digest": "c1a3c6d0a4dd1f14cc16b17ef90b832f8da4279033586d72698c474ace736091",
      "virtual_sites_per_molecule": 2
     },
-    "binding_digest": "621bd6b1cc4171fd73f046d69f6c2a8f213aed7bd5ef18919d92f5b30f257a15",
+    "binding_digest": "5a6260b0bff83afa6cf6c438de6b5d3ca5e5c02d41e866ca0d7ec72e7ab0415a",
     "canonical_work_box_nm": [
      4.281000000000001,
      3.9454000000000002,
@@ -6941,7 +6941,7 @@
     "raw_coordinate_digest": "03dd7523d1cd5c9a0109c148abbb00016a4872367e4ba96801785465ae2b58e6",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "WWD",
-    "template_normalization_digest": "752633e0f4055e9bdc1e9739b6d3e2370e4c23b9ce513d4bf110d0b8c975a577",
+    "template_normalization_digest": "49fa0065c2c3984329c7b17aca1b38854833985d88cfb28279a206ef9d735c53",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 2
    },
@@ -6953,7 +6953,7 @@
     "sha256": "803d0149d08fa7a5b549728f7e38d17b6ba64bbff6c8d3e796b73bbd702e654d",
     "size": 2806
    },
-   "normalization_digest": "6b8d2aedd2fab1776141f41887ce0c3b6da7896d147ffa1d210f24941fe96849",
+   "normalization_digest": "424445fa0524f8bb266c51fd5b519284797b646528cc23b0aa11a38da7f45f2d",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/YLY/cg_mono.pdb",
     "sha256": "c9d489ce1792be85a12449eeac8326e9db8f69cb667215c16149e29e44a75114",
@@ -7141,13 +7141,13 @@
      "cg_mono_sha256": "c9d489ce1792be85a12449eeac8326e9db8f69cb667215c16149e29e44a75114",
      "n_molecules": 1,
      "native_itp_sha256": "803d0149d08fa7a5b549728f7e38d17b6ba64bbff6c8d3e796b73bbd702e654d",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "4f0bf6615fc1570acc95f6906a7a969914d3958f936b9397b4fe9c2ecdfa4c91",
      "sequence": "YLY",
      "topology_digest": "f58cad298cc50b93ebc6c6083a13769c8fe5fbf292a25dc360a005f00035ab24",
      "virtual_sites_per_molecule": 0
     },
-    "binding_digest": "eacc272531145409180087100c2a89916953d28227d969e39d3380a0e979a0be",
+    "binding_digest": "c193f6180a71d91308ac0935422e2adc1a30a2f174bc5569c4c4fa8ee411f159",
     "canonical_work_box_nm": [
      4.4478,
      3.497,
@@ -7160,7 +7160,7 @@
     "raw_coordinate_digest": "982136eb025de6891821582f4833ba7a00a7688adee56555b66e337527f38e2c",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "YLY",
-    "template_normalization_digest": "6b8d2aedd2fab1776141f41887ce0c3b6da7896d147ffa1d210f24941fe96849",
+    "template_normalization_digest": "424445fa0524f8bb266c51fd5b519284797b646528cc23b0aa11a38da7f45f2d",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 0
    },
@@ -7172,7 +7172,7 @@
     "sha256": "1e7d4692a2f50099d04e47e9189725327a5db6e3bdf8eba92171a918da69a31a",
     "size": 2818
    },
-   "normalization_digest": "dfa9485c8c4782d19c1f0a78bfa0ac3a3eace299328bd9694ce84e8801be3d1f",
+   "normalization_digest": "899afe2cd471c6954580a08186f54d19886f13c788b503ebd64c747a5655e889",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/YPY/cg_mono.pdb",
     "sha256": "9a7705735bb0583dc1cdca2d959985dec92c9d62bdcd251a7ef25a07194d52c3",
@@ -7360,13 +7360,13 @@
      "cg_mono_sha256": "9a7705735bb0583dc1cdca2d959985dec92c9d62bdcd251a7ef25a07194d52c3",
      "n_molecules": 1,
      "native_itp_sha256": "1e7d4692a2f50099d04e47e9189725327a5db6e3bdf8eba92171a918da69a31a",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "c21193ac1a740d17c2c530ad10c1cc4debe45e76653a5b16a02546948e32b990",
      "sequence": "YPY",
      "topology_digest": "7e9cc32d72103901bcdd08e88fe0ea4b1ce0780a155af34fe704c372f881fb5b",
      "virtual_sites_per_molecule": 0
     },
-    "binding_digest": "f92c1dc0ff4f13edfa8d1082bde55586a376ec4267783880803f9e08dc4f5dbf",
+    "binding_digest": "f19c2e6253bbe616cc2498a0b3cfd990179fe7dfb00d683935f7f5827ffa3da8",
     "canonical_work_box_nm": [
      4.466200000000001,
      3.3773999999999997,
@@ -7379,7 +7379,7 @@
     "raw_coordinate_digest": "7b062498aa02fe5b7220440e11d6b5b575942561464b56fb0f006bd4f6a8d118",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "YPY",
-    "template_normalization_digest": "dfa9485c8c4782d19c1f0a78bfa0ac3a3eace299328bd9694ce84e8801be3d1f",
+    "template_normalization_digest": "899afe2cd471c6954580a08186f54d19886f13c788b503ebd64c747a5655e889",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 0
    },
@@ -7391,7 +7391,7 @@
     "sha256": "38a3f7fa2c4e808317176d53d16150d64da99b967638553ddf2e0b8f854147dd",
     "size": 2325
    },
-   "normalization_digest": "44413fc0467d3d7251cb04c8bb7ab34480cb86878be840146b390b4e4dcdfff2",
+   "normalization_digest": "8f0db435cf9ef83571a49858ea1680667188e0f29b8a5cb9024f513bd9845cd6",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/YQQ/cg_mono.pdb",
     "sha256": "14df1a98e9fe106ee84e55963e11d0db5e2c8ec94d74b4462c03cb9a560be65b",
@@ -7537,13 +7537,13 @@
      "cg_mono_sha256": "14df1a98e9fe106ee84e55963e11d0db5e2c8ec94d74b4462c03cb9a560be65b",
      "n_molecules": 1,
      "native_itp_sha256": "38a3f7fa2c4e808317176d53d16150d64da99b967638553ddf2e0b8f854147dd",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "1d6cb6d9837f2fdcd30952152f67007884611df6dd3ca4e186a6afa9901d275a",
      "sequence": "YQQ",
      "topology_digest": "ad73be1a02f94d2e9935f15e2895995eab633c6202fea922014a9d0695b93567",
      "virtual_sites_per_molecule": 0
     },
-    "binding_digest": "b62574346a7cece4d74b9b18d771af6d1122ba1252d545f9df3898a382bc3985",
+    "binding_digest": "7c17bfb3c11f647e9130f92c193793fc70678eee34dcf578e6a3795d23b88202",
     "canonical_work_box_nm": [
      4.45,
      3.4844,
@@ -7556,7 +7556,7 @@
     "raw_coordinate_digest": "bc066c887d8a137f88032a81340b4491f9491ddd033e789614d15012d674a4ac",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "YQQ",
-    "template_normalization_digest": "44413fc0467d3d7251cb04c8bb7ab34480cb86878be840146b390b4e4dcdfff2",
+    "template_normalization_digest": "8f0db435cf9ef83571a49858ea1680667188e0f29b8a5cb9024f513bd9845cd6",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 0
    },
@@ -7568,7 +7568,7 @@
     "sha256": "22a0a57f70d90fd6981c733e9f59f460307a4888bf6872e409e8dcaa1eae12fb",
     "size": 2806
    },
-   "normalization_digest": "de933effc724eabc78209114d9edb6e9c0bb87d241a2b77450932ce6722d1ba0",
+   "normalization_digest": "65590d5288f2e841489821b08384279278f9063aa65e94b9b77abdb1b08c0a31",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/YSY/cg_mono.pdb",
     "sha256": "59f8e341c89698e786004ad51ba005a9f414dfeecdae718f34cf8aee74dcec77",
@@ -7756,13 +7756,13 @@
      "cg_mono_sha256": "59f8e341c89698e786004ad51ba005a9f414dfeecdae718f34cf8aee74dcec77",
      "n_molecules": 1,
      "native_itp_sha256": "22a0a57f70d90fd6981c733e9f59f460307a4888bf6872e409e8dcaa1eae12fb",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "5fd33f9d7716ad9489049a26462b6e12fbb8240120173742a7ab4fcd1f6e106a",
      "sequence": "YSY",
      "topology_digest": "281944814cb316b6d1250d67d6f6f45610c2c38d56afb0396a35b4c8e9edde9f",
      "virtual_sites_per_molecule": 0
     },
-    "binding_digest": "208c1c9a138e1ee1a142e739952b5d69ed5139ca04352684da6ab3487aac793c",
+    "binding_digest": "d231aaa2f2048e673dff00c5f944e0599ea2b2ab1ba39263e142ae1b137ac2d6",
     "canonical_work_box_nm": [
      4.452,
      3.3890000000000002,
@@ -7775,7 +7775,7 @@
     "raw_coordinate_digest": "15274f6523ba20ed1412f4d2daecec412d5e198492897a07f9abb1907038ca02",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "YSY",
-    "template_normalization_digest": "de933effc724eabc78209114d9edb6e9c0bb87d241a2b77450932ce6722d1ba0",
+    "template_normalization_digest": "65590d5288f2e841489821b08384279278f9063aa65e94b9b77abdb1b08c0a31",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 0
    },
@@ -7787,7 +7787,7 @@
     "sha256": "5eb10e96489d35f5c8f75f9191f2b797619d032eaca46d20b773147f63f98659",
     "size": 3026
    },
-   "normalization_digest": "e6f9756c49ec61798b549d3a51a5f62a0fc713fd17957bab094cd10e5dd866cc",
+   "normalization_digest": "41f957bff0366c61f799af7471d056afdcbae16300eec61c42e92c0485a39179",
    "raw_template": {
     "path": "<node>/null_stage_m3_v0_1/assets/YWK/cg_mono.pdb",
     "sha256": "e80d0c059aaea1374c5a0f621fa0300a2997cbcc14af966cbb8fa3e1f352cf0b",
@@ -8003,13 +8003,13 @@
      "cg_mono_sha256": "e80d0c059aaea1374c5a0f621fa0300a2997cbcc14af966cbb8fa3e1f352cf0b",
      "n_molecules": 1,
      "native_itp_sha256": "5eb10e96489d35f5c8f75f9191f2b797619d032eaca46d20b773147f63f98659",
-     "normalizer_source_sha256": "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae",
+     "normalizer_source_sha256": "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1",
      "registry_json_sha256": "4b84b7cd0a3d0c6be8883d28df949b0d97e69223477f0aa1054e8cb4e67289a8",
      "sequence": "YWK",
      "topology_digest": "e5ebf0a9f090f97cb23d85230d01cf6ac4950de9d990f3024a0cfbeb9dfe7f3a",
      "virtual_sites_per_molecule": 1
     },
-    "binding_digest": "21c211563831e0c2aa5569649e385ae247a6f20e804048c5435a852561df81cb",
+    "binding_digest": "9db2fab4c3edcb451b7a34c9808c15b25761f074156f89bbc29edd86d999de81",
     "canonical_work_box_nm": [
      4.448,
      4.225,
@@ -8022,7 +8022,7 @@
     "raw_coordinate_digest": "1324e5c0c4e5df6fe48224010a07b232c24e16978900bb92ccca95b9b108154f",
     "schema": "adapted-m3-null-insert-template-normalization-v0.1",
     "sequence": "YWK",
-    "template_normalization_digest": "e6f9756c49ec61798b549d3a51a5f62a0fc713fd17957bab094cd10e5dd866cc",
+    "template_normalization_digest": "41f957bff0366c61f799af7471d056afdcbae16300eec61c42e92c0485a39179",
     "temporary_file_materialized": false,
     "virtual_sites_per_molecule": 1
    },
@@ -11076,7 +11076,7 @@
  "cohort": "original38_low",
  "context_digest": "a5554890789397daeda9397e28c9bcc91801db5b48794bb721c4230503f55633",
  "cutoff_nm": 0.6,
- "evaluator_source_sha256": "e2ed6d704e711e7154df520286e5c8320bbefaf8a39f0f62d1ee4dc92a75aac5",
+ "evaluator_source_sha256": "51448ba49d58eacedca30645d76b6121a6c4f69b8cabf73ccdfe6996ac0937d4",
  "gromacs": {
   "env": {
    "GMX_MAXBACKUP": "-1",
@@ -11159,5 +11159,5 @@
   "YSY",
   "YWK"
  ],
- "statistics_source_sha256": "30718270ca5e5e7420a561e6f4a11e64dea101ed4eeb267d0474a2b984f4ef10"
+ "statistics_source_sha256": "2669e8fc2340d5c3a8c2de2897c4a82b98e2a3783fddeb980f8f232eeb7af476"
 }

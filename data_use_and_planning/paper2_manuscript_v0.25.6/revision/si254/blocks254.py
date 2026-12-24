@@ -1,4 +1,4 @@
-"""Ranked components, six block averages per arm and independent packing."""
+"""Ranked components: six block averages per arm and packing."""
 import csv
 from pathlib import Path
 import sys

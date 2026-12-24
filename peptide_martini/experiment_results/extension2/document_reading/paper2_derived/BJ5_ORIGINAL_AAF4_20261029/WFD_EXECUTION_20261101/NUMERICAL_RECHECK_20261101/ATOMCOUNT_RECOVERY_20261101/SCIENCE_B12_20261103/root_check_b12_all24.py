@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""ROOT independent source, native-terminal and complete-batch arithmetic check for WFD B12 and the two-batch ALL6 set.
-
-Adapted from SCIENCE_INCREMENT_20261102/A12_BATCH_20261102/root_check.py (6e04c7f6...).
-
-Read existing small scientific arrays only. Never rewrite candidate or raw data.
-"""
+"""Check sources, final structures and arithmetic of the WFD B batch and of both batches together."""
 from pathlib import Path
 import datetime, hashlib, importlib.util, json, math, os, sys
 for k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS'):
@@ -47,7 +42,6 @@ for rid in c['new_run_ids']:
 GROUPS={'B':['WFD_B1','WFD_B2','WFD_B3'],'ALL6':['WFD_A1','WFD_A2','WFD_A3','WFD_B1','WFD_B2','WFD_B3']}
 fields=('O','I_site','U','n1','n2','n1_only','n2_only','A','d')
 kinds=('target_OFF_minus_A_given_partner_A','target_OFF_minus_A_given_partner_OFF','partner_OFF_minus_A_given_target_A','partner_OFF_minus_A_given_target_OFF','difference_in_differences')
-# Use actual output keys, after checking their fixed order against the original integrator.
 core=module('root_original_wfd_integration',T/'WFD_N200_FOURCELL/BJ5_EXECUTION_20261029/integrate_n200.py')
 need(len(core.KINDS)==5,'static_arithmetic')
 for gkey,commons in GROUPS.items():

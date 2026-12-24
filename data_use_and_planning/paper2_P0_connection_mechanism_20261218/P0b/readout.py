@@ -1,4 +1,4 @@
-"""Post hoc P0b. Use 'late' first; then 'early'. Only derived .npz inputs."""
+"""Edge roles in the late and early windows (post hoc)."""
 import csv
 import hashlib
 import json
@@ -89,7 +89,6 @@ def frame(c, g, u, v, p1, run, h, crosscheck=False):
 
 
 def summarize(run, raw, p1, t, ptr, lo, hi, audit):
-    # Repeated frame-opportunities count; distinct unordered pairs are support only.
     tally = {grp: {k: [0, 0, set()] for k in ROLES} for grp in GROUPS}
     idx = np.flatnonzero((lo <= t) & (t < hi))
     check(len(idx) == hi - lo, (run, lo, hi))

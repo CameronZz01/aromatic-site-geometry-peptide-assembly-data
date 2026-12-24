@@ -1,10 +1,4 @@
-"""Count-only descriptive KW §8.4 reader, one registered window at a time.
-
-No filesystem, trajectory, or production-read entry point. Feed only after external
-technical disposition/science release. Per configuration, support and weights are
-defined separately (not a four-arm or cross-configuration matched-geometry test).
-Primary and shifted windows call the identical function separately; no labels are made.
-"""
+"""Counts of surrounding molecules around each pair, one time window at a time."""
 from fractions import Fraction
 from math import sqrt
 from numbers import Integral
@@ -17,7 +11,7 @@ PARENTS = ("A1", "A2", "A3", "B1", "B2", "B3")
 ARMS = ("short", "mid")
 CONFIGS = ("AA_C", "AA_F")
 JOINT = (6, 7, 9, 11, 13, 14, 15)
-KS = tuple(range(13))  # last bin is >=12 (distinct other peptides, not contact edges)
+KS = tuple(range(13))
 COLUMNS = ("full_pool", "common_support", "standardized")
 
 
@@ -40,12 +34,6 @@ def _fold(v):
 
 
 def arm_counts(leaf):
-    """Accept a [13 or 31][16] integer histogram or an arm/window with crowd_hist.
-
-    Bin 0 in mask space must be empty: all counts are heteropair contact-times.
-    An already verified (contacts_by_k, joint_by_k) vector representation is
-    also accepted. No distance-bin or geometric acceptance-band filter here.
-    """
     if isinstance(leaf, dict) and "crowd_hist" not in leaf:
         _named(leaf, ("contacts_by_k", "joint_by_k"), "count vectors")
         n, m = leaf["contacts_by_k"], leaf["joint_by_k"]
@@ -101,8 +89,6 @@ def _group(tree):
     retained = {p:{a:sum(tabs[p][a][0][k] for k in common) for a in ARMS} for p in PARENTS}
     weights = None
     if common:
-        # Normalize within the shared strata for EACH parent and arm before
-        # averaging the six parents; take the elementwise min of the arm means.
         raw = {k:min(sum((Fraction(tabs[p][a][0][k],retained[p][a]) for p in PARENTS),Fraction())/6
                      for a in ARMS) for k in common}
         total = sum(raw.values(),Fraction())
@@ -131,7 +117,6 @@ def _group(tree):
             (s,ms),(m,mm)=(tabs[p][a] for a in ARMS)
             if s[k]>=100 and m[k]>=100:
                 v[p]=100*(Fraction(ms[k],s[k])-Fraction(mm[k],m[k]))
-        # For an unsupported individual layer give only support identities, not subset effects.
         layers[str(k)]=_ci(v,4) if len(v)>=4 else dict(n_parents=len(v),eligible_parents=list(v),parent_deltas_pp={},
                                                          mean_pp=None,ci95_pp=None)
     capped_mean_k = {p:{a:(sum(k*q for k,q in enumerate(tabs[p][a][0]))/ns[p][a] if ns[p][a] else None)
@@ -150,12 +135,6 @@ def _group(tree):
 
 
 def evaluate_crowding(tree):
-    """One window: {AA_C/AA_F: {A1..B3: {short/mid: integer crowd_hist or leaf}}}.
-
-    Units: all effects/intervals are percentage points; coverage, weights and
-    histogram fractions are fractions. An unsupported conditional comparison
-    is None, not zero. Never outputs or modifies a confirmatory label.
-    """
     _named(tree,CONFIGS,"configuration slots")
     group={cfg:_group(tree[cfg]) for cfg in CONFIGS}
     f,c=group["AA_F"],group["AA_C"]

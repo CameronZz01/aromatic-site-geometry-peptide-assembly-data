@@ -1,4 +1,4 @@
-"""Read-only P0 replay. Recheck identity, all candidate geometries and precision."""
+"""Recheck identities, candidate geometries and numerical precision of the support scan."""
 from scan import OUT,CORE,P2,io,np,need,write,now,js,sha,XTCFile,cKDTree,ThreadPoolExecutor
 from MDAnalysis.lib.formats.libmdaxdr import TRRFile
 from scipy.sparse.csgraph import connected_components

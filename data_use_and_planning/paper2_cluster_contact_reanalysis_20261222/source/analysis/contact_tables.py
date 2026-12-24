@@ -1,14 +1,7 @@
 """Tables from the output of cluster_contacts.py.
 
-  python contact_tables.py CC_DIR OUT_DIR
-     CC_DIR holds cc2.5.npz, cc5.npz, cc10.npz (percent of the box) and cco6.npz, cco10.npz (peptides; original and adapted WFD)
-
-  cluster_contacts_runs.tsv     one row per box, size limit and definition
-  cluster_contacts_pairs.tsv    matched boxes, removed against retained
-  cluster_contacts_curves.tsv   links between the two groups and the probability of being together, by box and time since contact
-
-Meetings: new contacts per 1000 pair-ns, a pair counting only when the two groups were not together in the previous GAP frames.
-Kept: mean probability of being together over the first FOLLOW frames from contact, mean over contacts with full follow-up."""
+Usage: python contact_tables.py CC_DIR OUT_DIR
+"""
 import csv, sys
 from pathlib import Path
 import numpy as np

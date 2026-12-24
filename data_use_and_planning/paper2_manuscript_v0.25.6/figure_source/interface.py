@@ -1,4 +1,4 @@
-"""Figure S8. python3 -B figure_source/interface.py (NumPy, networkx and Matplotlib)."""
+"""Draw Figure S8."""
 from pathlib import Path
 import csv
 import json
@@ -17,7 +17,6 @@ QA = HERE / "qa"
 INK = "#203347"
 COL = np.array([[39, 110, 169], [225, 130, 56]])
 LOCAL = [416, 278, 36]
-# Representative witnesses of the two-disjoint-pairs criterion; not all contacts.
 WITNESS = [{36: [(0, 11), (6, 10)], 278: [(10, 2), (11, 0)]},
            {36: [], 278: [(0, 0), (2, 11)]}]
 plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["DejaVu Sans", "Arial"],
@@ -26,7 +25,7 @@ plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["DejaVu Sa
 
 
 def spheres(p, bounds, group, radius, width):
-    """Orthographic point-sphere renderer. All sites submitted once; depth test per pixel."""
+    """Orthographic point-sphere renderer."""
     x, y, depth = p.reshape(-1, 3).T
     left, right, bottom, top = bounds
     scale = width / (right - left)
@@ -61,7 +60,6 @@ def title(ax, code, label):
 
 
 def distances(xyz, names):
-    """All 12 x 12 distances for each candidate peptide pair; 1-based display identifiers."""
     rows = []
     for k, t in enumerate((515.5, 517.5)):
         for i, j in PAIR:

@@ -1,9 +1,4 @@
-"""Render the N200 intervention matrix and split the existing Figure 5 by rows.
-
-Run with --project-root /path/to/project when building outside the project.
-No trajectories are read. The WFD input is the signed 11-10 batch summary;
-the transfer panels are crops of the v0.18.2 exports, not new estimates.
-"""
+"""Draw the 200-peptide intervention matrix and split the transfer figure by rows."""
 import argparse
 import hashlib
 import json
@@ -21,8 +16,8 @@ from pypdf.generic import RectangleObject
 PAPER = Path(__file__).resolve().parent.parent
 OUT = PAPER / "figures"
 REL = Path("peptide_martini/experiment_results/extension2/document_reading/paper2_derived/ROLE_NORMALIZED_PAIR_20261110")
-PINS = {"RESULTS.json":"3cd1608ba7742efb9404888987850c9f7c1981246b5b0adf3f31f8116316f87a",
-        "ROOT_ACCEPTANCE.json":"7a5028e24581aec6b0d69eba6ed705b2053563ef1f7e3128747116f478bb6587"}
+PINS = {"RESULTS.json":"edaca0371c3c4951dacfb9b54774eeb9c81fdf577677cfb3b52c5649eba9a56f",
+        "ROOT_ACCEPTANCE.json":"daf6abfba64691863b466268b6e5a42e93e0d36fd07e69fe97341eddebfe49cf"}
 ORIGINAL = {"svg":"e4abe273e6ffe9723087202856899913bc2203bb0e9896846b11f170ddf61ad1",
             "pdf":"434a1e530556953d3f896280752e426ccd491b535f8f6d67c8b7260204370139",
             "png":"f93d1ff2c8843c41301ed5c2f35f410f29ad9763a40d08489fa282f8c5175c23"}
@@ -50,8 +45,6 @@ def data(source):
         for b in ("A","B"):
             q = {k:measurements[c,b,k] for k in ("ROW2","COL2","E3","E4","SAME","CROSS","E1")}
             assert abs(sum(q.values()) - 100) < 1e-8
-            # The archived role-normalized table transposes the heterogeneous
-            # Y|X contact masks to X-as-row. Convert back to designated target.
             target, partner = (q["COL2"],q["ROW2"]) if c == "Y|X" else (q["ROW2"],q["COL2"])
             rows[c,b] = (target, partner, q["E3"]+q["E4"])
     return rows

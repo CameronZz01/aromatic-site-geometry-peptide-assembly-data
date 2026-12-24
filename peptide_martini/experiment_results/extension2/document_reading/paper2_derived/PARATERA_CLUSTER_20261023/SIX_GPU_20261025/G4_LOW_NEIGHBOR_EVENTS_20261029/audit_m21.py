@@ -1,8 +1,4 @@
-"""Independent local replay of M2.1 low-G4 saved partner identity products.
-
-Consumes EXECUTION_M21/{code,source_indexes,work}; no producer import, remote
-command, coordinate/contact reconstruction, or mutation of source products.
-"""
+"""Recompute the partner-identity results of the low-concentration Martini 2.1 runs with separate code."""
 from __future__ import annotations
 
 import argparse
@@ -87,7 +83,6 @@ def defined_summary(values):
 
 
 def replay_payload(arrays, reported, audit):
-    """Independent integer-key and bit_count/explicit-ID replay of one run."""
     ts = arrays["time_ps"]
     masks = arrays["partner_masks"]
     t = len(ts)

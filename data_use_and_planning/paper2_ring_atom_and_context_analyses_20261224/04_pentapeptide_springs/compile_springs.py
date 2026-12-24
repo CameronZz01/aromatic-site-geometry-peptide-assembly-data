@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Stage 1.4b: Compile Martini 2.1 pentapeptide spring-removal per-site partner counts and geometry.
-
-Uses N1, N2, L, I, U (NOT W/F, since both aromatic residues in SKWWS and SWKWS are Trp).
-Reads the 12 verified run-level BASIC_SITE.json, GEOMETRY.json, and RETENTION.json files directly
-and cross-checks every single mean and per-run value against PAIR_EFFECTS.json and SI Table S4c.
-"""
+"""Partner counts per site and geometry of the Martini 2.1 pentapeptides without backbone springs."""
 import csv
 import json
 from pathlib import Path
@@ -64,7 +59,6 @@ def main():
                     th1, th2, th3 = [float(x) for x in gw["theta_BBB_mean_degrees"]]
                     R100 = float(ret[wname]["lags"]["100"]["R"]["main_start_equal_mean"])
 
-                    # Cross-check exact equality against PAIR_EFFECTS.json
                     pe_tbl = pe_pri if wname == "primary" else pe_cmp
                     for pk, val in [
                         ("n1", N1), ("n2", N2), ("I_site", I), ("U", U),
@@ -113,7 +107,6 @@ def main():
         w.writeheader()
         w.writerows(paired_rows)
 
-    # Write clean SUMMARY.md
     p_by = {(r["window"], r["sequence"], r["metric"]): r for r in paired_rows}
     lines = [
         "# Stage 1.4b: Martini 2.1 Pentapeptide Backbone-Spring Operation (SKWWS & SWKWS)",

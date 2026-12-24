@@ -1,16 +1,5 @@
 #!/usr/bin/env python3
-"""Independent, scoped CI recount. Does not import any registered counting/statistics code.
-
-Run only AFTER ROOT has opened the registered direction stage:
-  python -I -B recount_ci.py --collected DIR --direction DIR --gate DIR --out NEWDIR
-  python -I -B recount_ci.py --self-test
-
-Coverage: all 24 bound arrays; four static windows; X=WFD/Y=WDF hetero denominators,
-16 masks, seven classes, two strict duals, landing split, delta; VALUES; tau and
-H/J/G, their planned t/Welch intervals and primary labels. No geometry-gate
-recalculation, successors, contact chemistry, conditional-prediction or Gamma audit.
-Self-test uses synthetic keys/numbers only; it never calls the real-data entry.
-"""
+"""Recount the intervention results with separate code."""
 import argparse
 import hashlib
 import json
@@ -26,15 +15,15 @@ sys.dont_write_bytecode = True
 CONF = Path(__file__).resolve().parents[2]
 OLD_C = CONF.parent / 'PARATERA_CLUSTER_20261023/HETERO_WFDWDF_AA24_20261114/DEPLOY/READ_C_AA/readout_AA/RESULTS.json'
 PINS = {
-    'production/locks/SCIENCE_LOCK.json': '5321f415f90b36066365876a942680af1963802abbe3eea05ff5612b1ddb7767',
-    'production/locks/READER_REGISTRATION.json': '9951531bb92902d40b888a65f5446722a613fad8d6a4f8adc96a607163cc74fa',
+    'production/locks/SCIENCE_LOCK.json': '274acad8f050c62452e06d3ec1a427503d004c735a6995da5e7bbaee2195893b',
+    'production/locks/READER_REGISTRATION.json': '5fcecf26934310f5facf596d7da429860c0c9760178f34fd7f20eaccc7c7ef17',
     'production/package/MANIFEST.sha256': 'ac8af01004ccc61b6aace7546c265abc6692f49803d1f62020772ce63df9e796',
     'production/package/contract/RUNS.json': 'b19906540a3c3df33b25504fe6eb2224868ba2ac6a611b9fe434593e94cd2e41',
     'parents/PARENT_BINDING.json': 'f1b004486ff82b44227dacd5f9964ea8c9208e0c4f21025f2259326c8d479717',
-    'readout/read_intervention.py': '41da22e57bf53b3e76c31515a0a24e13fc50e222000f888e55ab1bcc424fe5c6',
-    'readout/intervention_entry.py': '54c40ca4cf01d7d057ad6b782fdd3a5795c11b53f6fa1f59a201c2a4ff4f0122',
+    'readout/read_intervention.py': '583d8e4406a34618da683b5e319975497ba58a6d62c8d1e0b42b001308d41c29',
+    'readout/intervention_entry.py': '4b5ffd6cf390b380fb0932fa45e72eedbc551452f939a3bcd3128271fc61d011',
 }
-OLD_C_SHA = 'da173bb015b3faa5e61cd8459e73a4fd1d837b22bf58ae154b542f13d01aacc1'
+OLD_C_SHA = '940e15e590dc9c5e11bb23bdb3d3ab40b7a31e5f0326daeffbbdb17e405ad968'
 WINDOWS = {'main': (10000, 299000, 2891), 'main_h1': (10000, 154400, 1445),
            'main_h2': (154500, 299000, 1446), 'main_shift300': (310000, 599000, 2891)}
 CLASSES = {'E1': (1, 2, 4, 8), 'FOCAL2': (5, 10), 'PARTNER2': (3, 12),
@@ -103,11 +92,6 @@ class Checks:
 
 
 def decode_frame_histograms(keys, offsets, frames):
-    """Independent method: unique site keys -> per-pair sums of distinct bit values.
-
-    WFD precedes WDF in the contract, so hetero keys have left peptide <24 and
-    right peptide >=24. No N*N directed mask tensor or registered LUT is used.
-    """
     keys, offsets = np.asarray(keys), np.asarray(offsets)
     require(keys.ndim == offsets.ndim == 1 and keys.dtype.kind in 'iu' and offsets.dtype.kind in 'iu', 'keys/offsets must be integer vectors')
     require(len(offsets) == frames + 1 and offsets[0] == 0 and offsets[-1] == len(keys)
@@ -226,7 +210,6 @@ def q2(f, c, uf, uc, labelled, geometry):
 
 
 def metadata(collected, direction, gate_dir):
-    """All metadata and all array hashes checked before any NPZ is decoded."""
     for rel, digest in PINS.items():
         require(sha(CONF / rel) == digest, 'frozen source changed: ' + rel)
     require(sha(OLD_C) == OLD_C_SHA, 'old C reference changed')
@@ -331,7 +314,6 @@ def self_test():
             return False
         except Rejected:
             return True
-    # Each of sixteen frames contains exactly one prescribed hetero-pair mask.
     keys, offsets = [], [0]
     for mask in range(16):
         for bit in range(4):

@@ -1,4 +1,4 @@
-"""P0d-2: local replay only, no import side effects or writes outside this folder."""
+"""Follow new contacts between two separate components over the next five frames."""
 import sys
 sys.dont_write_bytecode = True
 from pathlib import Path
@@ -33,8 +33,6 @@ def graph(e, r, t):
     a,b = sorted(sizes,reverse=True)[:2] if n>1 else [N,0]
     metrics = ['edges','components','largest','second','isolates']
     check([int(r[x]) for x in metrics]==[len(e),n,a,b,(sizes==1).sum()] and float(r['t_ns'])==t, r)
-    # All edge endpoints reside in one assigned component; component
-    # count independently checks against the archived graph traversal.
     check(np.all(lab[i]==lab[j]),'component')
     return (e,i,j,lab,sizes)
 

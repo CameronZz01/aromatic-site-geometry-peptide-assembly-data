@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""G1 original A/OFF18 graph supplement; frozen coordinate/graph math, no MD."""
+"""Contact graphs of the 18 G1 A and OFF runs."""
 import argparse
 import ast
 import concurrent.futures
@@ -99,8 +99,6 @@ def graph_registry(G,manifest,receipt,seq):
          and binding['native_itp_sha256']==native['sha256']and binding['registry_json_sha256']==files['inputs/registry.json']['sha256']
          and binding['virtual_sites_per_molecule']==0,'original_null_sequence_binding:'+seq)
     topology=G['topology'].derive_itp_topology(pin_file(files[f'inputs/{seq}_native.itp']),reg['beads'])
-    # The original normalizer binds the exact derived topology object; the support
-    # receipt separately hashes its physical edges and virtual-site recipes.
     support=G['gates'].compute_support_from_itp(topology['bonded_edges'],[20.,20.,20.],11,virtual_sites=topology['virtual_sites'])
     need(sha(canonical(topology))==binding['topology_digest'],'original_null_topology_digest:'+seq)
     return {'registry':{k:reg[k]for k in ('beads','n_molecules','registry_digest','model_variant')},
@@ -112,13 +110,11 @@ def graph_registry(G,manifest,receipt,seq):
 
 def compare_actual_topology(G,graph,old):
     raw=Path(old['source_identity']['itp']['path']).read_bytes()
-    # All identities, bonded edges and virtual-site recipes stay exact across A/OFF.
     template=G['mass'].PAIR.parse_itp_text(raw.decode(),molecule_name='PEP_0')
     need(template['bpm']==11,'actual_ITP11')
     rows=G['mass'].OLD_REGISTRY._native_itp_atom_rows(raw.decode())
     reference=G['mass'].OLD_REGISTRY._native_itp_atom_rows((HERE/f"inputs/{old['sequence']}_A.itp").read_text())
     need(rows==reference,'actual_A_OFF_atom_rows_exact')
-    # Derive against native names: adapted Q4/SC4 types are projected back to native columns only.
     native_raw=(HERE/f"inputs/{old['sequence']}_native.itp").read_bytes()
     sections=G['topology'].parse_native_itp(raw)
     expected=G['topology'].parse_native_itp((HERE/f"inputs/{old['sequence']}_A.itp").read_bytes())
@@ -126,7 +122,6 @@ def compare_actual_topology(G,graph,old):
     for name in sections:
         if name!='dihedrals':need(sections[name]==expected[name],'actual_non_dihedral_section:'+name)
     need(G['topology'].derive_itp_topology(native_raw,graph['registry']['beads'])==graph['topology'],'actual_reconstruction_topology_exact')
-    # Frozen zeroing is checked against the already byte-bound baseline: no ad-hoc H arm enters here.
     need(old['arm']in ('A','OFF')and old['run']in ORDER,'original_AOFF_scope')
 
 

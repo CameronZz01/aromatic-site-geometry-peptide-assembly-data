@@ -5,13 +5,13 @@
   "frozen/center_mic/G4_AA_BRIDGE_PREPARATION_20261019/WHOLE_CENTER_GUARD_CONTRACT.json": {
    "bytes": 1385,
    "origin": "SIX_GPU_20261025/ANALYSIS_RECOVERY_20261026/derived/source_tree/G4_AA_BRIDGE_PREPARATION_20261019/WHOLE_CENTER_GUARD_CONTRACT.json",
-   "sha256": "f1043feb1633963b5b56962892ca60098a4c39254445c7a353057bb9b4d463eb",
+   "sha256": "d8fc63b510da474e1d6d0df2c2e0c684783cfc2cd4f656b9db2128aea21400ba",
    "signed_pin": true
   },
   "frozen/center_mic/G4_AA_BRIDGE_PREPARATION_20261019/aa_bridge_read.py": {
-   "bytes": 5940,
+   "bytes": 5150,
    "origin": "SIX_GPU_20261025/ANALYSIS_RECOVERY_20261026/derived/source_tree/G4_AA_BRIDGE_PREPARATION_20261019/aa_bridge_read.py",
-   "sha256": "166e3cd01757326470b800e35b2b0cbf291b1c80c8316da4eeab30552da1bb9f",
+   "sha256": "cba77578442a30349d183b8459362ce0b25acf61a9da74c49666feaa4b2fd1bb",
    "signed_pin": true
   },
   "frozen/g6/CG_TEMPLATES.json": {
@@ -51,81 +51,81 @@
    "signed_pin": true
   },
   "frozen/g6/g6_bridge_adapter.py": {
-   "bytes": 5765,
+   "bytes": 5377,
    "origin": "AA_REMAINING_20261025/g6package/g6_bridge_adapter.py",
-   "sha256": "5078b55b88769fc359200b76da8ce22f744721cb48c523d53a1a4cbe6e0b3113",
+   "sha256": "155eff69fca72003c88f4583bdc09b9d4a8a14228f7a8686f3b0406a620b2a10",
    "signed_pin": true
   },
   "frozen/g6/g6_mono_projection.py": {
-   "bytes": 10912,
+   "bytes": 10702,
    "origin": "AA_REMAINING_20261025/g6package/g6_mono_projection.py",
-   "sha256": "1de2eba48593341a85155fb3cc046e8dd7d5916fcaec7eb264856298316e90a0",
+   "sha256": "65e4593ecc31773c26290cf12186f16b1294e360dc11bcd8521c9b86bd38efce",
    "signed_pin": true
   },
   "frozen/g6/kernels/mono_aa_prepare.py": {
    "bytes": 44760,
    "origin": "AA_REMAINING_20261025/g6package/kernels/mono_aa_prepare.py",
-   "sha256": "91c3a5afc255daf28d05ad9a726cb2c560f202b65966e06348a2517599f02f17",
+   "sha256": "a88564ddf099aa7bef225a2a546471ddc0f87c5afef6a952dd4208447dbd5afe",
    "signed_pin": true
   },
   "frozen/g6/kernels/mono_bin_contract.py": {
-   "bytes": 10133,
+   "bytes": 9102,
    "origin": "AA_REMAINING_20261025/g6package/kernels/mono_bin_contract.py",
-   "sha256": "3498379738871f0ffa443ae3f87f2f63a919a2ea14607172688e6af897ce978f",
+   "sha256": "716e2fda4e46215f8f54bb4c7d4d5c4f8eec2f1383a3fef3c615984b11a64138",
    "signed_pin": true
   },
   "frozen/g6/kernels/mono_distribution_statistics.py": {
-   "bytes": 18555,
+   "bytes": 15888,
    "origin": "AA_REMAINING_20261025/g6package/kernels/mono_distribution_statistics.py",
-   "sha256": "27cbe363f430b8eb3b656bc477eb59cbe41ff55a8212377d42e5916131d7882f",
+   "sha256": "f8e9646f3970a88ed0d0934126cb14334039494f68d8b92fff44747d6a7b6cf4",
    "signed_pin": true
   },
   "frozen/g6/kernels/mono_native_projection_v0_1.py": {
-   "bytes": 7654,
+   "bytes": 7185,
    "origin": "AA_REMAINING_20261025/g6package/kernels/mono_native_projection_v0_1.py",
-   "sha256": "74ff5123d1edbd065b5ab5a967cf1f03bd1dc748db815d3d9e501a39dce5c23a",
+   "sha256": "d0677ad6b76bded0200e0e8b37635d7b3be2f2d4e086ff3ff2a28fbff812e431",
    "signed_pin": true
   },
   "frozen/g6/kernels/mono_physical_pbc_v0_1.py": {
-   "bytes": 6562,
+   "bytes": 6254,
    "origin": "AA_REMAINING_20261025/g6package/kernels/mono_physical_pbc_v0_1.py",
-   "sha256": "c15ef52be910f08fa058b52e0404ac16209f0533d028a04f12b6ecd26899b201",
+   "sha256": "9b9b1ed68ed9e6b9a712fc024d0540a5d8631b782c5e7f6342e78c39d317f0f2",
    "signed_pin": true
   },
   "frozen/g6/kernels/mono_production_contract_v0_1.py": {
    "bytes": 11046,
    "origin": "AA_REMAINING_20261025/g6package/kernels/mono_production_contract_v0_1.py",
-   "sha256": "9c9c8a8fd680645d04b2caac05e73a48be3fffb9bb5bc95385266a190efaa593",
+   "sha256": "46d66d1aaaf0aa48d498cb46508225fdc2d731c064bc1aee9a5a2e0f4231347c",
    "signed_pin": true
   },
   "frozen/g6/kernels/mono_read_before_v2_consumer_v0_1.py": {
-   "bytes": 14471,
+   "bytes": 14249,
    "origin": "AA_REMAINING_20261025/g6package/kernels/mono_read_before_v2_consumer_v0_1.py",
-   "sha256": "67ef9d702cfccfc96b9957811321fde38b72b2e736c89d6e4c5714ebb4a5dddc",
+   "sha256": "3556012f53193dd675f25b01d7dee3ad6ebbb180fcd1132141350184f8b27bdc",
    "signed_pin": true
   },
   "frozen/g6/kernels/mono_sampling_diagnostics.py": {
-   "bytes": 28519,
+   "bytes": 26388,
    "origin": "AA_REMAINING_20261025/g6package/kernels/mono_sampling_diagnostics.py",
-   "sha256": "574111bb437cd5c514b58792259e5464e153b165a3c4741e0c68d185bd9ce15e",
+   "sha256": "b149e12f9fea4eca03dec6d53e638fb76af39ac3caa263005952e7fea3ba0290",
    "signed_pin": true
   },
   "frozen/g6/kernels/runtime_worker.py": {
    "bytes": 26354,
    "origin": "AA_REMAINING_20261025/g6package/kernels/runtime_worker.py",
-   "sha256": "b1928ba5f03cb0c19161398671ec0a4d5885d749eed6ddfadd3b713106461a01",
+   "sha256": "334ea02ac2a2a55952f305a1d814125dcb42db6ae3eb4f650eb375c17fdbb451",
    "signed_pin": true
   },
   "frozen/kernels/neighbor_events.py": {
-   "bytes": 11498,
+   "bytes": 11354,
    "origin": "G4_AA24_CONT600_20261102/analysis/frozen/neighbor_events.py",
-   "sha256": "4ef0ee5ef0a86d688401be97b18afb8e99061017d27d58f977d1967e788f3d08",
+   "sha256": "4a75071cef6ec426625e7c874ef220e2facc1810f1cc1ceec47593999becd090",
    "signed_pin": true
   },
   "frozen/kernels/science_successor.py": {
-   "bytes": 29375,
+   "bytes": 28506,
    "origin": "G4_AA24_CONT600_20261102/analysis/frozen/science_successor.py",
-   "sha256": "4c0c8453f5bfd8d0a1fde2b8b202dd92e8b86b36b07c1be9b9c779e449f54680",
+   "sha256": "ad6331f49be1daf97176abadc04823a75dbe98a4852234c916b7bb585dc0fe1a",
    "signed_pin": true
   },
   "frozen/peptide_itp/AA-C__WDF.itp": {
@@ -153,27 +153,27 @@
    "signed_pin": true
   },
   "frozen/source_tree/AAF_SCIENCE_READ_20261017/TERMINAL_ALIAS_RECOVERY/terminal_resname_alias.py": {
-   "bytes": 3073,
+   "bytes": 2837,
    "origin": "AA_REMAINING_20261025/package/source_tree/AAF_SCIENCE_READ_20261017/TERMINAL_ALIAS_RECOVERY/terminal_resname_alias.py",
-   "sha256": "be12102ca3351783fe543fa3a29224d74c92b08eefa4b77cf485be3c07e9358c",
+   "sha256": "0cc3a220f91e9e8f6450a1efeb6c29cbca72689a8b8c708fc3de22def5195896",
    "signed_pin": false
   },
   "frozen/source_tree/G4_AA_BRIDGE_PREPARATION_20261019/aa_bridge_read.py": {
-   "bytes": 21144,
+   "bytes": 19744,
    "origin": "AA_REMAINING_20261025/package/source_tree/G4_AA_BRIDGE_PREPARATION_20261019/aa_bridge_read.py",
-   "sha256": "c98fdd9d5643cd7c131c0ffca945f65db1066be060d778c85b2970d59a387509",
+   "sha256": "520d502b60f7d67ccc72145313003e06ecb67bddb7b5410e617bfdfd50c650a1",
    "signed_pin": true
   },
   "frozen/source_tree/G4_AA_BRIDGE_PREPARATION_20261019/build_inputs.py": {
-   "bytes": 12642,
+   "bytes": 12064,
    "origin": "AA_REMAINING_20261025/package/source_tree/G4_AA_BRIDGE_PREPARATION_20261019/build_inputs.py",
-   "sha256": "ab20c49c391756dc47f74ef3e4980b6dedb96aee8a39c72dbf592c37ef0a6456",
+   "sha256": "783bc800a7ef46b3a315135df535e599cd1a8643d62b71917c1924c9871f01ac",
    "signed_pin": true
   },
   "frozen/source_tree/G4_AA_BRIDGE_PREPARATION_20261019/check_multipeptide_mapping.py": {
-   "bytes": 9276,
+   "bytes": 8486,
    "origin": "AA_REMAINING_20261025/package/source_tree/G4_AA_BRIDGE_PREPARATION_20261019/check_multipeptide_mapping.py",
-   "sha256": "5b6d13280157433b2f59e75e0772c2062a72c041b328227fa4e0c55e8b624197",
+   "sha256": "61d4a871666f3243951646f7d103564c9cfd29e6b80ce4b37e41fccb77fc06e0",
    "signed_pin": true
   },
   "frozen/source_tree/MONO_AA_CG/default_capture_v0_1_20261005/AA-C_KFF_s1/peptide.gro": {
@@ -363,27 +363,27 @@
    "signed_pin": false
   },
   "frozen/source_tree/MONO_AA_CG/mono_aa_cg_mapping.py": {
-   "bytes": 18897,
+   "bytes": 18178,
    "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mono_aa_cg_mapping.py",
-   "sha256": "6e7bdcfa84c02be916caa695c9ababbad04492a62cb989c09f53eb1d9b1eda94",
+   "sha256": "d69178609d91aa2e88ccf5ef1ca0917d5afad0bc305315f7b70eab8116326895",
    "signed_pin": false
   },
   "frozen/source_tree/MONO_AA_CG/mono_bin_contract.py": {
-   "bytes": 10133,
+   "bytes": 9102,
    "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mono_bin_contract.py",
-   "sha256": "3498379738871f0ffa443ae3f87f2f63a919a2ea14607172688e6af897ce978f",
+   "sha256": "716e2fda4e46215f8f54bb4c7d4d5c4f8eec2f1383a3fef3c615984b11a64138",
    "signed_pin": false
   },
   "frozen/source_tree/MONO_AA_CG/mono_start_prepare.py": {
-   "bytes": 17714,
+   "bytes": 16927,
    "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/mono_start_prepare.py",
-   "sha256": "137f30133807e4089a15f7aa53c4ed355e4b4c04fba3d8bf02c258904f2971b9",
+   "sha256": "9b963b76d459d897971b20543b6c380279b8c2d5c7f2a23de9179d31f75a65d1",
    "signed_pin": false
   },
   "frozen/source_tree/MONO_AA_CG/native_identity/mono_aa_native_identity_v0_1.py": {
-   "bytes": 24902,
+   "bytes": 23984,
    "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/native_identity/mono_aa_native_identity_v0_1.py",
-   "sha256": "833f1fd667ef22ac331a2093afb498306242f58f54c718ea815f0e4ae18da5bc",
+   "sha256": "15cdc049f928ed0982940030af62c1d86d54827f6b9f9f43f483203cd7f6d347",
    "signed_pin": false
   },
   "frozen/source_tree/MONO_AA_CG/native_identity/native_identity_contract_v0_1.json": {
@@ -393,21 +393,21 @@
    "signed_pin": false
   },
   "frozen/source_tree/MONO_AA_CG/production_candidate_v0_1_20261007/mono_read_before_v2_consumer_v0_1.py": {
-   "bytes": 14471,
+   "bytes": 14249,
    "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/production_candidate_v0_1_20261007/mono_read_before_v2_consumer_v0_1.py",
-   "sha256": "67ef9d702cfccfc96b9957811321fde38b72b2e736c89d6e4c5714ebb4a5dddc",
+   "sha256": "3556012f53193dd675f25b01d7dee3ad6ebbb180fcd1132141350184f8b27bdc",
    "signed_pin": false
   },
   "frozen/source_tree/MONO_AA_CG/readiness_v0_1_20261007/mono_native_projection_v0_1.py": {
-   "bytes": 7654,
+   "bytes": 7185,
    "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/readiness_v0_1_20261007/mono_native_projection_v0_1.py",
-   "sha256": "74ff5123d1edbd065b5ab5a967cf1f03bd1dc748db815d3d9e501a39dce5c23a",
+   "sha256": "d0677ad6b76bded0200e0e8b37635d7b3be2f2d4e086ff3ff2a28fbff812e431",
    "signed_pin": false
   },
   "frozen/source_tree/MONO_AA_CG/readiness_v0_1_20261007/mono_physical_pbc_v0_1.py": {
-   "bytes": 6562,
+   "bytes": 6254,
    "origin": "AA_REMAINING_20261025/package/source_tree/MONO_AA_CG/readiness_v0_1_20261007/mono_physical_pbc_v0_1.py",
-   "sha256": "c15ef52be910f08fa058b52e0404ac16209f0533d028a04f12b6ecd26899b201",
+   "sha256": "9b9b1ed68ed9e6b9a712fc024d0540a5d8631b782c5e7f6342e78c39d317f0f2",
    "signed_pin": false
   },
   "frozen/source_tree/MONO_AA_CG/remaining11_capture_v0_2_20261005_verified/AA-C_FFK_s1/peptide.gro": {
@@ -567,15 +567,15 @@
    "signed_pin": false
   },
   "frozen/source_tree/SMALLBOX_CG32_20261017/SCIENCE_READ_20261018/BUNDLE/frozen_math.py": {
-   "bytes": 10783,
+   "bytes": 10363,
    "origin": "AA_REMAINING_20261025/package/source_tree/SMALLBOX_CG32_20261017/SCIENCE_READ_20261018/BUNDLE/frozen_math.py",
-   "sha256": "84303d0b313c6169ebf549a344c2e1220455059acaf1d8190b98f489f992793c",
+   "sha256": "98a0fb6638032dd68572df50c8908ad40232654dd13deba4ccc06e7274d10550",
    "signed_pin": true
   },
   "frozen/source_tree/SMALLBOX_CG32_20261017/SCIENCE_READ_20261018/BUNDLE/reader.py": {
-   "bytes": 10166,
+   "bytes": 10127,
    "origin": "AA_REMAINING_20261025/package/source_tree/SMALLBOX_CG32_20261017/SCIENCE_READ_20261018/BUNDLE/reader.py",
-   "sha256": "41f58efe4af6180a52e3ea27df4b35b3f61c359a5e35bd48ee5ffe9a14d64939",
+   "sha256": "2cce7da9e0fbba0c8dc7ee75782da2197d8f8267e7b119690b6178a507779144",
    "signed_pin": false
   },
   "frozen/source_tree/SMALLBOX_CG32_20261017/inputs/M2/KWW.itp": {

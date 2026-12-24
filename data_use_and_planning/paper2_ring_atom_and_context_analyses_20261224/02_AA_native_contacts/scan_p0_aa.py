@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""Stage 1.3: Single-pass vectorized P0-AA scanner over all 48 AA intervention trajectories.
-
-Reads frozen 00_protocol/ files, verifies PROTOCOL.sha256 before reading coordinates,
-and computes exact native heavy-atom ring contacts (0.40, 0.45, 0.50, 0.55 nm)
-simultaneously with Table S2a mapped bead contacts (0.60 nm) across main (10-299 ns)
-and shift (310-599 ns) windows.
-"""
+"""Ring-atom and mapped-bead contacts of the 48 atomistic intervention trajectories, read in one pass."""
 import csv
 import hashlib
 import json
@@ -72,7 +66,6 @@ def verify_protocol():
 
 
 def extract_atom_tables(manifest):
-    """Build exact heavy-atom and Table S2a mapped-bead index/weight tables from one verified TPR per (system, config)."""
     tables = {}
     atom_sel = list(csv.DictReader((PROTO / "ATOM_SELECTION.tsv").open(), delimiter="\t"))
     sel_lookup = {(r["system"], r["config"], r["species"], int(r["site_index"])):
@@ -102,8 +95,6 @@ def extract_atom_tables(manifest):
         assert n_at == int(row["n_atoms"]) // 32
         sp_x, sp_y = row["system"].split("/")
 
-        # Build 64-site heavy-atom index table padded to width 9 (using sentinel -1 -> inf mask)
-        # and 64-site mapped-bead construction table (max 5 beads per site, max 4 atoms per bead)
         ring_idx = np.full((64, 9), -1, dtype=np.int32)
         ring_valid = np.zeros((64, 9), dtype=bool)
         map_atom_idx = np.zeros((64, 5, 4), dtype=np.int32)
@@ -128,7 +119,6 @@ def extract_atom_tables(manifest):
 
                 name_to_global = {an: base + i for i, (rp, an) in enumerate(rel) if rp == rpos}
                 if rch == "W":
-                    # Table S2a: C=12, N=14
                     bead_defs = [
                         (0, [("CB", 1.0, 12.0), ("CG", 1.0, 12.0)]),
                         (1, [("CD1", 1.0, 12.0), ("NE1", 1.0, 14.0)]),
@@ -171,8 +161,6 @@ def mic_vec(d, L):
 
 
 def site_pair_min_dist(coords_site, valid_mask, centroids, radii, L, cutoff_max):
-    """Exact minimum periodic distance between all 1,984 intermolecular site pairs via lossless triangle-inequality filter.
-    Returns float64 array of length 1,984 (entries > cutoff_max are set to 99.0)."""
     d_c = mic_vec(centroids[PAIR_P] - centroids[PAIR_Q], L)
     cent_dist = np.sqrt((d_c * d_c).sum(axis=1))
     cand = np.nonzero(cent_dist <= (radii[PAIR_P] + radii[PAIR_Q] + cutoff_max + 1e-6))[0]
@@ -226,14 +214,12 @@ def process_one_run(args):
         for wname, t_lo, t_hi in WINS:
             times = range(t_lo, t_hi + 1, 100)
             n_frames = 0
-            # Per-cutoff accumulators
             hist16 = {cl: np.zeros(16, dtype=np.int64) for cl in CUT_LABELS}
             # H1: 5 states + sums of N1, N2, I, U, sum(I/U over U>0), count(U>0) for 24 biased molecules
-            h1_states = {cl: np.zeros(5, dtype=np.int64) for cl in CUT_LABELS}  # none, one_site, disjoint, single_shared, shared_plus_other
-            h1_sums = {cl: np.zeros(6, dtype=np.float64) for cl in CUT_LABELS}  # N1, N2, I, U, sum_O, n_Upos
-            # Rule 1 concordance vs map_0.60
-            edge_cont = {cl: np.zeros(4, dtype=np.int64) for cl in CUT_LABELS[1:]}   # both, map_only, atom_only, neither
-            pair_cont = {cl: np.zeros(4, dtype=np.int64) for cl in CUT_LABELS[1:]}   # heterotypic pair (m>0): both, map_only, atom_only, neither
+            h1_states = {cl: np.zeros(5, dtype=np.int64) for cl in CUT_LABELS}
+            h1_sums = {cl: np.zeros(6, dtype=np.float64) for cl in CUT_LABELS}
+            edge_cont = {cl: np.zeros(4, dtype=np.int64) for cl in CUT_LABELS[1:]}
+            pair_cont = {cl: np.zeros(4, dtype=np.int64) for cl in CUT_LABELS[1:]}  # heterotypic pair (m>0): both, map_only, atom_only, neither
             conf16 = {cl: np.zeros((16, 16), dtype=np.int64) for cl in CUT_LABELS[1:]}  # [map_mask, atom_mask]
 
             for tps in times:
@@ -241,18 +227,15 @@ def process_one_run(args):
                 fr = xf.read()
                 assert abs(float(fr.time) - tps) < 1e-5
                 box = np.diag(np.asarray(fr.box, dtype=np.float64))
-                # Whole-peptide reconstruction (SI Section S2)
                 x = np.asarray(fr.x, dtype=np.float64).reshape(32, n_at, 3)
                 whole = (x[:, :1, :] + mic_vec(x - x[:, :1, :], box)).reshape(32 * n_at, 3)
 
-                # 1. Native heavy-atom sites [64, 9, 3]
                 r_coords = whole[ring_idx_safe]
                 r_coords_masked = np.where(ring_valid[:, :, None], r_coords, 0.0)
                 r_cent = r_coords_masked.sum(axis=1) / ring_count[:, None]
                 r_rad = np.sqrt(np.where(ring_valid, ((r_coords - r_cent[:, None, :]) ** 2).sum(axis=-1), 0.0)).max(axis=1)
                 d_atom = site_pair_min_dist(r_coords, ring_valid, r_cent, r_rad, box, CUTS_ATOM[-1])
 
-                # 2. Mapped beads (Table S2a) [64, 5, 3]
                 m_coords = (whole[map_atom_idx] * map_atom_w[:, :, :, None]).sum(axis=2)
                 # Fill Trp SC3 virtual site (slot 2) as geometric average of slots 0, 1, 3, 4
                 vsite_sites = np.nonzero(map_is_vsite[:, 2])[0]
@@ -268,7 +251,6 @@ def process_one_run(args):
                 m_rad = np.sqrt(np.where(map_valid, ((m_coords - m_cent[:, None, :]) ** 2).sum(axis=-1), 0.0)).max(axis=1)
                 d_map = site_pair_min_dist(m_coords, map_valid, m_cent, m_rad, box, CUT_MAP)
 
-                # Section S18 160 ns exact dual-criterion check (KWW #5 = mol 4, WKW #29 = mol 28, WKW #25 = mol 24)
                 if is_s18_run and wname == "main" and tps == 160000:
                     s18_detail = {"time_ps": 160000, "box_nm": box.tolist(), "pairs": {}}
                     for partner_1b in (29, 25):
@@ -304,8 +286,6 @@ def process_one_run(args):
                     het_masks[cl] = hm
                     hist16[cl] += np.bincount(hm, minlength=16)
 
-                    # H1: single-molecule states for 24 biased molecules vs ALL 31 other peptides
-                    # Build [24, 32] boolean touch for site 0 and site 1 of focal mol u in 0..23
                     touch = np.zeros((24, 2, 32), dtype=bool)
                     active = np.nonzero(eb)[0]
                     if len(active):
@@ -315,7 +295,6 @@ def process_one_run(args):
                         f1 = m1a < 24
                         if f1.any():
                             touch[m1a[f1], s1a[f1], m2a[f1]] = True
-                        # Contribution to focal m2a (<24) from partner m1a (homotypic pairs!)
                         f2 = m2a < 24
                         if f2.any():
                             touch[m2a[f2], s2a[f2], m1a[f2]] = True
@@ -349,7 +328,6 @@ def process_one_run(args):
                         h1_sums[cl][4] += float((inter[upos] / union[upos]).sum())
                         h1_sums[cl][5] += float(upos.sum())
 
-                # Rule 1 concordance (mapped 0.60 vs each atomic cutoff)
                 em = edges_by_cl["map_0.60"]
                 hm_map = het_masks["map_0.60"]
                 hp_map = hm_map > 0
@@ -394,7 +372,6 @@ def paired_ci(diffs):
 
 
 def welch_ci(a, b):
-    """Two-sample Welch 95% t interval for mean(a) - mean(b) over independent 6-start arrays."""
     xa, xb = np.asarray(a, dtype=np.float64), np.asarray(b, dtype=np.float64)
     va, vb = float(xa.var(ddof=1)), float(xb.var(ddof=1))
     na, nb = len(xa), len(xb)
@@ -469,12 +446,10 @@ def main():
             if done_i % 8 == 0 or done_i == 48:
                 print(f"  Completed {done_i}/48 runs ({time.time() - t0:.1f}s)", flush=True)
 
-    # Save compact full raw integer counts JSON (all 48 runs, both windows, 16-state hists, 16x16 concordance)
     (OUT / "raw_counts_48runs.json").write_text(json.dumps(all_raw, indent=1) + "\n", encoding="utf-8")
     if s18_out is not None:
         (OUT / "s18_160ns_dual_check.json").write_text(json.dumps(s18_out, indent=2) + "\n", encoding="utf-8")
 
-    # Build clean per-run TSV, paired-response TSV, summary TSV, cross-model Welch TSV, and Rule 1 concordance TSV
     per_run_rows = []
     for rid in sorted(all_raw):
         meta = all_raw[rid]["meta"]
@@ -539,7 +514,6 @@ def main():
                         mean=m, ci95_lo=lo, ci95_hi=hi, min=mn, max=mx,
                         n_pos=sum(v > 0 for v in sx_sy), n_neg=sum(v < 0 for v in sx_sy),
                     ))
-                # Between-model Welch t CI (AA-F minus AA-C) on key H1/H2/H3 metrics
                 for k in ("h1_shared_plus_other_pct", "U", "X_minus_Y_cont_pp", "M_cont_pct", "M_all_pct", "Y2_all_pct"):
                     diff, lo, hi, df = welch_ci(by_cfg_diffs["AA-F"][k], by_cfg_diffs["AA-C"][k])
                     welch_rows.append(dict(
@@ -557,7 +531,6 @@ def main():
             w.writeheader()
             w.writerows(rows_out)
 
-    # Rule 1 concordance summary TSV (by system, config, arm, window, cutoff)
     conc_rows = []
     for wname in ("main", "shift"):
         for cl in CUT_LABELS[1:]:

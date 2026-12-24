@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""Finite local collector for the approved G4 free-penta36 only; remote read-only.
-
-Transfers bounded receipts, geometry arrays and scientific summaries, never XTC,
-TPR, GRO or other coordinates. Cached SHA values suppress unchanged transfers.
-No task is started/stopped on the node. A failed SSH attempt preserves the last
-good local snapshot and can retry at the ordinary 600-second interval.
-"""
+"""Collect the small result files of the 36 free-pentapeptide runs from the compute node."""
 import argparse
 import base64
 from datetime import datetime, timezone
@@ -50,7 +44,6 @@ def plan_identity():
 
 
 def known_files(output):
-    # Recheck local bytes before claiming the remote file need not be transferred.
     return {relative:digest((output/'remote'/relative).read_bytes())for relative in PATHS if(output/'remote'/relative).is_file()}
 
 
@@ -151,8 +144,6 @@ def integrate(payload, output, expected_plan_sha):
             'science_complete':science,'units_complete':nunits,'contrasts_complete':contrast_ok,'terminal':terminal,
             'scientific_admission':False,'runs':rows,'units':units,'transferred_files':len(changed),'transferred_bytes':transport_bytes,
             'source_sha256':{p:digest(b)for p,b in raw.items()}}
-    # Only commit a whole validated transport snapshot. Scientific missing fields
-    # are recorded as incomplete, not silently fixed or replaced by stale copies.
     for path,data in changed.items():atomic(output/'remote'/path,data)
     atomic(output/'RESULTS.json',encoded(result))
     lines=['# G4 free pentapeptide 36: local collection status','',f"UTC {result['UTC']}; remote {result['remote_UTC']}.",

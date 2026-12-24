@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Invoke the unchanged extractor for the six ROOT-fixed technical sources.
-
-One completed source per invocation, or --finalize after all six. Records only
-coordinate/source integrity and original-mask replay, never mask populations.
-"""
+"""Extract the coordinates of the six technical runs."""
 import argparse
 from datetime import datetime, timezone
 import hashlib
@@ -62,8 +58,6 @@ def run_one(run_id):
     rows = [r for r in manifest["sources"] if r["run_id"] == run_id]
     require(len(rows) == 1, "unplanned_run_id")
     row = rows[0]
-    # A new download must have a completed hash receipt. Existing earlier cache
-    # is rehashed here and by the original extractor, not treated as a new download.
     if not row["already_local"]:
         receipt = json.loads((HERE / "downloads" / (run_id + ".json")).read_text())
         require(receipt["status"] == "DOWNLOADED_AND_SHA_VERIFIED"

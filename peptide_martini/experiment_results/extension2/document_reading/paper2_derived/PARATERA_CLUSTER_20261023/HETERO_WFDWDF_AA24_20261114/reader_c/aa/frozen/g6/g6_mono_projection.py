@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-pass E2 native XTC read and six-start diagnostics using frozen kernels."""
+"""Read the free WFD and WDF atomistic runs in one pass, with six-start diagnostics."""
 from pathlib import Path
 import argparse, ast, hashlib, itertools, json, math, os, sys, types
 for k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS'):os.environ[k]='1'
@@ -55,13 +55,10 @@ def topology(seq,model):
 def projection_matrix(native,seq,model):
  rules=json.loads((HERE/'MAPPING_RULES.json').read_text())[model];atoms,vs=topology(seq,model)
  index={(a['resid'],a['name']):i for i,a in enumerate(native)};matrix=np.zeros((len(atoms),len(native)));sources=[]
- # The captured mapper's MASS is bound in package MAPPING_RULES below.
  oldmass=json.loads((HERE/'MAPPING_RULES.json').read_text())['atomic_masses']
  for j,a in enumerate(atoms):
   group={n:float(w) for n,w in rules[a['resname']][a['name']].items() if not n.startswith(('H','1','2','3')) and float(w)>0}
   if model=='M2' and a['name']=='BB':
-   # O1/O2 are explicitly alternative legacy names, not atoms in the
-   # native CHARMM topology. All actual required heavy names remain strict.
    group.pop('O1',None);group.pop('O2',None)
   if a['resid']==3 and a['name']=='BB':
    group.pop('O',None);group.pop('OXT',None);group.update({'OT1':.5 if model=='M2' else 1.,'OT2':.5 if model=='M2' else 1.})

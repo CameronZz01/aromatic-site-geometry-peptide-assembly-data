@@ -1,24 +1,5 @@
 #!/usr/bin/env python3
-"""Raw read of the 24 finished restrained runs with the registered raw reader of the C pack. No MD, no submission, no aggregation.
-
-  postread_ci.py --root PACKROOT --reader READER_DIR --locks DIR --attempt NAME --workers N --timeout-seconds T --python PY [--dry-run]
-
-  PACKROOT     .../CONF_INTERVENTION_WFDWDF_20261119/production      (package/, work/runs/<run>/)
-  READER_DIR   .../HETERO_WFDWDF_AA24_20261114/reader_c/aa           (read_hetaa.py, hetero_adapter.py, SOURCE_LOCK.json, frozen/)
-
-Before any reader is started (and this is all that --dry-run does; it creates nothing and decodes no trajectory):
-  1. every file of package/MANIFEST.sha256 has the listed sha256;
-  2. SCIENCE_LOCK.json is FROZEN for this manifest; READER_REGISTRATION.json is FINAL for this lock, manifest and contract and
-     carries the sha256 of the three raw-reader files, which equal the registered values pinned below and the files in READER_DIR;
-     every frozen source listed in SOURCE_LOCK.json has its sha256;
-  3. each of the 24 planned runs is MD_COMPLETE with TECHNICAL_COMPLETE.json for its queue row, has no FAILED.json, passed the
-     production-TPR state check, and its five production files have, read in full, the sha256 recorded at completion;
-  4. the attempt folder work/postread/NAME does not exist (an attempt name is used once).
-Then the reader is called once per run (--mode full), N at a time, one CPU each. After a failure no further run is started.
-Each array is bound to the accepted production files through the reader's own receipt (sha256 of md.xtc and of the label file).
-Output: work/postread/NAME/<run>/{READ_TECHNICAL.json, SCIENCE/...}, POSTREAD_COMPLETE.json (or POSTREAD_INCOMPLETE.json).
-This program opens no array and forms no table, proportion or label.
-"""
+"""Run the raw reader on the 24 restrained runs."""
 import argparse
 import hashlib
 import json
@@ -31,9 +12,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-RAW_READER = {'read_hetaa.py': 'bc210c8307d169829e6c821e6f0afcb0a4aee17110faed732b124c4fb70e06f9',
-              'hetero_adapter.py': 'ffb9f815eb019f38e21f93b292d0107a54c0ea29abad89dda8c9134c01f45213',
-              'SOURCE_LOCK.json': 'bcf9f1dfed8723e381c885c136cfc16eb3e44d20c1f216680ba187e030c9abee'}
+RAW_READER = {'read_hetaa.py': '5311ce970a9f3deda0c8b61eec4db3142d5f5bf78c66fedcedcf572f8b35009d',
+              'hetero_adapter.py': '9384e86e231adba69dadcb4edf231f8ed26eb47361ac5e5216da9677acd1468a',
+              'SOURCE_LOCK.json': '9ac958181071001093d3b501e977752d8fdb67fe4f9794b4a44a2955e3a324ed'}
 MD_FILES = ('md.tpr', 'md.cpt', 'md.gro', 'md.xtc', 'md.log')
 NSTEPS = 300000000
 

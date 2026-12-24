@@ -1,12 +1,5 @@
 #!/usr/bin/env python3
-"""Dump the peptide-bead coordinates of a few frames of md.xtc for rendering. Read-only on the run folders; writes only under --out.
-
-  python -I -B dump_frames.py --runs RUNS.txt --out OUT          RUNS.txt: one line per run, "<run id> <run directory>"
-
-Per run: OUT/<run id>.npz (xyz in nm, float32, frames x peptide atoms x 3; box lengths; times) and OUT/<run id>.json.
-No statistic is computed. Atom names come from md.gro of the run (same atom order as md.xtc); peptide atoms are the
-leading atoms whose residue is not water or an ion.
-"""
+"""Dump the peptide-bead coordinates of a few frames of md.xtc for rendering."""
 import argparse
 import hashlib
 import json
@@ -89,7 +82,7 @@ def main():
             m = one(run, folder, out)
             done += 1
             print(json.dumps({'run': run, 'frames': m['frames'], 'peptide_atoms': m['peptide_atoms'], 'seconds': round(time.time() - t, 1)}), flush=True)
-        except Exception as e:                      # keep going; the failure is listed
+        except Exception as e:  # keep going; the failure is listed
             failed.append(run)
             print(json.dumps({'run': run, 'error': repr(e)[:300]}), flush=True)
     (out / 'FINAL.json').write_text(json.dumps({'done': done, 'failed': failed}) + '\n')

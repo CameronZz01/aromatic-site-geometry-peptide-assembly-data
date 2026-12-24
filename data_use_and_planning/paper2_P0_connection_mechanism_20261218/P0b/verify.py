@@ -1,4 +1,4 @@
-"""Read-back check of counts, units, contrasts and paired equally weighted means."""
+"""Check counts, units, contrasts and paired equal-weight means by reading the tables back."""
 import csv
 import hashlib
 import json

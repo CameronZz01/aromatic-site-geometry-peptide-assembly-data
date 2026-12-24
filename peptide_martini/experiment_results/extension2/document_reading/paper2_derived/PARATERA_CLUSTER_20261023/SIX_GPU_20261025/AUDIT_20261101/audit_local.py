@@ -1,8 +1,4 @@
-"""Read-only local inventory and independent E12 small-array audit, no ROOT grant.
-
-Uses only existing fixed source artifacts. Does not contact Paratera, modify any
-source, decode coordinates, start MD, or infer equilibrium/AA-CG compatibility.
-"""
+"""Inventory and check of the local E12 arrays."""
 from pathlib import Path
 from datetime import datetime, timezone
 from collections import Counter

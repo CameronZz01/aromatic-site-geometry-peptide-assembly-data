@@ -1,26 +1,5 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-Step ⑥.1 read-only verification script (2026-07-24, rev5 — the user's second-round 6-item targeted gap patch, still part of ⑥.1, no new ⑥.2).
-
-rev5 relative to rev4 (item by item against the user's second-round rulings):
-  [B1 hard error in the time contract] dedup changed to a [frozen grid] instead of greedy nearest: ① adjacent raw reversal fail-hard ② fixed-origin integer slot +
-     residual check (off-grid fail-hard) ③ payload compared only within the same slot. This stage [single segment only] (driver assertion).
-  [B2 audit/engine input domains inconsistent] driver explicitly canonical-wraps coordinates into [0,L) (consistent with the engine's wrapped_out_of_cell domain),
-     records n_coordinates_outside_before_wrap; audit and engine consume the same wrapped coordinates.
-  [B3 contour only reported, not a gate] driver [enforces] the two contour conditions (not met → hard error for that run); engine wording corrected
-     (post-MIC extent is not a correctness guarantee; correctness is conditional on the operational contour assumption + driver gate).
-  [B4 grouping can be fooled by wrong contiguous input] read_ncopies parses the unique uncommented value with an [anchored regex]; ncopies=1200 frozen; checks Solute
-     exact start and end [0,N-1]; the (atom-name,resname) template of every molecule block must match copy 0.
-  [B5 NA not isomorphic with engine] per-frame support-status classification [isomorphic with engine from_anchor_mic]: non_orthorhombic_box /
-     half_box_tie_intramolecular / molecule_exceeds_chem_bound all go into na_reason_counts/longtable.
-  [B6 nproc digest only proves the summary] result_projection includes audit_stream_digest + na_dedup identity + raw/canonical
-     counts + n_outside (bound to the execution stream); field access r[k] (missing field = failure); parse_seq_seed fixed (cg_<SEQ>_...).
-
-★Full SHA of the large XTC still deferred (final production authorization, separate registry, not read concurrently with the audit).
-★Read-only; writes no labels, computes no winding. Pure functions testable locally (no mda); driver runs on the cluster.
-   Cluster: <node-conda>/bin/python3 box_dmol_audit.py --manifest runs_114.txt --root <node> --out r.json --nproc 8
-"""
+"""Check box shapes and molecular extents over the trajectories."""
 import os
 import re
 import sys
@@ -33,24 +12,19 @@ import glob
 import numpy as np
 import multiprocessing as mp
 
-# ---- pre-registered contract (frozen) ----
-ORTHO_OFFDIAG_TOL_NM = 1e-9      # ★must == engine _is_orthorhombic threshold (checked by a runtime assertion inside audit_run; red team major)
+ORTHO_OFFDIAG_TOL_NM = 1e-9
 D_MAX_CHEM_NM = 2.5
 UNIQUE_IMAGE_MARGIN = 2.0
 CUTOFF_NM = 0.6
-L_BOND_MAX_NM = 0.6              # conservative longest bond (operational assumption); D_contour=(bpm-1)*L_bond_max
-HALF_BOX_TOL = 1e-6             # intramolecular half-box tie criterion (same as engine _HALF_BOX_TOL)
+L_BOND_MAX_NM = 0.6
+HALF_BOX_TOL = 1e-6
 N_EXPECTED = 114
-N_COPIES_EXPECTED = 1200         # ★ncopies_actual must be unique and fixed = 1200
+N_COPIES_EXPECTED = 1200
 N_TIMEBLOCKS = 6
-GRID_RESIDUAL_TOL_PS = 0.5      # ★⑦−1 v2 (origin-invariant, user §4): frozen [absolute] residual tolerance (ps), enters the plan hash
-#   cannot be bypassed by passing a larger value. off_grid criterion = |t−(t0+slot*dt)| > this value; reversal judged by a decreasing integer slot (invariant under origin shift);
-#   safety assertion tol > 4×float32-ULP(max|t|) (very long trajectory whose representation precision exceeds tol → STOP, no silent misjudgement).
+GRID_RESIDUAL_TOL_PS = 0.5
 FP_SAMPLES = 32
 FP_BLOCK = 1 << 20
 SCHEMA_VERSION = 'box_dmol-rev5-result-v1'
-# rev5.2: time contract [invariant under origin shift] (reversal inferred from integer slots + frozen absolute residual tol; the max|t|-derived order_eps removed);
-#   the released 114 report was produced by rev5 (dedup/reversal/off_grid all 0 → same result for every version, ⑥ not re-run).
 SCRIPT_VERSION = 'box_dmol_audit-rev5.2-2026-07-25'
 
 _REASON = {0: None, 1: 'non_orthorhombic_box', 2: 'half_box_tie_intramolecular',
@@ -66,7 +40,6 @@ def _sha(b):
     return hashlib.sha256(b).hexdigest()
 
 
-# ============================ L1 full SHA (small files) ============================
 def full_sha256(path, chunk=32 << 20):
     st = os.stat(path)
     h = hashlib.sha256()
@@ -80,7 +53,6 @@ def full_sha256(path, chunk=32 << 20):
                                     and st.st_mtime_ns == st2.st_mtime_ns))
 
 
-# ============================ L2 sampled fingerprint (large XTC smoke) ============================
 def sampled_fingerprint(path, relpath, n=FP_SAMPLES, block=FP_BLOCK):
     st = os.stat(path)
     size = st.st_size
@@ -103,9 +75,7 @@ def sampled_fingerprint(path, relpath, n=FP_SAMPLES, block=FP_BLOCK):
                 sample_block_bytes=block, sample_count=len(offs))
 
 
-# ============================ pure functions (testable locally, no mda) ============================
 def read_solute_index(ndx_path):
-    """Read the [Solute] group, keeping the [original NDX order] (converted to 0-based). Not sorted."""
     grp, cur = {}, None
     with open(ndx_path) as fh:
         for line in fh:
@@ -121,7 +91,6 @@ def read_solute_index(ndx_path):
 
 
 def read_ncopies(meta_path):
-    """★B4: an anchored regex parses the [unique, uncommented] ncopies_actual (the old first substring hit could be fooled by commented-out historical values)."""
     vals = []
     with open(meta_path) as fh:
         for line in fh:
@@ -136,7 +105,6 @@ def read_ncopies(meta_path):
 
 
 def read_meta_dt_ps(meta_path):
-    """Read the [pre-registered save interval] (ps) from meta. ★Does not match 'frame_ps' (that key was found to be mislabelled; the true dt≠it). Missing→None."""
     keys = ('dt_save_ps', 'xtc_dt_ps', 'save_interval_ps', 'nstxout_ps')
     try:
         with open(meta_path) as fh:
@@ -153,8 +121,6 @@ def read_meta_dt_ps(meta_path):
 
 
 def validate_solute_indices(solute_idx, n_atoms, ncopies_expected):
-    """★B4/red team: strict [ascending contiguous] check, no sorting (the production anchor uses the first bead in input order; ascending ⇒ block i = the i-th lowest atoms = consistent with the engine).
-    Red: non-integer / negative (pos[neg] silently wraps around) / out of bounds / not ascending contiguous (implies unique + no global gaps + contiguous within blocks + blocks ascending)."""
     a = np.asarray(solute_idx)
     if a.ndim != 1 or a.size == 0:
         raise ValueError('solute_empty_or_not_1d')
@@ -176,7 +142,6 @@ def validate_solute_indices(solute_idx, n_atoms, ncopies_expected):
 
 
 def check_template_consistency(atom_names, resnames, ncopies, bpm):
-    """★B4: the (atom_name, resname) template of every molecule block must match copy 0 (closes off "contiguous but misaligned" grouping)."""
     an = np.asarray(atom_names).reshape(int(ncopies), int(bpm))
     rn = np.asarray(resnames).reshape(int(ncopies), int(bpm))
     for i in range(1, int(ncopies)):
@@ -186,8 +151,6 @@ def check_template_consistency(atom_names, resnames, ncopies, bpm):
 
 
 def check_box_frame(M):
-    """★B2/C3: per-frame hard box guard. Non-finite/non-positive box length → raise (driver fail-hard, not silently swallowed by max/min).
-    Returns (offdiag_max_nm, L_axes[3]). ★Does not use np.abs(diag) (that would mask negative box lengths)."""
     M = np.asarray(M, float)
     if not np.all(np.isfinite(M)):
         raise ValueError('non_finite_box')
@@ -199,18 +162,14 @@ def check_box_frame(M):
 
 
 def canonical_wrap(sp_raw, L):
-    """★B2: explicit canonical wrap into [0,L) (consistent with the input domain of engine from_anchor_mic).
-    Returns (wrapped[strictly <L], n_outside_before_wrap)."""
     sp_raw = np.asarray(sp_raw, float)
     L = np.asarray(L, float)
     n_out = int(np.count_nonzero((sp_raw < 0) | (sp_raw >= L)))
-    wrapped = np.minimum(np.mod(sp_raw, L), np.nextafter(L, 0.0))   # strictly [0,L)
+    wrapped = np.minimum(np.mod(sp_raw, L), np.nextafter(L, 0.0))
     return wrapped, n_out
 
 
 def vectorized_extent(solute_pos_nm, ncopies, bpm, L, anchor_index=0):
-    """★Vectorized [engine reconstruction extent]. solute_pos_nm=(ncopies*bpm,3) in input (block) order. Aligned with engine _molecule_extent_ok
-    per-molecule (whole.max(0)-whole.min(0)).max(). Returns per-molecule extent (ncopies,)."""
     P = np.asarray(solute_pos_nm, float).reshape(int(ncopies), int(bpm), 3)
     L = np.asarray(L, float)
     a = P[:, anchor_index:anchor_index + 1, :]
@@ -221,7 +180,6 @@ def vectorized_extent(solute_pos_nm, ncopies, bpm, L, anchor_index=0):
 
 
 def frame_half_box_tie(solute_pos_nm, ncopies, bpm, L, anchor_index=0, tol=HALF_BOX_TOL):
-    """★B5: intramolecular half-box tie (fractional part of rel/L before anchor-MIC ≈0.5 ⇒ round not unique). Isomorphic with the engine."""
     P = np.asarray(solute_pos_nm, float).reshape(int(ncopies), int(bpm), 3)
     L = np.asarray(L, float)
     ratio = (P - P[:, anchor_index:anchor_index + 1, :]) / L
@@ -229,8 +187,6 @@ def frame_half_box_tie(solute_pos_nm, ncopies, bpm, L, anchor_index=0, tol=HALF_
 
 
 def classify_frame_support(offdiag, tie, extent_max):
-    """★B5: per-frame support status [isomorphic with engine from_anchor_mic]. Returns reason code (0 valid, 1/2/3 NA).
-    Order must match the engine: box orthogonal (offdiag gate here) → intramolecular half-box tie → molecule exceeds chemical scale."""
     if offdiag >= ORTHO_OFFDIAG_TOL_NM:
         return 1
     if tie:
@@ -242,14 +198,6 @@ def classify_frame_support(offdiag, tie, extent_max):
 
 def dedup_time_contract(times, payload_hashes, dt_ps, origin_ps=None,
                         grid_residual_tol_ps=GRID_RESIDUAL_TOL_PS):
-    """★B1 + ⑦−1 v2 ([invariant under origin shift], user §4): frozen-grid dedup; the decision is invariant under a global shift of the time origin.
-      · integer slot = round((t − t0)/dt) (t0 = first frame or origin_ps); slot and dt are both set by [differences] ⇒ invariant under origin shift.
-      · off_grid: residual |t − (t0 + slot*dt)| > grid_residual_tol_ps ([frozen absolute value] ps, enters the plan hash, cannot be bypassed by passing a larger value)
-        → fail-hard. ★Catches out-of-order cases like 40→36 (large residual). Safety assertion tol > 4×float32-ULP(max|t|).
-      · reversal: slot strictly decreasing relative to the previous canonical → fail-hard (integer comparison, origin-invariant).
-      · duplicate = [same slot + same payload] (same slot ⇒ same nominal time and already past the off_grid gate ⇒ Δt within representation precision);
-        same slot, different payload → fail-hard.
-    ★No longer uses the max|t|-derived order_eps (origin-dependent). This stage single segment only (driver assertion). See test T3."""
     n = len(times)
     if n == 0:
         return [], []
@@ -257,11 +205,11 @@ def dedup_time_contract(times, payload_hashes, dt_ps, origin_ps=None,
     tol = float(grid_residual_tol_ps)
     maxabs = max((abs(t) for t in ts), default=0.0)
     ulp32 = float(np.spacing(np.float32(maxabs))) if maxabs > 0 else 0.0
-    if tol <= 4.0 * ulp32:                                  # safety: the frozen tol must be sufficiently larger than the representation precision (otherwise very long trajectories are misjudged)
+    if tol <= 4.0 * ulp32:
         raise ValueError(f'grid_residual_tol_ps={tol} <= 4×float32-ULP(max|t|={maxabs})={4*ulp32:g}; tol must be increased')
     origin = ts[0] if origin_ps is None else float(origin_ps)
     slots = []
-    for i, t in enumerate(ts):                              # integer slot + frozen residual (origin-invariant)
+    for i, t in enumerate(ts):
         s = int(round((t - origin) / float(dt_ps)))
         if abs(t - (origin + s * float(dt_ps))) > tol:
             raise ValueError(f'off_grid@frame{i}: t={t} residual>{tol} (not on the frozen grid; includes out-of-order such as 40→36)')
@@ -270,9 +218,9 @@ def dedup_time_contract(times, payload_hashes, dt_ps, origin_ps=None,
     dropped = []
     for i in range(1, n):
         prev = canon_idx[-1]
-        if slots[i] < slots[prev]:                          # integer slot decreasing = reversal (origin-invariant)
+        if slots[i] < slots[prev]:
             raise ValueError(f'time_reversal@frame{i}: slot {slots[i]} < prev canonical {slots[prev]}')
-        if slots[i] == slots[prev]:                         # same slot = same nominal time
+        if slots[i] == slots[prev]:  # same slot = same nominal time
             if payload_hashes[i] == payload_hashes[prev]:
                 dropped.append((i, ts[i], payload_hashes[i].hex()))
                 continue
@@ -282,7 +230,6 @@ def dedup_time_contract(times, payload_hashes, dt_ps, origin_ps=None,
 
 
 def parse_seq_seed(relrun):
-    """★B6: parse (seq, seed). Panel name pattern cg_<SEQ>_martini<ff>_path_s<N>. Failure→(None,None)."""
     base = os.path.basename(relrun.rstrip('/'))
     m = re.match(r'cg_([A-Za-z0-9]+)_martini\d+_path_s(\d+)$', base)
     if m:
@@ -290,7 +237,6 @@ def parse_seq_seed(relrun):
     return None, None
 
 
-# ============================ per-run audit (driver, needs mda) ============================
 def audit_run(run_dir, root, gro_name, xtc_name, ndx_name, meta_name, xtc_level='fingerprint'):
     import MDAnalysis as mda
     import morphology_engine_v21 as _E
@@ -303,7 +249,7 @@ def audit_run(run_dir, root, gro_name, xtc_name, ndx_name, meta_name, xtc_level=
     for f in (gro, ndx, meta):
         if not os.path.exists(f):
             raise FileNotFoundError(f)
-    if len(xtcs) != 1:                                       # ★B1: this stage single segment only
+    if len(xtcs) != 1:
         raise NotImplementedError(f'rev5 dedup contract single segment only; this run has {len(xtcs)} segments, multi-segment to be implemented')
     xtc = xtcs[0]
 
@@ -312,7 +258,6 @@ def audit_run(run_dir, root, gro_name, xtc_name, ndx_name, meta_name, xtc_level=
     xh = full_sha256(xtc) if xtc_level == 'full' else sampled_fingerprint(xtc, relx)
     segment = dict(segment_id=0, segment_relpath=relx, **xh)
 
-    # grouping (B4: anchored ncopies + ascending contiguous + exact start and end + template match)
     ncopies_meta = read_ncopies(meta)
     if ncopies_meta != N_COPIES_EXPECTED:
         raise ValueError(f'ncopies_actual={ncopies_meta} != expected {N_COPIES_EXPECTED}')
@@ -326,7 +271,6 @@ def audit_run(run_dir, root, gro_name, xtc_name, ndx_name, meta_name, xtc_level=
     check_template_consistency(u.atoms.names[solute_arr], u.atoms.resnames[solute_arr],
                                N_COPIES_EXPECTED, bpm)
 
-    # single I/O pass: per-frame hard box check + canonical wrap + payload_hash + engine reconstruction extent + support-status classification
     n_total = len(u.trajectory)
     times = np.empty(n_total)
     ph_list = [b''] * n_total
@@ -338,8 +282,8 @@ def audit_run(run_dir, root, gro_name, xtc_name, ndx_name, meta_name, xtc_level=
     nout_f = np.empty(n_total, dtype=np.int64)
     for fi, ts in enumerate(u.trajectory):
         M = ts.triclinic_dimensions * 0.1
-        offdiag, L = check_box_frame(M)                     # fail-hard on NaN/non-positive
-        sp, n_out = canonical_wrap(u.atoms.positions[solute_arr] * 0.1, L)   # ★B2 wrap into [0,L)
+        offdiag, L = check_box_frame(M)
+        sp, n_out = canonical_wrap(u.atoms.positions[solute_arr] * 0.1, L)
         if not np.all(np.isfinite(sp)):
             raise ValueError('non_finite_coordinate')
         ext = vectorized_extent(sp, N_COPIES_EXPECTED, bpm, L)
@@ -352,21 +296,18 @@ def audit_run(run_dir, root, gro_name, xtc_name, ndx_name, meta_name, xtc_level=
         Lmin_f[fi] = float(L.min())
         extmax_f[fi] = emax
         argmol_f[fi] = int(ext.argmax())
-        reason_f[fi] = classify_frame_support(offdiag, tie, emax)   # ★B5 isomorphic with the engine
+        reason_f[fi] = classify_frame_support(offdiag, tie, emax)
         nout_f[fi] = n_out
 
-    # dt: pre-registered value first, otherwise the median of the measured positive differences
     dt_meta = read_meta_dt_ps(meta)
     diffs = np.diff(times)
     pos_diffs = diffs[diffs > 1e-9]
     dt_ps = float(dt_meta) if (dt_meta and dt_meta > 0) else (float(np.median(pos_diffs)) if pos_diffs.size else 1.0)
 
-    # ★B1 frozen-grid dedup (fail-hard on reversal / off-grid / same slot different payload)
     canon_idx, dropped = dedup_time_contract(list(times), ph_list, dt_ps)
     ci = np.asarray(canon_idx, dtype=np.int64)
     n_raw, n_canon, n_dedup = n_total, len(ci), len(dropped)
 
-    # aggregate over the canonical stream
     offdiag_max = float(offdiag_f[ci].max())
     Lmin = float(Lmin_f[ci].min())
     ext_c = extmax_f[ci]
@@ -383,7 +324,6 @@ def audit_run(run_dir, root, gro_name, xtc_name, ndx_name, meta_name, xtc_level=
             na_reason_counts[_REASON[code]] = c
     n_outside = int(nout_f[ci].sum())
 
-    # NA stratification (time-block) + long table + first failure
     tmin, tmax = float(tc.min()), float(tc.max())
     span = (tmax - tmin) if tmax > tmin else 1.0
     blk = np.minimum(((tc - tmin) / span * N_TIMEBLOCKS).astype(int), N_TIMEBLOCKS - 1)
@@ -397,11 +337,9 @@ def audit_run(run_dir, root, gro_name, xtc_name, ndx_name, meta_name, xtc_level=
 
     margin = (Lmin / 2.0 / extent_max) if extent_max > 0 else None
     contour = _E.contour_support_bound(bpm, [Lmin, Lmin, Lmin])
-    # ★B3 driver enforces the contour support domain (not met → hard error for that run, not passed)
     if not (contour['cond1_intramolecular'] and contour['cond2_multiimage']):
         raise ValueError(f'contour_support_domain_violated: {contour}')
 
-    # canonical stream digest (relrun prefix → identity; but already included in result_projection, bound to the execution stream, see B6)
     sd = hashlib.sha256((relrun + '|ncopies=' + str(N_COPIES_EXPECTED) + '|bpm=' + str(bpm) + '|').encode())
     for gi in ci:
         sd.update(np.asarray([gi], '<i8').tobytes())
@@ -409,7 +347,6 @@ def audit_run(run_dir, root, gro_name, xtc_name, ndx_name, meta_name, xtc_level=
         sd.update(ph_list[int(gi)])
     audit_stream_digest = sd.hexdigest()
 
-    # ★B6: NA/dropped frame [identity] digest (same count with different identity does not collide)
     na_dedup_digest = _sha(canon([
         [[d['frame'], round(d['time_ps'], 6), d['reason'], d['molecule'], round(d['extent_nm'], 9)]
          for d in na_longtable],
@@ -450,7 +387,6 @@ def _worker(args):
         return dict(run=os.path.relpath(args[0], args[1]), error=f'{type(e).__name__}: {e}')
 
 
-# ============================ acyclic result projection + digest (Point 4 + B6 execution-stream binding) ============================
 _RESULT_FIELDS = (
     'run', 'seq', 'seed', 'ncopies', 'bpm', 'n_solute', 'n_segments',
     'n_raw_frames', 'n_canonical_frames', 'n_deduplicated', 'dt_ps', 'dt_source',
@@ -458,14 +394,12 @@ _RESULT_FIELDS = (
     'offdiag_max_nm', 'orthorhombic_all_frames', 'Lmin_nm',
     'engine_reconstruction_extent_max_nm', 'engine_reconstruction_extent_quantiles_nm',
     'n_frames_valid', 'n_frames_NA_technical', 'na_reason_counts', 'na_by_timeblock',
-    'na_dedup_digest',              # NA/dedup frame identity
-    'audit_stream_digest',          # ★B6: bound to the execution stream (not just the summary)
+    'na_dedup_digest',
+    'audit_stream_digest',
     'Dmol_lt_chem_bound', 'unique_image_margin', 'unique_image_ok', 'contour_support')
 
 
 def result_projection(rows, passed):
-    """★Point 4 + B6: acyclic scientific projection, bound to the execution stream. Fields via r[k] (missing field = KeyError failure, not a silent None from r.get).
-    Excludes result_digest itself / analysis_run_id / wall / nproc / sidecar / input identity hashes (run_digest etc.)."""
     proj = []
     for r in sorted(rows, key=lambda x: x.get('run', '')):
         if 'error' in r:
@@ -493,9 +427,9 @@ def main():
     manifest_sha_start = full_sha256(a.manifest)
     expected = [ln.strip() for ln in open(a.manifest) if ln.strip() and not ln.startswith('#')]
     if len(expected) != a.expect:
-        sys.exit(f'★manifest {len(expected)} entries != expected {a.expect}, refusing to run')
+        sys.exit(f'manifest {len(expected)} entries != expected {a.expect}, refusing to run')
     if len(set(expected)) != len(expected):
-        sys.exit('★manifest has duplicates, refusing to run')
+        sys.exit('manifest has duplicates, refusing to run')
     manifest_semantic_digest = _sha(canon(expected).encode())
 
     t0 = time.time()
@@ -570,7 +504,7 @@ def main():
                            r['engine_reconstruction_extent_max_nm']))]
         with open(a.out + '.partial', 'w') as f:
             json.dump(summ, f, allow_nan=True, default=str)
-        sys.exit(f'★canon failed (non-finite value): {e}; suspected run={bad}; written to {a.out}.partial')
+        sys.exit(f'canon failed (non-finite value): {e}; suspected run={bad}; written to {a.out}.partial')
     with open(a.out, 'w') as f:
         f.write(body)
     with open(a.out + '.sha256', 'w') as f:

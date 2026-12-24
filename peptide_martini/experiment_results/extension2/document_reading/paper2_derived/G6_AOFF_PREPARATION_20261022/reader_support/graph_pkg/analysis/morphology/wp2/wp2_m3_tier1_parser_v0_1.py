@@ -1,12 +1,4 @@
-"""WP2 adapted-M3 TIER-1 TECHNICAL PARSER (CANDIDATE v0.1) -- P0-B Wave 0, module 4.
-
-Turns a stage's captured stdout/stderr/log TEXT into a TECHNICAL verdict only: fatal errors, LINCS warnings,
-NVIDIA Xid events, step/NaN blowups, and the reported performance figure. It answers "did the machine run
-correctly", never "what does the physics mean" -- it extracts NO scientific value (no energies, no
-observables, no morphology, no SASA/H0), and nothing it returns may enter a science decision.
-
-Pure text in, typed verdict out: no filesystem, no subprocess, no cluster. Fail-closed on malformed input.
-"""
+"""Parse GROMACS output for errors, LINCS warnings and performance."""
 from __future__ import annotations
 
 import os
@@ -17,7 +9,7 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 
-import wp2_m3_execution_contract_v0_1 as contract   # noqa: E402
+import wp2_m3_execution_contract_v0_1 as contract
 
 PARSER_SCHEMA = "adapted-m3-tier1-technical-verdict-v0.1"
 VERDICT_PASS = "TECHNICAL_PASS"
@@ -37,7 +29,7 @@ _NSDAY = re.compile(r"([0-9]+\.?[0-9]*)\s*ns/day", re.IGNORECASE)
 
 
 class Tier1ParserError(Exception):
-    """Fail-closed refusal in the Tier-1 technical parser."""
+    pass
 
 
 def _require(cond, err):
@@ -46,12 +38,10 @@ def _require(cond, err):
 
 
 def _allowed_epsilon_rf_inf_echo(line):
-    """The one legal non-finite token is a complete configuration echo, never a result."""
     return _EPSILON_RF_INF_ECHO.fullmatch(line) is not None
 
 
 def parse_technical(text, *, stage="unknown"):
-    """Technical-only extraction. Returns a typed verdict; raises only on malformed input."""
     _require(isinstance(text, str), "text_not_str")
     _require(isinstance(stage, str) and stage, "stage_invalid")
     lines = text.splitlines()
@@ -83,7 +73,6 @@ def parse_technical(text, *, stage="unknown"):
 
 
 def require_clean(verdict):
-    """The per-run PASS hook: a technical verdict must be clean for the run to count."""
     _require(isinstance(verdict, dict) and verdict.get("schema") == PARSER_SCHEMA, "verdict_schema_ne")
     _require(verdict["verdict"] == VERDICT_PASS,
              "technical_verdict_not_clean:fatal=%d,lincs=%d,xid=%d,blowup=%d"
@@ -93,7 +82,6 @@ def require_clean(verdict):
 
 
 def measured_throughput(verdicts):
-    """Aggregate the reported ns/day across stages (a CAPACITY input, never a science value)."""
     _require(isinstance(verdicts, list) and verdicts, "verdicts_empty")
     values = [v["ns_per_day"] for v in verdicts if v.get("ns_per_day") is not None]
     _require(values, "no_performance_line_found")

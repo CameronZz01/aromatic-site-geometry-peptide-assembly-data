@@ -1,4 +1,4 @@
-"""P2a secondary: count solvent W hits from 13-bead TRR; run with python -B."""
+"""Count water contacts from the TRR files."""
 from pathlib import Path
 import datetime as dt, csv, os, sys, struct, hashlib, json
 from concurrent.futures import ProcessPoolExecutor
@@ -19,8 +19,8 @@ def j(p):return json.loads(p.read_text())
 def now():return dt.datetime.now(dt.timezone.utc).isoformat()
 pins={'validation/receipt.json':'01e665130f3616d5bec39d0fa3266b8c2fd479d68e7b2f7808368a3a535cedff',
       'surface/PLAN.md':'bf444d6c86074d93b0e84db9f68f9e5a2d19b6b7da0385731727aa9d8fe352d3',
-      'surface/surface.py':'351d11018d381ca0f70b94a9d8ac1cdd585505f3d60c97044822e4c6ef2b16c0',
-      'validation/restraint_check.py':'5087d1dab8b226706e1b5ca357e76295b8fcac439080bf8d9010faeb73ab1ec3',
+      'surface/surface.py':'4d54de29c1ec8f04ecfb9fc9c9e808ed60bd857c4b84dc94cf07d16797073749',
+      'validation/restraint_check.py':'4bb356465129f32d58498fa4ddc66fdef15f1a83640a0c11681607194318d97f',
       'P2A_AUX_PREREAD.md':'df5a7ca41ba3bb7255b0d82dc92131ed46fd0503ba49bbe6e56908cf506ceb79'}
 for path,key in pins.items():need(sha(P/path)==key,path)
 receipt=j(V/'receipt.json')

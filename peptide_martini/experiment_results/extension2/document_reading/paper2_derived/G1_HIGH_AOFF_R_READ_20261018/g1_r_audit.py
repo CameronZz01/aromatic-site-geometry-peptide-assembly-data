@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent integer-intersection replay of G1 R summaries; no graph/MD."""
+"""Recompute the G1 retention summaries from integer intersections."""
 import argparse
 import hashlib
 import json
@@ -8,7 +8,6 @@ import numpy as np
 import g1_r_read as reader
 
 def endpoint_window(ku,ks,times):
-    """Alternative implementation: integer intersections, not frozen searchsorted/runs."""
     n=1200;lags=(1,3,10,30,100);strata=(('1-4',1,4),('5-8',5,8),('9-12',9,12),('>=13',13,None))
     missing={'R':'no_peptide_with_initial_partner_at_any_start','C_grid':'no_peptide_with_initial_partner_at_any_start','R_shared':'no_peptide_with_initial_shared_partner_at_any_start','stratum':'no_peptide_in_this_stratum_at_any_start'}
     def acc():return [[],0,0,0]
@@ -58,7 +57,6 @@ def audit_run(path):
     return {'run':rid,'status':'INDEPENDENT_G1_R_SOURCE_REGRESSION_AND_INTEGER_REPLAY_PASS','n_windows':2,'n_lags_per_window':5,'all_summary_fields_exact':True}
 
 def build_tables(records):
-    """Raw three-start values, equal-start descriptive means, not inference."""
     def summary(values):
         valid=[v for v in values if v is not None]
         return {'three_values':values,'valid_starts':len(valid),'mean':float(np.mean(valid)) if valid else None,'min':min(valid) if valid else None,'max':max(valid) if valid else None}

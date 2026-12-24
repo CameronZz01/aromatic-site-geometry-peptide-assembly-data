@@ -1,24 +1,4 @@
-"""One-shot, run-level execution only; scientific admission is a separate prerequisite.
-
-Plan v1: {"schema": "future-analysis-plan-v1", "jobs": [{"program": identity,
-"spec": identity, "inputs": [identity, ...], "code": [identity, ...]}]}.
-An identity has exactly path (absolute), size and sha256. The JSON spec must carry
-run_id, arm, pipeline, expected_frames and cpu_workers=1; other science fields are
-opaque and byte-bound. Old M3_B1/B2 are prohibited. No shell or caller argv exists.
-
-The reviewed Python program receives a future-analysis-request-v1 JSON on stdin.
-Stdout is JSONL: FRAME_RESULT rows with status=TECHNICAL_FRAME_PASS and identity
-{run_id, logical_time_slot, ...}, followed by exactly one FUTURE_ANALYSIS_COMPLETE
-with run_id, input_digest, frames, cpu_workers=1, frame_records_sha256. The last
-digest hashes canonical JSON of the frame rows sorted by logical_time_slot.
-Diagnostics belong on stderr. Exit zero without this protocol is NOT success.
-Python runs in isolated mode (-I): programs must explicitly add their bound code
-directories to sys.path, or embed their dependency source. No ambient PYTHONPATH.
-
-No polling, timers, MD invocation, automatic retry, scientific thresholds, null
-generation or historical-result reads. Existing readers need an admitted adapter
-for this protocol; this driver does not make their input/null gaps disappear.
-"""
+"""Run a list of analysis jobs, each bound to the digests of its inputs and programs."""
 from __future__ import annotations
 
 import argparse
@@ -43,7 +23,6 @@ THREAD_ENV = (
     "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "BLIS_NUM_THREADS",
     "GOTO_NUM_THREADS", "NUMBA_NUM_THREADS", "FUTURE_ANALYSIS_CPU_WORKERS",
 )
-# Fixed bootstrap: pin before importing the reviewed program or numeric libraries.
 BOOTSTRAP = (
     "import os,runpy,sys\n"
     "cpu=int(sys.argv[2])\n"
@@ -138,7 +117,6 @@ class Capacity:
 
 
 def cpu_capacity(reserve_cpus):
-    """Bound by affinity and all visible cgroup-v2 ancestor quotas; no process scan."""
     require(type(reserve_cpus) is int and reserve_cpus >= 0, "reserve_cpus_invalid")
     cpus = tuple(sorted(os.sched_getaffinity(0))) if hasattr(os, "sched_getaffinity") else ()
     total = len(cpus) if cpus else (os.cpu_count() or 1)
@@ -167,7 +145,6 @@ def cpu_capacity(reserve_cpus):
             quota = int(tokens[0])
             require(quota > 0, "cgroup_quota_invalid")
             total = min(total, quota // period)
-    # Also honor common cgroup-v1 CPU-controller mounts when present.
     for directory in (root / "cpu", root / "cpu,cpuacct"):
         quota_path, period_path = directory / "cpu.cfs_quota_us", directory / "cpu.cfs_period_us"
         if quota_path.is_file() and period_path.is_file():
@@ -212,7 +189,6 @@ def _load_job(job, executor_identity):
                "protocol": REQUEST_SCHEMA, "thread_env": dict.fromkeys(THREAD_ENV, "1")}
     request = {"schema": REQUEST_SCHEMA, "spec": spec, **job,
                "cpu_workers": 1, "input_digest": digest(binding)}
-    # job.spec is the file identity; retain both without silently replacing parsed spec.
     request["spec_identity"], request["spec"] = job["spec"], spec
     return {"spec": spec, "job": job, "binding": binding, "request": request,
             "snapshots": snapshots, "key": hashlib.sha256(spec["run_id"].encode()).hexdigest()[:24]}
@@ -235,7 +211,6 @@ def load_plan(path):
 
 
 def validate_stream(path, request):
-    """Check the complete technical stream, not scientific correctness of measurements."""
     frames, terminal = {}, None
     spec = request["spec"]
     expected, run_id = spec["expected_frames"], spec["run_id"]
@@ -312,7 +287,6 @@ def reusable_done(directory, job):
 
 
 class Children:
-    """Only our own Popen handles; never inspect unrelated processes."""
     def __init__(self):
         self.lock = threading.Lock()
         self.handles = set()
@@ -346,7 +320,6 @@ class Children:
 def execute_run(job, root, cpu, children):
     partial, done = root / (job["key"] + ".partial"), root / (job["key"] + ".DONE")
     run_id = job["spec"]["run_id"]
-    # mkdir is the directory equivalent of O_CREAT|O_EXCL; never reuse a partial.
     partial.mkdir(mode=0o700)
     try:
         require(not os.path.lexists(done), "DONE_appeared_before_start")
@@ -414,7 +387,6 @@ def run_batch(plan, output, *, workers=1, reserve_cpus):
     root.mkdir(parents=True, exist_ok=True)
     require(root.is_dir() and not root.is_symlink(), "output_directory_invalid")
     results, pending = [], []
-    # All stale/failed outputs are rejected before scheduling any new run.
     for job in jobs:
         partial, done = root / (job["key"] + ".partial"), root / (job["key"] + ".DONE")
         require(not os.path.lexists(partial), "partial_or_failed_run_no_automatic_retry:" + job["spec"]["run_id"])

@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Scenes and render jobs of the first gallery (organisation arms from the nodes).
-
-  python3 -I -B make_jobs.py      builds the scenes (PDB + json) and writes ../jobs_batch1.json for render_scene.py
-End states: every run at 349.5 ns, in the box and with components made whole. Time series: one start per arm at
-0, 2, 10, 50, 150.5 and 349.5 ns, components made whole.
-"""
+"""Scenes and render jobs of the gallery."""
 import json
 import sys
 from pathlib import Path

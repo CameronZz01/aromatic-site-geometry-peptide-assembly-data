@@ -42,7 +42,6 @@ def ci(values, critical=2.570581835636305):
 
 
 def paired(rows, key, group, first, second, field, scale=100):
-    # Order by the pairing key, never by the observed measurement.
     def contrast(unit):
         a, b = [select(rows, **{key: unit, group: x}) for x in (first, second)]
         assert len(a) == len(b) > 0
@@ -75,7 +74,6 @@ def verify(table, index, skip, values):
     seen.add((table, index))
 
 
-# WFD, three reused packings. Verify responses before rounding.
 windows = read('assignments')
 minim = read('minimization')
 assert len(minim) == 6 and total(minim, 'em_warn') == 14
@@ -190,7 +188,6 @@ for i, rows in enumerate((select(fine,status='has_RR'), select(fine,status='no_R
 br = select(read('bridges'), minimum=8, aa_current='all')
 assert [total(br, f) for f in ('records','next_qualified','next_smaller_bridge','next_nonbridge','next_absent')] == [710,125,2,230,353]
 
-# Passage is already in percent. Reuse declared frame and pose sets.
 access = select(read('access'), window='all')
 for r in access:
     start, k, r['band'] = r['arm'].split('_')
@@ -207,8 +204,6 @@ for r in read('placement'):
     if r['metric'] in ('S','A'):
         assert int(r['neg']) == (0 if r['metric'] == 'S' else 6)
 
-# The design is balanced: averaging within each packing gives equal weight
-# to its two initializations, two source coefficients and two targets.
 states = read('starts')
 runs = read('branches')
 assert len(states) == 24 and len(runs) == 96 and total(runs,'t0_direct') == 0

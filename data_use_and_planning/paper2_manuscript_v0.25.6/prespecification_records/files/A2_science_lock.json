@@ -4,10 +4,10 @@
   "frozen_by": "ROOT",
   "frozen_UTC": "2026-11-21T05:22:38Z",
   "design_file": "DESIGN_v0.4.1_2026-11-21.md",
-  "design_sha256": "76f18f640781b69c1c6a94c664fb464f9b29b098b2239061e6d922e8ca5c4a43",
+  "design_sha256": "ee5d9bd7d2e4712f98972088228be7e468d9f8c2afc5215765bc1a1e2be1a497",
   "package_manifest_sha256": "ac8af01004ccc61b6aace7546c265abc6692f49803d1f62020772ce63df9e796",
   "contract_sha256": "b19906540a3c3df33b25504fe6eb2224868ba2ac6a611b9fe434593e94cd2e41",
-  "reference_cells_sha256": "7f5f3d33cfe8f7ee223a946d312563f6263da0a1dfee37752c2a3e486a7fd5c7",
+  "reference_cells_sha256": "024fedeb6f64ff09905fe6d4411523dd077a321fe48890aaa50eefc19c4cc739",
   "scientific_scope": "24 WFD + 8 WDF; AA-C/AA-F x NEAR/FAR x six paired starts; 24 runs x 600 ns; 50000 kJ mol-1 nm-2 flat-bottom distance walls with fixed 0-1 ns ramp; no additional MD.",
   "unchanged": [
     "production package and all inputs",

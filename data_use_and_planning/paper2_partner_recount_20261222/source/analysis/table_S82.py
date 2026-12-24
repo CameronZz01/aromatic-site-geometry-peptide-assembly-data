@@ -1,6 +1,7 @@
-"""Fill the adapted-bead rows of SI Table S82 (WFD, 600 peptides, 50.5-349.5 ns) and reproduce the published rows.
+"""Rows of SI Table S82 (WFD, 600 peptides, 50.5-349.5 ns).
 
-  python table_S82.py ADAPTED_DIR ORIGINAL_DIR OUT.tsv     directories hold WFD_r{1,2,3}_{A,H}__E1_peptide_1ns_grid.xtc"""
+Usage: python table_S82.py ADAPTED_DIR ORIGINAL_DIR OUT.tsv
+"""
 import csv, sys
 from multiprocessing import Pool
 import numpy as np
@@ -29,7 +30,7 @@ def one(job):
             p = cKDTree(w, boxsize=box).query_pairs(cut, output_type="ndarray"); a, b = p[:, 0], p[:, 1]; k = a // NB != b // NB; a, b = a[k], b[k]
             s = a > b; a, b = np.where(s, b, a), np.where(s, a, b); pa, pb = a // NB, b // NB
             ar = (SITE[a % NB] >= 0) & (SITE[b % NB] >= 0)
-            q = np.unique(np.r_[(pa[ar] * N + pb[ar]) * 2 + SITE[a[ar] % NB], (pb[ar] * N + pa[ar]) * 2 + SITE[b[ar] % NB]])   # focal, partner, focal site
+            q = np.unique(np.r_[(pa[ar] * N + pb[ar]) * 2 + SITE[a[ar] % NB], (pb[ar] * N + pa[ar]) * 2 + SITE[b[ar] % NB]])  # focal, partner, focal site
             pair, c = np.unique(q // 2, return_counts=True); e = np.unique(pa[ar] * N + pb[ar])
             code = pa * N + pb; ua, ca = np.unique(np.unique(code * NB + a % NB) // NB, return_counts=True); ub, cb = np.unique(np.unique(code * NB + b % NB) // NB, return_counts=True)
             link = ua[(ca >= 2) & (cb >= 2)]

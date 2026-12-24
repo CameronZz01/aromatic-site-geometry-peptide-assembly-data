@@ -1,22 +1,4 @@
-"""Per-molecule derivative of the signed G6 AA bridge adapter, for mixed WFD/WDF boxes.
-
-Same interface as the adapter of the KWW/WKW pack (HETERO_AA24_CG6_20261110/package/reader_aa/hetero_adapter.py),
-so that the reader program runs unchanged apart from the sequence names. What differs from that file:
-
-* identity, heavy-atom projection and ring geometry are those of the signed pure-system G6 chain
-  (frozen/g6/g6_bridge_adapter.py: normalized; frozen/g6/g6_mono_projection.py: projection_matrix, chemical),
-  applied to every peptide with the context of ITS OWN sequence;
-* a peptide has 59 atoms; site 1 is its Trp and site 2 its Phe (WFD: residues 1 and 2; WDF: residues 1 and 3);
-  the ring atoms are the nine indole heavy atoms of Trp and the six phenyl heavy atoms of Phe, as in the frozen
-  chemical() of the G6 chain, against whose r_cc and theta_pp the ring arrays are regressed every frame.
-
-Unchanged and called as-is from byte-identical copies: whole-molecule reconstruction, local_observables, the
-contact/partner kernel (site_partner_sets_with_residue_keys, partner_counts_from_residue_keys), the 0.60 nm cutoff
-with <=, random_jaccard, and the CENTER_MIC guard function. As in the KWW/WKW adapter, no frame-level or run-level
-mean, proportion, count table or histogram of a contact quantity is formed here.
-
-Units: nm, ps, degree. One run per process (the frozen modules are process-global).
-"""
+"""Reader adapter for the mixed WFD/WDF boxes, molecule by molecule."""
 import ast
 from functools import lru_cache
 import hashlib
@@ -37,13 +19,12 @@ CENTER_MIC = HERE / "frozen/center_mic/G4_AA_BRIDGE_PREPARATION_20261019/aa_brid
 KERNELS = HERE / "frozen/kernels"
 G6 = HERE / "frozen/g6"
 PEPTIDE_ITP = HERE / "frozen/peptide_itp"
-SITE_RESIDUES = {"WFD": (1, 2), "WDF": (1, 3)}      # RUNS.json site_residues; slot 0 (Trp), slot 1 (Phe)
+SITE_RESIDUES = {"WFD": (1, 2), "WDF": (1, 3)}  # RUNS.json site_residues; slot 0 (Trp), slot 1 (Phe)
 SITE_RESNAMES = ("TRP", "PHE")
 ATOMS_PER_PEPTIDE = 59
-RING = {"TRP": ("CG", "CD1", "CD2", "NE1", "CE2", "CE3", "CZ2", "CZ3", "CH2"),      # frozen g6_mono_projection.chemical
+RING = {"TRP": ("CG", "CD1", "CD2", "NE1", "CE2", "CE3", "CZ2", "CZ3", "CH2"),
         "PHE": ("CG", "CD1", "CD2", "CE1", "CE2", "CZ")}
 SITE_FIELDS = ("n1", "n2", "I_site", "U", "A", "O", "random_E_Jaccard")
-# Geometric domain guards (exit 43). Names are the frozen messages, unchanged.
 WHOLE_GUARDS = ("minimum_image_half_box_ambiguous", "non_tree_edge_closure_residual")
 CENTER_GUARDS = ("aromatic_site_group_diameter_ge_1nm", "aromatic_site_group_not_small_relative_to_box",
                  "aromatic_center_distance_ge_3nm", "whole_center_vector_not_equal_to_MIC",
@@ -53,7 +34,6 @@ BOX_GUARD = "contact_box_invalid"
 
 
 class ReaderError(Exception):
-    """Classified reader failure; text and detail carry technical values only."""
     exit_code, klass = 47, "M_UNCLEAR"
 
     def __init__(self, check, **detail):
@@ -95,7 +75,6 @@ def require(ok, message):
 
 
 def _functions(path, names, namespace):
-    """Compile only the named top-level functions of a frozen file; nothing else in it can run."""
     tree = ast.parse(Path(path).read_text())
     nodes = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in names]
     require(sorted(n.name for n in nodes) == sorted(names), "frozen_function_set:" + Path(path).name)
@@ -105,7 +84,6 @@ def _functions(path, names, namespace):
 
 @lru_cache(maxsize=1)
 def load():
-    """Pin every frozen byte, then load the signed CENTER_MIC derivative of the original adapter."""
     lock = json.loads(LOCK.read_text())
     for rel, row in lock["files"].items():
         require(sha(HERE / rel) == row["sha256"], "frozen_source_changed:" + rel)
@@ -120,7 +98,6 @@ def load():
 
 @lru_cache(maxsize=1)
 def load_g6():
-    """The signed G6 projection module (whole file) and the identity normaliser of the signed G6 adapter (one function)."""
     load()
     spec = importlib.util.spec_from_file_location("hetc_g6_mono_projection", G6 / "g6_mono_projection.py")
     mono = importlib.util.module_from_spec(spec)
@@ -130,7 +107,6 @@ def load_g6():
 
 
 def kernels(n):
-    """Integer recheck functions of the signed chain, extracted without their summary code."""
     successor = _functions(KERNELS / "science_successor.py", ("independent_random_expectation", "independent_sites"),
                            {"np": np, "math": math, "N": n, "lru_cache": lru_cache, "require": require})
     events = _functions(KERNELS / "neighbor_events.py", ("need", "from_keys"), {"np": np, "N": n})
@@ -193,7 +169,6 @@ class MixedFrameReader:
             rings = [[position[r, name] for name in RING[residues[r]]] for r in aromatic]
             per_model = {}
             for model in self.models:
-                # Signed G6 projector: bead table of the accepted CG template and the mass-weighted heavy-atom matrix.
                 beads, matrix, _ = self.mono.projection_matrix(chemical_atoms, s, model)
                 matrix = np.asarray(matrix, dtype=float)
                 require(matrix.shape == (len(beads), ATOMS_PER_PEPTIDE), "projection_matrix_shape")
@@ -211,7 +186,6 @@ class MixedFrameReader:
         self.counts = {}
         for model in self.models:
             found = {tuple(self.context[s]["models"][model]["counts"]) for s in present}
-            # The frozen kernel's site_layout takes one (s0, s1) for the whole box.
             require(len(found) == 1, "site_bead_counts_differ_between_species")
             self.counts[model] = list(found.pop())
         self.members = {s: [i for i, x in enumerate(self.species) if x == s] for s in present}
@@ -256,7 +230,6 @@ class MixedFrameReader:
         return whole, projected, residual
 
     def rings(self, whole):
-        """Ring centre and unit normal per peptide and slot: the operations of the frozen G6 chemical()."""
         centers = np.empty((self.n, 2, 3))
         normals = np.empty((self.n, 2, 3))
         for mi, molecule in enumerate(whole):
@@ -269,7 +242,6 @@ class MixedFrameReader:
         return centers, normals
 
     def site_values(self, sites, box, model, cutoff_nm):
-        """Frozen adapter site_values L101-121: per-peptide n1, n2, I, U, A, O and the residue-pair keys."""
         n, site_counts = self.n, self.counts[model]
         require(cutoff_nm in (0.55, 0.60, 0.65), "cutoff_outside_candidate_set")
         xyz = np.asarray(sites, dtype=float)

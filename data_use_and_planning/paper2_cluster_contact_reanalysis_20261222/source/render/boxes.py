@@ -1,12 +1,6 @@
 """Display scenes for the four WFD boxes of Figure 1 (packing 2, 200.5 ns).
 
-The frame is not hand-picked: among the seven frame times stored for the adapted runs in the analysis window and the
-three packings, it has the smallest summed deviation of G from the four 50.5-349.5 ns condition means.
-Coordinates, links and components are rebuilt with the functions used for the accepted gallery scenes. A component that
-does not span the periodic box is drawn in one piece; the arbitrary box origin is shifted so that little of it falls
-outside the frame. Chains: A = largest cluster, B-G = other clusters (two or more peptides), H = isolated peptides.
-
-  python boxes.py PROJECT_ROOT      (needs numpy, scipy and MDAnalysis; nothing outside this folder is written)
+Usage: python boxes.py PROJECT_ROOT
 """
 import csv, hashlib, json, sys
 from pathlib import Path

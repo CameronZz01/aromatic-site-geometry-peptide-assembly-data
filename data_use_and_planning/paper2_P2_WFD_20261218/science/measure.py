@@ -1,4 +1,4 @@
-"""Primary replay. Same sets, periodic metric and order of averages as P1/extract.py."""
+"""Contacts, components and cluster sizes of the WFD runs."""
 from setup_io import *
 import numpy as np, scipy, MDAnalysis as mda
 from scipy.spatial import cKDTree
@@ -29,7 +29,6 @@ def frame(x,b):
  a=site[u%12];q=site[v%12]
  rr=(a>=0)&(q>=0)
  arom=np.logical_or.reduceat(rr[order],starts)[good]
- # O on the independent aromatic partner graph, before imposing two disjoint all-bead hits.
  codes=np.r_[ij[rr]*2+a[rr],(v[rr]//12*N+u[rr]//12)*2+q[rr]]
  unique,n=np.unique(np.unique(codes)//2,return_counts=True)
  U=np.bincount(unique//N,minlength=N);I=np.bincount(unique[n==2]//N,minlength=N)

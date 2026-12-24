@@ -1,7 +1,4 @@
-"""Replay branch graph observables from the original 20 ps WFD peptide trajectories.
-Inputs: packed trajectories (WFD_20_trajectories.tar), numerical review ZIP.
-No water reconstruction or parent reselection. No file is extracted by a supplied pathname.
-"""
+"""Recompute the graph measures of the branches from the 20-ps WFD peptide trajectories."""
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
 from tempfile import TemporaryDirectory

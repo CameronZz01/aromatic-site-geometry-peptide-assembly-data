@@ -36,9 +36,9 @@
   "CG": {
    "files_sha256": {
     "read_hetcg.py": "8eae1e658fb1fc8ad4936b4e0c9cb2d909bd13f0407d1ed18c1641c019c6d01e",
-    "frozen_math.py": "84303d0b313c6169ebf549a344c2e1220455059acaf1d8190b98f489f992793c",
-    "pbc_adapter.py": "b38e99c5683c718ab30f6c3758cb1513d3cfdf7e04cfc7046e0de0e8acca030b",
-    "reader_frozen.py": "41f58efe4af6180a52e3ea27df4b35b3f61c359a5e35bd48ee5ffe9a14d64939",
+    "frozen_math.py": "98a0fb6638032dd68572df50c8908ad40232654dd13deba4ccc06e7274d10550",
+    "pbc_adapter.py": "ebeb6b04052c654c1beb2818ed65cef14bf651c37a5db79f05fa05da5e45c9f5",
+    "reader_frozen.py": "2cce7da9e0fbba0c8dc7ee75782da2197d8f8267e7b119690b6178a507779144",
     "species_map.py": "ce30e04675803d5207cdbc075daa65e469976a6e13b25ed3dd373fc6df0b027c",
     "e11_reader.py": "253db2639e09149563a57ee34289681a28de6ededeb2c16b6379f6a7231a2724",
     "run_hetcg.py": "ebb29ec7aeaa0788b29041e9f759a49e10406e24adcc727018c1fd99573e79ae"
@@ -52,9 +52,9 @@
   },
   "AA": {
    "files_sha256": {
-    "read_hetaa.py": "bc210c8307d169829e6c821e6f0afcb0a4aee17110faed732b124c4fb70e06f9",
-    "hetero_adapter.py": "ffb9f815eb019f38e21f93b292d0107a54c0ea29abad89dda8c9134c01f45213",
-    "SOURCE_LOCK.json": "bcf9f1dfed8723e381c885c136cfc16eb3e44d20c1f216680ba187e030c9abee"
+    "read_hetaa.py": "5311ce970a9f3deda0c8b61eec4db3142d5f5bf78c66fedcedcf572f8b35009d",
+    "hetero_adapter.py": "9384e86e231adba69dadcb4edf231f8ed26eb47361ac5e5216da9677acd1468a",
+    "SOURCE_LOCK.json": "9ac958181071001093d3b501e977752d8fdb67fe4f9794b4a44a2955e3a324ed"
    },
    "where": "HETERO_WFDWDF_AA24_20261114/reader_c/aa (run on the finished trajectories after the MD; see disclosed)",
    "frozen_sources": "reader_c/aa/frozen (pinned by SOURCE_LOCK.json, 100 files)",
@@ -67,8 +67,8 @@
   }
  },
  "downstream_sha256": {
-  "hetero_tables.py": "e902cfbee083a5875c8e75e00c9ba19daeef30116f2bb1cae266329758e6f87c",
-  "hetero_readout.py": "6d0baec223e7e7eef360d7f09cb12ac47370216e8ece692365a582674fb94505",
+  "hetero_tables.py": "b8011b91d0b46a17836ad68030de45fb6034e7b73df166d78e2c0a6a1b709aef",
+  "hetero_readout.py": "426fb25c1e7033e83ca77f5e16620dd18b13fac84b7751898de4743e118ec5a3",
   "KNOWN_INPUTS.json": "f3ccd6938fd97e4b8fac65548653c7f3fed04170cc9be82f5c33601a7ec62d6c"
  },
  "downstream_entry": "hetero_tables.py (per-run counts) then hetero_readout.py (Delta', landing split, unit and configuration labels, joint table); gate() and gate_tables() run before any array or table is opened",

@@ -1,10 +1,10 @@
 {
   "status": "INDEPENDENT_AGGREGATE_RECOUNT_PASS",
   "scope": "M, S, R/arm/paired/t/Welch/primary labels; no independent coordinate decode",
-  "readout_sha256": "11bedb6d796b5d1197d73baafb8af5315d919d01464bceff595bb0621e426c0c",
+  "readout_sha256": "809c6bff97b65e411db7669d805c5120ff82fb3e390b27694cf66f6c8b8a826c",
   "technical_sha256": "d81743b126d015b91ccbda68170683be6d6f4284eb16c70329a24f89ff2da7df",
   "input_audit_sha256": "d024bd191019d329d851d4f392e2e18518467346ab18bd454e51d356874c1b17",
-  "verifier_sha256": "62ecc3afc9ca6dc5cfa2ce7dcda7b56b15a0b2f28d17d634c3271570737c9783",
+  "verifier_sha256": "da1f2cf009e68b0307d9ce44deab7e9ac75a676c3e12c92143118f66d0b8ff1d",
   "arms": 24,
   "arm_windows": 48,
   "summary": {

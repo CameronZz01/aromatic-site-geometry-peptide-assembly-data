@@ -1,20 +1,4 @@
-"""WP2 adapted-M3 SMOKE RUNNER (CANDIDATE v0.1) -- P0-B Wave 1, module 1.
-
-The 2-run technical smoke (GGG + DWW, 10 ns each) that must PASS before any preparation AUTH. It REUSES the
-Wave-0 mechanics unchanged -- the execution contract, the typed bundle, the finite-stage core with its
-embedded command spy, the Tier-1 parser and the deployment gate -- and adds only what is specific to smoke:
-
-  * exactly the two contract smoke sequences, in their own identity namespace (`<SEQ>_smoke`) which is
-    DISJOINT from the formal 228 -- smoke coordinates can never enter the production identity space;
-  * `max_execution = 1`: an execution ledger refuses a second dispatch of the same smoke identity;
-  * the M3-4 checklist: adapted type / charge / mass / ordered beads / topology includes / numerical
-    stability / LINCS-fatal-Xid / ns-day / scratch-data capacity / the 20 ps output footprint;
-  * a 2-run technical receipt.
-
-It reads NO scientific value: no aggregation, no kappa2, no SASA, no H0, no per-frame F/D/P. The PUBLIC entry
-fixes the real subprocess executor and exposes no injection point; `_smoke_core` is the PRIVATE test seam.
-Cluster facts (topology facts, capacity, roots) are final-bind slots that FAIL CLOSED while UNBOUND.
-"""
+"""Run the two short test simulations (GGG and DWW, 10 ns each)."""
 from __future__ import annotations
 
 import os
@@ -28,26 +12,23 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 
-import wp2_m3_execution_contract_v0_1 as contract    # noqa: E402
-import wp2_m3_execution_bundle_v0_1 as bundle_mod    # noqa: E402
-import wp2_m3_finite_stage_core_v0_1 as core         # noqa: E402
-import wp2_m3_tier1_parser_v0_1 as tier1             # noqa: E402
-import wp2_m3_deployment_gate_v0_1 as gate           # noqa: E402
+import wp2_m3_execution_contract_v0_1 as contract
+import wp2_m3_execution_bundle_v0_1 as bundle_mod
+import wp2_m3_finite_stage_core_v0_1 as core
+import wp2_m3_tier1_parser_v0_1 as tier1
+import wp2_m3_deployment_gate_v0_1 as gate
 
 SMOKE_SCHEMA = "adapted-m3-smoke-technical-receipt-v0.4"
-STATUS_MECHANICS = "SMOKE_MECHANICS_TEST_ONLY"     # all the PRIVATE core may ever emit
-STATUS_PASS = "M3_SMOKE_PASS"                      # only the PUBLIC coordinator may emit this
+STATUS_MECHANICS = "SMOKE_MECHANICS_TEST_ONLY"
+STATUS_PASS = "M3_SMOKE_PASS"
 CLAIM_RELNAME = "smoke_claim.json"
 MAX_EXECUTION = 1
-SMOKE_NS = contract.SMOKE_NS                          # 10
+SMOKE_NS = contract.SMOKE_NS
 SMOKE_MARK = "smoke"
 _TOPOLOGY_KEYS = frozenset({"adapted_types", "charges", "masses", "mass_sources", "particle_roles",
                             "bead_order", "topology_includes"})
 _CAPACITY_KEYS = frozenset({"scratch_bytes_free", "data_bytes_free", "scratch_bytes_required",
                             "data_bytes_required"})
-# These are policy, not final-bind slots.  The smoke writes a 1,200-peptide 10-ns trajectory for each of
-# two identities and keeps all four Tier-2 reference-stage packages.  Ten GiB per logical area is the
-# reviewed conservative floor; when scratch and data share a device, that device must have the SUM free.
 SMOKE_SCRATCH_BYTES_REQUIRED = 10 * 1024 ** 3
 SMOKE_DATA_BYTES_REQUIRED = 10 * 1024 ** 3
 CAPACITY_POLICY_SCHEMA = "adapted-m3-smoke-capacity-policy-v0.1"
@@ -89,7 +70,7 @@ GLOBAL_RESOURCE_EPOCH_CLAIM_PATH = "<node>/.wp2_resource_epoch.claim"
 
 
 class SmokeRunnerError(Exception):
-    """Fail-closed refusal in the M3 smoke runner."""
+    pass
 
 
 def _require(cond, err):
@@ -110,7 +91,6 @@ def _is_sha(value):
 
 
 def _canonical_absolute_file(path, where, *, executable=False):
-    """Require the exact physical path later placed in the manifest; PATH lookup and symlinks are forbidden."""
     _require(isinstance(path, str) and path.startswith("/") and path == os.path.realpath(path),
              "toolchain_path_not_canonical_absolute:%s" % where)
     _require(not os.path.islink(path) and os.path.isfile(path), "toolchain_file_missing:%s" % where)
@@ -126,12 +106,6 @@ def _single_version_field(text, label):
 
 
 def validate_bound_toolchain_record(toolchain):
-    """Validate the normalized record carried into the smoke receipt and Tier-2.
-
-    This is deliberately value-agnostic about the future absolute paths, SHAs and GROMACS version: those
-    values remain final-bind slots for the future smoke manifest/AUTH.  The capability floor is not a slot:
-    an OpenCL/CPU, external-MPI, double-precision or non-AVX2_256 build can never pass.
-    """
     _require(isinstance(toolchain, dict) and frozenset(toolchain) == _TOOLCHAIN_RECORD_KEYS,
              "toolchain_record_keys_ne")
     for key in ("gmxrc_path", "gmx_realpath", "gmx_version_transcript_path"):
@@ -155,12 +129,6 @@ def validate_bound_toolchain_record(toolchain):
 
 
 def validate_cuda_toolchain_binding(binding):
-    """Physically re-hash the future manifest's GMXRC, executable and frozen ``gmx --version`` transcript.
-
-    No executable is run here.  The transcript is accepted only with exact ``[gmx_realpath, --version]``
-    provenance, rc=0, a SHA-bound physical text file and all four required build fields.  This validator is
-    called before the one-shot claim and before any smoke executor.
-    """
     _require(isinstance(binding, dict) and frozenset(binding) == _TOOLCHAIN_BINDING_KEYS,
              "toolchain_binding_keys_ne")
     for key in ("gmxrc_sha256", "gmx_binary_sha256", "gmx_version_transcript_sha256"):
@@ -197,7 +165,6 @@ def validate_cuda_toolchain_binding(binding):
 
 
 def revalidate_cuda_toolchain_record(toolchain):
-    """Re-hash a previously normalized record immediately before a later fixed evidence producer."""
     normalized = validate_bound_toolchain_record(toolchain)
     binding = {key: normalized[key] for key in _TOOLCHAIN_BINDING_KEYS}
     _require(validate_cuda_toolchain_binding(binding) == normalized, "toolchain_record_ne_physical_revalidation")
@@ -205,12 +172,10 @@ def revalidate_cuda_toolchain_record(toolchain):
 
 
 def smoke_run_id(sequence):
-    """The REAL smoke identity from the contract (own replicate + own arm), not an outer label."""
     return _delegate(contract.smoke_identity, sequence)["run_id"]
 
 
 def expected_frame_count(total_ns, dt_ps):
-    """Exact integer milli-ps cadence (never float comparison): 10 ns @ 20 ps -> 501 frames."""
     _require(type(total_ns) is int and total_ns > 0, "total_ns_invalid")
     _require(type(dt_ps) in (int, float) and dt_ps > 0, "dt_ps_invalid")
     total_mps = int(round(total_ns * 1000 * 1000))
@@ -220,12 +185,6 @@ def expected_frame_count(total_ns, dt_ps):
 
 
 def validate_topology_facts(sequence, facts):
-    """The M3-4 topology checklist over Stage-2's effective dynamics masses and particle roles.
-
-    An adapted atomtype default is positive.  A zero mass is valid only for an ITP-authenticated dependent
-    virtual site; it must be an explicit ITP override.  Positive explicit overrides remain valid physical
-    particles (the Martini-3 TRP constructors are the exact38 example).
-    """
     import math
     _require(isinstance(facts, dict) and frozenset(facts) == _TOPOLOGY_KEYS, "topology_facts_keys_ne")
     for key in ("adapted_types", "charges", "masses", "mass_sources", "particle_roles", "bead_order"):
@@ -263,7 +222,6 @@ def validate_topology_facts(sequence, facts):
 
 
 def validate_capacity(capacity):
-    """Validate the fixed logical budgets; callers cannot lower or inflate the reviewed policy."""
     _require(isinstance(capacity, dict) and frozenset(capacity) == _CAPACITY_KEYS, "capacity_keys_ne")
     for k in _CAPACITY_KEYS:
         _require(type(capacity[k]) is int and capacity[k] >= 0, "capacity_not_int:%s" % k)
@@ -278,7 +236,6 @@ def validate_capacity(capacity):
 
 
 def _smoke_core(*, bundles, launch_context, runner, probe, log_reader):
-    """PRIVATE core (tests inject runner/probe/log_reader). The public entry fixes the real executor."""
     for fn in (runner, probe, log_reader):
         _require(callable(fn), "seam_not_callable")
     _require(isinstance(bundles, list) and len(bundles) == len(contract.SMOKE_SEQUENCES), "smoke_bundles_ne_2")
@@ -295,7 +252,7 @@ def _smoke_core(*, bundles, launch_context, runner, probe, log_reader):
     for bun in bundles:
         seq = bun["sequence"]
         rid = smoke_run_id(seq)
-        _require(rid not in seen, "max_execution_exceeded:%s" % rid)          # max_execution = 1
+        _require(rid not in seen, "max_execution_exceeded:%s" % rid)
         seen.add(rid)
         _require(bun["kind"] == "smoke", "bundle_kind_ne_smoke")
         _require(bun["arm"] == contract.SMOKE_ARM and bun["replicate"] == contract.SMOKE_REPLICATE,
@@ -303,7 +260,7 @@ def _smoke_core(*, bundles, launch_context, runner, probe, log_reader):
         _require(bun["run_id"] == rid, "bundle_run_id_ne_smoke_identity:%s" % bun.get("run_id"))
         _delegate(bundle_mod.assert_executable, bun)
         topo = validate_topology_facts(seq, lc["topology_facts"][seq])
-        run_receipt = _delegate(core.run_bundle, bun, runner, probe)          # finite stages, first rc!=0 stops
+        run_receipt = _delegate(core.run_bundle, bun, runner, probe)
         verdict = _delegate(tier1.parse_technical, log_reader(rid), stage="smoke_mdrun")
         _delegate(tier1.require_clean, verdict)
         frames = expected_frame_count(SMOKE_NS, contract.L0_DT_PS)
@@ -315,7 +272,7 @@ def _smoke_core(*, bundles, launch_context, runner, probe, log_reader):
     _require(len(runs) == 2, "smoke_runs_ne_2")
     throughput = _delegate(tier1.measured_throughput,
                            [{"schema": tier1.PARSER_SCHEMA, "ns_per_day": r["ns_per_day"]} for r in runs])
-    receipt = {"schema": SMOKE_SCHEMA, "status": STATUS_MECHANICS,      # NEVER a formal PASS
+    receipt = {"schema": SMOKE_SCHEMA, "status": STATUS_MECHANICS,
                "source_authenticated": False, "sequences": list(contract.SMOKE_SEQUENCES),
                "smoke_ns": SMOKE_NS, "max_execution": MAX_EXECUTION, "runs": runs,
                "node": node, "capacity_headroom": cap, "measured_throughput": throughput,
@@ -355,11 +312,6 @@ _AUTHORITY_HANDOFF_KEYS = frozenset({"manifest_hold", "filled_source_package",
                                      "predecessor_failure_terminal"})
 _AUTHORITY_HANDOFF_ROW_KEYS = frozenset({"path", "relpath", "size", "sha256", "payload_digest"})
 
-# These are deployment locators, not caller-selectable inputs.  The source package remains in its separately
-# activated source_v0_1 tree; all generation-2 reviewed control records are under authority_v0_2/control.
-# The separately sealed AUTH-1 failure terminal remains at its immutable generation-1 locator.  Read-only mode
-# bits are useful deployment evidence, but are not claimed to protect against another writer with the same OS
-# privilege.  The authority boundary here is the explicit USER_GO record plus immutable-deployment bytes.
 SOURCE_DEPLOYMENT_ROOT = "<node>/m3_smoke_source_v0_1"
 AUTHORITY_DEPLOYMENT_ROOT = "<node>/m3_smoke_authority_v0_2"
 CODE_DEPLOYMENT_ROOT = "<node>/m3_smoke_mechanics_v0_2"
@@ -470,12 +422,11 @@ def _read_json(path, *, exact_canonical=False):
         return value, _sha(raw)
     except SmokeRunnerError:
         raise
-    except Exception as exc:                                            # noqa: BLE001
+    except Exception as exc:
         raise SmokeRunnerError("json_unreadable:%s:%s" % (path, exc)) from exc
 
 
 def _read_bound_json_file(path):
-    """Read an immutable v0.4 input: canonical UTF-8 JSON plus exactly one final LF."""
     import json
     raw = _read_bytes(path)
     _require(raw.endswith(b"\n") and not raw.endswith(b"\n\n"),
@@ -500,7 +451,7 @@ def _read_bound_json_file(path):
         return value, _sha(raw)
     except SmokeRunnerError:
         raise
-    except Exception as exc:                                            # noqa: BLE001
+    except Exception as exc:
         raise SmokeRunnerError("bound_json_unreadable:%s:%s" % (path, exc)) from exc
 
 
@@ -513,11 +464,6 @@ def _canonical_absolute_path(path, where, *, must_exist=True):
 
 
 def validate_physical_source_closure(source_closure, expected_digest, bundles):
-    """Re-hash every wrapper/MDP/include input before the claim.
-
-    ``mdp_closure`` used to be a caller assertion with no physical path.  Each of its relpaths must now have
-    exactly one ``role=mdp`` row in this SHA-bound closure, and all closure rows are physically re-read.
-    """
     _require(isinstance(source_closure, dict)
              and frozenset(source_closure) == {"schema", "files", "closure_digest"},
              "source_closure_keys_ne")
@@ -562,12 +508,6 @@ def validate_physical_source_closure(source_closure, expected_digest, bundles):
 
 
 def validate_source_package_binding(binding, source_closure_digest):
-    """Carry the reviewed FILLED-package and physical-JIT identities into runner authority.
-
-    The runner still re-hashes every runtime row independently.  These four digests close the
-    otherwise missing hand-off from the source-package review/HOLD; an AUTH may no longer point
-    only at a detached flattened closure while silently dropping the package/JIT identities.
-    """
     _require(isinstance(binding, dict)
              and frozenset(binding) == _SOURCE_PACKAGE_BINDING_KEYS,
              "source_package_binding_keys_ne")
@@ -609,7 +549,6 @@ def _read_authority_handoff_file(row, where):
 
 
 def _validate_authority_handoff_locator(row, where):
-    """Reject a byte-identical authority copy at any caller-selected locator."""
     _require(where in _AUTHORITY_HANDOFF_LOCATORS, "authority_handoff_role_unknown:%s" % where)
     root, relpath = _AUTHORITY_HANDOFF_LOCATORS[where]
     _require(row.get("relpath") == relpath, "authority_handoff_relpath_ne_fixed:%s" % where)
@@ -619,13 +558,6 @@ def _validate_authority_handoff_locator(row, where):
 
 
 def _validate_predecessor_failure_terminal(terminal, row):
-    """Authenticate the sealed AUTH-1 failure that makes generation 2 a replacement run.
-
-    This is intentionally more than a caller assertion.  The terminal is loaded from its
-    fixed generation-1 locator, its canonical payload digest is recomputed, and the retained
-    AUTH-1 consumed claim is physically re-read.  Thus a new smoke root cannot be presented as
-    an ordinary retry or be used to erase the already-consumed predecessor authorization.
-    """
     expected_keys = frozenset({
         "schema", "status", "reason", "authorization", "forensic_receipt",
         "failure_evidence", "consumed_claim", "resource_lease", "quiescence",
@@ -704,12 +636,6 @@ def _validate_predecessor_failure_terminal(terminal, row):
 
 
 def _validate_user_go(go, manifest, hold, auth, authority_files):
-    """Validate the independent API-user GO record without introducing GO<->AUTH self-reference.
-
-    GO binds only already-reviewed inputs and scope.  AUTH then binds the physical GO file and all four
-    earlier handoff rows before computing its own digest.  GO deliberately contains neither its own file
-    SHA nor an AUTH digest.
-    """
     _require(isinstance(go, dict) and frozenset(go) == _USER_GO_KEYS, "user_go_keys_ne")
     _require(go["schema"] == USER_GO_SCHEMA and go["status"] == USER_GO_STATUS
              and go["decision"] == USER_GO_DECISION and go["action"] == USER_GO_ACTION,
@@ -775,11 +701,6 @@ def _validate_hold_code_closure(hold):
 
 
 def validate_authority_handoff(authority_files, manifest, auth):
-    """Preclaim re-read of every reviewed authority artifact plus fresh physical source/CUDA JIT.
-
-    The pre-auth HOLD remains an exact DENY record.  A later AUTH does not edit it; instead, the AUTH binds
-    its physical bytes together with the FILLED source package, both JIT receipts and the execution manifest.
-    """
     _require(isinstance(authority_files, dict)
              and frozenset(authority_files) == _AUTHORITY_HANDOFF_KEYS,
              "authority_handoff_file_set_ne")
@@ -804,8 +725,6 @@ def validate_authority_handoff(authority_files, manifest, auth):
                  == source_package.SOURCE_PACKAGE_FILLED, "authority_source_package_not_filled")
         closure = hold_mod.validate_source_jit_receipt(package, source_jit)
         stable_cuda.validate_stable_cuda_jit_receipt(stable_jit)
-        # A persisted receipt is not a live proof.  Both complete physical JITs are repeated immediately
-        # before the one-shot claim and must reproduce the exact reviewed receipts.
         _require(source_package.verify_source_package_physical_jit(package) == source_jit,
                  "authority_source_physical_jit_ne_reviewed_receipt")
         _require(stable_cuda.validate_stable_cuda_physical_jit() == stable_jit,
@@ -814,7 +733,7 @@ def validate_authority_handoff(authority_files, manifest, auth):
                                     rehash_code=True)
     except SmokeRunnerError:
         raise
-    except Exception as exc:                                            # noqa: BLE001
+    except Exception as exc:
         raise SmokeRunnerError("authority_handoff_validator_failed:%s" % exc) from exc
 
     for name, digest_key in (("filled_source_package", "package_digest"),
@@ -884,7 +803,7 @@ def validate_authority_handoff(authority_files, manifest, auth):
              "authority_manifest_toolchain_jit_file_sha_ne")
     try:
         expected_toolchain = stable_cuda.toolchain_binding_from_receipt(stable_jit)
-    except Exception as exc:                                            # noqa: BLE001
+    except Exception as exc:
         raise SmokeRunnerError("authority_toolchain_binding_extract_failed:%s" % exc) from exc
     _require(expected_toolchain == manifest.get("gmx_toolchain"),
              "authority_toolchain_jit_ne_manifest_toolchain")
@@ -902,7 +821,6 @@ def validate_authority_handoff(authority_files, manifest, auth):
 
 
 def bind_source_closure_to_stage2(rows, auth, activation, candidate_receipt):
-    """Cross-bind the smoke closure's force field row to the activated Stage-2 bytes and receipts."""
     for key in ("attempt_id", "control_root", "native_itp_root", "registry_json_sha256",
                 "source_closure_digest"):
         _require(candidate_receipt.get(key) == activation.get(key),
@@ -925,7 +843,6 @@ def bind_source_closure_to_stage2(rows, auth, activation, candidate_receipt):
 
 
 def validate_stage2_activation(preflight, auth):
-    """Bind the final external activation point, not merely the placed candidate receipt."""
     _require(isinstance(preflight, dict) and frozenset(preflight) == _PREFLIGHT_KEYS,
              "smoke_preflight_keys_ne")
     path = _canonical_absolute_file(preflight["stage2_activation_receipt_path"],
@@ -940,14 +857,12 @@ def validate_stage2_activation(preflight, auth):
     try:
         import json
         receipt = json.loads(raw.decode("utf-8"))
-    except Exception as exc:                                           # noqa: BLE001
+    except Exception as exc:
         raise SmokeRunnerError("stage2_activation_receipt_unreadable:%s" % exc) from exc
     _require(receipt.get("status") == "EXACT38_ASSET_BUILD_PASS" and receipt.get("e2e") == "PASS",
              "stage2_activation_not_pass")
     _require(receipt.get("attempt_id") == preflight["stage2_attempt_id"], "stage2_attempt_id_ne_preflight")
     _require(receipt.get("control_root") == auth["stage2_control_root"], "stage2_control_root_ne_activation")
-    # The native root is carried by the immutable activation payload/locator.  Accept either explicit key
-    # used by a later receipt revision, or prove it through the sibling path in the AUTH and marker below.
     if "native_itp_root" in receipt:
         _require(receipt["native_itp_root"] == auth["stage2_native_root"],
                  "stage2_native_root_ne_activation")
@@ -961,7 +876,6 @@ def validate_stage2_activation(preflight, auth):
 
 
 def validate_fresh_smoke_root(path):
-    """The one-shot output root must be absent, canonical through its existing parent, and non-symlink."""
     _require(isinstance(path, str) and path.startswith("/") and path == os.path.normpath(path),
              "smoke_root_not_absolute_canonical")
     _require(not os.path.lexists(path), "smoke_root_not_fresh")
@@ -993,7 +907,6 @@ def _nvidia_smi_lstat():
 
 
 def _validate_nvidia_smi_physical():
-    """Re-hash the fixed system probe immediately before each use; PATH has no authority."""
     try:
         info = _nvidia_smi_lstat()
     except OSError as exc:
@@ -1008,12 +921,6 @@ def _validate_nvidia_smi_physical():
 
 
 def _fixed_live_node_observer(data_path, smoke_root, opposite_epoch_claim_path):
-    """Read live node/freshness/occupancy facts; this performs no GROMACS work and creates nothing.
-
-    ``active_opposite_epoch`` is observed, never hard-coded: either the fixed global epoch claim exists or
-    NVIDIA reports an already-running compute process.  A supposedly fresh node with live GPU work cannot
-    consume the smoke authorization.
-    """
     nvidia_smi = _validate_nvidia_smi_physical()
     proc = subprocess.run([nvidia_smi, "--query-gpu=uuid", "--format=csv,noheader"],
                           check=False, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -1066,8 +973,6 @@ def _physical_capacity_observation(capacity, scratch_path, data_path, *, enforce
     observed = dict(capacity)
     observed["scratch_bytes_free"] = scratch_free
     observed["data_bytes_free"] = data_free
-    # Free space is intentionally a JIT observation (it is not expected to equal an earlier capture).
-    # Only the predeclared required-byte thresholds carry authority.
     individual_ok = (scratch_free >= SMOKE_SCRATCH_BYTES_REQUIRED
                      and data_free >= SMOKE_DATA_BYTES_REQUIRED)
     same_device = scratch_stat.st_dev == data_stat.st_dev
@@ -1099,12 +1004,10 @@ def _physical_capacity_observation(capacity, scratch_path, data_path, *, enforce
 
 
 def validate_physical_capacity(capacity, scratch_path, data_path):
-    """Derive free bytes from the mounts and enforce one combined budget when they are the same device."""
     return _physical_capacity_observation(capacity, scratch_path, data_path, enforce=True)
 
 
 def _metadata_tree_census(root):
-    """Return a deterministic, metadata-only census; symlinks and special nodes are never tolerated."""
     _canonical_absolute_path(root, "post_run_footprint_root")
     _require(os.path.isdir(root) and not os.path.islink(root), "post_run_footprint_root_not_directory")
     files, directories = [], []
@@ -1128,7 +1031,6 @@ def _metadata_tree_census(root):
 
 
 def observe_post_run_footprint(smoke_root, bundles, scratch_path, data_path, capacity):
-    """Seal the post-MD/pre-Tier-2 tree census and a fresh capacity observation into the smoke receipt."""
     _require(isinstance(bundles, list) and bundles, "post_run_footprint_bundles_invalid")
     directories, files = _metadata_tree_census(smoke_root)
     run_ids = [b.get("run_id") for b in bundles]
@@ -1159,12 +1061,6 @@ def observe_post_run_footprint(smoke_root, bundles, scratch_path, data_path, cap
 
 
 def load_bound_stage2_registry(stage2_control_root):
-    """Read the activated registry and bind its physical bytes to Stage-2's candidate receipt.
-
-    Stage-2 already performed the all-38 ITP/registry/public-coordinator closure.  Smoke/prep therefore do
-    not repeat that build-time proof; they re-hash the immutable registry that they actually consume and
-    require the digest recorded by the placed Stage-2 receipt.
-    """
     _require(isinstance(stage2_control_root, str) and stage2_control_root.startswith("/"),
              "stage2_control_root_not_absolute")
     receipt, _ = _read_json(os.path.join(stage2_control_root, "outer_candidate_receipt.json"))
@@ -1178,9 +1074,6 @@ def load_bound_stage2_registry(stage2_control_root):
 
 
 def claim_authorization(auth):
-    """The GLOBAL `max_execution = 1`: an O_EXCL claim keyed on the AUTHORIZATION DIGEST in the AUTH-declared
-    permanent consumed ledger. Changing the smoke root does NOT get a second execution, because the claim is
-    not stored under the root the caller picked."""
     ledger = auth["consumed_ledger_path"]
     _require(isinstance(ledger, str) and ledger.startswith("/"), "consumed_ledger_path_not_absolute")
     _require(os.path.isdir(os.path.dirname(ledger)) or os.path.isdir(ledger), "consumed_ledger_parent_missing")
@@ -1214,12 +1107,6 @@ RESOURCE_LEASE_SCHEMA = "adapted-m3-global-resource-epoch-lease-v0.1"
 
 
 def acquire_global_resource_lease(auth, live_node):
-    """Atomically close the observe->dispatch race at the single fixed global GPU epoch locator.
-
-    This is a one-owner lease, not a scheduler.  A failure after AUTH consumption deliberately leaves it in
-    place for bounded recovery; only the public success path may release the exact lease after its terminal
-    Tier-2 package has been fsync-persisted.
-    """
     import json
     _require(isinstance(auth, dict) and _is_sha(auth.get("authorization_digest")),
              "resource_lease_auth_digest_invalid")
@@ -1254,7 +1141,6 @@ def acquire_global_resource_lease(auth, live_node):
 
 
 def release_global_resource_lease(lease, authorization_digest):
-    """Release only the exact lease owned by this completed AUTH; any mismatch is retained fail-closed."""
     import json
     _require(isinstance(lease, dict) and set(lease) == {"path", "body", "sha256"},
              "resource_lease_record_invalid")
@@ -1277,22 +1163,17 @@ def release_global_resource_lease(lease, authorization_digest):
 
 
 def _claim_and_materialize_pre_dispatch(auth, live_node, bundles):
-    """Take both claims, releasing only this lease if no stage could yet have dispatched."""
     lease = acquire_global_resource_lease(auth, live_node)
     try:
         claim = claim_authorization(auth)
         _materialize_smoke_work_roots(auth["authorized_smoke_root"], bundles)
     except Exception:
-        # The authorization claim/root evidence is permanent even on a pre-dispatch failure: max_execution
-        # remains one and there is no retry.  Only the exact global resource lease is safe to release here.
         release_global_resource_lease(lease, auth["authorization_digest"])
         raise
     return lease, claim
 
 
 def assert_cwd_containment(bundles, authorized_smoke_root):
-    """Every stage cwd must live under `<authorized_smoke_root>/<SEQ>_smoke/` -- a cwd pointing at a formal
-    identity directory STOPs even though the run_id/arm are already in the smoke namespace."""
     root = os.path.abspath(authorized_smoke_root).rstrip("/")
     for bun in bundles:
         rid = smoke_run_id(bun["sequence"])
@@ -1328,8 +1209,6 @@ _TIER2_STAGE_KEYS = frozenset({"artifact_relpaths", "menu_argv", "menu_stdin", "
 
 
 def validate_output_plan(plan, gmx_realpath):
-    """The manifest may only declare PRE-RUN facts: artefact relpaths (output roles) and the exact commands
-    that will later produce the evidence. Any post-run digest or dump text here is a temporal violation."""
     _require(isinstance(plan, dict) and frozenset(plan) == _PLAN_KEYS, "output_plan_keys_ne")
     _require(isinstance(gmx_realpath, str) and gmx_realpath.startswith("/"), "gmx_realpath_not_absolute")
     for key in ("tpr_relpath", "xtc_relpath", "edr_relpath", "log_relpath"):
@@ -1341,20 +1220,12 @@ def validate_output_plan(plan, gmx_realpath):
                                      ("xtc_check_argv", "check", "-f", "xtc_relpath")):
         argv = plan[key]
         _delegate(contract.assert_argv_clean, argv)
-        # ROLE-SPECIFIC: the TPR evidence must come from `gmx dump -s <tpr>` and the XTC from
-        # `gmx check -f <xtc>` -- an arbitrary well-formed command is not evidence for this role.
         _require(argv == [gmx_realpath, head, flag, plan[rel_key]],
                  "output_plan_argv_not_bound_gmx_role_command:%s" % key)
     return plan
 
 
 def validate_tier2_energy_plan(plan, bundles, gmx_realpath):
-    """Validate the pre-frozen term-name/order rule without inventing numeric menu indices.
-
-    No M3 EDR exists before smoke, so numeric indices cannot honestly be an AUTH input.  The manifest freezes
-    only the ordered term names plus parser/canonicalizer rules.  Runtime parses the raw real menu, requires
-    each selected name exactly once and in the declared order, then derives numeric stdin mechanically.
-    """
     _require(isinstance(plan, dict) and frozenset(plan) == _TIER2_PLAN_KEYS,
              "tier2_energy_plan_keys_ne")
     _require(plan["schema"] == TIER2_ENERGY_PLAN_SCHEMA, "tier2_energy_plan_schema_ne")
@@ -1374,8 +1245,6 @@ def validate_tier2_energy_plan(plan, bundles, gmx_realpath):
         _require(isinstance(row, dict) and frozenset(row) == _TIER2_RUN_KEYS,
                  "tier2_energy_plan_row_keys_ne:%s" % rid)
         stages = row["stages"]
-        # JSON authority files are canonicalized with sorted mapping keys.  Mapping insertion order is
-        # therefore not an authority property: validate the exact domain, then iterate the frozen tuple.
         _require(isinstance(stages, dict) and frozenset(stages) == frozenset(TIER2_REFERENCE_STAGES),
                  "tier2_reference_stage_set_ne:%s" % rid)
         bundle_stages = {s["name"]: s for s in by_id[rid]["stages"]}
@@ -1447,11 +1316,6 @@ def validate_tier2_energy_plan(plan, bundles, gmx_realpath):
 
 
 def validate_smoke_gmx_argv(bundles, output_plan, toolchain):
-    """Bind every direct GROMACS stage and post-run producer to the physically validated executable.
-
-    ``packing`` remains the future exact-wrapper slot and is not guessed here.  Every subsequent GROMACS
-    stage is direct and must use the absolute byte-bound binary; PATH lookup (``gmx``) is refused.
-    """
     tc = validate_bound_toolchain_record(toolchain)
     binary = tc["gmx_realpath"]
     _require(isinstance(bundles, list) and bundles, "smoke_bundles_empty")
@@ -1490,7 +1354,6 @@ def _simple_relpath(value, where):
 
 
 def _parse_mdp(raw, where):
-    """Parse a physically SHA-bound MDP without silently accepting duplicate controls."""
     try:
         text = bytes(raw).decode("utf-8")
     except UnicodeDecodeError as exc:
@@ -1509,11 +1372,6 @@ def _parse_mdp(raw, where):
 
 
 def validate_smoke_production_mdp(raw, where):
-    """Pre-claim semantic floor for the exact 10-ns/20-ps technical trajectory.
-
-    The full MDP bytes are still frozen by the source closure.  These few fields are independently parsed so
-    a perfectly re-sealed but wrong-duration or wrong-cadence MDP cannot consume the one-shot AUTH.
-    """
     values = _parse_mdp(raw, where)
     _require(values.get("integrator", "").lower() == "md", "smoke_mdp_integrator_ne_md")
     try:
@@ -1537,12 +1395,6 @@ def validate_smoke_production_mdp(raw, where):
 
 
 def validate_smoke_stage_plan(bundles, output_plan, toolchain, source_rows):
-    """Close the real packing -> four grompp -> four mdrun dataflow before the claim.
-
-    The packing implementation is not guessed: exactly one physically bound executable wrapper row must be
-    the direct argv[0].  Every GROMACS stage is direct, every phase consumes the preceding phase's declared
-    physical output, and the final TPR/EDR/XTC/log roles equal the post-run evidence plan.
-    """
     validate_smoke_gmx_argv(bundles, output_plan, toolchain)
     wrappers = [r for r in source_rows if r["role"] == "wrapper"]
     _require(len(wrappers) == 1, "smoke_wrapper_row_ne_exactly_one")
@@ -1654,12 +1506,6 @@ def validate_smoke_stage_plan(bundles, output_plan, toolchain, source_rows):
 
 
 def validate_static_smoke_lane_plan(bundles, node_binding):
-    """The two smoke jobs occupy two distinct static lanes/GPUs on the bound node.
-
-    Every mdrun also carries the exact thread count and deterministic pin offset.  With
-    ``CUDA_VISIBLE_DEVICES`` selecting one physical GPU, GROMACS must see only local GPU 0.  This closes
-    the command/resource mapping before the one-shot claim instead of inferring it from a later log.
-    """
     _require(isinstance(bundles, list) and len(bundles) == 2, "smoke_lane_bundles_ne_2")
     slots = [b.get("resource_slot") for b in bundles]
     _delegate(contract.validate_lane_plan, slots)
@@ -1690,9 +1536,6 @@ def validate_static_smoke_lane_plan(bundles, node_binding):
 
 
 def verify_transcript(transcript, plan_argv, artifact_path, expected_relpath):
-    """POST-RUN evidence: a fixed `gmx dump`/`gmx check` transcript is only evidence when it records the
-    EXACT planned argv, rc == 0, stdout/stderr digests that match, and the artefact's own size + sha256 --
-    and the artefact is re-hashed here. A detached sidecar (right text, wrong artefact) STOPs."""
     _require(isinstance(transcript, dict) and frozenset(transcript) == _TRANSCRIPT_KEYS,
              "transcript_keys_ne")
     _require(transcript["argv"] == list(plan_argv), "transcript_argv_ne_plan")
@@ -1717,8 +1560,6 @@ def verify_transcript(transcript, plan_argv, artifact_path, expected_relpath):
 
 
 def recompute_10ns_from_artifacts(tpr_dump_text, xtc_times_text):
-    """Recompute the 10 ns claim from the artefact-BOUND dump texts: dt x nsteps must equal 10000 ps and the
-    XTC time grid must be exactly 0..10000 ps at 20 ps = 501 frames."""
     dt = nsteps = None
     for line in str(tpr_dump_text).splitlines():
         t = line.strip().replace(" ", "")
@@ -1741,13 +1582,12 @@ def recompute_10ns_from_artifacts(tpr_dump_text, xtc_times_text):
 
 
 def derive_topology_from_stage2(sequence, itp_bytes, ff_bytes, registry_beads, closure_digest):
-    """Derive smoke facts from the activated registry, cross-bound to this ITP and the SHA-pinned FF."""
     import wp2_m3_exact38_itp_closure_adapter_v0_1 as _adapter
     import wp2_m3_exact38_registry_v0_2 as _registry
     try:
         masses = _registry.load_frozen_ff_mass_table(ff_bytes)
         _adapter.derive_itp_topology(itp_bytes, registry_beads)
-    except Exception as exc:                                            # noqa: BLE001
+    except Exception as exc:
         raise SmokeRunnerError("stage2_topology_derivation_failed:%s:%s" % (sequence, exc)) from exc
     _require(isinstance(registry_beads, list) and registry_beads, "stage2_registry_beads_empty:%s" % sequence)
     for i, bead in enumerate(registry_beads, 1):
@@ -1770,7 +1610,6 @@ def derive_topology_from_stage2(sequence, itp_bytes, ff_bytes, registry_beads, c
 
 
 def _real_executor(stage):
-    """Fixed no-shell, no-retry stage executor used by the path-only public entry."""
     _require(isinstance(stage, dict), "executor_stage_not_map")
     _delegate(contract.assert_argv_clean, stage.get("argv"))
     _delegate(contract.assert_env_clean, stage.get("env"))
@@ -1832,7 +1671,6 @@ def _project_xtc_check(raw_text):
     pattern = re.compile(r"(?:Reading|Last)\s+frame\s+\d+\s+time\s+"
                          r"([-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][-+]?\d+)?)")
     times = pattern.findall(raw_text.replace("\r", "\n"))
-    # ``Last frame`` normally repeats the last progress record; remove only exact adjacent duplicates.
     ordered = []
     for value in times:
         if not ordered or int(round(float(value) * 1000)) != int(round(float(ordered[-1]) * 1000)):
@@ -1855,7 +1693,6 @@ def _make_transcript(argv, proc, artifact_path, relpath, projection, where):
 
 
 def _fixed_transcript_producer(run_id, plan, base):
-    """Run the manifest-bound dump/check commands and bind raw transcripts to physical artefacts."""
     _require(isinstance(run_id, str) and run_id, "transcript_run_id_invalid")
     _require(os.path.isdir(base) and not os.path.islink(base) and os.path.realpath(base) == base,
              "transcript_base_not_canonical_directory:%s" % run_id)
@@ -1897,7 +1734,6 @@ def _validate_exact_work_roots(bundles, authorized_smoke_root):
 
 
 def _materialize_smoke_work_roots(authorized_smoke_root, bundles):
-    """The only public pre-dispatch filesystem mutation, performed after the one-shot claim."""
     try:
         os.mkdir(authorized_smoke_root, 0o700)
         for bun in bundles:
@@ -1913,11 +1749,6 @@ def _physical_artefact_row(base, relpath, root_relpath=None):
 
 
 def _run_smoke_core(smoke_manifest_path, smoke_authorization_path, transcript_producer):
-    """PUBLIC fixed trust boundary -- TWO PATHS ONLY. Everything else (the authorized smoke root, the Stage-2
-    activation roots, the bundles, and every artefact path) is DERIVED from the authorization + manifest, so a
-    caller cannot choose which facts to trust. It takes a GLOBAL O_EXCL claim keyed on the authorization
-    digest (a fresh root does not buy a second execution), enforces cwd containment, derives the topology from
-    the Stage-2 activation roots, and recomputes the 10 ns closure from artefact-BOUND dump receipts."""
     _require(callable(transcript_producer), "transcript_producer_not_callable")
     auth, _auth_sha = _read_bound_json_file(smoke_authorization_path)
     _require(isinstance(auth, dict) and frozenset(auth) == _AUTH_KEYS, "smoke_authorization_keys_ne")
@@ -1927,7 +1758,6 @@ def _run_smoke_core(smoke_manifest_path, smoke_authorization_path, transcript_pr
              "smoke_max_executions_ne_1")
     _require(isinstance(auth["authorization_digest"], str) and len(auth["authorization_digest"]) == 64,
              "smoke_authorization_digest_invalid")
-    # the AUTH's own canonical digest is RECOMPUTED before the claim is taken
     recomputed = contract.digest({k: v for k, v in auth.items() if k != "authorization_digest"})
     _require(recomputed == auth["authorization_digest"], "smoke_authorization_digest_ne_recomputed")
     manifest, manifest_sha = _read_bound_json_file(smoke_manifest_path)
@@ -1951,7 +1781,6 @@ def _run_smoke_core(smoke_manifest_path, smoke_authorization_path, transcript_pr
     assert_cwd_containment(bundles, auth["authorized_smoke_root"])
     _validate_exact_work_roots(bundles, auth["authorized_smoke_root"])
 
-    # Every deterministic/JIT READ-ONLY gate precedes the irreversible one-shot claim.
     validate_fresh_smoke_root(auth["authorized_smoke_root"])
     _validate_consumed_ledger_target(auth)
     preflight = manifest["preflight"]
@@ -1964,7 +1793,6 @@ def _run_smoke_core(smoke_manifest_path, smoke_authorization_path, transcript_pr
     registry, registry_sha, stage2_receipt = load_bound_stage2_registry(control_root)
     ff_bytes = bind_source_closure_to_stage2(source_rows, auth, activation, stage2_receipt)
 
-    # JIT CUDA identity and the complete real command/output/dataflow plan are closed before claim.
     toolchain = validate_cuda_toolchain_binding(manifest["gmx_toolchain"])
     validate_smoke_stage_plan(bundles, manifest["output_plan"], toolchain, source_rows)
     validate_tier2_energy_plan(manifest["tier2_energy_plan"], bundles,
@@ -1975,7 +1803,6 @@ def _run_smoke_core(smoke_manifest_path, smoke_authorization_path, transcript_pr
     observed_capacity, capacity_summary = validate_physical_capacity(
         launch["capacity"], preflight["scratch_path"], preflight["data_path"])
 
-    # Stage-2 topology derivation is also deterministic and must not burn the AUTH when bytes drift.
     derived = {}
     for bun in bundles:
         seq = bun["sequence"]
@@ -1985,8 +1812,6 @@ def _run_smoke_core(smoke_manifest_path, smoke_authorization_path, transcript_pr
         derived[seq] = derive_topology_from_stage2(seq, itp, ff_bytes, registry[seq]["beads"],
                                                    manifest["source_closure_digest"])
 
-    # The fixed O_EXCL global lease closes the live-observation race.  It spans smoke + Tier-2 and is released
-    # by the public entry only after terminal package persistence; any post-claim failure leaves it for recovery.
     lease, claim = _claim_and_materialize_pre_dispatch(auth, live_node, bundles)
     lc = dict(launch, capacity=observed_capacity, topology_facts=derived, gmx_toolchain=toolchain)
     plan_by_run = manifest["output_plan"]
@@ -1995,9 +1820,7 @@ def _run_smoke_core(smoke_manifest_path, smoke_authorization_path, transcript_pr
         bundles=bundles, launch_context=lc, runner=_real_executor, probe=_physical_probe,
         log_reader=(lambda rid: _physical_log_reader(os.path.join(root, rid), plan_by_run[rid])))
 
-    # POST-RUN: the fixed dump/check commands from the PLAN produce transcripts, which are bound to the
-    # physical artefacts; the 10 ns / 20 ps / 501-frame closure is recomputed from those transcripts.
-    toolchain = revalidate_cuda_toolchain_record(toolchain)             # before any dump/check producer
+    toolchain = revalidate_cuda_toolchain_record(toolchain)
     physical, artefacts, tier2_artefacts = {}, {}, {}
     for bun in bundles:
         rid = smoke_run_id(bun["sequence"])
@@ -2044,7 +1867,6 @@ def _run_smoke_core(smoke_manifest_path, smoke_authorization_path, transcript_pr
 
 
 def _persist_json_o_excl(path, value):
-    """Persist one canonical JSON authority file, then re-read exact bytes before returning."""
     import json
     raw = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
                      allow_nan=False).encode("utf-8")
@@ -2098,7 +1920,6 @@ LEASE_DIFFERENT_VALID_OWNER = "DIFFERENT_VALID_OWNER"
 
 
 def _lease_bytes_from_receipt(receipt, expected_authorization_digest, *, require_live):
-    """Validate the exact lease owner body embedded in a persisted smoke receipt."""
     import json
     lease = receipt.get("resource_lease")
     _require(isinstance(lease, dict) and frozenset(lease) == {"path", "body", "sha256"}
@@ -2121,7 +1942,6 @@ def _lease_bytes_from_receipt(receipt, expected_authorization_digest, *, require
 
 
 def _classify_global_lease_owner(expected_lease):
-    """Classify the fixed lease against an old receipt without releasing another AUTH's lease."""
     import json
     path = GLOBAL_RESOURCE_EPOCH_CLAIM_PATH
     if not os.path.lexists(path):
@@ -2133,9 +1953,6 @@ def _classify_global_lease_owner(expected_lease):
     if raw == expected_raw:
         _require(_sha(raw) == expected_lease["sha256"], "global_lease_exact_owner_sha_ne")
         return LEASE_EXACT_OWNER
-    # Another valid AUTH may have acquired the global locator after this terminal was finalized.  It is
-    # evidence that the old lease is gone, not drift in the old terminal.  Any malformed or same-AUTH-but-
-    # different body remains a hard stop.
     try:
         body, body_sha = _read_json(path, exact_canonical=True)
     except SmokeRunnerError as exc:
@@ -2231,7 +2048,6 @@ def _validate_post_run_footprint_record(row, smoke_root):
 
 
 def _rehash_receipt_artefact_rows(receipt, smoke_root):
-    """Re-hash every artifact needed for Tier-2; no transcript or physical byte can be injected."""
     domains = ((receipt.get("physical_artefacts"), {"tpr", "xtc", "edr", "log"}, "physical"),
                (receipt.get("tier2_stage_artefacts"), None, "tier2"))
     for domain, fixed_roles, label in domains:
@@ -2293,12 +2109,6 @@ def _validate_persisted_smoke_receipt(smoke_root, auth, manifest, *, require_liv
 
 
 def validate_smoke_tier2_terminal(smoke_root, expected_authorization_digest, *, require_live_lease=False):
-    """Consumer-side validation of the terminal and both physical authority files it closes.
-
-    The global lease file is intentionally absent after a successful return.  Its exact canonical owner body
-    is therefore rehashed from the receipt and cross-bound to the terminal, while the receipt and package
-    themselves are read and hashed from disk under their fixed root-relative locators.
-    """
     import json
     _require(isinstance(smoke_root, str) and smoke_root.startswith("/")
              and smoke_root == os.path.realpath(smoke_root) and os.path.isdir(smoke_root)
@@ -2386,7 +2196,6 @@ def validate_smoke_tier2_terminal(smoke_root, expected_authorization_digest, *, 
 
 
 def _load_recovery_authority(smoke_manifest_path, smoke_authorization_path):
-    """Read the original one-shot authority without repeating any fresh-root or dispatch operation."""
     auth, _auth_sha = _read_bound_json_file(smoke_authorization_path)
     _require(isinstance(auth, dict) and frozenset(auth) == _AUTH_KEYS
              and auth.get("schema") == AUTH_SCHEMA and auth.get("status") == AUTH_STATUS
@@ -2434,12 +2243,6 @@ def _validate_persisted_tier2_package(smoke_root, receipt):
 
 
 def inspect_smoke_recovery_state(smoke_manifest_path, smoke_authorization_path):
-    """Classify a consumed smoke without executing, retrying, deleting, or creating any byte.
-
-    A persisted authenticated smoke receipt is the sole boundary after which MD must never be repeated.
-    Tier-2 output without a sealed package is reported for bounded human handling; it is not silently
-    overwritten.  Only an already sealed Tier-2 package may proceed to the no-execution terminal finalizer.
-    """
     auth, manifest, root = _load_recovery_authority(smoke_manifest_path, smoke_authorization_path)
     package_path = os.path.join(root, "tier2_package.json")
     terminal_path = os.path.join(root, SMOKE_TIER2_TERMINAL_RELNAME)
@@ -2519,7 +2322,6 @@ def _persist_terminal_for_completed_package(root, auth, receipt, package):
 
 
 def finalize_smoke_tier2_recovery(smoke_manifest_path, smoke_authorization_path):
-    """Explicit no-MD/no-Tier-2-execution finalizer for an already sealed package and live lease."""
     state = inspect_smoke_recovery_state(smoke_manifest_path, smoke_authorization_path)
     _require(state["can_finalize_without_execution"],
              "smoke_recovery_requires_execution_forbidden:%s" % state["state"])
@@ -2540,19 +2342,11 @@ def finalize_smoke_tier2_recovery(smoke_manifest_path, smoke_authorization_path)
 
 
 def run_smoke(smoke_manifest_path, smoke_authorization_path):
-    """PUBLIC smoke entry -- STRICTLY two paths. The post-run evidence producer is FIXED here
-    (`_fixed_transcript_producer`); there is no parameter through which a caller can supply transcripts.
-    The same one-shot execution then runs the fixed 2x4 energy-menu/XVG producer, freezes the four GGG
-    stage EDR anchors, and O_EXCL-persists ``tier2_package.json`` for prep.  The injectable smoke form lives
-    in the private `_run_smoke_core` for mechanics tests only."""
     receipt = _run_smoke_core(smoke_manifest_path, smoke_authorization_path,
                               _fixed_transcript_producer)
     auth, _auth_sha = _read_bound_json_file(smoke_authorization_path)
     root = auth["authorized_smoke_root"]
-    # Persist the completed smoke receipt before Tier-2.  If the fixed energy producer fails, recovery has
-    # exact smoke evidence and the resource lease intentionally remains held.
     _persist_json_o_excl(os.path.join(root, "smoke_receipt.json"), receipt)
-    # Local import avoids an import cycle: Tier-2 imports this module to reuse the exact trust primitives.
     import wp2_m3_tier2_package_v0_1 as tier2
     package = tier2.build_package(receipt, receipt["tier2_stage_artefacts"],
                                   receipt["gmx_toolchain"], receipt["source_closure_digest"])

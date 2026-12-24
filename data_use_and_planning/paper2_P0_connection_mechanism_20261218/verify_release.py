@@ -1,4 +1,4 @@
-"""Local read-only release assertions. No original trajectory rerun."""
+"""Check the delivered tables of this folder."""
 from pathlib import Path
 import json
 import numpy as np

@@ -1,12 +1,5 @@
 #!/usr/bin/env python3
-"""WFD four-cell distance-conditional analysis (definitions in READING_NOTE.md, written before computation).
-
-Reads only the TARGET_FRAMES.npz of the 24 signed-off runs; reads no trajectories, runs no MD.
-- source loading and sha chain: the original integration core integrate_n200.load_run (bytes unchanged);
-- d binning: the d column of the frozen binner mono_bin_contract.encode_seven_readouts;
-- two cells on a single background: the original conditional algorithm analyze_conditional_sites.standardize (bytes unchanged);
-- four-cell common standardization: the multi-cell generalization of standardize; given only two cells it must equal the original function item by item.
-"""
+"""WFD four-cell analysis conditional on the site distance."""
 import csv
 import datetime
 import hashlib
@@ -153,7 +146,6 @@ def histograms(run, s, e, grid):
 
 
 def standardize_cells(cs, ss):
-    """Multi-cell generalization of the original standardize: common support = every run of every cell has records in that bin; q = the bin-wise minimum of the mean populations of the cells, then renormalized."""
     names = list(cs)
     n = {g: cs[g].sum(1) for g in names}
     need(all((n[g] > 0).all() for g in names), 'empty_run_coverage')
@@ -216,7 +208,6 @@ def main():
                         'pairwise': {}, 'four_cell': {}}
                 for t in TARGETS:
                     arr = {c: (np.array([h[0][t][0] for h in hist[c]]), np.array([h[0][t][1] for h in hist[c]])) for c in CELLS}
-                    # two cells on a single background: call the original standardize verbatim (first group TA, second group TOFF)
                     for bg, (toff, ta) in (('partners_A', ('OFF/A', 'A/A')), ('partners_OFF', ('OFF/OFF', 'A/OFF'))):
                         res = alg.standardize(arr[ta][0], arr[ta][1], arr[toff][0], arr[toff][1])
                         mine = standardize_cells({'TA': arr[ta][0], 'TOFF': arr[toff][0]}, {'TA': arr[ta][1], 'TOFF': arr[toff][1]})
@@ -247,7 +238,6 @@ def main():
                         resp[layer] = {'target_OFF_minus_A_given_partners_A': stats(k_a),
                                        'target_OFF_minus_A_given_partners_OFF': stats(k_off),
                                        INTERACTION: stats(k_off - k_a)}
-                    # full-record four-cell responses must equal the signed-off static replay box by box (zero partner is a readout new to this analysis; checked separately against the 1−O coverage)
                     if t not in ('zero_partner',):
                         for i, b in enumerate(boxes):
                             for kind in (*KINDS, INTERACTION):

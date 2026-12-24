@@ -1,4 +1,4 @@
-"""Read archived cache independently with a disjoint-set forest, then tabulate."""
+"""Tabulate the contacts followed by trace.py, with components from a disjoint-set forest."""
 import os
 for v in 'OMP_NUM_THREADS OPENBLAS_NUM_THREADS MKL_NUM_THREADS VECLIB_MAXIMUM_THREADS'.split():
     os.environ[v] = '1'

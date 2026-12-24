@@ -1,4 +1,4 @@
-"""Equal frame weights, equal paired starts. H−A for each version; then native−adapted."""
+"""Averages of the native-bead runs with equal frame and start weights: H - A per version, then native - adapted."""
 from measure_native import *
 import pandas as pd
 

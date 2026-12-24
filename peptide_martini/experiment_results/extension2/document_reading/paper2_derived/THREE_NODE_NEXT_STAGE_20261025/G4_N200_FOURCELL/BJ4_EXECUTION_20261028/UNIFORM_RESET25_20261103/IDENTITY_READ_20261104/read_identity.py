@@ -1,12 +1,5 @@
 #!/usr/bin/env python3
-"""G4 N200 uniform reset25, 36 runs: identity-layer read (definitions in READING_NOTE.md, fixed before computation).
-
-- Per run: check the binding chain (ROOT d9e0c523 -> science receipt -> identity files -> science source), then call the accepted independent auditor
-  audit_replay.audit_one for a full replay (bytes unchanged, production core not imported);
-- KWW four cells, WKW homogeneous: five_responses / statistics of the original WFD integration core (bytes unchanged, functions only called), event quantities and 4x4 transitions;
-- WFD side by side: event quantities taken from the signed-off B12 candidate (and checked by recomputation with the same formula); 4x4 transitions additionally computed with the same formula from the signed-off RUN_EVENTS.
-Reads only small local files; no trajectories read, no MD run. Usage: python3 -B read_identity.py
-"""
+"""Partner identities in the 36 200-peptide KWW and WKW runs."""
 import csv
 import datetime
 import hashlib
@@ -34,10 +27,10 @@ STATIC_ROOT = U / 'READ_20261104/ROOT_ACCEPTANCE.json'
 B12 = D / 'BJ5_ORIGINAL_AAF4_20261029/WFD_EXECUTION_20261101/NUMERICAL_RECHECK_20261101/ATOMCOUNT_RECOVERY_20261101/SCIENCE_B12_20261103'
 WFD_QUEUE = TN / 'WFD_N200_FOURCELL/package/QUEUE.json'
 WFD_NEW, WFD_OLD = B12.parent / 'COLLECTED/wfd24/remote/work', B12.parents[1] / 'SEGMENTED_COLLECTED/wfd24/remote/work'
-PIN = dict(G4CORE='292aa60e4313bdf415a49f7b01ea2ff91d5ef93d8d122826be756a9f427a6e7c',
-           WFDCORE='67af167ca9d1919376d18a3b5bdc789d1145e8455a512322a1adb6db948efaaa',
-           AUDITOR='4a861d19e4347d2b56b61d40c729a1cfde5372c65ad1c72e1567d82af0c84c17',
-           CONSUMER='c08b1b4114226fd9a38e270395e050a9d0db54fa878f5d71e959239a7cb521af',
+PIN = dict(G4CORE='4b4d27cf82f3f9806223ce02578df9f185291c3c2c8997060049235dea1425ca',
+           WFDCORE='1a58eff4b2b516c049c1c04d0a8951d5e9392d8ab482f5e5bb99a42cac20d898',
+           AUDITOR='fc68f7bf7d3ace72e458e5f11722cf64766c869fef88f8cd5943551486f7e1bb',
+           CONSUMER='9e14d16f87c4758d86db0f58118162f682a34b3604a3cec4db8785ace7c6fafb',
            CONSUMER_NOTE='30b5e987470e3a9987bc9ed7623a3e813c9194f2e024080917c90ac0d76951c6',
            STATIC_ROOT='d9e0c523c10ebe00297129c2d53a4e04273cf6570df42ad65facb01eb7a60d1d',
            B12_ROOT='142d7a9d487eaf5fa4a7bf08ab01bdf7ffe45ebc149ac4fdfb4d12ff81311a69')
@@ -87,7 +80,6 @@ EF, LAGS, ROLES, WINDOWS, KINDS = wfd.EVENT_FIELDS, wfd.EVENT_LAGS, wfd.EVENT_RO
 
 
 def readouts(ev):
-    """Readouts of one run: event quantities (equal-time-pair means and coverage) + union 4x4 counts per time pair and their row and column sums."""
     vals, cov = {}, {}
     for lag in LAGS:
         for win in WINDOWS:
@@ -202,7 +194,6 @@ def homogeneous(rows, runs, label):
 
 
 def wfd_signed_events(cand, recomputed):
-    """Paired responses of the event quantities of the signed-off B12, arranged by this script's readout keys; also checked item by item to equal the recomputation with the same formula."""
     out = {}
     for batch in ('A', 'B', 'ALL6'):
         g = cand['identity_event_integration']['groups']['WFD_' + batch]

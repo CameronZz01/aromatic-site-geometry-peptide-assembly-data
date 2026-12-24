@@ -1,4 +1,4 @@
-"""Only in the 500-700 ns window. Compare per-network-edge chemistry in an identical frame."""
+"""Contact chemistry per network edge in identical frames, 500-700 ns."""
 from bridges import *
 from P0b.roles import TRIANGLE,BRIDGE
 def compare():

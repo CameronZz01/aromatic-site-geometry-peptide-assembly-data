@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""G4 N200 uniform reset25 read of 36 runs (definitions in READING_NOTE.md, fixed in writing before computation).
-
-Step 1: d overlap for KWW (frozen binner d column + original standardize + WFD standardize_cells, none with bytes changed);
-Step 2: the original integration kernel integrate_n200.py is run as a whole (bytes unchanged);
-Step 3: the 22 old-protocol runs and the KWW_A1 consistent-DP re-check are listed side by side as protocol sensitivity, not mixed into the primary means.
-Reads only the small science files received on this machine; does not read trajectories, does not run MD. Usage: python3 -B read_uniform.py
-"""
+"""Responses of the 36 200-peptide KWW and WKW runs."""
 import csv
 import datetime
 import hashlib
@@ -24,8 +18,8 @@ EXE = U.parent
 G4 = EXE.parent
 D = G4.parents[1]
 INTEGRATOR = EXE / 'integrate_n200.py'
-INTEGRATOR_SHA = '292aa60e4313bdf415a49f7b01ea2ff91d5ef93d8d122826be756a9f427a6e7c'
-READER_SHA = '25f71cfb0301ad1785231a530d0f787ec53bcd1a802934f72416f506f83ebd8d'
+INTEGRATOR_SHA = '4b4d27cf82f3f9806223ce02578df9f185291c3c2c8997060049235dea1425ca'
+READER_SHA = '9cfe28c962910676eedfcba1a0b14fc5cc50da7a33a4ce0742df46467523b5ed'
 QUEUE = G4 / 'package/QUEUE.json'
 PROTOCOL = 'double_steep_reset25_emstep1e-4_total30000_v1'
 WFDC = D / 'BJ5_ORIGINAL_AAF4_20261029/WFD_EXECUTION_20261101/NUMERICAL_RECHECK_20261101/ATOMCOUNT_RECOVERY_20261101/DISTANCE_CONDITIONAL_20261103/wfd_distance_conditional.py'
@@ -64,7 +58,6 @@ def rel(p):
 
 
 def merge(rows):
-    """Merge the science directories of the two machines into one: link, do not copy, do not change."""
     m = HERE / 'MERGED_SCIENCE'
     m.mkdir(exist_ok=True)
     where = {}
@@ -156,7 +149,6 @@ def d_overlap(rows, merged, wfdc):
 
 
 def responses(y):
-    """Four-corner target values y[cell][field] -> five paired responses (same formula as the original integration kernel)."""
     out = {}
     for f in FIELDS:
         a = y['OFF/A'][f] - y['A/A'][f]
@@ -192,7 +184,6 @@ def protocol_sensitivity(new):
             rid = f"g4n200__KWW__{'TA' if t == 'A' else 'TOFF'}__{'PA' if p == 'A' else 'POFF'}__A1"
             y[c] = {f: num(newm[(rid, win)][f]) for f in FIELDS}
         a1['uniform_reset25'][win] = dict(protocols={c: PROTOCOL for c in CELLS}, responses=responses(y))
-    # the per-box responses of new-protocol A1 must be identical to the original integration kernel's results
     for win, _, _ in WINS:
         pair = next(p for p in new['groups']['KWW_A']['windows'][win]['paired_common_box_responses'] if p['common_id'] == 'KWW_A1')
         for f in FIELDS:

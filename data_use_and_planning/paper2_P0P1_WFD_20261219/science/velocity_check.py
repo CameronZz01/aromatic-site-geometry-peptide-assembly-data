@@ -1,4 +1,4 @@
-"""Descriptive after the B readout. Recover same-mother, same-velocity differences."""
+"""Differences between branches that share the parent frame and the velocities (descriptive)."""
 from pathlib import Path
 from statistics import mean,stdev
 import csv,hashlib,json

@@ -1,4 +1,4 @@
-"""Local XTC/TRR/EDR readout. No MD. --test uses synthetic controls and static inputs only."""
+"""Extract edges, water contacts and energies of the branch runs; --test runs constructed controls."""
 from inputs import *
 import ctypes as ct, sys, tempfile, subprocess, time
 from concurrent.futures import ProcessPoolExecutor

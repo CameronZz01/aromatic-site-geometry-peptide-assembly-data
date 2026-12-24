@@ -1,10 +1,4 @@
-"""Inspectable heavy-only native-frame projection with symmetric terminal sets.
-
-This is an explicit NEW observable definition, not a native hydrogen-containing
-martinize mapping and not a force-field/topology edit. Root must adopt its
-definition before scientific use. All native hydrogen identities are checked;
-only the projection excludes them. CHARMM OT1/OT2 are never renamed.
-"""
+"""Project heavy atoms of native frames, with symmetric terminal groups."""
 from __future__ import annotations
 
 import hashlib
@@ -15,8 +9,8 @@ import sys
 
 BASE = Path(__file__).resolve().parent.parent
 PINS = {
-    "mono_aa_cg_mapping.py": "6e7bdcfa84c02be916caa695c9ababbad04492a62cb989c09f53eb1d9b1eda94",
-    "native_identity/mono_aa_native_identity_v0_1.py": "833f1fd667ef22ac331a2093afb498306242f58f54c718ea815f0e4ae18da5bc",
+    "mono_aa_cg_mapping.py": "d69178609d91aa2e88ccf5ef1ca0917d5afad0bc305315f7b70eab8116326895",
+    "native_identity/mono_aa_native_identity_v0_1.py": "15cdc049f928ed0982940030af62c1d86d54827f6b9f9f43f483203cd7f6d347",
     "native_identity/native_identity_contract_v0_1.json": "afbc6b2daa69937e05bf97aa73572e843f8dd60d04332da681295d4faeb70015",
 }
 
@@ -68,8 +62,6 @@ def project_native_frame(native_atoms, whole_coordinates_nm, itp, sequence, conf
     for site in topology:
         declared = {name: weight for name, weight in rules[site["resname"]][site["name"]].items()
                     if not name.startswith("H") and weight > 0}
-        # Legacy source groups list alternative O/O1/O2 names; the bound full
-        # inventory proves which names really exist. No absent name is aliased.
         absent = [name for name in declared if (site["resid"], name) not in indexed]
         group = {name: weight for name, weight in declared.items() if name not in absent}
         if site["resid"] == 3 and site["name"] == "BB":

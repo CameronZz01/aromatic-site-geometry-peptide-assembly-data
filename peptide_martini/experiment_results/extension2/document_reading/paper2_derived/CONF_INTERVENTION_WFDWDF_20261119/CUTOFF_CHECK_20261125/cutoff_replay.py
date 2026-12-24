@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline CI-24 replay. No download, submission or partial scientific results."""
+"""Recount the 24 intervention runs at other contact cutoffs."""
 import argparse
 import hashlib
 import importlib.util

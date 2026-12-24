@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Pure morphology-mark primitives for one make-whole finite cluster.
-
-The module does not reconstruct periodic coordinates or define clusters.
-Callers must supply already make-whole bead coordinates and the frozen
-association-cluster membership.  No hard morphology class is produced.
-"""
+"""Shape measures of one whole finite cluster."""
 
 from __future__ import annotations
 
@@ -19,7 +14,7 @@ ANALYSIS_MIN_MOLECULES = 4
 
 
 class MorphologyMarksError(ValueError):
-    """Raised for malformed or non-finite mark inputs."""
+    pass
 
 
 _NUMERIC_FIELDS = (
@@ -133,17 +128,7 @@ def compute_shape_marks(
     point_weights: object | None = None,
     trace_tol: float = TRACE_TOL_NM2,
 ) -> dict[str, object]:
-    """Compute population-covariance shape marks for one point cloud.
-
-    Eigenvalues are ordered ``lambda1 >= lambda2 >= lambda3``.  With
-    ``T=sum(lambda)``, ``b=lambda1-(lambda2+lambda3)/2`` and
-    ``c=lambda2-lambda3``, the relative marks are ``A=b/T``, ``C=c/T`` and
-    ``kappa2=A**2 + 0.75*C**2``.
-
-    Fewer than two points and a trace at/below ``trace_tol`` are legitimate
-    non-computable geometries and return an explicit reason.  Malformed or
-    non-finite inputs raise :class:`MorphologyMarksError`.
-    """
+    """Compute population-covariance shape marks for one point cloud."""
 
     points = _points_array(points_nm)
     if not isinstance(trace_tol, (int, float)) or isinstance(trace_tol, bool):
@@ -170,9 +155,6 @@ def compute_shape_marks(
     eigenvalues_asc, eigenvectors_asc = np.linalg.eigh(tensor)
     if not np.all(np.isfinite(eigenvalues_asc)):
         return _not_computable(n_points, "nonfinite_eigendecomposition")
-    # A covariance matrix is positive semidefinite.  Clamp only round-off-sized
-    # negative eigenvalues; a materially negative value indicates a broken
-    # calculation and must fail hard.
     negative_tolerance = max(trace_tol, 1.0e-12 * float(np.max(np.abs(tensor))))
     if float(np.min(eigenvalues_asc)) < -negative_tolerance:
         raise MorphologyMarksError("shape_tensor_not_positive_semidefinite")
@@ -320,14 +302,6 @@ def compute_cluster_marks(
     bead_names: Iterable[str],
     masses_amu: object,
 ) -> dict[str, object]:
-    """Compute the four frozen representations for one finite cluster.
-
-    Each molecule contributes equal total weight to the cluster tensor.  For
-    the two molecular-center representations this is one point per molecule;
-    for BB-only and all-bead diagnostics, per-bead weights within each
-    molecule sum to one.
-    """
-
     positions = _points_array(positions_nm)
     if len(positions) == 0:
         raise MorphologyMarksError("empty_cluster")

@@ -1,24 +1,4 @@
-"""WP2 adapted-M3 EXACT38 topology/mass registry (CANDIDATE v0.2.1) -- master-plan M3-2.
-
-SUPERSEDES wp2_m3_exact38_registry_v0_1.py (which carried the v0.2 schema under a v0_1 filename). v0.2
-closes the version/schema mismatch and splits the trust boundary:
-
-  validate_synthetic_exact38_registry(registry, ff_mass_table)  -> a candidate result over a FIXTURE FF
-      table (explicitly NOT cluster-bound); for synthetic qualification only.
-
-  validate_cluster_exact38_registry(registry, ff_bytes)         -> the FINAL result: the FF mass table is
-      forced through the SHA-pinned loader (no caller-supplied table), and the frozen FF SHA is recorded.
-
-  bind_composition_to_native_itp(sequence, native_itp_bytes, native_itp_sha256, beads) -> the per-sequence
-      composition is bound row-by-row to the SHA-pinned native ITP [atoms] rows; the syntax adapter's
-      receipt is only a type-diff witness, never the source of truth for identity/charge.
-
-Lane-A native ITP evidence narrows the mass policy: an explicit eighth-column ITP mass is authoritative and
-is preserved across atomtype adaptation; only rows without an override inherit the adapted atomtype's
-SHA-pinned FF default.  Each registry bead records its resolved model_mass, mass_source, and physical versus
-virtual-site role, all rebound to the golden native ITP during final validation. Ordered particle identity
-(row_ordinal 1..N, atom_nr unique). Reads no science value; runs no GROMACS; not an authorization.
-"""
+"""Topology and mass registry of the 38 tripeptides (adapted Martini 3)."""
 from __future__ import annotations
 
 import hashlib
@@ -38,14 +18,11 @@ SUPERSEDES = "wp2_m3_exact38_registry_v0_1.py"
 FROZEN_FF_SHA256 = "0ecbf0ff334b2ec21dc5e3151aca42167b977bc2aed41eb2a44bd8c997754894"
 FROZEN_FF_RELPATH = "peptide_martini/martini3/martini_v3.0.0.itp"
 NOT_YET_MATERIALIZED = "NOT_YET_MATERIALIZED_FROM_CLUSTER_MARTINIZE3"
-# Golden anchor for the frozen exact38 native-ITP manifest (sequence -> path/size/sha256). A real digest
-# is written here when the cluster freezes the 38 martinized ITPs; until then it is a sentinel and the
-# final validator fails closed. This is what stops a rogue ITP + recomputed SHA from self-anchoring.
 EXACT38_NATIVE_ITP_MANIFEST_DIGEST = "NOT_YET_FROZEN_EXACT38_NATIVE_ITP_MANIFEST"
 _ITP_MANIFEST_ENTRY_KEYS = ("path", "size", "sha256")
 _BEAD_KEYS = ("row_ordinal", "atom_nr", "residue_index", "residue", "bead_name", "cgnr",
               "native_type", "adapted_type", "charge", "model_mass", "mass_source", "particle_role")
-_ITP_ATOM_COLUMNS = (7, 8)                    # nr type resnr residue atom cgnr charge [explicit mass]
+_ITP_ATOM_COLUMNS = (7, 8)
 _MASS_SOURCES = frozenset({"itp_explicit_override", "adapted_atomtype_ff_default"})
 _PARTICLE_ROLES = frozenset({"physical", "virtual_site"})
 
@@ -55,7 +32,7 @@ def _is_sha(value):
 
 
 class Exact38RegistryError(Exception):
-    """Fail-closed refusal while validating the exact38 topology/mass registry."""
+    pass
 
 
 def _require(cond, err):
@@ -68,7 +45,6 @@ def _digest(value):
                                      ensure_ascii=False, allow_nan=False).encode("utf-8")).hexdigest()
 
 
-# ---------------------------- SHA-pinned FF mass resolution ----------------------------
 def parse_ff_atomtype_masses(ff_text):
     _require(isinstance(ff_text, str), "ff_text_not_str")
     masses, in_atomtypes = {}, False
@@ -108,7 +84,6 @@ def validate_ff_mass_table(ff_mass_table):
     return ff_mass_table
 
 
-# ---------------------------- per-bead / per-sequence validation ----------------------------
 def _resolve_bead(bead, ff_mass_table, where):
     _require(isinstance(bead, dict) and set(bead) == set(_BEAD_KEYS), f"{where}_bead_keys_invalid")
     for key in ("row_ordinal", "atom_nr", "residue_index", "cgnr"):
@@ -153,8 +128,6 @@ def _validate_sequence(sequence, entry, ff_mass_table):
     beads = entry["beads"]
     _require(isinstance(beads, list) and beads, f"registry_no_beads:{sequence}")
     resolved = [_resolve_bead(b, ff_mass_table, sequence) for b in beads]
-    # ORIGINAL list order must be 1..N item-by-item (NO sort tolerance) -- a misordered [3,2,1] in ANY of the
-    # 38 sequences must STOP, so composition/topology/coords/identity all consume one canonical ordered list.
     _require([r["row_ordinal"] for r in resolved] == list(range(1, len(resolved) + 1)),
              f"{sequence}_row_ordinal_not_1_to_n")
     _require(len({r["atom_nr"] for r in resolved}) == len(resolved), f"{sequence}_atom_nr_not_unique")
@@ -185,7 +158,6 @@ def _validate_registry(registry, ff, source, extra):
 
 
 def validate_synthetic_exact38_registry(registry, ff_mass_table):
-    """Synthetic qualification over a FIXTURE FF table -- explicitly NOT cluster-bound."""
     ff = validate_ff_mass_table(ff_mass_table)
     return _validate_registry(registry, ff, "SYNTHETIC_FIXTURE_NOT_CLUSTER_BOUND",
                               {"mass_binding_state": "REGISTRY_DECLARED_NOT_ITP_BOUND",
@@ -193,9 +165,6 @@ def validate_synthetic_exact38_registry(registry, ff_mass_table):
 
 
 def validate_ff_bound_composition_unbound(registry, ff_bytes):
-    """FF trust only: the FF table is forced through the SHA-pinned loader (no caller-supplied table) and
-    the frozen FF SHA is recorded. The per-sequence COMPOSITION is NOT yet bound to the native ITPs, so
-    this is explicitly NOT cluster-bound -- use validate_final_exact38_registry for the final closure."""
     ff = load_frozen_ff_mass_table(ff_bytes)
     return _validate_registry(registry, ff, "CLUSTER_SHA_PINNED_FF",
                               {"binding_state": "FF_BOUND_COMPOSITION_UNBOUND", "cluster_bound": False,
@@ -203,10 +172,7 @@ def validate_ff_bound_composition_unbound(registry, ff_bytes):
                                "frozen_ff_sha256": FROZEN_FF_SHA256})
 
 
-# ---------------------------- adapter / native-ITP binding ----------------------------
 def assert_adapter_matches_registry(sequence, native_itp_text, registry):
-    """ORDERED tie: the adapter's substituted rows (row order) EXACTLY equal the registry's substituted
-    beads (row order). Duplicate identical beads cannot collapse (no set). Type-diff evidence only."""
     _require(sequence in registry, f"sequence_not_in_registry:{sequence}")
     out = ADAPTER.adapt_peptide_itp(native_itp_text)
     ADAPTER.verify_only_types_changed(native_itp_text, out["adapted_text"])
@@ -275,8 +241,6 @@ def _native_itp_virtual_site_nrs(itp_text, atom_nrs):
 
 def _bind_composition_to_native_itp(sequence, native_itp_bytes, expected_size, expected_sha256, beads,
                                     ff_mass_table):
-    """Bind each registry bead row-by-row to the native ITP [atoms] rows. The expected size + SHA come
-    from the golden-anchored manifest (NOT a caller assertion), so a rogue ITP cannot self-anchor."""
     _require(isinstance(native_itp_bytes, (bytes, bytearray)), f"{sequence}_native_itp_not_bytes")
     raw = bytes(native_itp_bytes)
     _require(len(raw) == expected_size, f"{sequence}_native_itp_size_ne")
@@ -284,7 +248,7 @@ def _bind_composition_to_native_itp(sequence, native_itp_bytes, expected_size, e
     rows = _native_itp_atom_rows(raw.decode("utf-8"))
     _require(len(rows) == len(beads), f"{sequence}_bead_count_ne_itp:{len(beads)}vs{len(rows)}")
     site_nrs = _native_itp_virtual_site_nrs(raw.decode("utf-8"), [int(row[0]) for row in rows])
-    by_ordinal = beads                                          # consume ORIGINAL order (no sort tolerance)
+    by_ordinal = beads
     _require([b["row_ordinal"] for b in by_ordinal] == list(range(1, len(rows) + 1)),
              f"{sequence}_row_ordinal_not_1_to_n")
     n_overrides = 0
@@ -318,9 +282,6 @@ def _bind_composition_to_native_itp(sequence, native_itp_bytes, expected_size, e
 
 
 def _validate_native_itp_manifest(manifest):
-    """The frozen exact38 native-ITP manifest: sequence -> {path, size, sha256}, covering all 38, whose
-    OWN digest must equal the golden constant. The golden anchor prevents a caller from rebuilding the
-    manifest against rogue ITPs."""
     _require(isinstance(manifest, dict) and set(manifest) == set(CANONICAL_SEQUENCES),
              f"itp_manifest_coverage_ne_38:{len(manifest)}")
     for seq in CANONICAL_SEQUENCES:
@@ -337,10 +298,6 @@ def _validate_native_itp_manifest(manifest):
 
 
 def validate_final_exact38_registry(registry, ff_bytes, native_itp_manifest, itp_reader):
-    """FINAL closure: FF forced through the SHA loader AND the per-sequence composition bound row-by-row
-    to the 38 native ITPs named by the golden-anchored manifest. The validator reads each ITP via
-    `itp_reader(path)` and rehashes it against the MANIFEST's size/SHA -- the caller passes no expected
-    SHA, so a rogue ITP cannot self-anchor. Returns FF_BOUND_COMPOSITION_BOUND / cluster_bound=True."""
     ff = load_frozen_ff_mass_table(ff_bytes)
     base = _validate_registry(registry, ff, "CLUSTER_SHA_PINNED_FF", {})
     manifest = _validate_native_itp_manifest(native_itp_manifest)

@@ -1,9 +1,7 @@
-"""Do contacts between clusters last less long because the clusters are smaller? Clusters of at least 5% of the box, adapted beads.
+"""Time joined and meetings of clusters by the size of the smaller cluster (adapted beads).
 
-  python contact_size_check.py CC5.npz OUT_DIR
-cluster_contacts_by_size.tsv: time kept together and meetings, by the size of the smaller cluster, packings pooled.
-cluster_contacts_size_adjusted.tsv: difference in time kept together (term or terms removed minus unmodified), as measured and
-after a least-squares fit with quadratic terms in the logarithms of both cluster sizes; intervals from resampling whole boxes."""
+Usage: python contact_size_check.py CC5.npz OUT_DIR
+"""
 import csv, sys
 from pathlib import Path
 import numpy as np

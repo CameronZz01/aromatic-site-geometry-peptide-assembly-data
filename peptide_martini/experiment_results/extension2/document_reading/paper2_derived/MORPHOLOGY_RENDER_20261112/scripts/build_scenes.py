@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""Turn dumped frames into PDB scenes for PyMOL: whole molecules inside the box, chain letter = rank of the connected component.
-
-  python3 -I -B build_scenes.py --node bj1 --run WFD_r2_A --times 349500 [--out ../scenes]
-Chains: A = largest component of the qualified association graph; B-F = the next five; G = other components of two or
-more molecules; H = single molecules. B-factor = size of the molecule's component as a fraction of the box.
-Each scene gets a json with the numbers shown in the gallery (largest component, number of components, spanning).
-"""
+"""Turn dumped frames into PDB scenes for PyMOL: whole molecules, one chain letter per component."""
 import argparse
 import json
 import sys
@@ -22,7 +16,6 @@ RANK_CHAINS = 'ABCDEF'
 
 
 def spans(x, box, edges, members):
-    """Does this component connect to its own periodic image (a cycle of links with a non-zero lattice shift)."""
     members = [int(m) for m in members]
     inside = set(members)
     centre = x.mean(axis=1)
@@ -36,7 +29,7 @@ def spans(x, box, edges, members):
     while queue:
         i = queue.pop(0)
         for j in nbr[i]:
-            s = shift[i] + np.round((centre[j] - centre[i]) / box) * -1.0      # image of j that lies next to the placed image of i
+            s = shift[i] + np.round((centre[j] - centre[i]) / box) * -1.0  # image of j that lies next to the placed image of i
             if j not in shift:
                 shift[j] = s
                 queue.append(j)
@@ -65,8 +58,6 @@ def scene(node, run, time_ps, out):
     name = '%s_t%07d' % (run, int(time_ps))
     out.mkdir(parents=True, exist_ok=True)
     M.write_pdb(out / (name + '.pdb'), x, atoms, bonds, chain, bfac, box=box, title='%s %.1f ns' % (run, time_ps / 1000.0))
-    # second scene: every component that does not span the box is put together across the periodic boundaries and moved
-    # so that its centre lies inside the box; a spanning component has no single whole image and is left as it is
     whole, spanning = x.copy(), []
     for l, c in zip(ranked, counts):
         if c == 1:

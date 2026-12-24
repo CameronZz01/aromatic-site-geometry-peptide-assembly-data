@@ -1,30 +1,5 @@
 #!/usr/bin/env python3
-"""Per-run integer tables for the hetero WFD/WDF boxes (design C; records, masks and pools as in design v2.1 section 3).
-
-This file is hetero_tables.py of the first hetero pack (HETERO_AA24_CG6_20261110/downstream) with the pair replaced:
-X = WFD (species code 0, the role KWW had), Y = WDF (code 1, the role WKW had). The counting functions are unchanged.
-
-  new hetero run   hetero_tables.py --arm (AA|CG) --run-id RID --collected DIR --locks DIR --out DIR
-  signed old data  hetero_tables.py --arm AA --run-id RID --sites SAMPLED_EVENTS600.npz --out DIR [--pseudo-species FILE.json]
-  fixture          hetero_tables.py --arm CG --run-id fixture__... --sites SITE_KEYS.npz --peptides PEPTIDE_FRAMES.npz --fixture --out DIR
-
-Input: the raw array file of a reader (AA: SCIENCE/SITE_FRAMES_100PS.npz; CG: SCIENCE/SITE_KEYS.npz with
-SCIENCE/PEPTIDE_FRAMES.npz), or a signed pure-system file with the same key encoding (SAMPLED_EVENTS600.npz).
-Output: DIR/TABLES.npz and DIR/TABLES.json. Counts only; the single non-integer content is the pair of sums
-kept with the ring-geometry histograms of the AA arm. No proportion is formed in this program.
-
-Record: (time point, focal peptide, partner peptide), every ordered pair of different peptides.
-Mask: F1P1*1 + F1P2*2 + F2P1*4 + F2P2*8 (F focal site, P partner site, each in its own chain order).
-Pair type: focal > partner, X>X, X>Y, Y>X, Y>Y (X = WFD, Y = WDF).
-
-What an input is, is decided from its content, not from the run id typed on the command line (see gate()):
-a file whose sha256 is listed in KNOWN_INPUTS.json is signed pure-system data or the engineering fixture and needs no
-lock; every other file is treated as a new hetero array. A new hetero array is read only as a production run of the
-package run list, with the receipt of the registered reader, under the locks of design section 7, and only when every
-planned run of its arm is finished (read over its full length, or declared terminal). Rehearsal boxes are never read.
---collected DIR holds one sub-folder per planned run: <run id>/READ_TECHNICAL.json and <run id>/SCIENCE/ as the reader
-wrote them, or <run id>/TERMINAL_DECLARATION.json for a run that will not be read.
-"""
+"""Integer tables of one mixed WFD/WDF run."""
 import argparse
 import hashlib
 import json
@@ -35,26 +10,24 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 SCHEMA = 'hetero-tables-v2'
 HERE = Path(__file__).resolve().parent
-PACKAGES = (HERE.parent / 'package',                                             # the AA pack
-            HERE.parent.parent / 'HETERO_WFDWDF_CG6_20261114' / 'package')        # the matched CG pack (a pack of its own)
+PACKAGES = (HERE.parent / 'package',
+            HERE.parent.parent / 'HETERO_WFDWDF_CG6_20261114' / 'package')
 ARRAY_NAMES = {'AA': 'SITE_FRAMES_100PS.npz', 'CG': 'SITE_KEYS.npz'}
 NEW_KINDS = {'AA': 'hetaa', 'CG': 'hetcg'}
 N = 32
 TYPES = ('X>X', 'X>Y', 'Y>X', 'Y>Y')
 SEQ_CODE = {'WFD': 0, 'WDF': 1}
-PI = (0, 1, 4, 5, 2, 3, 6, 7, 8, 9, 12, 13, 10, 11, 14, 15)       # the same contact pattern seen from the partner's side
+PI = (0, 1, 4, 5, 2, 3, 6, 7, 8, 9, 12, 13, 10, 11, 14, 15)  # the same contact pattern seen from the partner's side
 CLASSES = {'E1': (1, 2, 4, 8), 'FOCAL2': (5, 10), 'PARTNER2': (3, 12), 'SAME': (9,), 'CROSS': (6,), 'E3': (7, 11, 13, 14), 'E4': (15,)}
 OPP_FIELDS = ('possible_ordered_pairs', 'contact_records', 'distinct_ordered_pairs_with_contact', 'times_with_contact', 'times')
-DIST_EDGES_NM = [round(0.02 * i, 2) for i in range(76)]            # 75 bins of 0.02 nm, then one overflow bin
-ANGLE_EDGES_DEG = [5 * i for i in range(19)]                        # 18 bins of 5 degrees
+DIST_EDGES_NM = [round(0.02 * i, 2) for i in range(76)]  # 75 bins of 0.02 nm, then one overflow bin
+ANGLE_EDGES_DEG = [5 * i for i in range(19)]  # 18 bins of 5 degrees
 DOWNSTREAM_FILES = ('hetero_tables.py', 'hetero_readout.py', 'KNOWN_INPUTS.json')
 ARMS = {
-    # AA: 0.1 ns grid from 10.0 to 600.0 ns. Static pool = earlier end points of the 1 ns pairs (2891 time points per window).
     'AA': dict(first_ps=10000.0, step_ps=100.0, frames=5901, n_t=2891,
                windows={'main': dict(static=(10000.0, 299000.0), pairs=(10000.0, 300000.0)),
                         'main_shift300': dict(static=(310000.0, 599000.0), pairs=(310000.0, 600000.0))},
                lags={'tau1000ps': 10, 'tau10000ps': 100}, static_points=2891, pair_counts={'tau1000ps': 2891, 'tau10000ps': 2801}),
-    # CG: 1 ns grid from 0.5 to 599.5 ns. Static pool = all 300 frames of a window (as the E9 reference).
     'CG': dict(first_ps=500.0, step_ps=1000.0, frames=600, n_t=300,
                windows={'main': dict(static=(500.0, 299500.0), pairs=(500.0, 299500.0)),
                         'late': dict(static=(300500.0, 599500.0), pairs=(300500.0, 599500.0))},
@@ -112,9 +85,6 @@ def known_inputs():
 
 
 def plan():
-    """The formal run lists (contract/RUNS.json of the AA pack and of the matched CG pack), each accepted only as the file
-    listed in its own package manifest. Returns (rows by run id, identity of the packs: the sha256 of the sorted manifest
-    sha256 values joined by newlines)."""
     rows, manifests = {}, []
     for package in PACKAGES:
         if not package.is_dir():
@@ -136,8 +106,6 @@ def planned(rows, arm):
 
 
 def check_locks(locks, manifest):
-    """SCIENCE_LOCK.json (written by ROOT) and the final READER_REGISTRATION.json: bound to each other by sha256, to the
-    package manifest and to the current downstream files. Fields are compared, not searched for as text."""
     req(locks is not None, 'new hetero run: --locks is required')
     locks = Path(locks)
     science, registration = locks / 'SCIENCE_LOCK.json', locks / 'READER_REGISTRATION.json'
@@ -159,7 +127,6 @@ def check_locks(locks, manifest):
 
 
 def receipt_complete(rec, row):
-    """Is this reader receipt the full-length reading of this planned run (field names of read_hetaa.py / read_hetcg.py)."""
     if rec.get('run_id') != row['run_id'] or rec.get('mode') != 'full':
         return False
     if row['arm'] == 'AA':
@@ -172,7 +139,6 @@ def receipt_complete(rec, row):
 
 
 def check_receipt(row, sites, digest, peptides, receipt, reg):
-    """The array file is the output of the registered reader for this run: receipt, array sha256 and reader sha256 agree."""
     req(receipt is not None and Path(receipt).is_file(), 'new hetero run: the reader receipt READ_TECHNICAL.json is required')
     rec = load_json(receipt, 'READ_TECHNICAL.json')
     req(receipt_complete(rec, row), 'READ_TECHNICAL.json is not the full-length reading receipt of this run')
@@ -197,8 +163,6 @@ def check_receipt(row, sites, digest, peptides, receipt, reg):
 
 
 def plan_state(rows, arm, collected):
-    """Design section 7, step 5: nothing of an arm is read before every planned run of it is finished, that is, read over
-    its full length or declared terminal (a failure that reached a preset stop condition, recorded with who decided)."""
     req(collected is not None and Path(collected).is_dir(), 'new hetero run: --collected (one sub-folder per planned run) is required')
     states = {}
     for rid in planned(rows, arm):
@@ -232,8 +196,6 @@ def check_cg_result_lock(locks, rows, seen):
 
 
 def new_run(run_id, digest, locks, collected, receipt_sha=None):
-    """Checks common to the array of a new hetero run and to tables made from it: production row of the run list, locks,
-    finished arm, the receipt filed for the run, and for the AA arm the CG result lock. Returns (row, registration, checked)."""
     rows, manifest = plan()
     row = rows.get(run_id)
     req(row is not None, 'unknown input: not a signed pure-system file, not the fixture, and the run id is not in the package run list')
@@ -250,8 +212,6 @@ def new_run(run_id, digest, locks, collected, receipt_sha=None):
 
 
 def gate(run_id, sites, peptides=None, receipt=None, locks=None, collected=None, fixture=False, pseudo=False):
-    """Design v2.1 section 7. Called before any array is opened; the sha256 of the input bytes is the only thing taken
-    from the file. The class of an input follows from that sha256, never from the run id. Returns what was checked."""
     req(sites is not None and Path(sites).is_file(), 'input file missing')
     digest, known = sha(sites), known_inputs()
     if digest in known['signed_pure_AA']:
@@ -271,8 +231,6 @@ def gate(run_id, sites, peptides=None, receipt=None, locks=None, collected=None,
 
 
 def gate_tables(folder, locks=None, collected=None):
-    """The same decision for a TABLES folder, before any table is opened: by the sha256 of the array the tables were made
-    from. For a new hetero run the locks, the plan state and the receipt are checked again. Returns (sidecar, checked)."""
     folder = Path(folder)
     meta = load_json(folder / 'TABLES.json', 'TABLES.json')
     req(meta.get('schema') == SCHEMA and (folder / 'TABLES.npz').is_file() and meta.get('tables_sha256') == sha(folder / 'TABLES.npz'),
@@ -292,7 +250,6 @@ def gate_tables(folder, locks=None, collected=None):
 
 
 def pair_masks(np, keys, offsets, n_frames, n=N):
-    """L3[frame, focal, partner] = contact mask of the ordered pair; the convention of the signed layout count."""
     keys, offsets = np.asarray(keys, np.int64), np.asarray(offsets, np.int64)
     need(len(offsets) == n_frames + 1 and offsets[0] == 0 and offsets[-1] == len(keys) and (np.diff(offsets) >= 0).all(), 'key_offsets')
     left, right = keys // (2 * n), keys % (2 * n)
@@ -313,26 +270,23 @@ def type_matrix(np, species, n=N):
 
 
 def window_indices(np, t, bounds, step):
-    """Static frame indices and, per lag, the earlier index of every pair that lies inside the window."""
     lo, hi = bounds
     earlier = np.nonzero((t[:len(t) - step] >= lo) & (t[step:] <= hi))[0] if step else np.nonzero((t >= lo) & (t <= hi))[0]
     return earlier
 
 
 def site_counts(np, L):
-    """n1, n2, I, U of every focal peptide from the masks of its partners (last axis = partner)."""
     first, second = (L & 3) != 0, (L >> 2) != 0
     return first.sum(-1), second.sum(-1), (first & second).sum(-1), (L != 0).sum(-1)
 
 
 def dual_geometry(np, sub, typ, off, centers, normals, box):
-    """Ring-centre distance and ring-plane angle of both contact edges of every focal-double record, by pair type."""
     dist = np.zeros((4, len(DIST_EDGES_NM)), np.int64)
     angle = np.zeros((4, len(ANGLE_EDGES_DEG) - 1), np.int64)
-    sums = np.zeros((4, 3), np.float64)                    # edges, sum of distances (nm), sum of angles (degree)
+    sums = np.zeros((4, 3), np.float64)  # edges, sum of distances (nm), sum of angles (degree)
     for ty in range(4):
         allowed = ((typ == ty) & off)[None]
-        for mask, p in ((5, 0), (10, 1)):                  # both focal sites on partner site p
+        for mask, p in ((5, 0), (10, 1)):  # both focal sites on partner site p
             f, i, j = np.nonzero((sub == mask) & allowed)
             for s in (0, 1):
                 dv = centers[f, i, s] - centers[f, j, p]
@@ -347,7 +301,6 @@ def dual_geometry(np, sub, typ, off, centers, normals, box):
 
 
 def build(np, arm, t, L3, species, fixture=False, geometry=None):
-    """All tables of one run. Returns (arrays, summary of integer checks)."""
     cfg = ARMS[arm]
     n = L3.shape[1]
     typ, off = type_matrix(np, species, n)
@@ -418,12 +371,12 @@ def load_inputs(np, arm, sites_path, peptides_path, fixture):
     L3 = pair_masks(np, keys, offsets, len(t), n)
     n1, n2, shared, union = site_counts(np, L3)
     rechecked = None
-    if sites6 is not None:                       # AA: the per-peptide integers saved next to the keys (signed chain)
+    if sites6 is not None:
         need(sites6.shape[:2] == (len(t), n), 'sites_shape')
         for col, mine in enumerate((n1, n2, shared, union)):
             need(np.array_equal(mine, sites6[:, :, col].astype(np.int64)), 'rebuilt_site_integers_ne_reader:%d' % col)
         rechecked = 'n1, n2, I, U equal the reader per-peptide integers on every sampled frame'
-    if peptides_path is not None:                # CG: PEPTIDE_FRAMES.npz
+    if peptides_path is not None:  # CG: PEPTIDE_FRAMES.npz
         with np.load(peptides_path, allow_pickle=False) as p:
             fields, values = [str(x) for x in p['fields']], p['values']
             need(np.array_equal(np.asarray(p['time_ps'], float), t) and [str(x) for x in p['species']] == species, 'peptide_file_ne_key_file')
@@ -447,12 +400,12 @@ def main(argv=None):
     ap.add_argument('--fixture', action='store_true', help='the engineering fixture: one window over all frames')
     a = ap.parse_args(argv)
     receipt = None
-    if a.collected is not None:                               # a new hetero run is read from the collected layout, nowhere else
+    if a.collected is not None:
         base = a.collected / a.run_id
         a.sites, receipt = base / 'SCIENCE' / ARRAY_NAMES[a.arm], base / 'READ_TECHNICAL.json'
         a.peptides = base / 'SCIENCE' / 'PEPTIDE_FRAMES.npz' if a.arm == 'CG' else None
     try:
-        seen = gate(a.run_id, a.sites, a.peptides, receipt, a.locks, a.collected, a.fixture, bool(a.pseudo_species))   # before numpy, before any array
+        seen = gate(a.run_id, a.sites, a.peptides, receipt, a.locks, a.collected, a.fixture, bool(a.pseudo_species))
         ident = parse_run_id(a.run_id)
         new = seen['kind'] in NEW_KINDS.values()
         req(not new or seen['kind'] == NEW_KINDS[a.arm] == ident['kind'], 'arm does not match the run')
@@ -481,7 +434,6 @@ def main(argv=None):
     a.out.mkdir(parents=True, exist_ok=False)
     program = sha(__file__)
     arrays['species'] = np.asarray(species)
-    # identity travels inside the table file: the readout takes it from here, not from the sidecar
     arrays.update(run_id=np.asarray(a.run_id), arm=np.asarray(a.arm), kind=np.asarray(seen['kind']), sites_sha256=np.asarray(seen['sites_sha256']),
                   species_source=np.asarray(labels), program_sha256=np.asarray(program))
     with (a.out / 'TABLES.npz').open('xb') as fh:

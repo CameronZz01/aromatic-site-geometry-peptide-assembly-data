@@ -1,4 +1,4 @@
-"""Print topology fingerprints for S24/S34; source files only, no dynamics."""
+"""Print topology fingerprints for SI Sections S24 and S34."""
 import csv
 import sys
 from hashlib import sha256

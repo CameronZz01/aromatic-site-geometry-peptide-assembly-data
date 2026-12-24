@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Check the printed Figures S3 and S9 (figures/s3.pdf, figures/s9.pdf) against the result files they were drawn from.
-
-These two figures are re-styled versions of figureS3_rmse and figure2 in paper2_manuscript_v0.25.6. The script that drew
-the re-styled versions was not kept. This check reads the numbers and marker positions from the PDF files, compares
-them with the recorded results and writes the plotted values to figureS3_S9_values.tsv.
-"""
+"""Check the printed Figures S3 and S9 (figures/s3.pdf, figures/s9.pdf) against the result files they were drawn from."""
 import sys
 from pathlib import Path
 
@@ -15,8 +10,8 @@ HERE = Path(__file__).resolve().parent
 OLD = HERE.parents[1] / "paper2_manuscript_v0.25.6" / "figure_source"
 FIG = HERE.parent / "figures"
 sys.path.insert(0, str(OLD))
-import plates                                              # noqa: E402
-import core_figures as cf                                  # noqa: E402
+import plates
+import core_figures as cf
 
 rows = []
 
@@ -28,7 +23,6 @@ def numbers(page):
     return out
 
 
-# Figure S3: root-mean-square errors, 2 windows x 4 arms x 3 estimates
 tr, d1, _ = plates._transfer()
 page = pymupdf.open(FIG / "s3.pdf")[0]
 text = numbers(page)
@@ -46,7 +40,6 @@ for b, w in zip(bars, want):
     assert f"{w[4]:.2f}" in text and abs(b.width / scale - w[4]) < 0.02, (w, b.width / scale)
     rows.append(("S3", w[0], w[1], w[2], w[3], repr(w[4])))
 
-# Figure S9: matched arms, unrestrained reference and model differences
 binding = cf.load(cf.CI / "ROOT_SCIENTIFIC_ACCEPTANCE_20261124.json")["result_sha256"]
 res, values = (cf.bound(cf.CI, f"direction/{k}.json", binding[f"direction/{k}.json"]) for k in ("RESULTS", "VALUES"))
 main = res["primary"]

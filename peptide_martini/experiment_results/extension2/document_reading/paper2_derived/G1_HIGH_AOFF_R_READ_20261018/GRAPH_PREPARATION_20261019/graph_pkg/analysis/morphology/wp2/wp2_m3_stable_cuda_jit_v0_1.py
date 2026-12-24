@@ -1,20 +1,4 @@
-"""Read-only physical JIT for the immutable M3 CUDA-GROMACS closure.
-
-The activated v0.3 tree is deliberately outside conda's package-cache lifecycle.
-This module proves that the exact activated bytes are still present immediately
-before an execution authority is considered.  It never runs GROMACS, starts a
-subprocess, accesses a network, mutates a file, creates a HOLD/AUTH, or authorizes
-production.
-
-The physical entry point has no caller-selectable root or node.  It re-hashes the
-complete 787-file closure, validates the 28 declared relative symlinks and all 77
-read-only directories, independently re-hashes the 13 resolved shared libraries,
-and binds the four direct shell/coreutils executables used by the smoke wrapper.
-``validate_stable_cuda_jit_receipt`` is the filesystem-free consumption seam for a
-reviewed canonical receipt; callers that are about to claim a resource must still
-run the physical entry point again rather than treating a reproducible dictionary
-as proof of current bytes.
-"""
+"""Check that the installed CUDA build of GROMACS is unchanged before a run."""
 from __future__ import annotations
 
 import hashlib
@@ -26,7 +10,7 @@ import stat
 
 
 class StableCudaJitError(RuntimeError):
-    """Fail-closed stable-CUDA physical-JIT refusal."""
+    pass
 
 
 JIT_SCHEMA = "wp2-m3-stable-cuda-physical-jit-v0.1"
@@ -89,10 +73,6 @@ EXPECTED_SYSTEM_EXECUTABLES = (
      "sha256": "7645c8e76d75515ccb75c9086bdcf0d4071f2985f380f249253ead7d7c6810b3"},
 )
 
-# The resolved paths in the immutable JSON are canonical regular files.  The
-# exact mode is part of this JIT even though it is not part of the older runtime
-# JSON.  Stable-root dependencies have no write bit; distribution-owned system
-# libraries retain their captured 0644/0755 modes and are still byte-rehashed.
 EXPECTED_RUNTIME_MODES = {
     "ld-linux-x86-64.so.2": 0o755,
     "libc.so.6": 0o755,
@@ -173,8 +153,6 @@ def _parse_canonical_json(raw, where):
 
 
 class LocalReadOnlyIO:
-    """Concrete local-filesystem reader.  Every file open rejects a final symlink."""
-
     @staticmethod
     def read_bytes(path):
         flags = os.O_RDONLY | getattr(os, "O_CLOEXEC", 0) | getattr(os, "O_NOFOLLOW", 0)
@@ -251,7 +229,6 @@ def _io_capabilities(io):
 
 
 def _validate_root_ancestors(io):
-    """Reject a stable-root spelling whose final value is reached through an ancestor symlink."""
     _require(io.realpath(STABLE_ROOT) == STABLE_ROOT, "stable_root_realpath_ne_frozen")
     current = STABLE_ROOT
     ancestors = []
@@ -300,9 +277,6 @@ def _validate_closure(value):
             _exact_keys(row, ("kind", "relpath", "executable", "size", "sha256"),
                         "closure_file_row")
             _require(type(row["executable"]) is bool, "closure_file_executable_not_bool")
-            # A conda package may legitimately carry an empty regular metadata/data file.
-            # Zero bytes remain fully authenticated by the exact empty-file SHA and the
-            # physical tree rehash; only negative/non-integer sizes are impossible.
             _require(type(row["size"]) is int and row["size"] >= 0,
                      "closure_file_size_invalid:%s" % relpath)
             _require(isinstance(row["sha256"], str) and _HEX64.fullmatch(row["sha256"]),
@@ -319,10 +293,6 @@ def _validate_closure(value):
             links += 1
         else:
             raise StableCudaJitError("closure_row_kind_invalid:%s" % relpath)
-    # Row order is already byte-bound by the exact closure file SHA and its payload
-    # digest.  The deployed manifest records a deterministic physical walk rather
-    # than global lexical order, so imposing an invented sort rule is a false
-    # negative.  Path uniqueness remains mandatory.
     _require(len(relpaths) == len(set(relpaths)), "closure_relpaths_not_unique")
     _require((files, links) == (EXPECTED_REGULAR_FILES, EXPECTED_SYMLINKS),
              "closure_kind_counts_ne_frozen")
@@ -541,7 +511,6 @@ def _read_identity(io, path, expected, where):
 
 
 def validate_stable_cuda_physical_jit(io=None):
-    """Re-read and re-hash the fixed M3 stable CUDA closure; perform no execution."""
     reader = LocalReadOnlyIO() if io is None else io
     _io_capabilities(reader)
     _validate_root_ancestors(reader)
@@ -623,7 +592,6 @@ def _validate_bound_artifact(row, expected, where):
 
 
 def validate_stable_cuda_jit_receipt(receipt):
-    """Filesystem-free exact-key validation for a reviewed canonical JIT receipt."""
     _exact_keys(receipt, _TOP_KEYS, "jit_receipt")
     _require(receipt["schema"] == JIT_SCHEMA and receipt["status"] == JIT_STATUS,
              "jit_receipt_schema_or_status_ne")
@@ -700,11 +668,9 @@ def validate_stable_cuda_jit_receipt(receipt):
 
 
 def canonical_receipt_bytes(receipt):
-    """Return authority-file bytes: canonical UTF-8 JSON plus exactly one final LF."""
     return _canonical_bytes(validate_stable_cuda_jit_receipt(receipt)) + b"\n"
 
 
 def toolchain_binding_from_receipt(receipt):
-    """Return the runner-compatible exact nine-key binding from a valid receipt."""
     validated = validate_stable_cuda_jit_receipt(receipt)
     return dict(validated["toolchain"]["binding"])

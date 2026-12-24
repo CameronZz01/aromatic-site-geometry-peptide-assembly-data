@@ -1,9 +1,4 @@
-"""Join frozen KW summaries on already-aggregated windows; synthetic ONLY.
-
-No coordinate, layout-file, receipt-file, release or production entry. Source
-identities in the supplied metadata are references to separately verified
-technical outputs (or test fixtures); a SHA/pointer is not itself a signature.
-"""
+"""Join the summaries of the aggregated time windows."""
 from fractions import Fraction
 from math import isclose
 from numbers import Integral
@@ -79,7 +74,6 @@ def pct(row,key,den):
 
 
 def compare(levels):
-    """Paired descriptive means and Welch difference; never issue a label."""
     out={}
     for cfg in G:
         per={}
@@ -95,13 +89,7 @@ def compare(levels):
 
 
 def build_report(rows,metadata,*,source="synthetic"):
-    """rows[(cfg,parent,arm)][primary|shift][cut] from Window.finish().
-
-    metadata: same slot keys, cfg/parent/arm, receipt_sha, primary_contacts,
-    shifted_contacts, blocks_contacts=(primary6,shift6), as in the immutable
-    candidate batch handoff. Never call with real production rows while blind.
-    Returned JSON uses percentages for arm levels and pp for differences.
-    """
+    """rows[(cfg,parent,arm)][primary|shift][cut] from Window.finish()."""
     req(source=="synthetic","candidate, not a production read/release entry")
     return _report(rows,metadata,source=source)
 
@@ -134,7 +122,7 @@ def _report(rows,metadata,*,source):
     req(len(set(seen.values()))==12,"receipt identity reused between parents")
     sec=secondary._describe(hists,source=source)
     windows={}
-    disp={slot:"PASS" for slot in SLOTS} # already guarded and external; synthetic only
+    disp={slot:"PASS" for slot in SLOTS}
     for w,sw in WINDOWS.items():
         eff=paired.evaluate(disp,stats[w],window=w)
         req(eff["status"]=="closed","not a complete statistical batch")
@@ -165,9 +153,6 @@ def _report(rows,metadata,*,source):
             if "mean" in inter:
                 desc=st["F_minus_C"][metric]
                 for l,r in ((inter["mean"],desc["mean"]),(inter["lower"],desc["ci95"][0]),(inter["upper"],desc["ci95"][1])):agree(l,r)
-        # For R/b, also check whole-configuration shifts when all six
-        # parents supply their two arm denominators; five-parent descriptive
-        # summaries remain the topology supplement's own, explicitly n=5.
         for metric,k in (("R_Y","R"),("b_Y_given_X","b")):
             control=compare({slot:100*qvalues[slot,w][k] if qvalues[slot,w][k] is not None else None for slot in SLOTS})
             for cfg in G:

@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""G6 N32 native projection with unchanged G4 partner-set mathematical kernel.
-
-WDF/WFD mapping weights and CG templates come from the accepted free-CG96/E2
-closure. AA-F terminal residue/oxygen names are interpreted by exact position;
-the native files, coordinates, atom order, charge and masses remain unchanged.
-"""
+"""Project the 32-peptide WFD and WDF atomistic runs to coarse-grained sites."""
 from pathlib import Path
 import hashlib,importlib.util,json,sys
 import numpy as np
@@ -32,8 +27,6 @@ def normalized(atoms,sequence):
         if r==3:allowed.add('C'+want)
         require(a['resname'] in allowed,'G6_native_terminal_residue_identity')
         name=a['name']
-        # CHARMM OT1/OT2 are used by the captured mapping contract. Amber
-        # O/OXT (or OC1/OC2) are the same declared C-terminal oxygen roles.
         if r==3:name={'O':'OT1','OXT':'OT2','OC1':'OT1','OC2':'OT2'}.get(name,name)
         output.append({**a,'resname':want,'name':name})
     require(len({(a['resid'],a['name']) for a in output})==len(output),'G6_unique_alias_identity')

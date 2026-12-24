@@ -1,25 +1,4 @@
-"""WP2 adapted-M3 Stage-2 ASSET DERIVATION (CANDIDATE v0.1) -- the pure functions that turn the freshly
-materialized 38 ITP + 38 cg_mono into every artifact the control/native trees must physically carry:
-
-  * `parse_itp_atoms`      -- ordered [atoms] identity (row_ordinal, atom_nr, native_type, residue_index,
-                              residue, bead_name, cgnr, charge)
-  * `validate_backbone_posres` -- prove the selected molecule ITP contains exactly the formal pathway's
-                              backbone POSRES rows at force 1000
-  * `parse_cg_mono_pdb`    -- ordered CG identity + coordinates (nm) from the martinize2 `-x` PDB
-  * `cross_derive_bead_domain` -- the packing-radii domain (resname, beadname) CROSS-DERIVED from the ITP
-                              atoms AND the cg_mono ordered identity (they must agree row-for-row), plus the
-                              explicitly declared solvent bead (W/W) that the null's insert-molecules run uses
-  * `build_registry_from_itps` -- registry.json (native_type from the ITP, adapted_type from the frozen
-                              substitution table) -- the exact shape validate_final_exact38_registry consumes
-  * `build_file_manifest`  -- {seq: {path, size, sha256}} with ROOT-RELATIVE canonical paths (an absolute path
-                              would fail the coordinator's `_is_canonical_relpath` reader)
-  * `build_resolver`/`build_coverage_receipt` -- the M3 packing resolver over the cross-derived domain with
-                              exact coverage (`fallback_hits == 0`)
-  * `build_source_closure` -- {entries, payload_digest, closure_digest} in the exact shape
-                              gates.verify_source_closure re-reads and re-hashes
-
-No I/O policy, no authority, no gmx: callers hand in bytes and get canonical structures back. Fail-closed.
-"""
+"""Derive atom lists, masses and templates from the 38 ITP files and monomer structures."""
 from __future__ import annotations
 
 import hashlib
@@ -31,15 +10,15 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 
-import wp2_m3_exact38_registry_v0_2 as registry_mod   # noqa: E402
-import wp2_m3_reconstruction_gates_v0_1 as gates      # noqa: E402
+import wp2_m3_exact38_registry_v0_2 as registry_mod
+import wp2_m3_reconstruction_gates_v0_1 as gates
 
-SOLVENT_DOMAIN = ("W", "W")            # the solvent bead the null's insert-molecules packing also resolves
-RADIUS_NM_EXACT = 0.210                # every entry of the frozen exact-0.21 asset
+SOLVENT_DOMAIN = ("W", "W")
+RADIUS_NM_EXACT = 0.210
 
 
 class Stage2AssetError(Exception):
-    """Fail-closed refusal in Stage-2 asset derivation."""
+    pass
 
 
 def _require(cond, err):
@@ -55,9 +34,7 @@ def bead_domain_key(resname, beadname):
     return "%s\t%s" % (resname, beadname)
 
 
-# ---------------------------------------------------------------- ITP / cg_mono parsing
 def parse_itp_atoms(itp_bytes):
-    """Ordered native ``[atoms]`` rows, including an optional explicit dynamics-mass override."""
     sections, current = {}, None
     for raw in itp_bytes.decode("utf-8", "replace").splitlines():
         line = raw.split(";", 1)[0].strip()
@@ -68,11 +45,6 @@ def parse_itp_atoms(itp_bytes):
             sections.setdefault(current, [])
             continue
         if line.startswith("#"):
-            # A GROMACS preprocessor directive. Real martinize2 emits a `#ifndef/#define/#endif POSRES_FC`
-            # preamble BEFORE the first section, and `#ifdef` guards around conditional topology. Those are
-            # legitimate and must not be refused. But inside [atoms] a directive would mean the atom list
-            # itself is conditional -- silently dropping it would fabricate a topology that never existed,
-            # so that STOPs. This is deliberately NOT an unconditional skip.
             _require(current != "atoms", "itp_cpp_directive_in_atoms")
             continue
         _require(current is not None, "itp_data_before_section")
@@ -101,12 +73,6 @@ _TRP_CONSTRUCTOR_ORDER = ("SC5", "SC4", "SC2", "SC1")
 
 
 def parse_exact_virtual_sitesn(itp_bytes, atoms, sequence):
-    """Parse the pinned Martini-3 TRP virtual-site closure from one native molecule ITP.
-
-    The deployed vermouth-0.15.0 mapping emits exactly one function-2 row per TRP: the massless SC3 site
-    followed by the same-residue SC5/SC4/SC2/SC1 physical constructors, each with explicit mass 36.  The
-    returned indices are zero based so they can be consumed directly beside coordinate rows.
-    """
     _require(isinstance(sequence, str) and sequence, "vsite_sequence_invalid")
     _require(isinstance(atoms, list) and atoms, "vsite_atoms_empty:%s" % sequence)
     expected_positions = [i + 1 for i, aa in enumerate(sequence) if aa == "W"]
@@ -178,7 +144,6 @@ def parse_exact_virtual_sitesn(itp_bytes, atoms, sequence):
 
 
 def validate_exact38_virtual_site_panel(itp_bytes_by_sequence, atoms_by_sequence):
-    """All-38 pre-placement gate: exact 19 W-containing files and 25 function-2 rows."""
     canon = sorted(registry_mod.CANONICAL_SEQUENCES)
     _require(set(itp_bytes_by_sequence) == set(canon), "vsite_itp_coverage_ne_38")
     _require(set(atoms_by_sequence) == set(canon), "vsite_atoms_coverage_ne_38")
@@ -202,10 +167,6 @@ _POSRES_MACRO = "POSRES_FC"
 
 
 def _posres_force_macro(itp_text, expected_force):
-    """Real `-pf 1000` output states the force ONCE as `#define POSRES_FC 1000.0` and then references the
-    SYMBOL in every restraint row. The macro is the authority: it must be present exactly once, finite, and
-    exactly the expected force. Missing / duplicated / wrong-valued / non-finite all STOP -- otherwise a
-    restraint block could claim `POSRES_FC` while the macro silently said something other than 1000."""
     found = []
     pre_section_directives = []
     before_first_section = True
@@ -238,8 +199,7 @@ def _posres_force_macro(itp_text, expected_force):
 
 
 def _resolve_posres_token(token, macro_value):
-    """A restraint force column is either the POSRES_FC symbol or a literal. Any OTHER symbol STOPs -- an
-    unresolved macro must never be read as a number, nor silently ignored."""
+    """A restraint force column is either the POSRES_FC symbol or a literal."""
     if token == _POSRES_MACRO:
         return macro_value
     try:
@@ -249,10 +209,6 @@ def _resolve_posres_token(token, macro_value):
 
 
 def validate_backbone_posres(itp_bytes, atoms, expected_force=1000.0):
-    """Validate the materialized result of `-p backbone -pf 1000`, not merely the recipe argv.
-
-    Real martinize2 states the force once as `#define POSRES_FC 1000.0` and references the SYMBOL in each
-    restraint row; both the macro and every resolved row must equal the expected force."""
     _require(isinstance(itp_bytes, (bytes, bytearray)) and itp_bytes, "posres_itp_bytes_empty")
     _require(isinstance(atoms, list) and atoms, "posres_atoms_empty")
     sections, current = {}, None
@@ -319,7 +275,7 @@ def parse_cg_mono_pdb(pdb_bytes):
         resname = raw[17:20].strip()
         try:
             x, y, z = float(raw[30:38]), float(raw[38:46]), float(raw[46:54])
-        except ValueError as exc:                                   # noqa: BLE001
+        except ValueError as exc:
             raise Stage2AssetError("pdb_coord_not_float") from exc
         _require(beadname and resname, "pdb_name_empty")
         rows.append({"resname": resname, "beadname": beadname, "xyz_nm": [x / 10.0, y / 10.0, z / 10.0]})
@@ -328,9 +284,6 @@ def parse_cg_mono_pdb(pdb_bytes):
 
 
 def cross_derive_bead_domain(itp_atoms, cg_rows, include_solvent=True):
-    """The packing-radii lookup domain, CROSS-DERIVED: the ITP [atoms] identity and the cg_mono ordered
-    identity must agree row-for-row on (residue, bead_name); only then is the (resname, beadname) pair a
-    domain member. The solvent bead (W/W) is added EXPLICITLY when declared covered."""
     _require(len(itp_atoms) == len(cg_rows), "itp_cg_row_count_ne:%d/%d" % (len(itp_atoms), len(cg_rows)))
     domain = []
     for i, (a, c) in enumerate(zip(itp_atoms, cg_rows)):
@@ -340,18 +293,12 @@ def cross_derive_bead_domain(itp_atoms, cg_rows, include_solvent=True):
                  "itp_cg_beadname_ne:row%d:%s/%s" % (i + 1, a["bead_name"], c["beadname"]))
         domain.append(bead_domain_key(a["residue"], a["bead_name"]))
     if include_solvent:
-        domain.append(bead_domain_key(*SOLVENT_DOMAIN))            # W/W declared, therefore required
+        domain.append(bead_domain_key(*SOLVENT_DOMAIN))
     return domain
 
 
-# ---------------------------------------------------------------- registry.json
 def build_registry_from_itps(itp_atoms_by_sequence, virtual_sites_by_sequence, ff_bytes):
-    """Build the adapted registry with topology-effective dynamics masses.
-
-    An eighth-column ITP mass is authoritative and survives atomtype adaptation; otherwise the adapted
-    atomtype's SHA-pinned FF default is used.  Particle role is independently derived from the validated
-    ``virtual_sitesn`` closure, never guessed from bead name alone.
-    """
+    """Build the adapted registry with topology-effective dynamics masses."""
     canon = sorted(registry_mod.CANONICAL_SEQUENCES)
     _require(set(itp_atoms_by_sequence) == set(canon), "itp_atoms_coverage_ne_38")
     _require(set(virtual_sites_by_sequence) == set(canon), "vsite_registry_coverage_ne_38")
@@ -395,10 +342,7 @@ def build_registry_from_itps(itp_atoms_by_sequence, virtual_sites_by_sequence, f
     return registry
 
 
-# ---------------------------------------------------------------- manifests / resolver / coverage
 def build_file_manifest(bytes_by_sequence, relpath_template):
-    """{seq: {path, size, sha256}} with ROOT-RELATIVE canonical paths (absolute paths are refused: the
-    coordinator's reader resolves manifest paths under a fixed root)."""
     canon = sorted(registry_mod.CANONICAL_SEQUENCES)
     _require(set(bytes_by_sequence) == set(canon), "manifest_coverage_ne_38")
     manifest = {}
@@ -412,14 +356,12 @@ def build_file_manifest(bytes_by_sequence, relpath_template):
 
 
 def native_itp_manifest_golden(itp_manifest):
-    """The golden EXACTLY as validate_final_exact38_registry recomputes it (key subset + registry digest)."""
     canon = sorted(registry_mod.CANONICAL_SEQUENCES)
     canonical = {s: {k: itp_manifest[s][k] for k in registry_mod._ITP_MANIFEST_ENTRY_KEYS} for s in canon}
     return registry_mod._digest(canonical)
 
 
 def build_resolver(domain, radii_source):
-    """M3 packing resolver over the cross-derived (resname,beadname) domain; EXACT coverage, fallback 0."""
     _require(isinstance(radii_source, dict) and radii_source, "radii_source_empty")
     resolver, missing = {}, []
     for key in sorted(set(domain)):
@@ -435,8 +377,6 @@ def build_resolver(domain, radii_source):
 
 
 def build_coverage_receipt(domain, resolver, radii_file_sha256, radii_relpath):
-    """The coverage receipt that enters the outer receipt: raw-file SHA + semantic resolver digest + the
-    explicit fallback_hits=0 evidence and the solvent-bead declaration."""
     _require(gates._is_sha(radii_file_sha256), "radii_file_sha_invalid")
     solvent = bead_domain_key(*SOLVENT_DOMAIN)
     receipt = {"schema": "adapted-m3-packing-coverage-receipt-v0.1",
@@ -452,10 +392,7 @@ def build_coverage_receipt(domain, resolver, radii_file_sha256, radii_relpath):
     return receipt
 
 
-# ---------------------------------------------------------------- source closure
 def build_source_closure(entries_bytes_by_relpath, exclude_relpaths=()):
-    """{entries, payload_digest, closure_digest} in gates.verify_source_closure's exact shape: canonical
-    relpaths, sorted, unique, and the golden-declaring path EXCLUDED (anti self-reference)."""
     excl = set(exclude_relpaths)
     entries = []
     for relpath in sorted(entries_bytes_by_relpath):
@@ -472,7 +409,6 @@ def build_source_closure(entries_bytes_by_relpath, exclude_relpaths=()):
 
 
 def artifact_manifest_digest(itp_manifest, cg_manifest, resolver, coverage_receipt, registry, closure):
-    """The single artifact digest that (with capture+intent) forms the attempt id."""
     return registry_mod._digest({"itp": itp_manifest, "cg": cg_manifest, "resolver": resolver,
                                  "coverage": coverage_receipt,
                                  "registry_digest": registry_mod._digest(registry),

@@ -1,4 +1,4 @@
-"""Only after freezing native.tsv: compare to the main kernel at edge identity level."""
+"""Compare native.tsv with the main program edge by edge."""
 import sys
 from check import (ROOT, HERE, SAMPLE_PS, CUTS, XTCFile, csv, hashlib, json,
                    np, read_graph, require)

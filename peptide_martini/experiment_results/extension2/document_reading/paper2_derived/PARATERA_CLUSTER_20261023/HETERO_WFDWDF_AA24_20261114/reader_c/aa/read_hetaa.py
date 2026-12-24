@@ -1,31 +1,11 @@
 #!/usr/bin/env python3
-"""AA reader for mixed WFD/WDF boxes: validate / canary / full (the reader program of the first hetero pack, HETERO_AA24_CG6_20261110, with the sequence names replaced).
-
-read_hetaa.py --run-dir DIR --run-id RID --runs-json RUNS.json --mode (validate|canary|full) --out OUT
-              [--xtc FILE] [--until-ns X]
-
-Saves raw arrays and technical quantities only. No mean, proportion, count table or
-histogram of a contact or per-peptide quantity is computed, printed or written here.
-
-  validate  input checks only                                   -> OUT/READER_VALIDATE.json
-  canary    validate, then the full read path on 10 ns..X of a
-            frozen snapshot; technical quantities only          -> OUT/CANARY.json
-  full      validate, then 10.0 ns..expected_ns (rehearsal 12)  -> OUT/SCIENCE/, OUT/READ_TECHNICAL.json
-
-Exit codes: 0 pass; 41 R_LIB; 42 R_ANALYSIS; 43 GUARD (+ OUT/GUARD.json); 44 M_IDENTITY;
-45 M_FRAMES; 46 M_NUMERIC; 47 (any other code) M_UNCLEAR.
-
-Contact definition (unchanged): M3 projection, 0.60 nm, frozen kernel. Keys are saved on
-the 0.1 ns grid in the encoding of the signed SAMPLED_EVENTS600.npz. Single thread.
-Labels come from DIR/npt.gro (DIR/md.gro if absent); the trajectory is DIR/md.xtc or --xtc.
---until-ns ends the window early (canary: default is the last frame of the snapshot).
-"""
+"""Read the mixed WFD/WDF atomistic boxes (modes validate, canary and full)."""
 import os
 import sys
 
 sys.dont_write_bytecode = True
 for _name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS"):
-    os.environ.setdefault(_name, "1")          # single-threaded reader; the driver's own setting wins
+    os.environ.setdefault(_name, "1")
 
 import argparse
 from datetime import datetime, timezone
@@ -74,9 +54,8 @@ def save_npz(path, arrays):
 
 
 def libraries():
-    """numpy, scipy, MDAnalysis and the pinned frozen closure. Any failure here is R_LIB."""
-    import numpy  # noqa: F401
-    import scipy.spatial  # noqa: F401
+    import numpy
+    import scipy.spatial
     from MDAnalysis.lib.formats.libmdaxdr import XTCFile
     if str(HERE) not in sys.path:
         sys.path.insert(0, str(HERE))
@@ -110,7 +89,6 @@ def check_row(H, row):
 
 
 def same_native_state(H, np, a, b):
-    """A segment may start with the previous segment's last frame: one observation, not two (read_cont600.boundary_equal)."""
     limit = 1 / float(a.prec) + 1 / float(b.prec)
     ok = int(a.step) == int(b.step) and a.x.shape == b.x.shape and np.array_equal(a.box, b.box)
     if ok:
@@ -123,7 +101,6 @@ def same_native_state(H, np, a, b):
 
 
 def native_frames(H, np, XTCFile, paths, reader, first_time_max, state):
-    """Frames on the native 10 ps grid, in order: t = 10 k ps, step = t / 0.002, fixed atom layout."""
     expected = previous = atoms = None
     state.update(decoded=0, boundary_duplicates=0, xtc_atoms=None)
     for file_index, path in enumerate(paths):
@@ -177,8 +154,6 @@ def box_lengths(H, np, frame, t):
 
 
 def package_itp_check(H, reader, folder):
-    """The pack's own per-species peptide topologies (package/aa/inputs/RID/peptide_<SEQ>.itp), when present,
-    must describe the same atoms and bonds as the pinned reference the reader makes molecules whole with."""
     checked = 0
     for s in sorted(set(reader.species)):
         path = Path(folder) / f"peptide_{s}.itp" if folder else None
@@ -197,7 +172,6 @@ def package_itp_check(H, reader, folder):
 
 
 def validate(H, XTCFile, row, gro, xtcs, end_ps, exact_end, first_time_max, package_inputs=None):
-    """Input checks only. Returns (report, reader, stat of the trajectory files). end_ps None: up to the last frame."""
     import numpy as np
     started = time.perf_counter()
     check_row(H, row)
@@ -267,7 +241,7 @@ def validate(H, XTCFile, row, gro, xtcs, end_ps, exact_end, first_time_max, pack
 
 
 def read_window(H, XTCFile, reader, xtcs, end_ps, first_time_max, stat):
-    """The full read path on the 0.1 ns grid. Returns (raw arrays, technical record)."""
+    """The full read path on the 0.1 ns grid."""
     import numpy as np
     started = time.perf_counter()
     independent_sites, from_keys = H.kernels(reader.n)
@@ -297,9 +271,6 @@ def read_window(H, XTCFile, reader, xtcs, end_ps, first_time_max, stat):
             raise
         mapped = value["mappings"][MODEL]
         sites, keys = mapped["contacts"][key]
-        # Integer rechecks of the signed chain: independent partner-set rebuild
-        # (science_successor.independent_sites) and the identity-layer rebuild
-        # (neighbor_events.from_keys with the identity600.consume comparisons).
         error = independent_sites(sites[None], keys, np.array([0, len(keys)]))
         masks, rebuilt = from_keys(keys)
         H.require(np.array_equal(rebuilt[:, :5], sites[:, :5]), "identity_static_count_regression")
@@ -326,12 +297,10 @@ def read_window(H, XTCFile, reader, xtcs, end_ps, first_time_max, stat):
     species = np.asarray(reader.species)
     arrays = {
         "sites": {
-            # same names, dtypes and encoding as the signed SAMPLED_EVENTS600.npz
             "time_ps": times, "partner_masks": np.asarray(rows["masks"], dtype=np.uint32),
             "M3_geometry": np.asarray(rows["geometry"]), "chemical_geometry": np.asarray(rows["chemical"]),
             "source_sites_six_fields": np.asarray(rows["sites"]),
             "residue_keys": np.concatenate(rows["keys"]), "residue_key_offsets": np.asarray(offsets, dtype=np.int64),
-            # added for the mixed boxes
             "step": np.asarray(rows["step"], dtype=np.int64), "box_nm": np.asarray(rows["box"]),
             "ring_centers_nm": np.asarray(rows["centers"]), "ring_normals": np.asarray(rows["normals"]),
             "species": species, "site_residues": np.asarray([H.SITE_RESIDUES[s] for s in reader.species], dtype=np.int64),
@@ -404,7 +373,6 @@ def execute(args, H, XTCFile, record):
     import numpy as np
     science = Path(args.out) / "SCIENCE"
     identity = science_identity(H, row, reader, report, run_dir, args.runs_json)
-    # packing identity travels inside the array file too
     arrays["sites"].update(
         run_id=np.asarray(row["run_id"]), composition=np.asarray(str(row.get("composition", ""))),
         label_gro_sha256=np.asarray(report["files"]["label_gro"]["sha256"]),
@@ -464,8 +432,6 @@ def main(argv=None):
     except H.ReaderError as failure:
         return finish(failure.exit_code, failure.klass, failed_check=failure.check, detail=failure.detail)
     except Exception as failure:
-        # after the input checks an unclassified exception is the analysis code's own (42);
-        # during them its cause is not yet known (47, the driver treats it as M_UNCLEAR)
         code, klass = (R_ANALYSIS, "R_ANALYSIS") if record["stage"] == "analysis" else (M_UNCLEAR, "M_UNCLEAR")
         return finish(code, klass, error={"type": type(failure).__name__, "message": str(failure)[:300]})
     return finish(0, None)

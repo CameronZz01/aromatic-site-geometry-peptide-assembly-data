@@ -1,16 +1,5 @@
 #!/usr/bin/env python3
-"""Reference cell table of the twelve registered C parents (unrestrained 24 WFD + 8 WDF), for the conditional prediction of design section 8.
-
-  /opt/anaconda3/bin/python3 -I -B make_reference_cells.py        writes reference/C_REFERENCE_CELLS.json (refuses to overwrite)
-
-Source: the registered, already unblinded C arrays (each checked against the sha256 the registered reading recorded). The counts
-are made by the same function the direction stage uses for the restrained runs (read_intervention.cell_counts): hetero contact
-records of the full registered pool by the 26 fixed distance cells of the WFD, with the WDF-dual (masks 3, 12) and WFD-dual
-(masks 5, 10) records. The cells add up to the registered denominator and reproduce the registered Delta of every run and window.
-Per configuration and window: a cell is supported when each of the six parents has at least 200 records in it; its response is
-the mean of the six parents' cell values. Nothing of a restrained run is used.
-Status of the file: candidate until ROOT fixes it in the science lock (the reader pins its sha256).
-"""
+"""Reference table of geometry cells from the twelve unrestrained parent runs."""
 import json
 import sys
 from pathlib import Path
@@ -18,8 +7,8 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import numpy as np                      # noqa: E402
-import read_intervention as ri          # noqa: E402
+import numpy as np
+import read_intervention as ri
 
 
 def main():

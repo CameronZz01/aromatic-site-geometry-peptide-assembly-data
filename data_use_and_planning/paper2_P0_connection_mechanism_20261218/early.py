@@ -1,4 +1,4 @@
-"""Original 350-ns frames, no new coordinates; near08 is missing (255)."""
+"""Contact graphs of the original 350-ns runs (run near08 is missing)."""
 from extract_graphs import *
 def early(name):
     out=D/'early'/(name+'.npz')

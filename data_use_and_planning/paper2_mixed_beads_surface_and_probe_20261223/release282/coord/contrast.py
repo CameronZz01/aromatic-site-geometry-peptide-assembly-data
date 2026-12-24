@@ -1,7 +1,4 @@
-"""Additional replay: verify U, I and G for 24 distance-restrained arms and 18 grid files.
-Never extracts into the data folders. Supply WFD_19_trajectories.tar, Original (r1_A.xtc etc.)
-and mixed (WFD_Q5_SC4_r1_A.xtc etc.) grid folders and the numerical ZIP, in that order.
-"""
+"""Recompute U, I and G for 24 distance-restrained arms and 18 grid files."""
 from pathlib import Path
 import hashlib,sys,tarfile,zipfile,csv,io,os,shutil,subprocess,ctypes as ct
 from concurrent.futures import ProcessPoolExecutor

@@ -1,4 +1,4 @@
-"""Re-evaluate edge flags, apply fixed windows and reduce via velocity -> mother -> packing."""
+"""Re-evaluate the contact flags, apply the time windows and average over velocities, parent frames and packings."""
 from inputs import *
 from extract import COLS,TS
 from scipy.stats import t

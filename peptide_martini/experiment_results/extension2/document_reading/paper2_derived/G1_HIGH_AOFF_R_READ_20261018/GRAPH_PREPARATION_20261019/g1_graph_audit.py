@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent integer-edge replay and aggregate audit, without opening XTC."""
+"""Recompute the G1 graph results from the saved integer edges."""
 import json
 from pathlib import Path
 import numpy as np

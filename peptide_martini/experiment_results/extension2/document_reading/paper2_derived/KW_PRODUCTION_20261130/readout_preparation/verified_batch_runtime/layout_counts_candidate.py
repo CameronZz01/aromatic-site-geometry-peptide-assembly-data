@@ -1,4 +1,4 @@
-"""KW count-only candidate kernel. Never opens trajectory or reference arrays."""
+"""Count the contact layouts of the pairs."""
 from collections import Counter
 from numbers import Integral
 
@@ -11,7 +11,6 @@ def ratio(n, d):
 
 
 def measure(histogram, opportunities):
-    """histogram[0] is no contact. A frame count is not an independent sample."""
     h = tuple(histogram)
     if (len(h) != 16 or any(not isinstance(x, Integral) or isinstance(x, bool) or x < 0 for x in h)
             or not isinstance(opportunities, Integral) or isinstance(opportunities, bool)

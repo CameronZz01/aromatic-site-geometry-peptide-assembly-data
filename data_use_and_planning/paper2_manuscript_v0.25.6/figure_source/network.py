@@ -1,13 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 5. Can similar or greater degree accompany a smaller component?
-
-Schematic-led composite, 178 x 117 mm. The 6-node examples distinguish
-triangle closure from reach. The matched WFD comparison is conditional on
-post-intervention states; full-window contrasts check whether fewer contacts
-are necessary. The three paired starts, never frames, receive equal weight.
-
-Run python3 -B network.py. The two input tables are archived with the paper.
-"""
+"""Network figure: degree, triangle closure and component size of matched WFD runs (178 x 117 mm)."""
 import csv
 from itertools import product
 from pathlib import Path
@@ -44,14 +36,12 @@ def load(name, expected_n, keep, fields, keys):
     array = np.array([data[key] for key in keys])
     if not np.isfinite(array).all():
         raise ValueError(f"Missing/non-finite measurement: {name}")
-    # Only proportions change units: percent for levels, percentage points for differences.
     return array * [1, 100, 100]
 
 
 def inputs():
     levels = load("matched", 12, lambda r: r["seq"] == "WFD" and r["gate"] == "primary",
                   ("start", "arm"), list(product(START, ARMS))).reshape(3, 2, 3)
-    # Lag repeats the same static measurements; take exactly one copy per start.
     delta = load("paired", 648, lambda r: r["window"] == "main" and float(r["lag"]) == 1
                  and r["arm"] == "H", ("seq", "start"), list(product(SEQ, START))).reshape(4, 3, 3)
     print("Matched WFD, A and H:", levels.mean(axis=0))

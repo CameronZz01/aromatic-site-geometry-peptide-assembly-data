@@ -1,4 +1,4 @@
-"""Reduce W and sensitivities, then component-size stratification for the preread."""
+"""Tables of water contacts, their sensitivity checks and the breakdown by component size."""
 from read_water import *
 import pandas as pd
 from collections import Counter

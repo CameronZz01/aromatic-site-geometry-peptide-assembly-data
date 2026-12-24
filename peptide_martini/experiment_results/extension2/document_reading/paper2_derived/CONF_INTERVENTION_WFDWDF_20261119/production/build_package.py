@@ -1,17 +1,5 @@
 #!/usr/bin/env python3
-"""Build the production package of the conformational intervention (24 restrained runs). Local only: nothing is uploaded or submitted.
-
-  /opt/anaconda3/bin/python3 -I -B build_package.py
-
-What a restrained run is made of (design v0.4 sections 2 to 4):
-  * the parent's input folder of the C pack, unchanged (topology, peptide files, EM / NVT / NPT mdp, coordinates);
-  * production.mdp = the parent's production.mdp with a new ld-seed, followed by the pull block of the r2 rehearsal at
-    k = 50000 kJ mol-1 nm-2, taken verbatim from the rehearsed mdp of the same configuration and arm;
-  * index.ndx = the parent's index.ndx followed by the pull groups of the rehearsal (ring heavy atoms of the 24 WFD);
-  * runner and runtime worker of the C pack, byte-identical; a lane driver that seeds each run with the parent's finished
-    preparation and refuses to start production unless the new TPR starts from the parent's state.
-The script checks every equality it relies on and writes package/MANIFEST.sha256 and the upload archive.
-"""
+"""Build the production package of the conformational intervention (24 restrained runs)."""
 import hashlib
 import json
 import re
@@ -30,10 +18,10 @@ PKG = HERE / 'package'
 K = 50000
 NAMESPACE = 'CONF-INTERVENTION-WFD-RCC-20261120/'
 PINS = {'aa/run_hetaa.py': '6f9696c3ada6b2da157bb5ba7234b36c3759fa53e254a1fe48849d342c7de166',
-        'aa/runtime_worker.py': 'b1928ba5f03cb0c19161398671ec0a4d5885d749eed6ddfadd3b713106461a01'}
+        'aa/runtime_worker.py': '334ea02ac2a2a55952f305a1d814125dcb42db6ae3eb4f650eb375c17fdbb451'}
 BINDING_SHA = 'f1b004486ff82b44227dacd5f9964ea8c9208e0c4f21025f2259326c8d479717'
 INPUT_FILES = ('bound_water.gro', 'em.mdp', 'ions.gro', 'npt.mdp', 'nvt.mdp', 'peptide_WDF.gro', 'peptide_WDF.itp', 'peptide_WFD.gro', 'peptide_WFD.itp',
-               'posre_WDF.itp', 'posre_WFD.itp', 'topol.top')                 # copied unchanged; production.mdp and index.ndx are new
+               'posre_WDF.itp', 'posre_WFD.itp', 'topol.top')
 FORBIDDEN_TEXT = re.compile(r'PARA_PW|PAPP_PW|password is|password\s*=', re.I)
 CONFIGS, ARMS = ('AA_C', 'AA_F'), ('near', 'far')
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -57,7 +45,6 @@ def main():
     pilot = json.loads((R2 / 'PILOT_R2_INPUTS.json').read_text())
     need(pilot['parameters']['k_values'] == [5000, K] and (pilot['parameters']['NEAR_HI'], pilot['parameters']['FAR_LO'], pilot['parameters']['FAR_HI']) == (0.60, 0.70, 0.95)
          and (pilot['parameters']['R_START'], pilot['parameters']['RAMP_PS']) == (1.25, 1000), 'rehearsal parameters differ from the design')
-    # the rehearsed pull block and pull groups, per configuration (and arm)
     block, groups = {}, {}
     for cfg in CONFIGS:
         box = R2 / 'box' / cfg
@@ -77,7 +64,6 @@ def main():
             block[(cfg, arm)] = sep + tail
             need(('pull-ncoords = %d\n' % (48 if arm == 'near' else 72)) in block[(cfg, arm)] and block[(cfg, arm)].count('-k = %.1f\n' % K) == (24 if arm == 'near' else 48),
                  'pull block does not carry the chosen force constant on every wall: %s %s' % (cfg, arm))
-    # package skeleton: byte-identical runner, worker and force fields
     (PKG / 'aa').mkdir(parents=True)
     for rel, pin in PINS.items():
         shutil.copy2(C_PKG / rel, PKG / rel)
@@ -139,7 +125,7 @@ def main():
         seed_rule='int.from_bytes(sha256(namespace + run_id + "/production")[:8], "big") % 2147483646 + 1', runs_json_sha256=sha(PKG / 'contract/RUNS.json'),
         runtime_worker_sha256=PINS['aa/runtime_worker.py'], runner_sha256=PINS['aa/run_hetaa.py'], production_authorized=False, runs=queue), indent=1) + '\n')
     lanes = {}
-    for cfg in CONFIGS:                                            # both arms in every lane; the two arms of one parent run at the same lane position
+    for cfg in CONFIGS:
         for batch, pair in (('A', ('L1', 'L2')), ('B', ('L3', 'L4'))):
             for pk in (1, 2, 3):
                 first, second = ('near', 'far') if pk % 2 else ('far', 'near')
@@ -163,7 +149,6 @@ def main():
         shutil.copy2(HERE / 'driver_src' / name, PKG / 'driver' / name)
     (PKG / 'aa/MANIFEST.json').write_text(json.dumps(dict(files={p.relative_to(PKG / 'aa').as_posix(): sha(p) for p in sorted((PKG / 'aa').rglob('*'))
                                                                  if p.is_file() and p.name != 'MANIFEST.json'}), indent=1) + '\n')
-    # whole-package checks and manifest (rules of the C assembly script)
     files, problems = [], []
     for p in sorted(PKG.rglob('*')):
         rel = p.relative_to(PKG).as_posix()

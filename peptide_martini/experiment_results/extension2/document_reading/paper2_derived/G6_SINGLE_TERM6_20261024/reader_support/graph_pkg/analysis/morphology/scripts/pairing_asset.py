@@ -1,19 +1,5 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-⑦A C asset layer (2026-07-25) — all 4828 frames as a [compact solute association-coordinate asset] (Parquet, bit-level float64).
-
-Each frame stores wrapped float64 + image offsets int32; the frames Parquet only stores box, time, L4 control quantities and the canonical
-count/digest, not the full edges/components/certificate. The complete bundle/certificate of the preregistered guards is a separate external
-asset, replayed exactly as a complete object by verify_frame(expected_guard_bundle=...).
-
-Static registry (once per run): molecule_id / bead ordinal / atom index + bead_name + [the true Martini FF type]
-  + topology/type-registry source SHA. GRO atom name ≠ Martini type; without a verifiable type registry
-  martini_type=None, and production authorization should HOLD.
-
-Capability boundary (hard): sufficient only for solute association geometry at the preregistered time points; no water/ion bridges/velocities/forces/energies, and does not recover contact lifetimes
-between trajectory sampling points. A larger cutoff still requires re-verifying the periodic-image support domain; a more complete asset does not authorize post hoc cherry-picking.
-"""
+"""Store the association coordinates of the 4,828 frames in Parquet (float64)."""
 import hashlib
 import json
 import os
@@ -24,8 +10,8 @@ import pyarrow as pa
 import pyarrow.compute as pac
 import pyarrow.parquet as pq
 
-import morphology_engine_v21 as E     # noqa: E402
-import morphology_pairing as P        # noqa: E402
+import morphology_engine_v21 as E
+import morphology_pairing as P
 
 CUTOFF_NM = E.DEFAULT_CUTOFF_NM
 _COMPRESSION = 'zstd'
@@ -135,11 +121,6 @@ def _canonical_string_update(hasher, name, value):
 def compute_pc_payload_digest(wrapped_nm, image_offsets_int, box_matrix_nm, molecule_ids,
                               run, frame_idx, planned_time_ps, measured_time_ps,
                               time_residual_ps=None):
-    """Canonical SHA-256 of the complete PC payload.
-
-    Binds run/frame, planned/measured/residual time, wrapped float64, offsets, box float64 and
-    molecule ids; all arrays include dtype/shape and are encoded as little-endian C-order.
-    """
     if not isinstance(run, str) or not run:
         _fail('asset_run_invalid')
     fidx = _int64_scalar(frame_idx, 'frame_idx')
@@ -256,7 +237,6 @@ def _l4_values(fr, mid):
 
 
 def _prepare_frame(fr):
-    """Validate and normalize one frame; when an old guard bundle lacks raw evidence, only a single compatibility rebuild is done."""
     if not isinstance(fr, dict):
         _fail('asset_frame_not_mapping')
     out = dict(fr)
@@ -282,8 +262,6 @@ def _prepare_frame(fr):
         _fail('asset_bad_signature_digest')
     out['signature_digest'] = sig
 
-    # in normal production these are passed in with the frame directly by crosscheck_frame.shared, with no second neighbour search. Only when an old 33-frame
-    # guard bundle lacks these two fields are they computed once for compatibility before writing the C asset.
     if out.get('raw_contact_count') is None or out.get('raw_contact_digest') is None:
         pc = reconstruct_pc(w, mid, box, off)
         shared = P.build_shared_frame(pc, cutoff)
@@ -315,9 +293,7 @@ def _prepare_frame(fr):
     return out
 
 
-# ───────────────────────── bit-level reconstruction + measurement recheck ─────────────────────────
 def reconstruct_pc(wrapped_nm, molecule_ids, box_matrix_nm, offsets_check=None):
-    """Reconstruct PeriodicCoordinates bit for bit from the compact asset and check the image offsets."""
     w = np.asarray(wrapped_nm, dtype=np.float64)
     mid = np.asarray(molecule_ids)
     box = np.asarray(box_matrix_nm, dtype=np.float64)
@@ -345,7 +321,6 @@ def _bundle_array_exact(bundle, rec, key, dtype):
 
 
 def _verify_expected_guard_bundle(bundle, rec, cc, cutoff):
-    """Exact comparison of the full evidence/certificate of the external guard bundle; the complete objects are not copied into the Parquet."""
     if not isinstance(bundle, dict):
         _fail('asset_expected_guard_bundle_not_mapping')
     if bundle.get('run') != rec['run'] or int(bundle.get('frame_idx', -1)) != rec['frame_idx']:
@@ -376,10 +351,6 @@ def _verify_expected_guard_bundle(bundle, rec, cc, cutoff):
 
 def verify_frame(rec, cutoff=None, run_guard=False, seed_material=None,
                  expected_guard_bundle=None):
-    """Replay one frame without XTC and verify item by item PC, raw contacts, digests, L4, time and guard state.
-
-    guard frames should also pass expected_guard_bundle; it is the separately stored complete evidence, and the certificate is compared exactly as a whole object.
-    """
     rec = _prepare_frame(rec)
     cutoff = rec['cutoff_nm'] if cutoff is None else float(cutoff)
     if abs(cutoff - rec['cutoff_nm']) > 1e-12:
@@ -431,7 +402,6 @@ def verify_frame(rec, cutoff=None, run_guard=False, seed_material=None,
     return cc
 
 
-# ───────────────────────── Parquet asset write/read ─────────────────────────
 def _run_tag(run):
     return run.replace('/', '__')
 
@@ -449,7 +419,6 @@ def _strict_optional_sequence(values, n, name):
 
 def build_registry_table(run, molecule_ids, bead_names=None, martini_types=None,
                          atom_index=None, topology_source_sha=None):
-    """Build the static registry of one run; all columns strictly of equal length, any int32/int64 narrowing overflow fails hard."""
     if not isinstance(run, str) or not run:
         _fail('registry_run_invalid')
     mid = _integer_array(molecule_ids, 'registry_molecule_ids')
@@ -489,7 +458,6 @@ def build_registry_table(run, molecule_ids, bead_names=None, martini_types=None,
 
 
 def build_coords_table(frames):
-    """Long table: (run, frame_idx, bead_global_idx, xyz:float64, offsets:int32), bounds checked before narrowing."""
     frames = list(frames)
     if not frames:
         _fail('asset_no_frames')
@@ -527,7 +495,6 @@ def build_coords_table(frames):
 
 
 def build_frames_table(frames):
-    """Per-frame typed metadata; the complete edges/components/certificate are explicitly kept out of the Parquet."""
     prepared = [_prepare_frame(fr) for fr in frames]
     if not prepared:
         _fail('asset_no_frames')
@@ -731,7 +698,6 @@ def _validated_coordinate_cube(coords_tbl, frames_dict, run, mid):
 
 
 def validate_asset_tables(coords_tbl, frames_tbl, registry_tbl):
-    """Complete readback contract: schema, registry, unique frame key, complete Cartesian run-frame-bead and payload digest."""
     run, mid, nbeads = _validate_registry_table(registry_tbl)
     frames_dict = _validate_frames_table(frames_tbl, run, nbeads)
     sorted_frame_ids, xyz, offsets = _validated_coordinate_cube(
@@ -742,7 +708,6 @@ def validate_asset_tables(coords_tbl, frames_tbl, registry_tbl):
 
 
 def write_run_asset(run, frames, registry_tbl, out_dir):
-    """Write the coords/frames/registry Parquet of one run and immediately re-read it to verify completeness and uniqueness."""
     registry_run, mid, nbeads = _validate_registry_table(registry_tbl)
     if registry_run != run:
         _fail('asset_write_run_registry_mismatch')
@@ -776,7 +741,7 @@ def write_run_asset(run, frames, registry_tbl, out_dir):
         path = os.path.join(out_dir, f'{tag}.{name}.parquet')
         pq.write_table(tbl, path, compression=_COMPRESSION)
         paths[name] = path
-    read_run_asset(paths)  # mandatory schema/completeness/unique/payload readback after writing
+    read_run_asset(paths)
     return paths
 
 
@@ -790,7 +755,6 @@ def read_run_asset(paths):
 
 
 def frames_from_asset(coords_tbl, frames_tbl, registry_tbl=None):
-    """Rebuild the per-frame record from the three Parquet tables; the registry is a required part of the complete payload/readback verification."""
     if registry_tbl is None:
         _fail('asset_registry_required_for_full_readback')
     checked = validate_asset_tables(coords_tbl, frames_tbl, registry_tbl)

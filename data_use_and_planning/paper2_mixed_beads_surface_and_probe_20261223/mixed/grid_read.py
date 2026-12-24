@@ -1,10 +1,4 @@
-"""Offline PLAN_FIXED reader for 12 byte-sliced XTC grids, not full local originals.
-
-Run: python3 -B grid_read.py raw/Final01.json
-The source scan (all 17,501 frames) is attested by the upstream sidecars.
-This reader independently verifies dispatch, identities and all 350 local frames
-per arm before calculating any scientific endpoint.
-"""
+"""Read the 12 WFD boxes with mixed bead assignments on the 1-ns grid."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 import os
@@ -26,7 +20,6 @@ DEST = HERE / "accepted_grid"
 
 
 def check_metadata(arm, meta, md, grid_hash):
-    """Bind sidecar to one audited job, its source, and this exact local slice."""
     expected = dict(arm=arm, source_sha256=md["endpoint"]["files"]["md.xtc"],
                     source_size=md["outputs"]["md.xtc"]["B"], grid_sha256=grid_hash,
                     nframes=17501, ngrid=len(INDICES), n_atoms=jobs[arm]["job"]["n"],
@@ -79,10 +72,9 @@ def inventory(risk, con, tog):
 
 
 def event_tables(labels, edges):
-    """Keep the direct 30p and 6p outputs; filtering 6p to 30p is diagnostic only."""
     summaries = []
     with TemporaryDirectory() as temp:
-        p = Path(temp) / "WFD_r1_A.npz"  # r2.one requires this basename grammar
+        p = Path(temp) / "WFD_r1_A.npz"
         np.savez(p, time=np.arange(len(INDICES)) + .5, label=labels,
                  edge=np.concatenate(edges), offset=np.cumsum([0] + list(map(len, edges))))
         for m in (30, 6):
@@ -105,8 +97,6 @@ def event_tables(labels, edges):
 
 
 def analyze(path, n):
-    # Same frame reduction as readout.readout; local offsets now differ from source
-    # indices, and only the event inventory check is additional.
     rows = {c: [] for c in rd.CUTS}
     labels, edges = [], []
     for idx, coords, box in frames(path, n):
@@ -156,7 +146,6 @@ def main():
         sources[p] = sha(p)
     vals, ev = rd.diagonals()
     crosschecks = []
-    # Four single-thread analysis workers. The coordinator and tracker do not evaluate trajectories.
     with ProcessPoolExecutor(max_workers=4) as pool:
         for arm, (z, events, checks) in zip(names, pool.map(one, names)):
             j = jobs[arm]["job"]
@@ -173,7 +162,6 @@ def main():
     for p, digest in sources.items():
         require(not p.is_symlink() and sha(p) == digest, (p, "changed during readout"))
     tables["sources"] = [dict(file=p.name, sha256=v) for p, v in sources.items()]
-    # Publish only a complete table set. Existing accepted/ is never touched.
     with TemporaryDirectory(dir=HERE) as tmp:
         stage = Path(tmp) / DEST.name
         stage.mkdir()

@@ -1,15 +1,5 @@
 #!/usr/bin/env python3
-"""G4 AA-assembly observation adapter candidate; no MD or statistical PASS.
-
-Coordinates in nm, times in ps. Fixed 73-atom peptide blocks are completed in the
-actual cubic box, then projected with the accepted heavy-atom M2/M3 definitions.
-The CG contact operation at 0.60 nm is a comparison proposal, not an AA physical
-contact certification. Optional 0.55/0.65-nm outputs reuse the same frame/kernel.
-
-CLI writes bounded-size NPZ chunks and one metadata JSON to a new directory.
-It intentionally does not choose scientific windows, sample sufficiency,
-association graph support, R lag times, production parameters, or launch work.
-"""
+"""Read the atomistic KWW and WKW boxes: whole molecules, projection to beads, contacts (nm, ps)."""
 from __future__ import annotations
 
 import argparse
@@ -36,10 +26,10 @@ MATH_REL = "SMALLBOX_CG32_20261017/SCIENCE_READ_20261018/BUNDLE/frozen_math.py"
 CHEM_REL = "MONO_AA_CG/production_candidate_v0_1_20261007/mono_read_before_v2_consumer_v0_1.py"
 ALIAS_REL = "AAF_SCIENCE_READ_20261017/TERMINAL_ALIAS_RECOVERY/terminal_resname_alias.py"
 EXTRA_PINS = {
-    MATH_REL: "84303d0b313c6169ebf549a344c2e1220455059acaf1d8190b98f489f992793c",
-    "SMALLBOX_CG32_20261017/SCIENCE_READ_20261018/BUNDLE/reader.py": "41f58efe4af6180a52e3ea27df4b35b3f61c359a5e35bd48ee5ffe9a14d64939",
-    CHEM_REL: "67ef9d702cfccfc96b9957811321fde38b72b2e736c89d6e4c5714ebb4a5dddc",
-    ALIAS_REL: "be12102ca3351783fe543fa3a29224d74c92b08eefa4b77cf485be3c07e9358c",
+    MATH_REL: "98a0fb6638032dd68572df50c8908ad40232654dd13deba4ccc06e7274d10550",
+    "SMALLBOX_CG32_20261017/SCIENCE_READ_20261018/BUNDLE/reader.py": "2cce7da9e0fbba0c8dc7ee75782da2197d8f8267e7b119690b6178a507779144",
+    CHEM_REL: "3556012f53193dd675f25b01d7dee3ad6ebbb180fcd1132141350184f8b27bdc",
+    ALIAS_REL: "0cc3a220f91e9e8f6450a1efeb6c29cbca72689a8b8c708fc3de22def5195896",
 }
 GEOMETRY_FIELDS = ["d_nm", "phi_a_deg", "phi_b_deg", "theta_BBB_deg"]
 SITE_FIELDS = ["n1", "n2", "I_site", "U", "A", "O", "random_E_Jaccard"]
@@ -53,7 +43,6 @@ def sha(path):
 
 @lru_cache(maxsize=1)
 def dependencies():
-    """Only initialization reads mappings, identities and fixed source files."""
     pins = {str(MONO / rel): value for rel, value in mapped.SOURCE_PINS.items()}
     pins.update({str(mapped.CG / rel): value for rel, value in mapped.ITP_PINS.items()})
     pins.update({str(DER / rel): value for rel, value in EXTRA_PINS.items()})
@@ -69,8 +58,6 @@ def dependencies():
     mapper.m2_rules = lru_cache(maxsize=1)(mapper.m2_rules)
     mapper.m3_rules = lru_cache(maxsize=2)(mapper.m3_rules)
     mapper.parse_itp = lru_cache(maxsize=4)(mapper.parse_itp)
-    # Reuse the unchanged pure-array chemical function, without importing its
-    # unrelated production/statistics contracts or opening any trajectory.
     tree = ast.parse((DER / CHEM_REL).read_text())
     nodes = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "aa_chemical"]
     require(len(nodes) == 1, "chemical_function_not_unique")
@@ -82,11 +69,6 @@ def dependencies():
 
 @lru_cache(maxsize=None)
 def random_jaccard(n1, n2, pool):
-    """Exact N32 hypergeometric expectation, generalized only to pool=N-1.
-
-Two independent uniformly drawn partner sets conditional on their observed
-sizes. This is E[I/U], not E[I]/E[U], and is not subtracted from observed O.
-    """
     require(0 <= n1 <= pool and 0 <= n2 <= pool, "random_partner_pool_domain")
     if n1 + n2 == 0:
         return None
@@ -97,7 +79,6 @@ sizes. This is E[I/U], not E[I]/E[U], and is not subtracted from observed O.
 
 
 def site_values(sites, box, n, site_counts, cutoff_nm=0.60):
-    """Reuse the frozen residue-pair and partner-set kernel, including <=."""
     require(cutoff_nm in (0.55, 0.60, 0.65), "cutoff_outside_candidate_set")
     xyz = np.asarray(sites, dtype=float)
     box = np.asarray(box, dtype=float)
@@ -139,8 +120,6 @@ def site_values(sites, box, n, site_counts, cutoff_nm=0.60):
 
 
 class FrameReader:
-    """One fixed topology/identity context; no per-peptide filesystem access."""
-
     def __init__(self, gro, peptide_itp, sequence, configuration, n_peptides, models=("M2", "M3")):
         require(sequence in ("KWW", "WKW") and configuration in ("AA-C", "AA-F"), "candidate_scope")
         require(type(n_peptides) is int and n_peptides > 0, "N_invalid")
@@ -172,8 +151,6 @@ class FrameReader:
             itp = cg.read_bytes()
             template = self.projection.project_native_frame(self.native[0], whole, itp, sequence, configuration, model)
             mapped.virtual_check(template)
-            # The matrix is compiled from the original projector's declared
-            # atom indices, weights and masses; no new mapping groups invented.
             matrix = np.zeros((len(template["beads"]), 73))
             for i, bead in enumerate(template["beads"]):
                 rows = bead["native_contributors"]
@@ -233,7 +210,6 @@ class FrameReader:
 
 def sequential_read(reader, xtc, out, *, stride=1, begin_ps=None, end_ps=None,
                     cutoffs=(0.60,), chunk_frames=128, max_frames=None):
-    """Sequential transport; explicit caller selection, no hidden burn-in."""
     from MDAnalysis.lib.formats.libmdaxdr import XTCFile
     require(stride > 0 and chunk_frames > 0 and (max_frames is None or max_frames > 0), "selection_invalid")
     require(begin_ps is None or end_ps is None or begin_ps <= end_ps, "time_window_invalid")

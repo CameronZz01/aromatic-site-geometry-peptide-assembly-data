@@ -1,16 +1,5 @@
 #!/usr/bin/env python3
-"""Stage 1.5: Independent verification suite for all Stage 1.1-1.4 outputs.
-
-Zero imports from scan_p0_aa.py or Stage 1.4 scripts. Performs 8 orthogonal checks:
-  1. Frozen 00_protocol/ SHA-256 integrity
-  2. Exact 0.60 nm mapped regression vs WFD PER_RUN.json (zero integer diff) and SI Tables S14, S16, S33, S33a, S83
-  3. Independent brute-force all-atom PBC recomputation from raw md.xtc + md.tpr (1 full run = 2,891 frames + 12 spot frames across all 4 system/config groups including Section S18 160 ns)
-  4. Count conservation & Rule 1 16x16 confusion matrix marginal identities across all 48 runs x 2 windows x 5 criteria
-  5. Exact algebraic identity U == N1 + N2 - I across all 480 AA records + 24 pentapeptide spring records
-  6. Strict monotonicity across the 4 native heavy-atom cutoffs (0.40 <= 0.45 <= 0.50 <= 0.55 nm)
-  7. Molecule identity & orthorhombic PBC box bounds across all 48 AA trajectories
-  8. Independent recomputation of all paired 6-start t CIs, cross-model Welch t CIs, and Stage 1.4 tables
-"""
+"""Check the ring-atom, chain-context, spring and concentration tables with separate code."""
 import csv
 import hashlib
 import json
@@ -54,7 +43,6 @@ def check_1_protocol():
 
 
 def check_2_mapped_regression(raw, summary_by, welch_by):
-    # 2a. Exact integer match vs WFD PER_RUN.json across all 24 WFD runs x 2 windows
     ref = json.loads(WFD_PER_RUN.read_text(encoding="utf-8"))["runs"]
     assert len(ref) == 24
     max_q_err = 0.0
@@ -85,7 +73,6 @@ def check_2_mapped_regression(raw, summary_by, welch_by):
             checked_rw += 1
     assert checked_rw == 48
 
-    # 2b. Exact match against SI Tables S14, S33, S33a, S83, S16 (published rounded numbers)
     expected_s14 = {
         ("main", "AA-C"): dict(h1_both_engaged_pct=20.93, h1_single_shared_pct=-0.35, h1_disjoint_pct=-5.66, h1_shared_plus_other_pct=26.94, U=0.930),
         ("main", "AA-F"): dict(h1_both_engaged_pct=32.19, h1_single_shared_pct=1.30, h1_disjoint_pct=-11.23, h1_shared_plus_other_pct=42.12, U=1.489),
@@ -121,7 +108,6 @@ def check_2_mapped_regression(raw, summary_by, welch_by):
         assert round(float(summary_by[("main", "map_0.60", sys_n, cfg, "SX_minus_SY_mol")]["mean"]), 3) == ediff
         assert int(summary_by[("main", "map_0.60", sys_n, cfg, "SX_minus_SY_mol")]["n_pos"]) == enpos
 
-    # Table S16 KWW/WKW Welch M_cont_pct AA-F - AA-C: +6.81 [1.74, 11.89]
     w_kw = welch_by[("main", "map_0.60", "KWW/WKW", "M_cont_pct")]
     assert round(float(w_kw["aaf_minus_aac"]), 2) == 6.81
     assert round(float(w_kw["ci95_lo"]), 2) == 1.74
@@ -131,7 +117,6 @@ def check_2_mapped_regression(raw, summary_by, welch_by):
 
 
 def parse_tpr_independently(tpr_path: str, system: str):
-    """Independent atom-name parser via gmx editconf (does NOT read ATOM_SELECTION.tsv)."""
     with tempfile.TemporaryDirectory() as td:
         gro = Path(td) / "x.gro"
         subprocess.run(["/opt/homebrew/bin/gmx", "editconf", "-f", tpr_path, "-o", str(gro)],
@@ -181,7 +166,6 @@ def parse_tpr_independently(tpr_path: str, system: str):
 
 
 def brute_force_frame(x_raw, box, n_at, sites_ring, sites_map):
-    """Completely independent brute-force frame evaluator (no centroid prefilter, no shared code)."""
     def mic(v):
         return v - box * np.rint(v / box)
 
@@ -210,8 +194,6 @@ def brute_force_frame(x_raw, box, n_at, sites_ring, sites_map):
 
     rpts = [whole[idx] for idx in sites_ring]
 
-    # Pairwise site distances for all intermolecular pairs
-    # Vectorized per-pair (exact all-atom, zero filter)
     d_atom = np.full((64, 64), 99.0, dtype=np.float64)
     d_map = np.full((64, 64), 99.0, dtype=np.float64)
     for m1 in range(32):
@@ -230,7 +212,6 @@ def brute_force_frame(x_raw, box, n_at, sites_ring, sites_map):
 
 
 def check_3_independent_bruteforce(raw):
-    # 3a. Verify independent TPR chemical-name selection == ATOM_SELECTION.tsv across all 4 (system, config)
     sel_tsv = list(csv.DictReader((PROTO / "ATOM_SELECTION.tsv").open(), delimiter="\t"))
     sel_map = {(r["system"], r["config"], r["species"], int(r["site_index"])):
                [int(x) for x in r["atom_indices"].split(",")] for r in sel_tsv}
@@ -241,7 +222,6 @@ def check_3_independent_bruteforce(raw):
         if key not in rep_runs:
             rep_runs[key] = v["meta"]
 
-    # Also grab the Section S18 run explicitly
     s18_meta = next(v["meta"] for v in raw.values()
                     if v["meta"]["system"] == "KWW/WKW" and v["meta"]["config"] == "AA-F"
                     and v["meta"]["arm"] == "short" and v["meta"]["start_id"] == "A/p1")
@@ -251,7 +231,6 @@ def check_3_independent_bruteforce(raw):
     for key, meta in sorted(rep_runs.items()):
         n_at, sites_ring, sites_map = parse_tpr_independently(meta["tpr_path"], meta["system"])
         sp_x, sp_y = meta["system"].split("/")
-        # Verify site indices for mol 0 (sp_x) and mol 24 (sp_y) match ATOM_SELECTION.tsv identically
         for mol, sp in ((0, sp_x), (24, sp_y)):
             base = mol * n_at
             for s_idx in (0, 1):
@@ -259,7 +238,6 @@ def check_3_independent_bruteforce(raw):
                 exp_local = sel_map[(meta["system"], meta["config"], sp, s_idx + 1)]
                 assert got_local == exp_local, f"Atom sel mismatch {key} {sp} s{s_idx+1}"
 
-        # Spot check 3 frames per (system, config) = 12 frames
         with XTCFile(meta["xtc_path"], "r") as xf:
             for tps in (10000, 160000, 450000):
                 xf.seek(tps // 10)
@@ -273,7 +251,6 @@ def check_3_independent_bruteforce(raw):
                 assert np.all(da.diagonal() > 90.0) and np.allclose(da, da.T)
                 spot_frames_checked += 1
 
-    # 3b. Exact Section S18 160 ns frame check
     n_at, sites_ring, sites_map = parse_tpr_independently(s18_meta["tpr_path"], s18_meta["system"])
     with XTCFile(s18_meta["xtc_path"], "r") as xf:
         xf.seek(160000 // 10)
@@ -294,8 +271,6 @@ def check_3_independent_bruteforce(raw):
             else:
                 assert dm[p, q] > 0.60
 
-    # 3c. Full 2,891-frame independent brute-force verification on 1 complete run (WFD/WDF AA-F near A/p1, main window)
-    # Using independent vectorized numpy without centroid prefiltering
     test_rid = "ciaa__X24Y08__AA_F__NEAR__A__p1"
     tmeta = raw[test_rid]["meta"]
     n_at, sites_ring, sites_map = parse_tpr_independently(tmeta["tpr_path"], tmeta["system"])
@@ -306,7 +281,6 @@ def check_3_independent_bruteforce(raw):
         r_idx[i, :len(lst)] = lst
         r_val[i, :len(lst)] = True
 
-    # Precompute all 192*4 heterotypic pairs only, plus all 24*31*2 focal pairs
     h16_indep = {c: np.zeros(16, dtype=np.int64) for c in ATOM_CUTS}
     h1_indep = {c: np.zeros(5, dtype=np.int64) for c in ATOM_CUTS}
     u_sum_indep = {c: 0 for c in ATOM_CUTS}
@@ -319,9 +293,7 @@ def check_3_independent_bruteforce(raw):
             x = np.asarray(fr.x, dtype=np.float64).reshape(32, n_at, 3)
             d0 = x - x[:, :1, :]
             whole = (x[:, :1, :] + d0 - box * np.rint(d0 / box)).reshape(32 * n_at, 3)
-            pts = whole[r_idx]  # [64, 9, 3]
-            # Brute force ALL 64x64 site pairs (only 4,096 pairs, tiny!) -> ZERO prefilter!
-            # Compute per-site loop over 48 focal sites (0..47) vs all 64 sites (since H1 and heterotypic only involve mol 0..23!)
+            pts = whole[r_idx]
             dmat = np.full((48, 64), 99.0, dtype=np.float64)
             for p in range(48):
                 vp = r_val[p]
@@ -337,9 +309,7 @@ def check_3_independent_bruteforce(raw):
                 dmat[2 * m:2 * m + 2, 2 * m:2 * m + 2] = 99.0
 
             for c in ATOM_CUTS:
-                adj = dmat <= c  # [48, 64]
-                # Heterotypic 24x8 4-bit masks
-                # s1=0,s2=0 -> bit 1; s1=0,s2=1 -> bit 2; s1=1,s2=0 -> bit 4; s1=1,s2=1 -> bit 8
+                adj = dmat <= c
                 a00 = adj[0:48:2, 48:64:2].astype(np.uint8)
                 a01 = adj[0:48:2, 49:64:2].astype(np.uint8)
                 a10 = adj[1:48:2, 48:64:2].astype(np.uint8)
@@ -347,10 +317,8 @@ def check_3_independent_bruteforce(raw):
                 hm = (a00 | (a01 << 1) | (a10 << 2) | (a11 << 3)).ravel()
                 h16_indep[c] += np.bincount(hm, minlength=16)
 
-                # H1 for 24 focal molecules vs all 32 molecules
-                # Partner molecule j contacted by focal site s if adj[2*m+s, 2*j] or adj[2*m+s, 2*j+1]
-                t0 = adj[0:48:2, 0:64:2] | adj[0:48:2, 1:64:2]  # [24, 32]
-                t1 = adj[1:48:2, 0:64:2] | adj[1:48:2, 1:64:2]  # [24, 32]
+                t0 = adj[0:48:2, 0:64:2] | adj[0:48:2, 1:64:2]
+                t1 = adj[1:48:2, 0:64:2] | adj[1:48:2, 1:64:2]
                 n1 = t0.sum(axis=1)
                 n2 = t1.sum(axis=1)
                 inter = (t0 & t1).sum(axis=1)
@@ -422,7 +390,6 @@ def check_4_5_6_7_conservation_identities_monotonicity_pbc(raw):
                         assert cv >= pv - 1e-9, f"Monotonicity violated {rid} {w} {cl}: {pv} > {cv}"
                 prev_vals = cur_vals
 
-    # Check 7: PBC box sanity on all 48 trajectories (4 boundary frames each)
     min_L, max_L = 99.0, 0.0
     for rid, v in raw.items():
         meta = v["meta"]
@@ -449,7 +416,6 @@ def check_4_5_6_7_conservation_identities_monotonicity_pbc(raw):
 
 
 def check_8_independent_ci_and_stage14(raw, summary_by, welch_by):
-    # 8a. Recompute paired t CIs & Welch t CIs from raw integer counts
     starts = ("A/p1", "A/p2", "A/p3", "B/p1", "B/p2", "B/p3")
     arm_pairs = {"WFD/WDF": ("near", "far"), "KWW/WKW": ("short", "mid")}
     by_run = {(v["meta"]["system"], v["meta"]["config"], v["meta"]["arm"], v["meta"]["start_id"]): v["windows"]
@@ -462,7 +428,6 @@ def check_8_independent_ci_and_stage14(raw, summary_by, welch_by):
             for sys_n, (ah, al) in arm_pairs.items():
                 diffs_store = {}
                 for cfg in ("AA-C", "AA-F"):
-                    # Compute 4 key metrics independently from raw integers
                     d_spo, d_u, d_xy, d_m, d_sxsy = [], [], [], [], []
                     for st in starts:
                         rh = by_run[(sys_n, cfg, ah, st)][w]
@@ -492,7 +457,6 @@ def check_8_independent_ci_and_stage14(raw, summary_by, welch_by):
                         max_ci_err = max(max_ci_err, err)
                         assert err < 1e-10, (w, cl, sys_n, cfg, mk, err)
                         checked_ci += 1
-                # Welch check
                 for mk in ("h1_shared_plus_other_pct", "U", "X_minus_Y_cont_pp", "M_cont_pct"):
                     xa = np.asarray(diffs_store["AA-F"][mk], dtype=np.float64)
                     xb = np.asarray(diffs_store["AA-C"][mk], dtype=np.float64)
@@ -507,7 +471,6 @@ def check_8_independent_ci_and_stage14(raw, summary_by, welch_by):
                     assert err < 1e-10, (w, cl, sys_n, mk, err)
                     checked_ci += 1
 
-    # 8b. Stage 1.4 independent checks
     cc_rows = list(csv.DictReader((CC_DIR / "long_peptides_28.tsv").open(), delimiter="\t"))
     assert len(cc_rows) == 56
     assert sum(r["model"] == "M3" and r["closer_shares_more_main"] == "True" for r in cc_rows) == 28
@@ -523,7 +486,6 @@ def check_8_independent_ci_and_stage14(raw, summary_by, welch_by):
 
     cg_rows = list(csv.DictReader((CG_DIR / "cg_production_molarities_runs.tsv").open(), delimiter="\t"))
     assert len(cg_rows) >= 114
-    # Spot-check 2 CG XTCs directly
     spot_cg = [r for r in cg_rows if r["source_type"] == "measured_xtc_header"][::40]
     for r in spot_cg:
         with XTCFile(r["source_path"], "r") as xf:

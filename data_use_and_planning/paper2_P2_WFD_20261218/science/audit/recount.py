@@ -1,4 +1,4 @@
-"""Independent WFD P2a raw replay. Compile cell.cpp with C++17 and -ffp-contract=off."""
+"""Recount the WFD trajectories with separate code; compile cell.cpp with C++17 and -ffp-contract=off."""
 from pathlib import Path
 from collections import defaultdict
 from datetime import datetime,timezone

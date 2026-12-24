@@ -1,4 +1,4 @@
-"""Synthetic execution-layer tests only: no scientific files, SSH, MD or old M3 reads."""
+"""Tests of first_paper_future_batch.py."""
 import json
 import os
 from pathlib import Path
@@ -157,7 +157,6 @@ class FutureBatchTests(unittest.TestCase):
             B.cpu_capacity((os.cpu_count() or 1) + 100000)
 
     def test_parallel_cap_and_first_failure_no_more_submissions(self):
-        # Deterministic synchronization, not sleeps/timers; no real science subprocess.
         import threading
         self.make_plan(("ok", "ok", "ok", "ok"))
         barrier = threading.Barrier(2)

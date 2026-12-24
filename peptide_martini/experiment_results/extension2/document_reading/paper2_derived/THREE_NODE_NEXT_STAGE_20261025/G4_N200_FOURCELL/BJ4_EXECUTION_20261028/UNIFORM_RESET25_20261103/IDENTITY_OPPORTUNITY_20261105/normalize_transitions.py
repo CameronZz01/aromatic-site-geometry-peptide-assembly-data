@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""G4 N200 KWW/WFD four cells: endpoint transitions normalized by the number of start opportunities (definitions in READING_NOTE.md, fixed before computation).
-
-Reads only signed-off files on this machine: the identity-layer RESULTS.json (pinned by ROOT 1a39fa0c) gives the RUN_EVENTS / TARGET_EVENTS sha of each run;
-the per-time-pair 4x4 matrices summed over each window must equal the signed-off state_transition_counts cell by cell; proportion = count within window / start opportunities within window.
-Four-cell responses and summaries call the original WFD integration core five_responses / statistics (bytes unchanged, functions only called). No trajectories read, no MD run.
-Usage: python3 -B normalize_transitions.py (outputs written exclusively)
-"""
+"""End-point transitions of the 200-peptide KWW and WFD runs per start opportunity."""
 import csv
 import datetime
 import hashlib
@@ -25,7 +19,7 @@ IDREAD = U / 'IDENTITY_READ_20261104'
 WFDCORE = TN / 'WFD_N200_FOURCELL/BJ5_EXECUTION_20261029/integrate_n200.py'
 PIN = dict(ID_ROOT='1a39fa0c7b82e716342cf5c8a2aee172b7adc5facb277e9120e386ab27f3bf27',
            ID_RESULTS='ab926383821de08872b35aac302658af726b8375d810439826d2486841a7b6a1',
-           WFDCORE='67af167ca9d1919376d18a3b5bdc789d1145e8455a512322a1adb6db948efaaa')
+           WFDCORE='1a58eff4b2b516c049c1c04d0a8951d5e9392d8ab482f5e5bb99a42cac20d898')
 STATES = ('none', 'site1_only', 'shared', 'site2_only')
 STARTS = STATES + ('single',)
 CELLS = ('A/A', 'OFF/A', 'A/OFF', 'OFF/OFF')
@@ -51,7 +45,6 @@ def read(p):
 
 
 def run_values(ev, z):
-    """One run: for each window and lag, the within-window count C, the number of start opportunities M, the proportion p=C/M (None when M=0) and the time coverage T."""
     vals, cover = {}, {}
     for lag, npairs in PAIRS.items():
         to, tn, tr_all = z[lag + '__time_old_ps'], z[lag + '__time_new_ps'], z[lag + '__state_transitions']
@@ -165,11 +158,11 @@ def signs(values):
 
 
 SHOW = ('single->shared', 'site1_only->shared', 'site2_only->shared', 'shared->shared', 'shared->site1_only', 'shared->site2_only', 'shared->none', 'none->shared')
-KIND_ZH = {'target_OFF_minus_A_given_partners_A': 'target OFF − A | partners A', 'target_OFF_minus_A_given_partners_OFF': 'target OFF − A | partners OFF',
+KIND_LABEL = {'target_OFF_minus_A_given_partners_A': 'target OFF − A | partners A', 'target_OFF_minus_A_given_partners_OFF': 'target OFF − A | partners OFF',
            'partners_OFF_minus_A_given_target_A': 'partners OFF − A | target A', 'partners_OFF_minus_A_given_target_OFF': 'partners OFF − A | target OFF',
            'linear_difference_interaction': 'linear interaction difference'}
-LAG_ZH = {'tau1000ps': '1 ns', 'tau10000ps': '10 ns'}
-WIN_ZH = {'primary': 'primary window', 'late': 'late window'}
+LAG_LABEL = {'tau1000ps': '1 ns', 'tau10000ps': '10 ns'}
+WIN_LABEL = {'primary': 'primary window', 'late': 'late window'}
 
 
 def render(out, groups, wkw, runs):
@@ -193,10 +186,10 @@ def render(out, groups, wkw, runs):
                         per.append(None if any(v is None for v in xs) else sum(xs) / 3)
                     d = 4 if 'none->' in k else 3
                     vals.append(' / '.join('—' if v is None else f'{v:.{d}f}' for v in per))
-                L.append(f'| {bg} | {LAG_ZH[lag]} | target {cell.split("/")[0]}, partners {cell.split("/")[1]} | ' + ' | '.join(vals) + ' |')
+                L.append(f'| {bg} | {LAG_LABEL[lag]} | target {cell.split("/")[0]}, partners {cell.split("/")[1]} | ' + ' | '.join(vals) + ' |')
     L.append('')
-    for kind in KIND_ZH:
-        L += [f'## {list(KIND_ZH).index(kind) + 1}. {KIND_ZH[kind]}: response of the conditional proportions', '',
+    for kind in KIND_LABEL:
+        L += [f'## {list(KIND_LABEL).index(kind) + 1}. {KIND_LABEL[kind]}: response of the conditional proportions', '',
               '| Background | Window | Lag | ' + ' | '.join(SHOW) + ' |', '|---|---|---|' + '---|' * len(SHOW)]
         for bg in ('KWW', 'WFD'):
             for win in WINS:
@@ -206,20 +199,20 @@ def render(out, groups, wkw, runs):
                         k = f'{win}/{lag}/proportion/{s}'
                         a, b = groups[f'{bg}_A']['summary'][k][kind]['mean'], groups[f'{bg}_B']['summary'][k][kind]['mean']
                         cells.append(f'{fmt(a)} / {fmt(b)} ({signs(groups[bg + "_ALL6"]["summary"][k][kind]["values"])})')
-                    L.append(f'| {bg} | {WIN_ZH[win]} | {LAG_ZH[lag]} | ' + ' | '.join(cells) + ' |')
+                    L.append(f'| {bg} | {WIN_LABEL[win]} | {LAG_LABEL[lag]} | ' + ' | '.join(cells) + ' |')
         L.append('')
     L += ['## 6. Target OFF response of the start opportunities (start population per time pair), for comparison', '',
           '| Background | Window | Lag | Partner background | Single-site | Site 1 only | Shared | Site 2 only |', '|---|---|---|---|---|---|---|---|']
     for bg in ('KWW', 'WFD'):
         for win in WINS:
             for lag in PAIRS:
-                for kind, zh in (('target_OFF_minus_A_given_partners_A', 'partners A'), ('target_OFF_minus_A_given_partners_OFF', 'partners OFF')):
+                for kind, wording in (('target_OFF_minus_A_given_partners_A', 'partners A'), ('target_OFF_minus_A_given_partners_OFF', 'partners OFF')):
                     cells = []
                     for s in ('single', 'site1_only', 'shared', 'site2_only'):
                         k = f'{win}/{lag}/opportunity/{s}'
                         a, b = groups[f'{bg}_A']['summary'][k][kind]['mean'], groups[f'{bg}_B']['summary'][k][kind]['mean']
                         cells.append(f'{fmt(a, 2)} / {fmt(b, 2)} ({signs(groups[bg + "_ALL6"]["summary"][k][kind]["values"])})')
-                    L.append(f'| {bg} | {WIN_ZH[win]} | {LAG_ZH[lag]} | {zh} | ' + ' | '.join(cells) + ' |')
+                    L.append(f'| {bg} | {WIN_LABEL[win]} | {LAG_LABEL[lag]} | {wording} | ' + ' | '.join(cells) + ' |')
     L += ['', '## 7. Whether the two backgrounds go in the same direction (the two conditional responses of target OFF; counted only when all six boxes have the same sign)', '',
           '| Readout | Views | KWW and WFD both same sign over six boxes and same direction | Only KWW same sign over six boxes | Only WFD same sign over six boxes | Both same sign over six boxes but opposite directions |', '|---|---|---|---|---|---|']
     for s in SHOW:
@@ -248,7 +241,7 @@ def render(out, groups, wkw, runs):
             for s in SHOW:
                 k = f'{win}/{lag}/proportion/{s}'
                 cells.append(f'{fmt(wkw["WKW_A"]["summary"][k]["mean"])} / {fmt(wkw["WKW_B"]["summary"][k]["mean"])} ({signs(wkw["WKW_ALL6"]["summary"][k]["values"])})')
-            L.append(f'| {WIN_ZH[win]} | {LAG_ZH[lag]} | ' + ' | '.join(cells) + ' |')
+            L.append(f'| {WIN_LABEL[win]} | {LAG_LABEL[lag]} | ' + ' | '.join(cells) + ' |')
     undefined = sorted({f'{rid}:{k}' for rid, r in runs.items() for k, v in r['vals'].items() if v is None})
     L += ['', f'Not estimable (start opportunities = 0) run × readout: {len(undefined)} items' + (': ' + '; '.join(undefined[:20]) if undefined else '') + '.', '',
           'Proportions are finite-lag endpoint conditional descriptions, not continuous-time rates, transition probabilities, residence lifetimes or energy barriers; no causal decomposition of changes in O or I_site is made. Sampling NOT_ASSESSED; AA–CG compatibility UNKNOWN.', '']

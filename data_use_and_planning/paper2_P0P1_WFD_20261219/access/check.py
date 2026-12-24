@@ -1,4 +1,4 @@
-"""Independent exhaustive all-obstacle check with explicit periodic wrap."""
+"""Check the probe-access results against a scan over all obstacles."""
 from probe import *
 def check(x,L,t,u,r):
     y=probe(x,L,t,u,r)
@@ -29,7 +29,6 @@ if __name__=='__main__':
     r[1,8,:]=[1.60,0,0]
     y=check(x,L,[1],u,r)
     np.testing.assert_array_equal(y[0,1],[3,3,3,1])
-    # Replicate first production frame orientation panel for the check.
     data={}
     for a in arms_order:
         with XTCFile(str(path(a)/'md.xtc'),'r') as src:

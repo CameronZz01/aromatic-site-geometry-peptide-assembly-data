@@ -1,4 +1,4 @@
-"""Rebuild positive frames independently. Old edge lists are used only for equality tests."""
+"""Rebuild the frames with contacts with separate code and compare the edge lists."""
 from bind import *
 import bind
 def ids(s):return [int(i) for i in s.split(',')]

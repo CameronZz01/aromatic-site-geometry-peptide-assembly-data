@@ -1,8 +1,4 @@
-"""Build the four plotting tables from archived run-level windows.
-
-Usage: python extract23.py <manuscript-root> <figure-review-root>
-The tables are sufficient to run figures23.py without either archive.
-"""
+"""Build the four plotting tables from archived run-level windows."""
 import argparse
 import csv
 import json

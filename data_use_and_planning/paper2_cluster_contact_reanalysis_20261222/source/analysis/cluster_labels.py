@@ -1,8 +1,8 @@
-"""Cluster membership and direct links for every 1 ns frame, saved once so that later analyses need no trajectories.
+"""Cluster membership and direct links for every 1 ns frame.
 
-  python cluster_labels.py SMALL_DIR LARGE_DIR OUT_DIR      directories as for single_cluster_times.py; reads only
-  python cluster_labels.py --files OUT_DIR NAME=TRAJ.xtc ...  600 WFD peptides with original beads (peptides first in the file)
-Direct link = two bead pairs within 0.60 nm with no bead in common; cluster = connected component of direct links."""
+Usage: python cluster_labels.py SMALL_DIR LARGE_DIR OUT_DIR
+       python cluster_labels.py --files OUT_DIR NAME=TRAJ.xtc ...
+"""
 import sys
 from multiprocessing import Pool
 from pathlib import Path

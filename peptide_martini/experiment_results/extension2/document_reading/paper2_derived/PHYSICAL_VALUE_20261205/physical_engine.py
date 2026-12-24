@@ -1,4 +1,4 @@
-"""Local, staged physical-value runner. No credentials, scheduler, signing, or automatic retries."""
+"""Run the stages of this analysis."""
 import argparse
 import hashlib
 import io
@@ -12,14 +12,13 @@ import time
 from pathlib import Path
 
 for name in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","VECLIB_MAXIMUM_THREADS","NUMEXPR_NUM_THREADS","BLIS_NUM_THREADS"):
-    os.environ[name]="1"  # set before scientific imports in this CLI process
+    os.environ[name]="1"
 sys.dont_write_bytecode=True
 
 from physical_gate import HERE, ROOT, canonical, inv, json_doc, need, checked_bundle, review_permission, review_bundle, stamp, trusted
 
 
 class RunDir:
-    """Exclusive, never overwrite. Any incomplete folder has no COMPLETE.json."""
     def __init__(self, root, cap):
         self.p=root; self.cap=cap; self.written=0
         root.parent.mkdir(parents=True,exist_ok=True)
@@ -36,8 +35,6 @@ class RunDir:
         self.checkpoint()
         need(Path(name).name==name and 0<len(data)<=self.cap["output_bytes"]-self.written,"path/byte limit")
         need(shutil.disk_usage(self.p).free-len(data)>=self.cap["min_free_bytes"],"free-space floor")
-        # Never expose an incomplete COMPLETE (or NPZ) at its public path.
-        # Hard-link publication is atomic and refuses to replace prior content.
         with tempfile.NamedTemporaryFile(dir=self.p,prefix=".pending-") as f:
             f.write(data); f.flush(); os.fsync(f.fileno())
             self.checkpoint()
@@ -81,7 +78,6 @@ def model_columns(row,feat,lab):
 
 
 def check_receipt(folder,lock_sha,external,feat_dir,rows):
-    """The feature stage cannot itself create the independent permission for labels."""
     receipt=folder/"FEATURE_ACCEPTANCE.json"
     trusted(receipt,external,"independent feature acceptance")
     r=json_doc(receipt)
@@ -103,7 +99,6 @@ def execute(branch,stage,lock_sha,receipt_sha):
     lock,cap=review_permission(branch,stage,lock_sha)
     start=time.monotonic();cpu_start=time.process_time()
     def stop(sig,frame): raise TimeoutError("wall/CPU limit; no completed release")
-    # Actual input re-hash and feature re-verification are part of the run budget.
     for timer,sig,k in [(signal.ITIMER_REAL,signal.SIGALRM,"wall_seconds"),
                         (signal.ITIMER_PROF,signal.SIGPROF,"cpu_seconds")]:
         signal.signal(sig,stop); signal.setitimer(timer,cap[k])
@@ -172,7 +167,6 @@ def main(argv=None):
     a=p.parse_args(argv)
     try:
         if a.action=="status":
-            # Do not open or authenticate files in status mode.
             present=(HERE/"approvals"/a.branch/"SCIENCE_LOCK.json").is_file()
             value={"branch":a.branch,"status":"LOCK_PRESENT_NOT_VALIDATED" if present else "WAIT_SCIENCE_LOCK",
                    "science_data_decoded":False}

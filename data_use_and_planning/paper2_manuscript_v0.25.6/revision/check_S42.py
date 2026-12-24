@@ -1,8 +1,4 @@
-"""Rebuild SI Tables S83–S85 and check their TSVs from distributed counts.
-
-Run python3 -B revision/check_S42.py (standard library only).
---emit prints the reconstructed Markdown rows; --emit NAME.tsv prints a TSV.
-"""
+"""Rebuild SI Tables S83-S85 from the supplied counts; --emit prints rows, --emit NAME.tsv prints a table."""
 import argparse
 import csv
 import hashlib
@@ -37,7 +33,6 @@ def read(name, digest=None):
 
 
 def atomic():
-    """Independent totals for both sides, checked against the mean-map inputs."""
     counts = {}
     for r in read("tables/figure3_arm_counts.tsv",
                   "8681ed06567f29f182a2f32e3d19d264d150520cbd73f4e4247dd593ea3df4b1"):
@@ -142,7 +137,6 @@ def wfd_changes(runs):
 
 
 def fmt(x, digits=3, signed=True):
-    """Round once, ties away from zero, matching S41."""
     place = 10**digits
     whole, decimal = divmod(int(abs(x)*place + Q(1, 2)), place)
     prefix = "−" if x < 0 else ("+" if signed else "")
@@ -223,7 +217,6 @@ def main():
         print(f"Table S{n}: verified {len(rows)} rows")
     for name, expected in outputs.items():
         path = "revision/s42/" + name
-        # In v0.25.2 internal links are retained in the separate source index.
         index = (ROOT / "revision/quality252/source_map.tsv").read_text(encoding="utf-8")
         assert sum(l.startswith("S42\t") and l.endswith("\t" + path) for l in index.splitlines()) == 1, name
         assert (ROOT / path).read_text(encoding="utf-8") == expected, name

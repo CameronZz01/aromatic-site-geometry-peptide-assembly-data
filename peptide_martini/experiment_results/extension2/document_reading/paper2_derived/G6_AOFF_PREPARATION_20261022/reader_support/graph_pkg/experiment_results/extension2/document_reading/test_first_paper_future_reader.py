@@ -1,8 +1,4 @@
-"""Bounded reader-interface regression tests; synthetic data only, never MD.
-
-Small XTC write/read tests are skipped explicitly if MDAnalysis is unavailable.
-Their generated files are temporary synthetic fixtures, not production evidence.
-"""
+"""Tests of first_paper_future_reader.py on constructed trajectories."""
 import contextlib
 import copy
 import hashlib
@@ -210,7 +206,6 @@ class BindingTests(unittest.TestCase):
             R.validate_run_binding(spec, binding, wrong)
 
     def test_execute_uses_actual_mass_context_system_natoms(self):
-        # Isolate the execute/TPR-context key contract; this is not science E2E.
         registry, _ = simple_registry()
         blobs, inputs = {}, []
         def bind(name, raw):

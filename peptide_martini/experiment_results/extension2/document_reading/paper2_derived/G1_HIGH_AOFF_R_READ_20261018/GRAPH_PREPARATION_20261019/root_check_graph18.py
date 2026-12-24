@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ROOT result-bound checks; no coordinate/NPZ transport and no new MD."""
+"""Check the 18 G1 graph results."""
 from pathlib import Path
 import datetime
 import hashlib

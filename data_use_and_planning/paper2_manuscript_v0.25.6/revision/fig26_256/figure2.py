@@ -102,7 +102,6 @@ def composition(ax, letter, model, changes):
 
 
 def trajectories(ax, letter, seq, data):
-    # The control and all individual packings are plotted separately in S11.
     n = "600" if seq == "WFD" else "1,200"
     heading(ax, letter, f"{seq}, {n} peptides")
     times = BLOCKS + 25
@@ -160,8 +159,6 @@ def membership():
 
 def summary(ax, means):
     heading(ax, "e", "Full window (50.5–349.5 ns)")
-    # Reserve the last 1/11 of this spanning panel for a separate text column.
-    # The plotted categories share one linear 0–100% scale for every bar.
     ax.set_xlim(0, 110)
     ax.spines["bottom"].set_bounds(0, 100)
     ax.set_ylim(-0.85, 8.85)

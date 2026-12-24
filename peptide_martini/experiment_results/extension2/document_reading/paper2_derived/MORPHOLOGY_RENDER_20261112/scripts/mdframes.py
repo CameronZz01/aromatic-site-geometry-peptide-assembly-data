@@ -1,15 +1,5 @@
 #!/usr/bin/env python3
-"""Frame processing for rendering: whole molecules, association graphs, components, pair layouts, PDB output.
-
-Used by build_scenes.py. Nothing here is a registered reading: the graphs are rebuilt from coordinates for display and are
-checked against the registered arrays where those exist (see validate.py).
-
-Coordinates are in nm inside this module and are written to PDB in angstrom.
-Qualified association link (as in the registered reads): two molecules share at least two bead-bead contacts within
-0.60 nm that have no bead in common. For a bipartite contact set this holds exactly when the contacts involve at least
-two different beads on each side.
-Aromatic site contact: any pair of side-chain beads of two aromatic residues on different molecules within 0.60 nm.
-"""
+"""Frame processing for rendering: whole molecules, association graphs, components, pair layouts, PDB output."""
 import re
 from pathlib import Path
 
@@ -23,14 +13,13 @@ TOPOLOGY = HERE.parent / 'topology'
 
 
 def parse_itp(path):
-    """Atoms and display bonds of one CG peptide: (list of dict(name, resname, resid, type, mass0), sorted bond pairs, 0-based)."""
     atoms, bonds, section, skip = [], set(), None, False
     for raw in Path(path).read_text().splitlines():
         line = raw.split(';')[0].strip()
         if not line:
             continue
         if line.startswith('#ifdef FLEXIBLE'):
-            skip = True                                   # the same pairs are listed again as constraints
+            skip = True  # the same pairs are listed again as constraints
             continue
         if line.startswith('#ifdef') or line.startswith('#ifndef'):
             skip = False if line.startswith('#ifndef FLEXIBLE') else line.startswith('#ifdef POSRES')
@@ -57,12 +46,10 @@ def parse_itp(path):
 
 
 def bead_radius_nm(bead_type):
-    """Display radius from the Martini 3 size class: tiny, small, regular (half of sigma 0.34, 0.41, 0.47 nm)."""
     return 0.17 if bead_type.startswith('T') else 0.205 if bead_type.startswith('S') else 0.235
 
 
 def sites_of(atoms):
-    """Aromatic sites of one peptide in chain order: list of lists of bead indices (side-chain beads only)."""
     out = {}
     for i, a in enumerate(atoms):
         if a['resname'] in AROMATIC and a['name'] != 'BB':
@@ -71,7 +58,6 @@ def sites_of(atoms):
 
 
 def make_whole(xyz, box, n_per):
-    """(n_mol, n_per, 3): every bead placed at the minimum image relative to the first bead of its molecule."""
     x = np.asarray(xyz, dtype=np.float64).reshape(-1, n_per, 3)
     d = x - x[:, :1, :]
     d -= box * np.round(d / box)
@@ -85,12 +71,11 @@ def wrap_by_molecule(x, box):
 
 
 def bead_contacts(x, box, cutoff=CUTOFF_NM, select=None):
-    """Pairs of bead indices (global, i < j) on different molecules within the cutoff under periodic boundaries."""
     n_mol, n_per, _ = x.shape
     flat = x.reshape(-1, 3)
     index = np.arange(len(flat)) if select is None else np.asarray(select)
     pos = np.mod(flat[index], box)
-    pos = np.where(pos >= box, 0.0, pos)                  # np.mod can return the box length itself for tiny negative input
+    pos = np.where(pos >= box, 0.0, pos)
     tree = cKDTree(pos, boxsize=box)
     pairs = tree.query_pairs(cutoff, output_type='ndarray')
     if len(pairs) == 0:
@@ -101,7 +86,6 @@ def bead_contacts(x, box, cutoff=CUTOFF_NM, select=None):
 
 
 def qualified_edges(x, box):
-    """Molecule pairs (u < v) linked by at least two bead contacts that share no bead."""
     n_per = x.shape[1]
     pairs = bead_contacts(x, box)
     if len(pairs) == 0:
@@ -126,7 +110,7 @@ def site_masks(x, box, sites):
     n_mol, n_per, _ = x.shape
     per_molecule = sites if (len(sites) == n_mol and isinstance(sites[0][0], (list, tuple))) else [sites] * n_mol
     site_of_bead = np.full((n_mol, n_per), -1)
-    for m, mine in enumerate(per_molecule):       # sites: one list for all molecules, or one list per molecule (mixed boxes)
+    for m, mine in enumerate(per_molecule):
         for s, beads in enumerate(mine):
             site_of_bead[m, beads] = s
     select = np.flatnonzero(site_of_bead.ravel() >= 0)
@@ -142,7 +126,6 @@ def site_masks(x, box, sites):
 
 
 def components(n, edges):
-    """Component label of every molecule (smallest member index) and the labels ranked by size (largest first)."""
     parent = np.arange(n)
 
     def find(i):
@@ -161,8 +144,6 @@ def components(n, edges):
 
 
 def unfold_component(x, box, edges, members):
-    """Place the molecules of one component next to one another along a spanning tree of its links (for close-ups).
-    A component that spans the box cannot be unfolded consistently; the tree placement is then one of several."""
     members = [int(m) for m in members]
     inside = set(members)
     nbr = {m: [] for m in members}
@@ -191,10 +172,8 @@ for _name, _masks in (('one edge', (1, 2, 4, 8)), ('dual, first molecule uses tw
 
 
 def write_pdb(path, x, atoms, bonds, chain_of_mol, b_of_mol, box=None, title='', q_of_mol=None, scale=10.0):
-    """PDB in angstrom. chain: one letter per molecule; B-factor and occupancy: one number per molecule (occupancy defaults to the
-    bead radius in angstrom, used as sphere radius). segi carries the molecule number; CONECT lists the display bonds."""
     n_mol, n_per, _ = x.shape
-    per_molecule = isinstance(atoms[0], list)             # atoms/bonds: one template for all molecules, or one per molecule
+    per_molecule = isinstance(atoms[0], list)
     atoms_of = atoms if per_molecule else [atoms] * n_mol
     bonds_of = bonds if per_molecule else [bonds] * n_mol
     lines = ['TITLE     ' + title[:68]] if title else []

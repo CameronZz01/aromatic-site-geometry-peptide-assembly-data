@@ -1,12 +1,5 @@
 #!/usr/bin/env python3
-"""G4 N200 uniform reset25, 36 runs: per-run ROOT technical check + sign-off of the read results.
-
-ROOT checks for itself and does not trust the executor's conclusions:
-- each run: EM converged (Fmax<10, ≤30000 nominal steps, DP engine), NVT/NPT/MD technically complete, MD 600 ns with 30001 frames in total and the native check returning 0,
-  science receipt (reader sha, protocol), no FAILED; per-run status in the TERMINAL files of the two machines agrees;
-- read: the pre-read note and code sha in RESULTS.json, the integration-core output sha, independent spot check PASS;
-writes ROOT_ACCEPTANCE.json ('x' mode). Usage: python3 -B root_accept_uniform36.py
-"""
+"""Technical checks of the 36 200-peptide runs and of their readings."""
 import datetime
 import hashlib
 import json
@@ -16,7 +9,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 U = HERE.parent
 PROTOCOL = 'double_steep_reset25_emstep1e-4_total30000_v1'
 DP_ENGINE = '8b166f8037318be88db3865d59086d0886494de392ee054c4c417dcda9e83b84'
-READER_SHA = '25f71cfb0301ad1785231a530d0f787ec53bcd1a802934f72416f506f83ebd8d'
+READER_SHA = '9cfe28c962910676eedfcba1a0b14fc5cc50da7a33a4ce0742df46467523b5ed'
 FINDINGS = HERE / 'FINDINGS.json'
 
 

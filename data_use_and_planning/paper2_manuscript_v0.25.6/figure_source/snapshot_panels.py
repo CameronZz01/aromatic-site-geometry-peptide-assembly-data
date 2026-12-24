@@ -1,17 +1,5 @@
 #!/usr/bin/env python3
-"""Render the six coarse-grained snapshots of Figure 6d once and keep them as panel images.
-
-The frames are the ones used since v0.10: start 2 of each arm at 150.5 ns. The checks of lean_core.frames() are kept
-(manifest, validation and scene digests of the gallery MORPHOLOGY_RENDER_20261112; largest-component size equal to the
-registered curve value at 150.5 ns). What changed in v0.22.8 is the picture, not the data:
-  * display_scenes.py draws every component in one piece where that is possible and chooses the box origin so that
-    the pieces stay inside the box frame; it requires every molecule to be in the same component as in the pinned scene;
-  * render_fig6d.py (PyMOL, ray traced, one orthoscopic camera and one scale) colours the largest component in the
-    colour of its arm and every other peptide grey.
-The six display scenes are kept in panels/scenes_fig6d/ and can be opened in PyMOL.
-
-  python3 -B snapshot_panels.py
-"""
+"""Render the six coarse-grained snapshots of Figure 6d once and keep them as panel images."""
 from pathlib import Path
 import hashlib
 import json
@@ -28,8 +16,6 @@ sys.path.insert(0, str(HERE))
 
 import numpy as np
 
-# colour of the largest component = colour of the arm's curve in Figure 6b,c (plates.ARM); the navy of arm A is drawn
-# lighter than the line colour #203347 so that the shading of the beads stays visible
 LARGEST_RGB = {"A": (0.20, 0.34, 0.50), "H": (0xa2 / 255, 0x3b / 255, 0x72 / 255), "OFF": (0x8a / 255, 0x6d / 255, 0.0)}
 SIZE = 1500
 
@@ -43,7 +29,7 @@ def main():
     import formation as fm
     import display_scenes as ds
     manifest_path = sf.MORPHO / "MANIFEST.json"
-    assert sf.sha(manifest_path) == "d385bb42c03834a1fab6c2cefd2603ac82a0a3552dfe0d272ce552b7bbbbce85"
+    assert sf.sha(manifest_path) == "41b0a13ead558da8b2303dcb1327a03cc23916468e84419f0941077268735fe6"
     manifest = json.loads(manifest_path.read_text())
     for name in ("scripts/mdframes.py", "scripts/build_scenes.py", "VALIDATION.json"):
         assert sf.sha(sf.MORPHO / name) == manifest["files_sha256"][name], name
@@ -56,7 +42,7 @@ def main():
         for arm, run in zip(sf.ARMS, runs):
             match = [ln for ln in validation["frames"] if ln["run"] == run and ln["time_ps"] == sf.TIME_PS]
             assert len(match) == 1 and match[0]["equal"] and match[0]["site_masks_equal"]
-            row = ds.build(sf.MORPHO, run, sf.TIME_PS, sf.SCENE_DIGESTS[run], SCENES)   # checks the pinned scene digests
+            row = ds.build(sf.MORPHO, run, sf.TIME_PS, sf.SCENE_DIGESTS[run], SCENES)
             lcc = float(series[seq][arm][1, ind])
             assert lcc == match[0]["lcc_registered"] == match[0]["lcc_mine"]
             assert abs(600 * lcc - row["n_largest"]) < 1e-9

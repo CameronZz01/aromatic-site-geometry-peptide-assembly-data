@@ -1,8 +1,4 @@
-"""One local consumer of an existing stage_missing.py fetch. Never logs in or fetches.
-
-Run once with Python 3.11 and the installed MDAnalysis environment. There are no
-retries. A missing input, failed baseline or failed independent check stops the run.
-"""
+"""Run the cutoff replay once the missing files have been fetched."""
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from datetime import datetime, timezone
 import fcntl
@@ -39,8 +35,6 @@ def status(stage, detail):
 
 
 def wait_for_transfer():
-    # The producer holds an exclusive lock through the size/SHA checks and publication.
-    # Never count a partially transferred file as a verified input.
     with (STAGED/'.stage.lock').open('rb') as f:
         while True:
             try:
@@ -53,7 +47,7 @@ def wait_for_transfer():
                     try:
                         partial += p.stat().st_size
                     except FileNotFoundError:
-                        pass  # the producer just promoted the verified file
+                        pass
                 status('Retrieval in progress; scientific results not yet generated',
                        f'Accepted by size and SHA: {4+count}/24 (4 pre-existing; {count}/20 newly added in this round). '
                        f'Temporary files currently being written: {partial:,} bytes.')

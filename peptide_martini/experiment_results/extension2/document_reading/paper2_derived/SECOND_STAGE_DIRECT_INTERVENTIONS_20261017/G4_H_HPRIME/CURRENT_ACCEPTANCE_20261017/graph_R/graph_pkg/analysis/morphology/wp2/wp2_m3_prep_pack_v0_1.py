@@ -1,12 +1,5 @@
 #!<node-conda>/bin/python3
-"""Bound non-GROMACS packing helper for adapted-M3 formal preparation.
-
-The public supervisor invokes this file directly in three explicit modes.  ``prepare`` authenticates and
-copies the frozen physical inputs and writes the two deterministic topology files; ``promote`` copies the
-post-genion GRO to the sole system coordinate name; ``finalize`` validates that physical GRO and writes the
-canonical packing receipt with O_EXCL+fsync+readback.  Every GROMACS command remains a
-separate manifest ledger row -- this helper never calls subprocess, a shell, martinize2, or GROMACS.
-"""
+"""Packing step of the run preparation: inputs, topology files and outputs."""
 from __future__ import annotations
 
 import hashlib
@@ -20,7 +13,7 @@ import wp2_m3_topology_adapter_v0_1 as topology_adapter
 
 
 class PrepPackError(Exception):
-    """Fail-closed packing-helper refusal."""
+    pass
 
 
 CONFIG_SCHEMA = "adapted-m3-preparation-packing-config-v0.1"
@@ -66,12 +59,6 @@ def _digest(value):
 
 
 def derive_adapted_itp(native_raw, expected_adapted_types):
-    """Deterministically derive the actual simulated peptide ITP.
-
-    Stage-2 freezes the native martinize2 bytes and the adapted registry.  The
-    preparation work tree must contain the adapter output, not a native copy
-    described by an adapted receipt.
-    """
     _require(type(native_raw) is bytes and native_raw
              and not native_raw.startswith(b"\xef\xbb\xbf")
              and b"\r" not in native_raw,

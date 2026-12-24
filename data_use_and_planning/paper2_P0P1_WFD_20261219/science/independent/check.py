@@ -1,4 +1,4 @@
-"""Independent, local-only checks of prespecified WFD sample frames. See README."""
+"""Recompute the prespecified WFD sample frames with separate code."""
 import os
 for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS",
             "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS", "BLIS_NUM_THREADS"):
@@ -32,7 +32,6 @@ def require(cond, key):
 
 
 def disjoint(pairs):
-    """Direct enumeration of two links with no common endpoint."""
     return any(a != c and b != d for i, (a, b) in enumerate(pairs) for c, d in pairs[i+1:])
 
 
@@ -60,8 +59,6 @@ def pbc(delta, box):
 
 
 def candidates(x, box, cutoff):
-    # Bound each peptide by a sphere, then measure the full 12x12 distance
-    # matrix for each candidate. No bead-level neighbour list or main kernels.
     y = x[:, :1] + pbc(x - x[:, :1], box)
     centers = y.mean(axis=1)
     radius = np.linalg.norm(y - centers[:, None], axis=2).max(axis=1)

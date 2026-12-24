@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""Independent read-only verification of the reported role-normalized results.
-Does not import role_pair.py/derived_sums.py or perform new scientific analyses.
-Only output: this directory's INDEPENDENT_REVIEW.json.
-"""
+"""Check the role-normalised results with separate code."""
 import csv
 import hashlib
 import json

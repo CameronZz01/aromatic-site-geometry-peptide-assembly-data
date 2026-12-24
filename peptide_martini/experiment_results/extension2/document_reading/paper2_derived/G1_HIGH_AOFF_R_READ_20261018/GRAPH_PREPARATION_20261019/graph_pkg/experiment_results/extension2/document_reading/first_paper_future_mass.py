@@ -1,9 +1,4 @@
-"""Future-arm TPR-authoritative masses, independent of sealed exact38 contexts.
-
-Read-only local binding. No trajectories, MD, SSH, implicit source discovery,
-native-reference mass fallback, or old source-authenticated claims. The legacy
-solute-prefix contract is retained; arbitrary molecule layouts are rejected.
-"""
+"""Bead masses read from the run input (TPR)."""
 from __future__ import annotations
 
 import ast
@@ -75,7 +70,6 @@ def _read(identity):
 
 
 def file_identity(path):
-    """Describe explicit existing bytes, not production authority."""
     path = Path(path).absolute()
     require(path.is_file() and not path.is_symlink(), "source_not_regular_nonsymlink")
     raw = path.read_bytes()
@@ -102,13 +96,6 @@ def _seal_registry(registry):
 
 def build_registry_from_itp(native_itp, adapted_itp, ff, *, sequence, model,
                             n_molecules, molecule_name):
-    """Build identity/model cross-check metadata from explicit ITP and FF bytes.
-
-Each source is an absolute path or {path,size,sha256[,text]}. Embedded text is
-hash-checked; it is not proof of current remote-file existence. FF is required;
-TPR masses never fill missing FF/ITP cross-check metadata. Only model M2/M3 is
-accepted, with M3's existing Q5/TC5 adapter, not a native-reference mass model.
-"""
     require(model in ("M2", "M3"), "model_invalid_or_native_reference")
     require(type(n_molecules) is int and 1 <= n_molecules <= 100000, "molecule_count_invalid")
     require(isinstance(sequence, str) and len(sequence) in (3, 4)
@@ -122,7 +109,6 @@ accepted, with M3's existing Q5/TC5 adapter, not a native-reference mass model.
         projected = ADAPTER.adapt_peptide_itp(native)
         require(projected["adapted_text"] == adapted, "M3_adaptation_not_exact_existing_adapter")
         ADAPTER.verify_only_types_changed(native, adapted)
-    # Existing parsers are reused without their sealed exact38 validation gates.
     native_info = PAIR.parse_itp_text(native, molecule_name=molecule_name)
     adapted_info = PAIR.parse_itp_text(adapted, molecule_name=molecule_name)
     native_rows = OLD_REGISTRY._native_itp_atom_rows(native)
@@ -176,7 +162,6 @@ def validate_registry(registry):
 
 
 def _legacy_mass_parser():
-    """Extract exactly the existing standalone function, never import its launcher."""
     path = HERE / "first_paper_m3_mass_correction.py"
     tree = ast.parse(path.read_text())
     assignment = next(node for node in tree.body if isinstance(node, ast.Assign)
@@ -190,9 +175,6 @@ def _legacy_mass_parser():
 
 
 def _identity_role_gate(ok, reason):
-    # The old M2 atom parser is unchanged; its Atom-only rejection is replaced
-    # ONLY for this private function instance. Original ptype is retained and
-    # checked strictly against Atom/VSite + actual zero mass below.
     if reason != "unexpected_particle_role":
         require(ok, reason)
 
@@ -203,7 +185,6 @@ _PARSE_MASSES = _legacy_mass_parser()
 
 
 def _expanded_layout(text):
-    """Read only envelope counts; atom syntax stays in the two existing parsers."""
     blocks, current, atom_counts, names = [], None, {}, {}
     natoms = nblocks = None
     for raw in text.splitlines():
@@ -247,7 +228,6 @@ def _expanded_layout(text):
 
 
 def parse_tpr_mass_dump(text, registry, *, expected_particle_indices=None):
-    """Pure parser/cross-check. This alone is NOT a live-TPR binding receipt."""
     validate_registry(registry)
     parsed = PAIR.parse_tpr_dump_text(text, molecule_name=registry["molecule_name"],
                                      expected_ncopies=registry["n_molecules"])
@@ -289,12 +269,6 @@ def load_tpr_mass_context(tpr_identity, registry, *, native_itp_identity=None,
                          gmx_identity=None, dump_text=None, dump_identity=None,
                          native_itp_text=None, expected_particle_indices=None,
                          execution_env=None, timeout_seconds=60):
-    """Bind existing TPR bytes to live gmx dump or an explicitly captured dump.
-
-Supplied dump_identity must contain tpr/gmx identities, argv, returncode,
-stdout_size and stdout_sha256. It binds a caller's capture, not proof of a new
-subprocess execution. Live mode hashes both files before and after `gmx dump`.
-"""
     validate_registry(registry)
     tpr = _check_identity(tpr_identity)
     _read(tpr)

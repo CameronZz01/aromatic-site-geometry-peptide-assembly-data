@@ -1,4 +1,4 @@
-"""Rebuild Tables S79–S82 from the supplied frame counts. No trajectory I/O."""
+"""Rebuild Tables S79–S82 from the supplied frame counts."""
 import csv
 import hashlib
 import json
@@ -101,7 +101,6 @@ def check_source(name, expected, index, fields=None, tolerance=1e-10, root=DATA)
 
 
 def check_overlap(runs):
-    """The ordered classes in S78 provide both denominators for S81."""
     classes = defaultdict(dict)
     for d in read(REV / "edge_overlap/by_packing.tsv"):
         key = (d["model"], 0.60, *MAIN), int(d["packing"]), d["arm"]
@@ -159,7 +158,6 @@ def check_data(runs, pairs, levels, changes):
 
 
 def fmt(value, digits=3, signed=False):
-    """Round exact fractions once, with decimal ties away from zero."""
     factor = 10**digits
     integer, fraction = divmod(int(abs(value)*factor + Q(1, 2)), factor)
     prefix = "−" if value < 0 else ("+" if signed else "")

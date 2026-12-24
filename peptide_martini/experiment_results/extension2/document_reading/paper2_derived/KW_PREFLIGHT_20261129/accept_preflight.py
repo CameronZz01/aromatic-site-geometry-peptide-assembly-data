@@ -1,12 +1,8 @@
 #!/usr/bin/env python3
-"""Technical acceptance of one two-arm KWW/WKW preflight under PREFLIGHT_READ_RULE_v1_2026-11-29.md.
+"""Technical checks of a two-arm KWW/WKW test run.
 
-  accept_preflight.py selftest AA_F|AA_C        synthetic checks + Boolean-contact parity on the parent state
-  accept_preflight.py accept AA_F|AA_C DIR      DIR = collected capsule (short/, mid/, PLAN.json, ...)
-
-Reads ring distances, pull forces, energies and a Boolean "pair in contact" only. No site keys, partner
-counts or layouts are formed from preflight trajectories. The Boolean kernel and the frozen adapter are
-the expert line's (pilot/boolean_contact_reference.py, package/reader_aa/hetero_adapter.py), imported read-only."""
+Usage: python accept_preflight.py (selftest AA_F|AA_C | accept AA_F|AA_C DIR)
+"""
 import importlib.util
 import json
 import re
@@ -61,7 +57,6 @@ def boolean_frame(reader, ids, K, coords, box):
 
 
 def ring_distance(reader, whole, box):
-    """Trp2-Trp3 ring-centre distance of the 24 KWW from unwrapped molecules (independent of the pull code)."""
     out = np.empty(24)
     rings = reader.context["KWW"]["rings"]
     for i in range(24):
@@ -72,7 +67,6 @@ def ring_distance(reader, whole, box):
 
 
 def coverage(r, contact, arm):
-    """r [T,24]; contact [T,24,8] bool. Shares against the acceptance band of the arm."""
     lo, hi = ACCEPT[arm]
     def pop(v):
         n = int(v.size)
@@ -128,7 +122,6 @@ def energies(edr):
 
 
 def natural_bins(cfg):
-    """Six-parent equal-weight joint share by 0.05 nm bin of KWW ring distance (already-read natural boxes)."""
     L = load(D2 / "DEEPER_PHENOMENON_20261127/deeper_lib.py", "deeper_lib_ro")
     runs = L.load()
     g = L.group(runs, "NAT_KW", "K24W08", cfg.replace("_", "-"), "nat")
@@ -191,7 +184,6 @@ def accept(cfg, root):
         res["energy"] = dict(mean_temperature_K=temps, finite=finite, box_x_nm=[float(e[:, col["Box-X"]].min()), float(e[:, col["Box-X"]].max())],
                              mean_pressure_bar_40_50=float(e[(t_e >= 40000), col["Pressure"]].mean()), log_matches=len(warn))
         res["items"]["3_energy_and_log"] = bool(all(abs(v - 303) <= 1.5 for v in temps.values()) and finite and not warn)
-        # contacts and independent ring distances on the 100 ps grid, 10-50 ns
         grid = np.arange(10000, 50001, 100)
         contact = np.zeros((len(grid), 24, 8), dtype=bool)
         r_xtc = np.empty((len(grid), 24))

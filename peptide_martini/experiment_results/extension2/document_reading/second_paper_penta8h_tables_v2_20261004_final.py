@@ -1,56 +1,4 @@
-"""v2 of second_paper_penta8h_tables_20261004.py (62073dc4..., kept unchanged): identical except the adapted-M3 G1 tripeptide-high layer
-(note v2 §4.6), the draft pin (paper2_eight_pentapeptides_high_concentration_preread_note_draft_v2_2026-10-04.md) and the self-test checks for both. v1 had no M3 G1 in
-its high source (judge_S1S2_20260929.json) and wrote it as missing; v2 takes M3-B1 (KFF / FKF / FFK s1-s3) from paper2_M3_local_geometry_and_sharing_
-2026-09-07.json (8035ba63...; O, d, U, A per run and window) and M3-B2 (s4-s6) from paper2_derived/B2_18run_20260910/readout_m3.jsonl
-(fe801208...), pooled B1 + B2 as the other M3 groups of judge_S1S2. B2 was read with the frozen kernel c54821fa... (the kernel of
-judge_S1S2); B1 on 09-07 with its predecessors (contact second_paper_aromatic_partners_20260906.py 2969ccc8..., geometry
-second_paper_geometry_overlap_kernel_20260907.py 9b363b30...), which the 09-10 regression paper2_site_kernel_regression_2026-09-10.json
-(b4475bd4..., PASS) showed equal to the frozen kernel bit for bit on (3,3) PHE layouts and frame by frame on nine real M2-B1 runs;
-same scanner, reader wrapper, 1 ns grid and windows. Description layer only (C3_high and the differences / sign relations built on it);
-no category uses it. Finalize THIS file (derive_penta8h_readout.py --judge-final, two lines).
-
-Judge and tables for penta8h, the eight pentapeptides at the high condition package (N = 1200), 2026-10-04. Implements §3-§5 and §4.6-§4.7
-of paper2_eight_pentapeptides_high_concentration_preread_note_2026-10-04.md (NOTE_SHA '__NOTE_SHA__' until final) and nothing else: no test, no threshold, no p value, no
-label across windows. Input: the per-arm readouts of second_paper_penta8h_readout_payload_20261004.py (PAYLOAD_SHA '__PAYLOAD_SHA__' until the
-payload carrying the final NOTE_SHA, its _final copy, exists) and its candidate. --build refuses while either sha is a placeholder. Written from
-the penta5x judge v2 second_paper_penta5x_tables_v2_20261004.py (999ca0bb..., not modified): readout loading, missing codes, holds, per-batch
-categories, cross-batch names, replicate support and the concentration / ion table are that code with the program key = ARM (twelve arms) and
-N = 1200; the frozen-table reading of the G1 and G4 families follows the penta3 / pentag4 judges (per-run full-precision values of their judge
-records, cross-checked against their runs tables at six decimals). The condition-package layer, the reference rule, the full-process table and
-the level shifts are the additions of the note. Under the user's 10-04f (AUTHOR_INPUT_20261004f_expand_parallel_8penta_highlow.md, 266f0a8b...):
-:52 condition-package comparison, :82 three layers, :84, :88, :90 no hard gate, :92 denominators, :98 concentrations, :117, :119.
-
-Families (note §4.1), per model (M2, M3) x window (main 0.5-299.5 ns primary; late 300.5-599.5 ns separately) x quantity (O, d, U, A); 96 cells:
-  G1a SFKFS-SKFFS, G1b SFKFS-SFFKS, G4 SWKWS-SKWWS, G4-13 SWKWS-SWWKS, G4-adj SKWWS-SWWKS, G6 SWFDS-SWDFS; high: within each batch three
-  v three (A r1-r3, B r4-r6; the three G4 sequences are in one arm), pooled 6 v 6 companion.
-  - reference direction per cell (note §4.2): the low-pentapeptide cell of the same family / model / window / quantity, when both low batches
-    are strictly range-separated the same way; else none (exploratory). G1a / G1b / G4 from the pinned penta3 / pentag4 judge records (directions
-    re-derived and equal to REF_DIR; the note table parsed row by row); G4-13 / G4-adj / G6 from the penta5x judge record given at build
-    (--penta5x-judge FILE=SHA; its note sha = PENTA5X_NOTE_SHA), the SWWKS families' low cells being cross-round (tag ·reference is a cross-round low-concentration cell);
-    absent or incomplete record -> those families' low layer 'low-concentration readout absent: not reported' (or the record status), high in-round comparison reported;
-  - per batch same-direction range separation / reverse range separation / unresolved at full precision; exploratory 'separation (<focal> higher/lower or longer/shorter)·exploratory'; cross-batch names
-    same-direction range separation in both batches / reverse range separation in both batches or the literal batch pair (a missing batch written with its missing code); replicate support over 2;
-  - condition package: C_high (A, B, pooled), C_low (A, B, pooled), dC_cond = C_high(pooled) - C_low(pooled) (unpaired), |C_high| - |C_low|
-    for non-zero same-sign pooled values (larger at high concentration / smaller at high concentration), scales |C_high(A) - C_high(B)| and |C_low(A) - C_low(B)|, wording
-    'magnitude change does not exceed the existing batch scales' when |dC_cond| <= the larger scale;
-  - model level (main window, one sentence per family x model): 'In the primary window, the joint O, d direction of <family> under this model in the high-concentration condition package is the same as in the low-concentration pentapeptides' when both
-    O and d are same-direction range separation in both batches; 'not evaluable' with a missing batch; 'not applicable (...)' without low reads; else listed cell by cell;
-  - full-process table (note §4.6; description only): C3_low, C3_high, C5_low, C5_high (pooled) and the four differences, sign relations C5 v C3
-    per package; tripeptides from the low full table (B3+B4), the high judge record judge_S1S2_20260929.json (M2 B2+B2', M3 B1+B2; its M3 has no
-    G1, which comes from the 09-07 M3-B1 and 09-27 M3-B2 readouts, pooled B1+B2),
-    and for WKW-WWK / KWW-WWK the WWK judge record (--wwk-judge FILE=SHA; its note sha = WWK_NOTE_SHA; C re-derived from the tripeptide tables).
-Companions: per-run and per-block tables; concentration per run x window (c, 2c, 5c, beads x c, c*M/1000 g/L with M from passing production TPR
-check receipts (--tpr-check; none -> empty column), NA / CL from local run-receipt copies matched by the readout's receipt sha256 (--receipts;
-none -> empty), direction NA - CL = -1200 q and salt pairs min(NA, CL) v 723, M2 ITP sha v the predicted in-run sha); concentrations by
-condition (high v low pentapeptide, tripeptide cores); per-sequence batch offsets (high B - A beside low B - A); per-sequence level shifts
-high - low (6 v 6, unpaired). Missing codes TECHNICAL_STOP / NOT_READ (upstream cause quoted) / SUPPORT_INSUFFICIENT and RELEASE_HOLD (600 ns QC
-A9; an arm's transport anomaly) as penta5x; never filled with 0, never re-judged on fewer runs.
-
-  --build --readout ARM=FILE ... --candidate F --out NEW_DIR [--allow-incomplete] [--tpr-check F ...] [--receipts DIR ...]
-          [--penta5x-judge FILE=SHA [--penta5x-runs FILE=SHA]] [--wwk-judge FILE=SHA]
-  --check-note FILE      the §4.2 row and phrase check of a note text (e.g. the final note before NOTE_SHA is filled)
-  --self-test [--tmp DIR]
-"""
+"""Contrasts and tables of the eight pentapeptides."""
 from __future__ import annotations
 import argparse, csv, datetime, hashlib, io, json, math, os, re, sys, tempfile
 from pathlib import Path
@@ -58,15 +6,15 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 D2 = HERE / "paper2_derived"
 NOTE = HERE / "paper2_eight_pentapeptides_high_concentration_preread_note_2026-10-04.md"
-NOTE_SHA = "60691579c94889cece52a962cfee479a3b2cf88e9c45c3ae69425f2eb1510b6f"                                    # filled once the note is final; build refuses until then
+NOTE_SHA = "60691579c94889cece52a962cfee479a3b2cf88e9c45c3ae69425f2eb1510b6f"
 PAYLOAD = HERE / "second_paper_penta8h_readout_payload_20261004_final.py"
-PAYLOAD_SHA = "f82ba414067943facb633da8b6b188a26271093ef3487f51524d3c054ab7525b"                              # the payload carrying the final NOTE_SHA (its _final copy); build refuses until filled
+PAYLOAD_SHA = "a26c4d9228fcbc4e1a2d70bea66982c09fa76014c9288ad0f6b63e512704e6ba"
 PLACEHOLDERS = ("__NOTE_SHA__", "__PAYLOAD_SHA__")
-DRAFT_NOTE = HERE / "paper2_eight_pentapeptides_high_concentration_preread_note_draft_v2_2026-10-04.md"      # self-test only (same §4.2 rows as the final)
+DRAFT_NOTE = HERE / "paper2_eight_pentapeptides_high_concentration_preread_note_draft_v2_2026-10-04.md"
 DRAFT_SHA = "9029599b0238bb0f1575c1912b69d88e9ca034475fff0bc125e156aba1ae2b5b"
-PENTA5X_NOTE_SHA = "cf8934d216f5012b0a34a159865bac9f34a4216fef84890ccd38896f8700cfe1"    # paper2_SWWKS_and_G6_pentapeptide_preread_note_2026-10-04.md (final, 19:59:02Z)
+PENTA5X_NOTE_SHA = "cf8934d216f5012b0a34a159865bac9f34a4216fef84890ccd38896f8700cfe1"
 PENTA5X_SCHEMA = "second-paper-penta5x-judge-v0.1"
-WWK_NOTE_SHA = "10cea0ef26e62386d0f1a9f0520b0267e4beb75e64c437f7d1fb7afa45e5c57c"        # paper2_WWK_tripeptide_preread_note_2026-10-04.md (final)
+WWK_NOTE_SHA = "10cea0ef26e62386d0f1a9f0520b0267e4beb75e64c437f7d1fb7afa45e5c57c"
 WWK_SCHEMA = "second-paper-wwk-judge-v0.1"
 TRI_TABLE = D2 / "LOW_B34_full_table_20260928.tsv"
 HIGH_RECORD = D2 / "HIGH_S1S2_20260929" / "judge_S1S2_20260929.json"
@@ -75,9 +23,9 @@ P3_JUDGE, P3_RUNS, G4_JUDGE, G4_RUNS = P3T / "penta3_judge.json", P3T / "penta3_
 P3_NOTE_SHA = "5e20f220ff3c6579d7efcea53a3df22ea8f37e718795769a4bee08c5e887b416"
 G4_NOTE_SHA = "0010178c8e2799571e0ed47dccbdf7d1c4d196e1c819eb0f8806bf0c510ed085"
 TPR_CHECKER = D2 / "PENTA8H_source_20261004" / "bin" / "penta8h_tpr_check.py"
-M3_G1_B1 = HERE / "paper2_M3_local_geometry_and_sharing_2026-09-07.json"            # M3-B1 KFF / FKF / FFK s1-s3, 09-07 read (O, d, U, A; main and late)
-M3_G1_B2 = D2 / "B2_18run_20260910" / "readout_m3.jsonl"              # M3-B2 KFF / FKF / FFK s4-s6, 09-27 read (paper2_M3-B2_test_results_2026-09-27.md)
-KERNEL_REGRESSION = HERE / "paper2_site_kernel_regression_2026-09-10.json"         # frozen kernel c54821fa == the 09-07 kernels on (3,3) PHE layouts
+M3_G1_B1 = HERE / "paper2_M3_local_geometry_and_sharing_2026-09-07.json"
+M3_G1_B2 = D2 / "B2_18run_20260910" / "readout_m3.jsonl"
+KERNEL_REGRESSION = HERE / "paper2_site_kernel_regression_2026-09-10.json"
 PINS = {TRI_TABLE: "3c129e97d8e5bcaaaf255adcb5aa926006ce9f86d5ec086c69cd826ec5d51848",
         HIGH_RECORD: "2c29ebbfd8d1587b4c052b388f172e4ab06822ffccc1170c6b44070fe632b481",
         P3_JUDGE: "0edceb7076eeb19ffdfb72d81711ed68ef943afe6a2c92b0429a2c3be645cf91",
@@ -89,10 +37,10 @@ PINS = {TRI_TABLE: "3c129e97d8e5bcaaaf255adcb5aa926006ce9f86d5ec086c69cd826ec5d5
         M3_G1_B2: "fe8012086c32502ec007d4716dc75c4fe2dcb41bbe292c98ffc78184cdefc9df",
         KERNEL_REGRESSION: "b4475bd4fb000827da1b72f466f115ed0eb83fc2f7a20fc8e49a9a1fa09ef7f0"}
 FROZEN_KERNEL_SHA, SCANNER_SHA, M3_READER_SHA = ("c54821fad477b61fd335f9a70d34808b5b1c0ce4c30f806079242b24a67bf416",
-                                                 "521420be1e07c4136e92095c59857978171241f6c8a99eeca933ccd6bd9289b3",
-                                                 "4c45f5d369f43a64f5565a6bb8746ef05665fa5d5e44ce7bede7b0476b61745c")
+                                                 "6f80a5484631dcc8a7b07027d0cb40f721595d81864a6c4fda84d002a40e276c",
+                                                 "5b54f1e048d8edaef70cd2e72721c3de74c19c1fcef4947177c1f59118d62893")
 B1_KERNELS = {"contact": "2969ccc80cc24235af673f5e7dc27b927fb4d24260d7833ea35fb753280fa790", "geometry": "9b363b30b121404209908daa0bed4b032df9a53f6ec8c7280a1ea32ec79dceba"}
-B1_DECLARED_MEANS = {"O": (0.123, 0.353, 0.132), "d": (1.018, 0.616, 0.999)}   # paper2_preread_statement_2026-09-10.md :25, adapted-M3 KFF / FKF / FFK main
+B1_DECLARED_MEANS = {"O": (0.123, 0.353, 0.132), "d": (1.018, 0.616, 0.999)}
 MODELS = ("M2", "M3")
 SEQS = ("SKFFS", "SFKFS", "SFFKS", "SKWWS", "SWKWS", "SWWKS", "SWDFS", "SWFDS")
 GROUP = {"SKFFS": "G1", "SFKFS": "G1", "SFFKS": "G1", "SKWWS": "G4", "SWKWS": "G4", "SWWKS": "G4", "SWDFS": "G6", "SWFDS": "G6"}
@@ -117,7 +65,7 @@ FAM = {"G1a": {"label": "G1a SFKFS−SKFFS", "focal": "SFKFS", "ref": "SKFFS", "
 LABEL_FAM = {v["label"]: k for k, v in FAM.items()}
 P5X_FAM = {v["p5x_family"]: k for k, v in FAM.items() if v["low"] == "penta5x"}
 _G1 = {"O": "above", "d": "above", "U": "above", "A": "above"}
-REF_DIR_FROZEN = {}      # (family, model, window, quantity) -> direction of the low pentapeptide cell (note §4.2); equal in both windows here
+REF_DIR_FROZEN = {}
 for _w in WINDOWS:
     for _q, _d in {"O": "above", "d": "above", "U": "above", "A": "above"}.items(): REF_DIR_FROZEN[("G1a", "M2", _w, _q)] = _d
     for _q, _d in {"O": "above", "d": "below", "U": "above", "A": "above"}.items(): REF_DIR_FROZEN[("G1a", "M3", _w, _q)] = _d
@@ -131,21 +79,19 @@ E_ITP_M3 = {"SKFFS": "c79ffddc783ef4a93c62c6555991587540ff1c249185df30a8eac57185
             "SFFKS": "348cf7a4431ed9cf87b2c21c81589ce86458809b1e6bd1f369eecfdd1bfe11b2", "SKWWS": "8ccd58bd591b4cc337e0971a40ca448f9adf3071042c8e1f4b10060ecd0725c9",
             "SWKWS": "b16f76920cb43a9583d8b8124a9da9237bb23b4fd34143777ab4472327593147", "SWWKS": "362804600995c64b88ee40d2a8a118c43fcf7462ead933ed099e320b1e827536",
             "SWDFS": "b13901619772e80c1e79d691121eb4a565e7867fec42b2951164d59f164220dc", "SWFDS": "4b51ee77405a613e76c8338ada7cef91335dfa53eb911b87a266a07f594ee44b"}
-#            E PEP_0.itp of the three topology receipts (P8 §4 :117-126)
 M2_ITP_PREDICTED = {"SKFFS": "307319c0bc60a494347a40d638064866081afd98e9d38cdac3adfb3dd450c1c9", "SFKFS": "8b54ce9d14574b5fd2e354081765444b43c576bfc4c8a96311dad47840fece85",
                     "SFFKS": "f28b9e5157e6eee3803c27b0427b5697033225bc21cf74b4cd7545dd5ca44494", "SKWWS": "f63af2470bd3b45c00e079aced49f73a601e618cada56c5e5f6c30e9880099f6",
                     "SWKWS": "237ff9006ca954912692094f213b5201f55cd89fe4ca260cf30eb26893369377", "SWWKS": "069b9b5fed130b465b687c63e28b9f8f763b655570a5d3cbd4d9759c29e54bf0",
                     "SWDFS": "c8bedcfaf15a728a4222005ab255474d730f1ac07bded946f5985e2a8ad095ea", "SWFDS": "abd49431e3a57ca9a9fc9dbf5a9f7b0517a802a5ed8a039625407c07a7a25412"}
-#            in-run PEP_A.itp (P8 §4 :104-113); reported only
-BEADS = {"M2": {s: {"G1": 15, "G4": 17, "G6": 15}[GROUP[s]] for s in SEQS}, "M3": {s: {"G1": 15, "G4": 19, "G6": 16}[GROUP[s]] for s in SEQS}}   # P8 §1 :32
+BEADS = {"M2": {s: {"G1": 15, "G4": 17, "G6": 15}[GROUP[s]] for s in SEQS}, "M3": {s: {"G1": 15, "G4": 19, "G6": 16}[GROUP[s]] for s in SEQS}}
 MASS_EXPECTED = {"M2": {s: {"G1": 918.0, "G4": 1008.0, "G6": 891.0}[GROUP[s]] for s in SEQS},
-                 "M3": {s: {"G1": 864.0, "G4": 828.0, "G6": 792.0}[GROUP[s]] for s in SEQS}}                                             # P8 §1 :33
-CHARGE = {s: (-1 if GROUP[s] == "G6" else 1) for s in SEQS}                                                                              # P8 §1 :34
+                 "M3": {s: {"G1": 864.0, "G4": 828.0, "G6": 792.0}[GROUP[s]] for s in SEQS}}
+CHARGE = {s: (-1 if GROUP[s] == "G6" else 1) for s in SEQS}
 TRI_CORE = {"SKFFS": "KFF", "SFKFS": "FKF", "SFFKS": "FFK", "SKWWS": "KWW", "SWKWS": "WKW", "SWWKS": "WWK", "SWDFS": "WDF", "SWFDS": "WFD"}
 N, N_LOW, N_SALT_PAIRS, AVOGADRO_NM3 = 1200, 600, 723, 0.602214076
 TPR_SCHEMA, TPR_PASS = "second-paper-penta8h-tpr-check-receipt-v0.1", "PENTA8H_TPR_CHECK_PASS"
 NA_NAMES, CL_NAMES = ("NA", "NA+"), ("CL", "CL-")
-CAT_ZH = {"same_direction_separated": "same-direction range separation", "reverse_separated": "reverse range separation", "unresolved": "unresolved"}
+CAT_LABEL = {"same_direction_separated": "same-direction range separation", "reverse_separated": "reverse range separation", "unresolved": "unresolved"}
 CROSS_TAG = "·reference is a cross-round low-concentration cell"
 SENTENCE = "In the primary window, the joint O, d direction of {fam} under this model in the high-concentration condition package is the same as in the low-concentration pentapeptides"
 LISTED = "listed cell by cell (the primary-window O and d cells are not both same-direction range separation in both batches; not recorded as a failure)"
@@ -204,9 +150,6 @@ def sign_rel(a, b):
 
 
 def num(v, dec): return (("%+." + str(dec) + "f") % v).replace("-", "−")
-
-
-# ---------------------------------------------------------------- tripeptide layers (pinned): low full table and the high judge record
 def tri_low_runs(table=TRI_TABLE):
     with open(table, encoding="utf-8", newline="") as fh:
         rows = [q for q in csv.DictReader(fh, delimiter="\t") if q["sequence"] in ("FKF", "KFF", "FFK", "WKW", "KWW", "WFD", "WDF") and q["block"] == "run"]
@@ -220,8 +163,6 @@ def tri_low_six(tl, model, seq, w, q):
 
 
 def m3_g1_high_sources():
-    """adapted-M3 KFF / FKF / FFK at the high package: B1 s1-s3 (09-07 geometry record) and B2 s4-s6 (09-27 readout), per run {window: values};
-    the caliber evidence is checked: frozen kernel and scanner on B2, the 09-07 scanner / reader / kernels on B1, the 09-10 regression PASS."""
     g = json.loads(KERNEL_REGRESSION.read_text(encoding="utf-8"))
     require(g.get("verdict") == "PASS" and g.get("kernel_sha256") == FROZEN_KERNEL_SHA and g.get("worst_frame_level_abs_diff_old_vs_new") == 0.0
             and g.get("worst_run_mean_abs_diff_saved_vs_new") == 0.0, "kernel_regression_ne_pass")
@@ -240,8 +181,6 @@ def m3_g1_high_sources():
 
 
 def tri_high_runs():
-    """M2 G1 from S1 (B2 s4-s6, B2' s13-s15), KWW / WKW / WDF / WFD both models from S2 (M2 B2 / B2', M3 B1 / B2); M3 G1 (not in this record)
-    from m3_g1_high_sources(): B1 s1-s3 + B2 s4-s6, same keys."""
     j = json.loads(HIGH_RECORD.read_text(encoding="utf-8")); out = {}
     srcs = [("M2", s, j["S1"]["sequences"][s]["per_run"]) for s in ("FKF", "KFF", "FFK")]
     srcs += [(m.upper(), s, j["S2"][m]["sequences"][s]["per_run"]) for m in ("m2", "m3") for s in ("KWW", "WKW", "WDF", "WFD")]
@@ -267,7 +206,7 @@ def tri_high_runs():
                             "m3_g1_high_window_ne:%s:%s:%s" % (seq, r, w))
                     for q, k in keys.items(): out[("M3", seq, r, w, q)] = float(rm[k])
                     out[("M3", seq, r, w, "c")] = float(rm["concentration_frame_mean_mM"])
-    for q, want in B1_DECLARED_MEANS.items():     # the 09-10 declaration printed these B1 main-window means (seen data)
+    for q, want in B1_DECLARED_MEANS.items():
         require(all(round(mean([out[("M3", s, r, "main", q)] for r in TRI_HIGH_BATCHES["M3"]["B1"]]), 3) == v for s, v in zip(("KFF", "FKF", "FFK"), want)),
                 "m3_g1_b1_means_ne_declaration:" + q)
     require(len(out) == (3 * 6 + 3 * 6 + 2 * 4 * 6) * 2 * 5, "high_record_values_ne")
@@ -288,10 +227,7 @@ def tri_contrast(tl, th, model, focal, ref, w, q, cond):
     return {"pooled": mean(f) - mean(g), names[0]: mean(f[:3]) - mean(g[:3]), names[1]: mean(f[3:]) - mean(g[3:]), "batches": names}
 
 
-# ---------------------------------------------------------------- low pentapeptide layers: frozen penta3 / pentag4 records (pinned)
 def low_frozen():
-    """Per-run full-precision values of SKFFS, SFKFS, SFFKS (penta3) and SKWWS, SWKWS (pentag4) from their judge records, cross-checked with the
-    runs tables at six decimals; the records must be complete without holds and bound to their notes."""
     vals, recorded = {}, {}
     for path, note_sha, focal, refs in ((P3_JUDGE, P3_NOTE_SHA, "SFKFS", ("SKFFS", "SFFKS")), (G4_JUDGE, G4_NOTE_SHA, "SWKWS", ("SKWWS",))):
         j = json.loads(path.read_text(encoding="utf-8"))
@@ -331,7 +267,6 @@ def low_conc_frozen():
 
 
 def low_cell_from_values(f, g, fam_shared=False):
-    """f, g: {batch: [values]} focal / reference; returns C per batch, separations, pooled C and the direction rule (note §4.2)."""
     out = {"A": mean(f["A"]) - mean(g["A"]), "B": mean(f["B"]) - mean(g["B"]), "sep": {h: sep(f[h], g[h]) for h in BATCHES}}
     fp = f["A"] if fam_shared else f["A"] + f["B"]; out["pooled"] = mean(fp) - mean(g["A"] + g["B"])
     s = set(out["sep"].values()); out["direction"] = s.pop() if len(s) == 1 and "overlap" not in s else None
@@ -351,7 +286,6 @@ def derived_frozen_directions(lv):
     return out
 
 
-# ---------------------------------------------------------------- penta5x judge record (optional; families G4-13, G4-adj, G6)
 def load_penta5x(spec, lv, runs_spec=None):
     path, want = spec.rsplit("=", 1); require(sha(path) == want, "penta5x_judge_sha_ne")
     doc = json.loads(Path(path).read_text(encoding="utf-8"))
@@ -404,7 +338,6 @@ def load_penta5x_runs(spec, vals):
     return out
 
 
-# ---------------------------------------------------------------- WWK judge record (optional; tripeptide layer of G4-13 and G4-adj)
 def load_wwk(spec, tl, th):
     path, want = spec.rsplit("=", 1); require(sha(path) == want, "wwk_judge_sha_ne")
     doc = json.loads(Path(path).read_text(encoding="utf-8"))
@@ -429,9 +362,7 @@ def load_wwk(spec, tl, th):
     return {"C3": ctri, "values": vals, "facts": facts}
 
 
-# ---------------------------------------------------------------- note §4.2 and phrases
 def note_reference_table(text):
-    """Note §4.2 rows -> {(family, model, q): {"main": (dir, printed), "late": (dir, printed)}} with dir 'pending' for the penta5x families."""
     out = {}
     for line in text.splitlines():
         m = ROW_RE.match(line)
@@ -467,7 +398,6 @@ def check_note_text(text, frozen):
     return {"rows": len(rows), "frozen_cells_value_checked": n_checked, "pending_rows": sum(1 for k in rows if FAM[k[0]]["low"] == "penta5x")}
 
 
-# ---------------------------------------------------------------- penta8h readouts (program key = arm)
 def candidate_arms(cand):
     an = cand.get("arm_node") or {}
     require(set(an) == set(ARMS), "candidate_arm_node_ne_twelve_arms")
@@ -480,7 +410,6 @@ def candidate_arms(cand):
 
 
 def load_readouts(paths, cand, csha, note_sha, payload_sha, allow_incomplete=False):
-    """Every arm of the candidate is accounted for: read runs, excluded runs (quoted status), missing readouts, stops, holds."""
     require(cand.get("declaration", {}).get("sha256") == note_sha, "candidate_declaration_ne_note")
     require(cand.get("payload", {}).get("sha256") == payload_sha, "candidate_payload_ne_pin")
     arms = candidate_arms(cand); require(set(paths) <= set(arms), "readout_arm_not_in_candidate:" + ",".join(sorted(set(paths) - set(arms))))
@@ -540,7 +469,6 @@ def load_readouts(paths, cand, csha, note_sha, payload_sha, allow_incomplete=Fal
     return runs, missing, holds, facts
 
 
-# ---------------------------------------------------------------- cells
 def value(ctx, model, seq, rep, w, q):
     r = ctx["runs"].get((model, seq, rep))
     if r is None: return None, None
@@ -569,15 +497,15 @@ def batch_cell(ctx, fam, model, w, q, batch, basis=None, tag="", categorize=True
     out = {**base, "C": mean(f) - mean(g), "focal_range": [min(f), max(f)], "ref_range": [min(g), max(g)]}
     if categorize:
         s = sep(f, g)
-        if s == "overlap": cat, zh = "unresolved", CAT_ZH["unresolved"]
-        elif basis is None: cat, zh = "exploratory_" + s, f"separation ({F['focal']} {word(q, s)})·exploratory"
-        else: cat = "same_direction_separated" if s == basis else "reverse_separated"; zh = CAT_ZH[cat] + tag
-        out.update(category=cat, category_zh=zh, separation=s)
+        if s == "overlap": cat, wording = "unresolved", CAT_LABEL["unresolved"]
+        elif basis is None: cat, wording = "exploratory_" + s, f"separation ({F['focal']} {word(q, s)})·exploratory"
+        else: cat = "same_direction_separated" if s == basis else "reverse_separated"; wording = CAT_LABEL[cat] + tag
+        out.update(category=cat, category_label=wording, separation=s)
     return out
 
 
 def cross(a, b, tag=""):
-    name = lambda x: x["category_zh"] if x["category"] else "/".join(x["missing_codes"])
+    name = lambda x: x["category_label"] if x["category"] else "/".join(x["missing_codes"])
     if a["category"] == b["category"] == "same_direction_separated": return "same-direction range separation in both batches" + tag
     if a["category"] == b["category"] == "reverse_separated": return "reverse range separation in both batches" + tag
     return f"A {name(a)} / B {name(b)}"
@@ -592,7 +520,6 @@ def support(a, b):
 
 
 def low_layer(ctx, fam, model, w, q):
-    """The low cell of the note §4.2 rule, or None with the reason."""
     F = FAM[fam]
     if F["low"] in ("penta3", "pentag4"): return ctx["frozen"][(fam, model, w, q)], F["low"] + " frozen table (after seeing the data)"
     p5 = ctx.get("p5x")
@@ -668,7 +595,6 @@ def judge(ctx):
             "release_hold": {f"{k[0]}:{k[1]}_{k[2]}": v for k, v in sorted(ctx["holds"].items())}}
 
 
-# ---------------------------------------------------------------- full-process table (note §4.6; description only)
 def full_process(j, ctx):
     rows = []
     for c in j["cells"]:
@@ -698,7 +624,6 @@ def full_process(j, ctx):
     return rows
 
 
-# ---------------------------------------------------------------- concentration inputs (TPR check receipts; local run-receipt copies)
 def load_tpr_checks(paths):
     mass, facts = {}, []
     for p in paths:
@@ -769,7 +694,6 @@ def _summ(cs):
 
 
 def concentration_by_condition(ctx, mass):
-    """Side by side in the same units (note §3): high (this round) v low pentapeptide; tripeptide cores (c, 2c, 3c only)."""
     rows, lc, p5 = [], ctx["low_conc"], ctx.get("p5x")
     for model in MODELS:
         for seq in SEQS:
@@ -809,7 +733,6 @@ def concentration_by_condition(ctx, mass):
     return rows
 
 
-# ---------------------------------------------------------------- companion tables
 def low_value(ctx, model, seq, rep, w, q):
     if seq in ("SWWKS", "SWDFS", "SWFDS"):
         p5 = ctx.get("p5x"); return p5["values"][(model, seq, rep, w, q)] if p5 and p5.get("usable") else None
@@ -853,7 +776,6 @@ def companion_tables(ctx):
     return per_run, per_block, offsets, level
 
 
-# ---------------------------------------------------------------- outputs
 def fmt(v): return "" if v is None else ("%.6f" % v if isinstance(v, float) else str(v))
 
 
@@ -878,8 +800,8 @@ def cell_rows(j):
     for c in j["cells"]:
         a, b, cp = c["batch_A"], c["batch_B"], c["condition_package"]
         row = {"family": c["family_label"], "model": c["model"], "window": c["window"], "quantity": c["quantity"], "reference_direction": c["reference_direction"] or "none",
-               "direction_source": c["direction_source"], "category_A": a.get("category_zh") or "/".join(a["missing_codes"]),
-               "category_B": b.get("category_zh") or "/".join(b["missing_codes"]), "cross_batch": c["cross_batch"], "replicate_support": c["replicate_support"]["text"],
+               "direction_source": c["direction_source"], "category_A": a.get("category_label") or "/".join(a["missing_codes"]),
+               "category_B": b.get("category_label") or "/".join(b["missing_codes"]), "cross_batch": c["cross_batch"], "replicate_support": c["replicate_support"]["text"],
                "C_high_A": u(a.get("C")), "C_high_B": u(b.get("C")), "C_high_pooled": u(c["pooled_companion"].get("C"))}
         if c["low"] is None:
             row.update({"C_low_A": cp["statement"], "C_low_B": cp["statement"], "C_low_pooled": cp["statement"], "dC_cond_pooled_unpaired": cp["statement"],
@@ -957,18 +879,17 @@ def build(paths, candidate, out, allow_incomplete=False, tpr_checks=(), receipt_
     return meta, j
 
 
-# ---------------------------------------------------------------- self-test (synthetic readouts; real pinned tables and the draft note)
 _BASE = {"M2": {"SKFFS": (0.30, 0.70, 6.0, 9.0), "SFKFS": (0.28, 0.78, 7.0, 11.0), "SFFKS": (0.27, 0.68, 7.001, 9.8),
                 "SKWWS": (0.25, 0.96, 4.1, 5.6), "SWKWS": (0.30, 0.90, 4.5, 6.3), "SWWKS": (0.27, 0.93, 4.2, 5.9),
                 "SWDFS": (0.33, 0.70, 8.0, 13.0), "SWFDS": (0.34, 0.66, 8.0, 13.0)},
          "M3": {"SKFFS": (0.15, 1.15, 7.0, 9.0), "SFKFS": (0.40, 0.78, 8.0, 14.0), "SFFKS": (0.14, 1.13, 6.0, 8.0),
                 "SKWWS": (0.15, 1.10, 9.0, 10.0), "SWKWS": (0.44, 0.62, 8.3, 13.8), "SWWKS": (0.16, 1.12, 8.9, 10.2),
-                "SWDFS": (0.38, 0.60, 9.5, 14.0), "SWFDS": (0.17, 1.12, 9.0, 12.0)}}       # (O, d, U, A) of the synthetic high runs
+                "SWDFS": (0.38, 0.60, 9.5, 14.0), "SWFDS": (0.17, 1.12, 9.0, 12.0)}}
 
 
 def _vals(model, seq, i):
     v = dict(zip(("O", "d", "U", "A"), _BASE[model][seq])); v = {q: x + 0.001 * i for q, x in v.items()}
-    if (model, seq) == ("M2", "SFKFS") and i >= 3: v["A"] = 9.0 + 0.001 * i      # batch B overlaps SKFFS (9.003-9.005): G1a M2 A 'A same / B unresolved'
+    if (model, seq) == ("M2", "SFKFS") and i >= 3: v["A"] = 9.0 + 0.001 * i
     return v
 
 
@@ -985,11 +906,10 @@ def _result(model, seq, rep, arm, i, receipt_sha, c=300.0, cov=300, qc=True):
 
 
 def _p5x_record(lv, note_sha, status="JUDGED_COMPLETE_INPUT", tamper=False):
-    """A synthetic penta5x judge record in the v2 layout: SWWKS / SWDFS / SWFDS low values; the G4-round focal six are the frozen pentag4 values."""
     low = {"M2": {"SWWKS": (0.20, 1.00, 4.0, 5.0), "SWDFS": (0.33, 0.70, 8.0, 13.0), "SWFDS": (0.34, 0.66, 8.0, 13.0)},
            "M3": {"SWWKS": (0.15, 1.16, 7.5, 9.0), "SWDFS": (0.38, 0.60, 9.5, 14.0), "SWFDS": (0.17, 1.12, 9.0, 12.0)}}
     def val(m, s, i, q):
-        if (m, s, q) == ("M3", "SWWKS", "O"): return (0.150, 0.151, 0.152, 0.148, 0.149, 0.150)[i]   # B overlaps the real SKWWS six: WADJ M3 O no direction
+        if (m, s, q) == ("M3", "SWWKS", "O"): return (0.150, 0.151, 0.152, 0.148, 0.149, 0.150)[i]
         return low[m][s][("O", "d", "U", "A").index(q)] + 0.001 * i
     cells = []
     for f5, (focal, ref) in (("G6", ("SWFDS", "SWDFS")), ("W13", ("SWKWS", "SWWKS")), ("WADJ", ("SKWWS", "SWWKS"))):
@@ -1055,7 +975,6 @@ def self_test(tmp_root):
     finally:
         globals()["NOTE_SHA"], globals()["PAYLOAD_SHA"] = saved_p
     ok("build_refuses_placeholders", refused_ph)
-    # synthetic candidate (non-default arm -> node table), receipts and streams
     td = Path(tempfile.mkdtemp(prefix="penta8h_tables_selftest_", dir=tmp_root)).resolve(); rdir = td / "receipts"; rdir.mkdir()
     an = {"M2_PENTA8H_G1_HIGH_A": "xb1n", "M2_PENTA8H_G1_HIGH_B": "xb3n", "M2_PENTA8H_G4_HIGH_A": "m2.1", "M2_PENTA8H_G4_HIGH_B": "bj2",
           "M2_PENTA8H_G6_HIGH_A": "m2.1", "M2_PENTA8H_G6_HIGH_B": "bj2", "M3_PENTA8H_G1_HIGH_A": "bj1", "M3_PENTA8H_G1_HIGH_B": "m3",
@@ -1069,7 +988,7 @@ def self_test(tmp_root):
                 k = i + (3 if half == "B" else 0); q = CHARGE[seq]
                 mc = {("PEP_A" if model == "M2" else "PEP_0"): N, "W": 38000, ("NA+" if model == "M2" else "NA"): 723 + (1200 if q < 0 else 0),
                       ("CL-" if model == "M2" else "CL"): 723 + (1200 if q > 0 else 0)}
-                if (model, seq, rep) == ("M3", "SWDFS", "r4"): mc["NA"] = 723      # wrong direction: flagged, not a stop
+                if (model, seq, rep) == ("M3", "SWDFS", "r4"): mc["NA"] = 723
                 rc = {"run_id": f"rid/{model}/{seq}/{rep}", "packing": {"molecule_counts": mc}}
                 p = rdir / f"{model}_{seq}_{rep}.json"; p.write_text(json.dumps(rc)); rs.append(_result(model, seq, rep, arm, k, sha(p)))
         cand["programs"][arm] = {"host": "h-" + an[arm], "node": an[arm], "model": model, "n_runs": len(rs)}
@@ -1109,12 +1028,11 @@ def self_test(tmp_root):
        and a1["condition_package"]["magnitude_rule"] == "sign_differs_or_zero_category_only" and g6o["low"] is None
        and g6o["condition_package"]["statement"] == LOW_ABSENT and g6o["reference_direction"] is None
        and j["denominators"]["all"] == {**j["denominators"]["all"], "cells": 96, "with_reference_direction": 44, "with_low_layer": 48})
-    # a synthetic penta5x judge record: SWWKS families with the cross-round tag; G6 from its in-round low cells
     p5doc, p5val = _p5x_record(lv, PENTA5X_NOTE_SHA); p5f = td / "penta5x_judge.json"; p5f.write_text(json.dumps(p5doc)); p5spec = f"{p5f}={sha(p5f)}"
     ctx5 = context(r0[0], r0[1], r0[2], p5spec); j5 = judge(ctx5)
     t13 = cell(j5, "G4_13", "M3", "main", "O")
     ok("penta5x_record_references_with_cross_round_tag", t13["reference_direction"] == "above" and t13["cross_batch"] == "same-direction range separation in both batches" + CROSS_TAG
-       and t13["batch_A"]["category_zh"] == "same-direction range separation" + CROSS_TAG and st(j5, "G4_13", "M3") == SENTENCE.format(fam="G4-13") + CROSS_TAG
+       and t13["batch_A"]["category_label"] == "same-direction range separation" + CROSS_TAG and st(j5, "G4_13", "M3") == SENTENCE.format(fam="G4-13") + CROSS_TAG
        and cell(j5, "G4_adj", "M3", "main", "O")["reference_direction"] is None and st(j5, "G4_adj", "M3") == LISTED
        and cell(j5, "G6", "M3", "main", "O")["cross_batch"] == "same-direction range separation in both batches" and st(j5, "G6", "M3") == SENTENCE.format(fam="G6")
        and t13["low"]["unit"] == SHARED_LOW and "SWWKS low-concentration batch offset" in t13["condition_package"]["note"]
@@ -1128,7 +1046,6 @@ def self_test(tmp_root):
        and raises(lambda: load_penta5x(f"{f3}={sha(f3)}", lv), "penta5x_g4_round_values_ne_frozen:W13:M3:main:O")
        and cell(j_inc, "G6", "M3", "main", "O")["low"] is None and cell(j_inc, "G6", "M3", "main", "O")["condition_package"]["statement"].startswith("low-concentration judge record incomplete")
        and st(j_inc, "G6", "M3").startswith("not applicable (low-concentration judge record incomplete"))
-    # penta5x per-run table (low concentrations of SWWKS / SWDFS / SWFDS) and the WWK judge record (tripeptide layer of G4-13 / G4-adj)
     p5rows = [{"model": m, "sequence": s, "replicate": r, "window": w, "unit": "run", **{RUNS_COL[q]: "%.6f" % p5val(m, s, r, w, q) for q in QUANT},
                "conc_molecular_mM": "%.6f" % (148.0 + 0.1 * ALL6.index(r))} for m in MODELS for s in ("SWWKS", "SWDFS", "SWFDS") for r in ALL6 for w in WINDOWS]
     p5r = td / "penta5x_runs.tsv"; p5r.write_text(tsv(p5rows)); p5rbad = td / "penta5x_runs_bad.tsv"
@@ -1157,7 +1074,6 @@ def self_test(tmp_root):
        and row(fp0, "G4_13", "M2", "main", "O")["C3_low"] == WWK_ABSENT and row(fp0, "G6", "M2", "main", "O")["C5_low"] == LOW_ABSENT
        and raises(lambda: load_wwk(f"{wbad}={sha(wbad)}", tl, th), "wwk_judge_C_ne_rederived:M2:low:main:O:WKW")
        and raises(lambda: context(r0[0], r0[1], r0[2], p5spec, f"{p5rbad}={sha(p5rbad)}"), "penta5x_runs_tsv_ne_judge_record:M2:SWWKS:r1:main:O"))
-    # missing arm readout -> its runs NOT_READ; statements not evaluable; transport break; decode stop; QC hold; excluded run quoted
     r2 = lr({a: f for a, f in files.items() if a != "M3_PENTA8H_G1_HIGH_A"}, allow_incomplete=True); j2 = judge(context(r2[0], r2[1], r2[2]))
     ok("missing_arm_readout_all_not_read", sum(1 for m in r2[1].values() if m["arm"] == "M3_PENTA8H_G1_HIGH_A") == 9 and st(j2, "G1a", "M3") == NOT_EVALUABLE
        and cell(j2, "G1a", "M3", "main", "O")["cross_batch"].startswith("A NOT_READ") and cell(j2, "G1a", "M3", "main", "O")["pooled_companion"].get("C") is None
@@ -1182,7 +1098,6 @@ def self_test(tmp_root):
     r5 = load_readouts(f5, cand5, c5s, note_sha, pay_sha); j5b = judge(context(r5[0], r5[1], r5[2], p5spec))
     ok("excluded_run_quoted_not_read", r5[1][("M3", "SWFDS", "r5")] == {"run": "SWFDS_r5", "arm": ax, "code": "NOT_READ", "upstream_cause": "B3_RUN_TECHNICAL_FAIL"}
        and cell(j5b, "G6", "M3", "main", "O")["cross_batch"] == "A same-direction range separation / B NOT_READ" and st(j5b, "G6", "M3") == NOT_EVALUABLE)
-    # concentration: TPR receipts (mass), receipt copies (ions, direction, salt pairs), side by side with the low packages
     tp = []
     for pl in MODELS:
         doc = {"schema": TPR_SCHEMA, "status": TPR_PASS, "pipeline": pl, "checker": {"sha256": PINS[TPR_CHECKER]},
@@ -1206,7 +1121,6 @@ def self_test(tmp_root):
        and brow("M3", "SFKFS", "tripeptide high-concentration")["n_runs"] == 6 and brow("M3", "SFKFS", "tripeptide high-concentration")["source"].startswith(M3_G1_HIGH_SOURCE)
        and brow("M2", "SWKWS", "tripeptide high-concentration")["n_runs"] == 6
        and brow("M2", "SWWKS", "tripeptide low-concentration")["n_runs"] == 0 and len(bc) == 2 * 8 * 2 * 4)
-    # companion tables, outputs (O_EXCL 0444)
     per_run, per_block, offsets, level = companion_tables(ctxw)
     lsk = next(x for x in level if (x["model"], x["window"], x["sequence"], x["quantity"]) == ("M3", "main", "SFKFS", "O"))
     lso = next(x for x in offsets if (x["model"], x["window"], x["sequence"], x["quantity"]) == ("M2", "main", "SWDFS", "d"))
@@ -1219,7 +1133,6 @@ def self_test(tmp_root):
     ok("tabulate_outputs", meta["status"] == "JUDGED_COMPLETE_INPUT" and meta["penta5x_low_record"]["usable"] is True and meta["arm_node"] == an
        and set(modes.values()) == {"0o444"} and len(modes) == 10 and len(texts["penta8h_cells.tsv"].splitlines()) == 97
        and len(texts["penta8h_full_process.tsv"].splitlines()) == 97 and meta["denominators"]["all"]["with_low_layer"] == 96)
-    # end-to-end build under a stand-in final note (the pinned draft: same §4.2 rows) and a stand-in payload sha; then a note-pin mismatch
     dsha = sha(DRAFT_NOTE); ce = json.loads(cpath.read_text()); ce["declaration"] = {"sha256": dsha}
     ce_p = td / "candidate_e2e.json"; ce_p.write_text(json.dumps(ce)); ce_s = sha(ce_p)
     fe = {a: stream(a, rs_by[a], start_sha=dsha, c=ce_s, tag="e2e_") for a in ARMS}

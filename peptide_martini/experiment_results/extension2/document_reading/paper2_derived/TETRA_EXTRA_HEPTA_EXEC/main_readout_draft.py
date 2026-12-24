@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the unchanged formal low readout for 132 planned runs. No SSH or reads."""
+"""Render the low-concentration reader for the 132 runs."""
 from __future__ import annotations
 import argparse
 import hashlib
@@ -13,12 +13,12 @@ from native_production_draft import OUT as SOURCE_DRAFT
 from production_draft import LEDGER_SHA, FACTS_SHA, read_json_pin
 
 BASE=D/'second_paper_penta5x_readout_payload_20261004_final.py'
-BASE_SHA='7b05fedcf65b87e4f17dcb0bd09e4228d17e8f2aed2c8c40d8147b8bc1ea15ef'
+BASE_SHA='c253620455737404bf83d17daca7921cab610ba259fa88ce1e0965c86dd0fe57'
 OUT=WORK/'main_readout_draft_v0_3'
 READ_BEFORE=WORK/'MAIN_READER_READ_BEFORE_FROZEN_20261007.md'
 READ_BEFORE_SHA='9a503d2cf06795f0f239fe21b4a3f91b9721c55c687e4aa3d11c6fe07fb4cf3b'
 ROUTES={'M2A':'m2.1','M2B':'xb2','M3A':'xb1n','M3B':'bj1'}
-XB2_HOST='<node-host>'  # root live snapshot 2026-10-07 00:36Z; refresh before use
+XB2_HOST='<node-host>'
 
 
 def sha(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -70,8 +70,6 @@ def build():
             extra={'DECLARATION_SHA':note_sha,'SCOPE':cohort.upper()+'_'+arm+'_'+node.upper()+'_LOW_E_DRAFT'}
             full=mod.build(node,binds,extra); dry=mod.build(node,binds,extra,dry=True)
             compile(full,cohort+'/'+node+'/full','exec'); compile(dry,cohort+'/'+node+'/dry','exec')
-            # The body after the constants is the original low kernel/scanner/remote code.
-            # All adapted content is constants, the existing length guard or definitions.
             require(full.endswith(mod.LOW['REMOTE_DECODE']+mod.LOW['REMOTE_MAIN']),'main_readout_remote_tail_changed')
             require(dry.endswith(mod.LOW['REMOTE_DRY']),'main_readout_dry_tail_changed')
             stem=cohort+'/'+node

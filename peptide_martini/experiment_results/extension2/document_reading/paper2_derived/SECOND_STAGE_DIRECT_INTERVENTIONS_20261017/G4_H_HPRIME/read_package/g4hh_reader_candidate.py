@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""G4 H/Hprime source adapter; immutable accepted G4 geometry/count mathematics."""
+"""Read the KWW and WKW runs with one dihedral removed (H and H')."""
 import argparse,ast,copy,datetime,hashlib,json,math,os,pathlib,socket,statistics,struct,sys,time,types
 from numbers import Integral
 import numpy as np
 from scipy.spatial import cKDTree
 sys.dont_write_bytecode=True
 HERE=pathlib.Path(__file__).resolve().parent
-FROZEN_SHA='6db9257402723cf74b67cdab37625322b97432f15f4a1d6fb2ef31c3ec5c4939'
+FROZEN_SHA='3e31f02ef75c2abd550b0e062d4d59b5754fd163f44ce2f37167165378d7d099'
 FUNCTIONS=('require','site_layout','site_center_distances','compute_sites_frame','aggregate','scanner_namespace','emit','is_sha256','read_small','read_bound','stable','canonical','receipt_digest','boot_id','concentration_mM','parse_itp_atoms','aromatic_selection','parse_gro_prefix','gro_peptide_atoms','check_xtc_header','current_niceness','gro_composition','bind_az_run','summarize','window_layer','check','partner_counts_from_residue_keys','validate_count_frame','summarize_counts','count_window_layers','site_partner_sets_with_residue_keys','count_frame','decode_g4_counts')
 CONSTANTS=('N','SITE_TABLE','AA3','XTC_FRAMES','STEP_DELTA','TIME_DELTA_PS','LAST_STEP','LAST_PS','WANTED','QC_FRAME','WINDOW_SLICES','WINDOW_NS','SCAN_SOURCE','SCANNER_SHA','COUNT_FIELDS')
 ORDER=tuple(f'KWW_slo{i}_{arm}'for i in (1,2,3)for arm in ('H','HPRIME'))
@@ -27,7 +27,6 @@ def load_kernel(*,xdr=False):
   m.XTCFile=XTCFile
  return m,functions
 def bind_sources(binding_file,*,dry=True):
- """Terminal metadata and exact current small inputs; no coordinate decode."""
  b=json.loads(pathlib.Path(binding_file).read_bytes());c=json.loads((HERE/'candidate.json').read_bytes());k,_=load_kernel()
  need(b.get('schema')=='paper2-g4hh-six-final-sources-v1' and b.get('complete')is True and tuple(r['run']for r in b['runs'])==ORDER,'actual_six_complete_source_manifest_required')
  need(socket.gethostname()==c['host'] and pathlib.Path('/proc/sys/kernel/random/boot_id').read_text().strip()==c['boot_id'],'bound_host_boot')
@@ -66,7 +65,6 @@ def execute(binding_file,go_file):
  need(ident(HERE/'READ_BEFORE.md')['sha256']==c['read_before_sha256'],'read_before_file_changed')
  need(os.nice(0)>=19,'nice19_required')
  k,bound,b=bind_sources(binding_file);xdr,_=load_kernel(xdr=True);k.XTCFile=xdr.XTCFile
- # All six source identities are closed before the first actual frame decode.
  k.emit({'event':'READOUT_START','n_runs':6,'candidate_sha256':exact['candidate_sha256'],'graph_R_layer':'NOT_READ_SEPARATE_SOURCE_ADAPTER_REQUIRED','formal_science_admitted':False})
  complete=0
  try:
@@ -80,7 +78,6 @@ def execute(binding_file,go_file):
   k.emit({'event':'READOUT_STOP_NOT_PRODUCTION_FAILURE','completed':complete,'current_run':rid,'not_read_runs':list(ORDER[complete:]),'error':type(e).__name__+':'+str(e)})
   raise
 def future_binding_from_native():
- """After native terminal only: construct metadata binding, never decode/read XTC."""
  c=json.loads((HERE/'candidate.json').read_bytes());root=pathlib.Path(c['build_root']);launch=pathlib.Path(c['launcher_root'])
  need((launch/'receipts/launch_terminal.json').is_file(),'NOT_READY_production_terminal_absent')
  term=json.loads((launch/'receipts/launch_terminal.json').read_bytes())

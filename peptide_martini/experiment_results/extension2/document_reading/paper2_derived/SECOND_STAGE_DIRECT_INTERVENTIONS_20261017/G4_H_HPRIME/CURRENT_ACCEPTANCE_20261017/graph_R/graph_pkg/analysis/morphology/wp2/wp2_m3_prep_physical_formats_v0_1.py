@@ -1,9 +1,4 @@
-"""Strict physical text formats shared by the adapted-M3 prep producer and verifier.
-
-This module is deliberately pure: it performs no I/O and starts no process.  Both the packing finalizer
-and the public prep runner use these exact parsers, so the receipt producer cannot silently use a looser
-synthetic grammar than the post-run verifier.
-"""
+"""Text formats shared by the preparation programs."""
 from __future__ import annotations
 
 import decimal
@@ -15,7 +10,7 @@ import re
 
 
 class PrepPhysicalFormatError(Exception):
-    """Fail-closed physical-format refusal."""
+    pass
 
 
 _FINITE_NUMBER = re.compile(r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][-+]?\d+)?")
@@ -121,15 +116,6 @@ def matrix_close(left, right, tolerance=1e-4):
                for i in range(3) for j in range(3))
 
 
-# ======================================================================================================
-# PREPARATION MDRUN DIAGNOSTICS
-#
-# The production full-system EM policy is deliberately *not* zero-warning: the already frozen Phase-B
-# authority permits default-threshold non-fatal LINCS diagnostics when every emitted step PDB is archived.
-# Monomer conditioning, NVT and NPT remain zero-diagnostic stages.  This pure parser is shared by the
-# producer and the terminal/recovery consumer; it performs no census and trusts no caller-selected path.
-# ======================================================================================================
-
 MDRUN_DIAGNOSTIC_SCHEMA = "adapted-m3-preparation-mdrun-diagnostic-verdict-v0.1"
 FULL_EM_DIAGNOSTIC_ARCHIVE_SCHEMA = "adapted-m3-preparation-full-em-diagnostic-archive-v0.1"
 FULL_EM_DIAGNOSTIC_ARCHIVE_RELNAME = "full_em_measured_diagnostics.json"
@@ -172,13 +158,6 @@ def _diagnostic_events(sources):
 
 
 def assess_mdrun_diagnostics(command_name, native_log_text, stdout_text, stderr_text, step_rows):
-    """Return the exact stage-aware diagnostic verdict.
-
-    For full EM, step PDBs are a dynamic but finite domain: every native-log constraint-error step must
-    have exactly one ``b`` and one ``c`` PDB, and no PDB pair may exist without that exact log step.  A
-    LINCS warning that emits no constraint-error step remains legal and is still retained in the event
-    manifest.  Every other mdrun has a strict zero-diagnostic policy.
-    """
     _require(command_name in _MDRUN_DIAGNOSTIC_POLICY,
              "mdrun_diagnostic_command_unknown:%r" % (command_name,))
     for value, where in ((native_log_text, "native_log"), (stdout_text, "stdout"),
@@ -258,7 +237,6 @@ def assess_mdrun_diagnostics(command_name, native_log_text, stdout_text, stderr_
 
 
 def build_full_em_diagnostic_archive(run_id, native_log_row, raw_streams, verdict):
-    """Bind the pure full-EM verdict to the exact native log and both child-written raw streams."""
     _require(isinstance(run_id, str) and run_id and "/" not in run_id,
              "full_em_archive_run_id_invalid")
     _require(isinstance(native_log_row, dict)
@@ -291,7 +269,6 @@ def build_full_em_diagnostic_archive(run_id, native_log_row, raw_streams, verdic
 
 
 def _parse_tpr_molblock_projection(dump_text):
-    """Expand the real GROMACS-2026 molblock/moltype dump into global rows."""
     block_header = re.compile(r"^\s*molblock\s*\((\d+)\):\s*$")
     block_type = re.compile(r'^\s*moltype\s*=\s*(\d+)\s+"([^"]+)"\s*$')
     block_count = re.compile(r"^\s*#molecules\s*=\s*(\d+)\s*$")
@@ -473,14 +450,6 @@ def _parse_tpr_molblock_projection(dump_text):
 
 def coordinates_equivalent_under_pbc(left, right, box_matrix,
                                      tolerance_nm=6e-4):
-    """Exact-order coordinates modulo the TPR lattice and GRO precision.
-
-    A ``.gro`` coordinate has three decimals (0.001 nm resolution), while the
-    compiled TPR dump prints additional precision and wraps positions into its
-    primary box.  The source GRO may instead retain an equivalent negative or
-    upper-boundary image.  This compares the minimum lattice-image residual;
-    it never permits an atom permutation.
-    """
     _require(isinstance(left, list) and isinstance(right, list)
              and len(left) == len(right)
              and isinstance(tolerance_nm, (int, float))
@@ -523,7 +492,6 @@ def coordinates_equivalent_under_pbc(left, right, box_matrix,
 
 
 def parse_tpr_atom_projection(dump_text):
-    """Parse flat fixtures or the real GROMACS-2026 molblock topology."""
     _require(isinstance(dump_text, str) and dump_text, "tpr_dump_not_nonempty_text")
     if re.search(r"(?m)^\s*#molblock\s*=", dump_text):
         return _parse_tpr_molblock_projection(dump_text)
@@ -607,15 +575,6 @@ def parse_tpr_atom_projection(dump_text):
             "box_matrix_nm": parse_tpr_initial_box(dump_text)}
 
 
-# ======================================================================================================
-# FROZEN 600 ns ACQUISITION + TPR OUTPUT PROJECTION  (single source of truth; the review facade in
-# wp2_m3_acquisition_contract_v0_1.py re-exports these and defines nothing of its own)
-#
-# Trajectory content is written once and cannot be recovered afterwards, so WHAT the 600 ns runs will
-# contain is decided here and then read back OUT of every compiled production TPR. A contract satisfied
-# by an MDP can still be violated by the TPR that MDP compiled to.
-# ======================================================================================================
-
 ACQUISITION_SCHEMA = "adapted-m3-acquisition-contract-v0.1"
 ARM_PROJECTION_SCHEMA = "adapted-m3-arm-acquisition-projection-receipt-v0.1"
 
@@ -636,7 +595,6 @@ _ACQ_INT_FIELDS = frozenset({"nsteps", "init-step", "nstxout", "nstvout", "nstfo
                              "nstenergy", "nstxout-compressed", "compressed-x-precision"})
 _ACQ_DECIMAL_FIELDS = frozenset({"dt"})
 
-# permanently unavailable from this acquisition -- recorded so no later measurement spec can assume them
 FORBIDDEN_QUANTITIES = ("velocities", "forces", "full_precision_positions",
                         "sub_20ps_correlation", "sub_100ps_energy_series")
 
@@ -661,8 +619,6 @@ def _exact_int(token, where):
 
 
 def acquisition_frames(stride_field):
-    """Exact integer frame count. The stride MUST divide nsteps -- a remainder means the declared frame
-    count is a rounding, and 30,001 is asserted downstream as an exact equality."""
     total = FROZEN_ACQUISITION["nsteps"]
     step = FROZEN_ACQUISITION[stride_field]
     _require(isinstance(step, int) and step > 0 and total % step == 0,
@@ -671,8 +627,6 @@ def acquisition_frames(stride_field):
 
 
 def acquisition_interval_ps(stride_field):
-    """Exact decimal arithmetic -- never a float round.  `_mps(0.0196) == _mps(0.02)` is precisely the
-    silent 588 ns this avoids."""
     v = _exact_decimal(FROZEN_ACQUISITION[stride_field], stride_field) * _exact_decimal(
         FROZEN_ACQUISITION["dt"], "dt")
     _require(v == v.to_integral_value(), "acquisition_interval_not_integral_ps:%s" % stride_field)
@@ -700,8 +654,7 @@ def acquisition_digest():
 
 
 def parse_acquisition_fields(dump_text):
-    """Tracked `gmx dump -s` fields. A REPEATED field STOPs: a concatenated or spliced transcript must
-    never be silently reduced to its first occurrence."""
+    """Tracked `gmx dump -s` fields."""
     out = {}
     for line in str(dump_text).splitlines():
         m = _ACQ_FIELD_RE.match(line)
@@ -714,7 +667,6 @@ def parse_acquisition_fields(dump_text):
 
 
 def acquisition_argv_target(argv, gmx_realpath):
-    """`gmx dump -s <tpr>` with EXACT arity: `-s` exactly once and followed by a target."""
     _require(isinstance(argv, list) and len(argv) == 4 and all(isinstance(a, str) for a in argv),
              "acquisition_argv_shape_invalid")
     _require(argv[0] == gmx_realpath, "acquisition_argv_gmx_ne_bound_realpath")
@@ -728,11 +680,6 @@ def acquisition_argv_target(argv, gmx_realpath):
 
 
 def project_acquisition(run_id, tpr_row, dump_text, argv, gmx_realpath, cwd_realpath):
-    """Read the frozen acquisition back OUT of ONE compiled TPR.
-
-    Every frozen field must be PRESENT and EXACTLY equal.  An ABSENT field STOPs and is never treated as
-    the GROMACS default, because a silently regenerated MDP is exactly what would rely on that default.
-    """
     _require(isinstance(run_id, str) and run_id, "acquisition_run_id_invalid")
     _require(isinstance(tpr_row, dict) and {"relpath", "size", "sha256"} <= set(tpr_row),
              "acquisition_tpr_row_keys_ne:%s" % run_id)
@@ -783,9 +730,6 @@ def project_acquisition(run_id, tpr_row, dump_text, argv, gmx_realpath, cwd_real
 
 
 def assert_arm_acquisition_projection(half, expected_run_ids, projections, tpr_closure_rows=None):
-    """The half is acquisition-qualified only when ALL of its runs projected the SAME frozen acquisition,
-    each against its OWN physical TPR, in canonical order.  When the physical TPR closure rows are supplied
-    the two must agree row-for-row on TPR identity -- neither may be the sole authority."""
     _require(half in ("B1", "B2"), "acquisition_half_invalid:%r" % (half,))
     _require(isinstance(expected_run_ids, list) and expected_run_ids, "acquisition_expected_roster_empty")
     _require(isinstance(projections, list) and len(projections) == len(expected_run_ids),

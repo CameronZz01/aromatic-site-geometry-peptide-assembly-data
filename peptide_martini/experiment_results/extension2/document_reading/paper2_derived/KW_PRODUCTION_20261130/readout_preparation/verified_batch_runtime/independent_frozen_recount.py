@@ -1,9 +1,4 @@
-"""Independent post-publication KW count/statistics verification, not an XTC reader.
-
-Accepts exactly the atomic full-batch output, its preread audit and the pinned
-production technical closeout. No import of any readout/statistical project
-module. Does not claim an independent frame decode or grant scientific release.
-"""
+"""Recompute the KWW/WKW counts and statistics from the published output with separate code."""
 import argparse
 import hashlib
 import itertools
@@ -83,7 +78,6 @@ def label(what,lo,hi):
 
 
 def verify_math(r,counts):
-    """counts supplies independently pinned per-window Boolean technical denominators."""
     check(set(r["integer_windows"])=={"|".join(s) for s in SLOTS},"24 slots required")
     check(set(counts)==set(SLOTS),"24 technical slots required")
     check(set(r["windows"])=={"primary","shift"},"two output windows required")

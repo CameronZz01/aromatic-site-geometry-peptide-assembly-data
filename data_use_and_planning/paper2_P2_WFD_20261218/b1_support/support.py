@@ -1,4 +1,4 @@
-"""P2b-1 feasibility only. No outcome reads or candidate selection."""
+"""Frames with two large components and the distance between them, as support for a branch design."""
 import csv
 import json
 import sys

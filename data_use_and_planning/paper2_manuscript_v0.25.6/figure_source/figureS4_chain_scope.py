@@ -1,9 +1,4 @@
-"""Render the primary-window chain-context and spring-operation contrasts.
-
-Run from any directory with Matplotlib installed. For the render-time quality
-gate, put audit_panel_alignment.py on PYTHONPATH or next to this script.
-Tables are read from ../tables; exports and QA use package-relative paths.
-"""
+"""Render the primary-window chain-context and spring-operation contrasts."""
 from __future__ import annotations
 
 import csv
@@ -88,8 +83,6 @@ def axis_style(ax):
 
 def draw():
     rows, exc, b_data = read_inputs()
-    # The equal-span plots in both rows share edges and widths. The right-hand
-    # detail is a display of the eight exceptions, not another population.
     fig = plt.figure(figsize=(7.2, 5.4), facecolor="white")
     grid = fig.add_gridspec(2, 3, left=.11, right=.979, bottom=.122, top=.842,
                            wspace=.37, hspace=.98, height_ratios=[1.22, .91])

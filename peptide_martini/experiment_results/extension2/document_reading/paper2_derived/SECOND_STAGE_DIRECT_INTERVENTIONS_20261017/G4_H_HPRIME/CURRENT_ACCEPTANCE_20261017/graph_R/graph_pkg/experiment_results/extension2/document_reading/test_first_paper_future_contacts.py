@@ -1,11 +1,4 @@
-"""Bounded exact-equivalence tests and an optional local synthetic benchmark.
-
-python3 -m unittest -v test_first_paper_future_contacts
-python3 test_first_paper_future_contacts.py --benchmark
-python3 test_first_paper_future_contacts.py --real-shard /absolute/shard --frame-index 25
-
-The benchmark is NOT real-trajectory throughput or an end-to-end speed claim.
-"""
+"""Tests of first_paper_future_contacts.py, with an optional benchmark (--benchmark)."""
 import copy
 import importlib.util
 import json
@@ -38,8 +31,6 @@ def frame(peptides, box=(20., 20., 20.)):
 def random_frame(n=30, beads=8, seed=2811):
     rng = np.random.default_rng(seed)
     centers = rng.uniform(0, 20, size=(n, 3))
-    # Concentrated groups create both real neighbours and plenty of rejected
-    # distant pairs, without assuming all molecules are dispersed.
     centers[:n // 3] = rng.uniform(8, 12, size=(n // 3, 3))
     whole = centers[:, None, :] + rng.uniform(-0.22, 0.22, size=(n, beads, 3))
     wrapped = np.mod(whole, 20.)
@@ -66,7 +57,7 @@ class ExactContactTests(unittest.TestCase):
     def assert_graph_equal(self, value):
         slow = GRAPH.build_final_aggregation_graph(value, CONTRACT)
         fast = FAST.make_graph_backend(GRAPH).build_final_aggregation_graph(value, CONTRACT)
-        self.assertEqual(slow, fast)  # Includes edges/witnesses/shift + both digests.
+        self.assertEqual(slow, fast)
         self.assertEqual(COMPONENT.build_component_summary(slow),
                          COMPONENT.build_component_summary(fast))
         return slow, fast
@@ -87,8 +78,6 @@ class ExactContactTests(unittest.TestCase):
             self.assertEqual(slow['n_edges'], int(distance <= .6))
 
     def test_boundary_corrected_shifts_and_virtual_site_contact(self):
-        # Each final site is a virtual interaction site: candidate generation
-        # has no mass filter and retains the second independent contact witness.
         value = frame([('a', [[19.9, 1., 1.], [.1, 1., 1.]], [[0, 0, 0], [1, 0, 0]]),
                        ('b', [[.2, 1., 1.], [.4, 1., 1.]], [[0, 0, 0], [0, 0, 0]])])
         slow, _ = self.assert_graph_equal(value)
@@ -118,8 +107,6 @@ class ExactContactTests(unittest.TestCase):
         prepared = FAST.prepare_contact_frame(value, GRAPH, maximum_cutoff_nm=.6)
         for cutoff in (.5, .55, .6):
             ruler = branch_ruler(cutoff)
-            # Synthetic unbound branch: do not pretend the .600 contract binds
-            # new values. Real callers supply their own predeclared branches.
             self.assertEqual(ruler.build_aggregation_graph(value),
                              FAST.build_aggregation_graph(value, ruler, prepared=prepared))
 
@@ -153,7 +140,6 @@ class ExactContactTests(unittest.TestCase):
         coordinator = FIXTURE.C
         before = dict(vars(coordinator))
         future = FAST.clone_future_coordinator(coordinator, FAST.make_graph_backend(coordinator.graph))
-        # Existing fixture is explicitly private mechanics, not physical proof.
         receipt = FIXTURE._receipt()
         expected = FIXTURE._run(receipt)
         actual = future._run_pipeline_core(receipt, FIXTURE._CONTRACT, FIXTURE._ASSOC,
@@ -211,12 +197,6 @@ def benchmark():
 
 
 def benchmark_real_shard(directory, frame_index):
-    """Read exactly one cached coordinate frame, never an XTC or remote node.
-
-    This verifies the graph implementation on real coordinates, not the mass
-    authority or a complete model pipeline. The expected cache layout is the
-    existing panel114 .coords/.registry/.frames.parquet shard.
-    """
     import hashlib
     import pyarrow.parquet as pq
     directory = Path(directory).resolve(strict=True)

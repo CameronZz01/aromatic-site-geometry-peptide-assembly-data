@@ -1,14 +1,5 @@
 #!/usr/bin/env python3
-"""Independent report-only Gamma arithmetic check; no arrays or registered imports.
-
-  python -I -B verify_gamma.py --direction DIR --gamma DIR --out NEWDIR
-  python -I -B verify_gamma.py --self-test [--out NEWDIR]
-
-Uses formal VALUES.json, paired by the frozen contract, then compares GAMMA.json.
-Checks primary, shifted and two half windows: tau, Gamma, Welch interval, batch
-means and Gamma = G_near - G_far. Does not audit prediction/support or WDF-distance
-companions, recompute geometry, change labels, or assess scientific significance.
-"""
+"""Check the Gamma arithmetic against the stored values."""
 import argparse
 import hashlib
 import json
@@ -24,8 +15,8 @@ sys.dont_write_bytecode = True
 CONF = Path(__file__).resolve().parents[2]
 CONTRACT = CONF / 'production/package/contract/RUNS.json'
 CONTRACT_SHA = 'b19906540a3c3df33b25504fe6eb2224868ba2ac6a611b9fe434593e94cd2e41'
-LOCKS = {'SCIENCE_LOCK.json': '5321f415f90b36066365876a942680af1963802abbe3eea05ff5612b1ddb7767',
-         'READER_REGISTRATION.json': '9951531bb92902d40b888a65f5446722a613fad8d6a4f8adc96a607163cc74fa'}
+LOCKS = {'SCIENCE_LOCK.json': '274acad8f050c62452e06d3ec1a427503d004c735a6995da5e7bbaee2195893b',
+         'READER_REGISTRATION.json': '5fcecf26934310f5facf596d7da429860c0c9760178f34fd7f20eaccc7c7ef17'}
 CONFIGS, ARMS = ('AA-C', 'AA-F'), ('near', 'far')
 STARTS = tuple((b, p) for b in 'AB' for p in (1, 2, 3))
 WINDOWS = ('main', 'main_shift300', 'main_h1', 'main_h2')

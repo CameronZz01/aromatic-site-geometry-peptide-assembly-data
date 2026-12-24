@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One original Bp3, saved integer chunks only; unchanged accepted event kernel."""
+"""Partner-identity events of run B p3 from its saved chunks."""
 from pathlib import Path
 import argparse, datetime, hashlib, importlib.util, itertools, json, math, os, shutil, sys
 import numpy as np
@@ -35,7 +35,6 @@ def prepare():
  source=read(manifest)
  for p in [SMALL/name for name in SMALL_SHA]+[OLD/'BRIDGE_B12_RESULTS.json']:
   assert source['files'][str(p.relative_to(D))]['sha256']==sha(p)
- # Each local small piece is additionally pinned by the accepted static output.
  static=read(OLD/'BRIDGE_B12_RESULTS.json');assert RID in json.dumps(static)
  total=0;times=[]
  for ch in idx['chunks']:

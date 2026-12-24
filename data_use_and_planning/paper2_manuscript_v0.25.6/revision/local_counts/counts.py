@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Post hoc WFD counts for Fig. 1. Run in place with the project's signed input arrays."""
+"""WFD partner counts for Figure 1 (post hoc)."""
 import csv
 import hashlib
 import json
@@ -155,7 +155,6 @@ def main():
             grouped = {}
             for arm, k in ARMS.items():
                 g = [cells[model,start,arm,lo,hi] for start in PACKINGS]
-                # Counts summed for audit only. All rates and means weight packings equally.
                 agg = {"total_"+x:sum(r[x] for r in g) for x in counts}
                 agg.update({x:fmean(r[x] for r in g) for x in metrics})
                 levels.append(dict(**info, arm=arm, k=k, n_packings=3, **agg))

@@ -1,16 +1,4 @@
-"""WP2 adapted-M3 syntax-aware peptide-topology adapter (candidate) -- master-plan M3-1.
-
-The ONLY permitted change is the atomtype field (column 2) inside the [ atoms ] section of the
-UNIQUE peptide moleculetype: `Q5 -> Q4` and `TC5 -> SC4`, matched as WHOLE tokens (so `Q5p`,
-`TC5v`, comments, macros, other columns and other sections are never touched). Both substitutions
-are same-length, so byte columns of every other field are preserved exactly.
-
-Fail-closed (STOP): more than one moleculetype (peptide not unique), a non-numeric/negative/non-finite
-explicit mass, a macro-ized / preprocessor atom row, or a malformed atom row. A valid eighth-column
-mass override is preserved byte-for-byte: native Martini virtual sites use it to state the dynamics mass
-explicitly, so the adapter must not replace it with an atomtype default. The patch is idempotent
-(re-running on adapted text changes nothing). Reads no science value; runs no GROMACS.
-"""
+"""Change the bead types Q5 to Q4 and TC5 to SC4 in the peptide topology."""
 from __future__ import annotations
 
 import hashlib
@@ -20,15 +8,14 @@ import re
 
 __all__ = ["AdapterError", "TYPE_SUBSTITUTIONS", "adapt_peptide_itp", "verify_only_types_changed"]
 
-# same-length pairs: replacing in place preserves every downstream column position
 TYPE_SUBSTITUTIONS = {"Q5": "Q4", "TC5": "SC4"}
-_MIN_ATOM_COLUMNS = 7                        # nr type resnr residue atom cgnr charge [optional mass]
+_MIN_ATOM_COLUMNS = 7  # nr type resnr residue atom cgnr charge [optional mass]
 _SECTION_HEADER = re.compile(r"^\s*\[\s*(.+?)\s*\]\s*$")
 _TOKEN = re.compile(r"\S+")
 
 
 class AdapterError(Exception):
-    """Fail-closed refusal while adapting a peptide topology."""
+    pass
 
 
 def _noncomment(line):
@@ -36,8 +23,6 @@ def _noncomment(line):
 
 
 def _replace_type_token_inplace(line, expected_old, new_type):
-    """Replace the 2nd whitespace token (atomtype) of `line` with `new_type`, keeping the full line
-    (whitespace + trailing comment) byte-identical elsewhere. Same length -> columns preserved."""
     if len(expected_old) != len(new_type):
         raise AdapterError(f"substitution_not_length_preserving:{expected_old}->{new_type}")
     content = _noncomment(line)
@@ -51,8 +36,7 @@ def _replace_type_token_inplace(line, expected_old, new_type):
 
 
 def adapt_peptide_itp(itp_text):
-    """Adapt the unique peptide moleculetype's [ atoms ] atomtypes. Returns
-    {'adapted_text', 'receipt', 'n_changed', 'receipt_digest', 'idempotent'}."""
+    """Adapt the unique peptide moleculetype's [ atoms ] atomtypes."""
     if not isinstance(itp_text, str):
         raise AdapterError("itp_not_str")
     lines = itp_text.split("\n")
@@ -75,7 +59,7 @@ def adapt_peptide_itp(itp_text):
                 raise AdapterError(f"atom_row_too_few_columns:{len(tokens)}")
             if len(tokens) > _MIN_ATOM_COLUMNS + 1:
                 raise AdapterError(f"atom_row_too_many_columns:{len(tokens)}")
-            if len(tokens) == _MIN_ATOM_COLUMNS + 1:       # native Martini virtual sites use mass=0
+            if len(tokens) == _MIN_ATOM_COLUMNS + 1:
                 try:
                     mass = float(tokens[7])
                 except ValueError as exc:
@@ -104,8 +88,6 @@ def adapt_peptide_itp(itp_text):
 
 
 def verify_only_types_changed(original, adapted):
-    """Confirm original->adapted differs ONLY at the substituted atomtype tokens (defense-in-depth:
-    every other byte must be identical). Returns the list of changed (line_index, old, new)."""
     o_lines, a_lines = original.split("\n"), adapted.split("\n")
     if len(o_lines) != len(a_lines):
         raise AdapterError("line_count_changed")
@@ -119,7 +101,7 @@ def verify_only_types_changed(original, adapted):
         if [s for s in o_spans] != [s for s in a_spans] or ol[len(oc):] != al[len(ac):]:
             raise AdapterError(f"non_type_bytes_changed:line{i}")
         diffs = [j for j, (os_, as_) in enumerate(zip(o_spans, a_spans)) if oc[os_[0]:os_[1]] != ac[as_[0]:as_[1]]]
-        if diffs != [1]:                                    # only the 2nd token (atomtype) may differ
+        if diffs != [1]:
             raise AdapterError(f"changed_token_not_atomtype:line{i}:tokens{diffs}")
         s, e = o_spans[1]
         old, new = oc[s:e], ac[s:e]

@@ -1,4 +1,4 @@
-"""Audit four P0a tables directly against early/cache. No XTC or production imports."""
+"""Check the four P0a tables against the cached graphs with separate code."""
 from pathlib import Path
 import csv, os, math, hashlib, json, ctypes, subprocess, tempfile, sys
 from collections import Counter
@@ -72,7 +72,6 @@ def opportunity(z,future,t):
     seq=[]
     for f in future:
         new=f[1]
-        # A 3 x N contingency table of initial side vs. every new component.
         table=np.bincount(side.astype(int)*N+new,minlength=3*N).reshape(3,N)
         keep=(table[1]>=math.ceil(4*a/5))&(table[2]>=math.ceil(4*b/5))
         if np.any(keep & ((5*table[1]==4*a)|(5*table[2]==4*b))):seen['exact_80_co']+=1

@@ -1,8 +1,4 @@
-"""Post hoc Fig. 1. Run with /opt/anaconda3/bin/python3 -B overlap.py.
-Original 350 ns trajectories, NOT the P1 continuation. A graph edge is
-undirected but is counted from both ends; the two focal site counts can differ.
-No matching on degree, no restriction to partners or the largest component.
-"""
+"""Partner overlap in the original 350-ns trajectories (post hoc); each edge is counted from both ends."""
 import csv
 import hashlib
 import json
@@ -79,7 +75,6 @@ def settings(model, name):
 
 
 def adapted(name, records):
-    """Decode accepted 1 ns residue-contact and all-bead pair arrays."""
     key = "WFD_" + name
     rec, = [x for x in records[key] if "out_cache_all" in x["path"]]
     path = pin(ORG / rec["path"], rec["sha256"])
@@ -98,8 +93,6 @@ def adapted(name, records):
         s = sites[sp[i]:sp[i+1]]
         xl = info["crosslayer_rows"][i]
         assert s.size == info["kernel_rows"][i]["residue_pair_count"]
-        # In historical crosslayer_rows, I denotes the *undirected graph*
-        # intersection, not the focal shared count in manuscript Fig. 1.
         yield TIMES[i], boxes[i], e, s, shared[i], union[i], g[i], xl["E_G"], xl["I"]
 
 
@@ -116,8 +109,6 @@ def contacts(x, b):
     pairs = u//12*N + v//12
     order = pairs.argsort()
     starts = np.r_[0, 1+np.flatnonzero(np.diff(pairs[order]))]
-    # Two disjoint contacts exist iff each side has >=2 distinct incident beads:
-    # otherwise all contacts share a centre on one of the two peptides.
     def multiple(a):
         a = a[order]
         return np.minimum.reduceat(a, starts) != np.maximum.reduceat(a, starts)
@@ -130,7 +121,6 @@ def contacts(x, b):
 
 
 def native(name, audit):
-    """Rebuild same-frame residue keys & disjoint graph edges from accepted grid."""
     r, = [r for r in audit["rows"] if r["name"] == name]
     path = pin(NAT / "validation/grid" / (name+".xtc"), r["grid_sha"])
     with np.load(pin(NAT / "science/native" / (name+".npz"), r["sha256"]), allow_pickle=False) as z:
@@ -165,8 +155,6 @@ def tally(t, b, e, s, shared, union, g_ref, count_ref, overlap_ref):
     degree = np.asarray(graph.sum(axis=1)).ravel()
     wedges = degree@(degree-1)//2
     closure = ((graph@graph).multiply(graph).sum()//2)/wedges
-    # Site pairs -> unique ordered (focal, partner, focal site), then
-    # classify partner by number of distinct sites on this focal peptide.
     ru,rv = divmod(s, 2*N)
     i,j = ru//2, rv//2
     assert np.all((0<=i) & (i<j) & (j<N))
@@ -201,7 +189,7 @@ def write(filename, rows):
 
 def main():
     accept = load(ORG / "ROOT_ACCEPTANCE_1A_1B_20261119.json",
-                  "5b10d01a8a383f6798eb87feb40c57937e775355fcec50c7cdebcbbf1e61a7e1")
+                  "8ae3b3284e183fc3c5e47d851cd1a45ca18eed64e0bf5b7c3a9a85a725d49029")
     v = "analysis_1b/ROOT_REVIEW/VERIFICATION.json"
     records = load(ORG / v, accept["bindings"][v])["array_bindings"]
     audit = load(NAT / "science/native/extraction.json",

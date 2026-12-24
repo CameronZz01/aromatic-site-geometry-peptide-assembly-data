@@ -1,8 +1,4 @@
-"""Audit newly collected E12/E2-F/E5-F scientific arrays, no trajectory or MD.
-
-Preserves source output, failed identities, original estimands and diagnostics.
-ROOT grants acceptance separately. Missing E5 starts are never imputed.
-"""
+"""Check the collected E12, E2 and E5 arrays."""
 from pathlib import Path
 from datetime import datetime,timezone
 import importlib.util,itertools,json,math,os,sys

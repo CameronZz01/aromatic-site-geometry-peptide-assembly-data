@@ -1,4 +1,4 @@
-"""Synthetic identity/statistic adaptation only; no production or scientific-result reads."""
+"""Tests of first_paper_future_identity.py."""
 from copy import deepcopy
 import unittest
 

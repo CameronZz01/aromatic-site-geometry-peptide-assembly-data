@@ -1,4 +1,4 @@
-"""Analysis cache from local P1 continuations; old contact identities from signed P0 inputs."""
+"""Write the contact graphs of the extended runs to the analysis cache."""
 import os,sys,csv,hashlib,io,json
 from pathlib import Path
 for k in ['OPENBLAS_NUM_THREADS','VECLIB_MAXIMUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS']:os.environ[k]='1'

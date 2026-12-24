@@ -1,9 +1,4 @@
-"""Pure-data plan for the 228-run adapted-Martini-3 WP2 bundle.
-
-This module performs no filesystem, subprocess, network, or GROMACS action.  It
-only constructs and validates a result-blind plan.  In particular, a valid plan
-is not a preparation or production authorization.
-"""
+"""Run plan of the 228 adapted-Martini-3 runs (data only)."""
 from __future__ import annotations
 
 import hashlib
@@ -12,7 +7,7 @@ import re
 
 
 class M3BundlePlanError(Exception):
-    """Fail-closed refusal while constructing or validating the M3 plan."""
+    pass
 
 
 PLAN_SCHEMA = "wp2-adapted-m3-bundle-plan-v0.1"
@@ -42,9 +37,6 @@ SOURCE_CONTRACT = {
     "sha256": "a4580b9158b31bf9a5cb4221b6e5bf8f3d09c4e99cb0a612f6883962c8562ffb",
 }
 
-# Frozen design precedence is already available, so the plan binds both the
-# adopted amendment bytes and the attestation that froze their authority.  No
-# runtime file read is needed (or permitted) to build this pure-data plan.
 SUPERSEDE_AMENDMENT = {
     "relative_path": "peptide_martini/experiment_results/extension2/JCIM_WP5_CROSS_FF_SUPERSEDE_AMENDMENT_v0.1.md",
     "size_bytes": 12829,
@@ -63,8 +55,6 @@ DESIGN_AUTHORITY = {
     "freeze_attestation": SUPERSEDE_FREEZE_ATTESTATION,
 }
 
-# These are identities observed on the current execution host.  The plan binds
-# their bytes/version but deliberately does not inspect the host at runtime.
 FROZEN_FORCEFIELD_FILES = (
     {
         "asset_id": "martini_v3.0.0.itp",
@@ -101,9 +91,6 @@ FROZEN_VERMOUTH = {"distribution": "vermouth", "version": "0.15.0"}
 PACKING_DOMAIN = "wp2-adapted-m3-fresh-packing-seed-domain-v0.1"
 DYNAMICS_DOMAIN = "wp2-adapted-m3-dynamics-seed-domain-v0.1"
 
-# Independently minted roots, frozen as literals.  Their offline mint material
-# used the distinct domain label plus the amendment, attestation and adapted-M3
-# variant identities; runtime code never derives or substitutes either root.
 PACKING_SEED_ROOT = "c5b1d11aab196cf931c725c5b7cf744cb998a93147b453678cc3d8e2d76bd236"
 DYNAMICS_SEED_ROOT = "02dbbdd0fa33170b670636901a0a5e06f7e439ead830bda5458fc32789c26b98"
 PACKING_SEED_FIELDS = ("insert_seed", "genion_seed")
@@ -115,8 +102,6 @@ _FIRST_ALLOWED_SEED = 4
 _MAX_SIGNED_31BIT = (1 << 31) - 1
 _HEX64 = re.compile(r"^[0-9a-f]{64}$")
 
-# Frozen reference to the already-minted M2.1-B2 seed ledger.  The values are
-# re-derived below solely to prove cross-plan exclusion; they are never reused.
 M21_B2_SEED_LEDGER_DIGEST = "8bb42f2a90961a1599fe6f5a302ce8c9476c2b61fab118219941b0788701e7b8"
 M21_B2_PACKING_ROOT = "3aebd9f9053d0a69c349b832206125012750fc3aba45053a78ac62bd46af885a"
 M21_B2_DYNAMICS_ROOT = "f81e696f5187ddef228a42e74244a681668846544d3d46f24c26cfb6006f04b7"
@@ -214,7 +199,6 @@ def _shard_dir(run_id: str) -> str:
 
 
 def canonical_roster_228() -> tuple[str, ...]:
-    """Return the sole formal adapted-M3 roster in fixed order."""
     return tuple(_run_id(sequence, replicate) for sequence in CANONICAL_SEQUENCES for replicate in REPLICATES)
 
 
@@ -539,13 +523,11 @@ def validate_m3_bundle_plan(plan: dict) -> bool:
 
 
 def build_formal_m3_bundle_plan() -> dict:
-    """Build the only formal plan; the closed signature prevents roster overrides."""
     plan = _assemble_plan()
     validate_m3_bundle_plan(plan)
     return plan
 
 
-# Cheap import-time invariants.  No external asset is opened or executed here.
 if len(CANONICAL_SEQUENCES) != 38 or len(set(CANONICAL_SEQUENCES)) != 38 \
         or len(canonical_roster_228()) != 228 or len(set(canonical_roster_228())) != 228:
     raise M3BundlePlanError("canonical_roster_static_invariant_failed")

@@ -1,8 +1,4 @@
-"""G4 low-AA identity source inventory and narrow accepted-kernel adapter.
-
-No SSH, scheduler, trajectory decode or MD. Inventory prints JSON; node-local
-lock/consume use only already saved frame chunks, one explicitly selected run.
-"""
+"""List the saved frame chunks of the atomistic KWW and WKW runs and pass them to the event kernel."""
 from __future__ import annotations
 
 import argparse
@@ -69,7 +65,6 @@ def save_new(path, value):
 
 
 def inventory(project):
-    """Create evidence from fixed local source roots, never remote snapshots."""
     project = Path(project).resolve()
     rows = []
     for batch in ("A", "B"):
@@ -149,7 +144,6 @@ def load_kernel(path, manifest):
 
 
 def lock_one(manifest_path, run_id, output, kernel_path):
-    """Node-local metadata lock; no SSH and no chunk computation."""
     manifest = read(manifest_path)
     row = next(r for r in manifest["runs"] if r["run_id"] == run_id)
     need(row["local_small_complete"], "missing_original_full_science")
@@ -181,7 +175,6 @@ def lock_one(manifest_path, run_id, output, kernel_path):
 
 
 def consume_one(output, kernel_path):
-    """One CPU; caller caps BLAS/OMP threads. No scheduler, reader or MD changes."""
     output = Path(output)
     lock = read(output/"INPUT_LOCK.json")
     contract = read(output/"SOURCE_CONTRACT.json")

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""G6 A/OFF per-run successor; source adapter to unchanged accepted mathematics."""
+"""Read the G6 A and OFF runs."""
 import argparse
 import ast
 from datetime import datetime, timezone
@@ -21,9 +21,9 @@ HERE = Path(__file__).resolve().parent
 N = 600
 SITE_COUNTS = (5, 3)
 PINS = {
-    'frozen_counts_source.py': '6db9257402723cf74b67cdab37625322b97432f15f4a1d6fb2ef31c3ec5c4939',
-    'legacy_g6_retention.py': '9cf4b9f85e7dfccffc0c5607277c06a024572dbfa9e6e54791332a651fcef0ea',
-    'legacy_g6_graph.py': 'aa0adc5f681ac9b4238ad5ea1b543e38c56132c9cc39cc0d8e971178e19e81b4',
+    'frozen_counts_source.py': '3e31f02ef75c2abd550b0e062d4d59b5754fd163f44ce2f37167165378d7d099',
+    'legacy_g6_retention.py': '064846c34955774164387d7af4c8bac878409818c2973965de3b2770d8dfd101',
+    'legacy_g6_graph.py': 'fc97fac7870bb8f5800f4803cff4f7372d616b44a1c0ec1570b774c3c9c2085a',
 }
 BASE = ('require site_layout site_center_distances compute_sites_frame aggregate scanner_namespace '
         'concentration_mM parse_itp_atoms aromatic_selection parse_gro_prefix gro_peptide_atoms '
@@ -86,7 +86,6 @@ def load_math():
         fs, values = parts(source)
         k.__dict__.update(values)
         exec(compile('\n\n'.join(fs[f] for f in functions), '<unchanged:' + source + '>', 'exec'), k.__dict__)
-    # Time selection is this intervention's fixed 350 ns contract, not the old 600 ns runs.
     _, base = parts('frozen_counts_source.py')
     for name in ('SCAN_SOURCE', 'COUNT_FIELDS', 'SITE_TABLE', 'AA3'):
         k.__dict__[name] = base[name]
@@ -95,7 +94,6 @@ def load_math():
 
 
 def bind_graph(k, sequence, run_itp):
-    """Reuse G6-specific N600 registry/null assets, never G4's 15-bead identity."""
     _, old = parts('legacy_g6_graph.py')
     original = next(b for b in old['BINDINGS'] if b['sequence'] == sequence)
     bound = original['xlayer']['binding']
@@ -103,7 +101,6 @@ def bind_graph(k, sequence, run_itp):
     path = support / 'bindings' / (sequence + '.json')
     need(sha(path) == bound['sha256'] and path.stat().st_size == bound['size'], 'old_G6_binding_changed')
     binding = json.loads(path.read_text())
-    # The original code bytes remain pinned. Prefer a portable checked copy if supplied.
     code = []
     for item in old['CODE']:
         relative = Path(item['path']).relative_to(old['PKG_ROOT'])
@@ -134,7 +131,6 @@ def bind_graph(k, sequence, run_itp):
     actual = k.parse_itp_atoms(Path(run_itp).read_text())
     reference = k.parse_itp_atoms(registry['source_texts']['adapted_itp'])
     need(actual == reference and len(actual) == 12, 'current_G6_atom_rows_differ_from_graph_registry')
-    # Proper torsion k changes do not alter the reconstruction bond/virtual-site topology.
     topology = G['topology'].derive_itp_topology(G['reader'].read_bound(binding['native_itp']), registry['beads'])
     graph = dict(registry={q: registry[q] for q in ('beads', 'n_molecules', 'registry_digest', 'model_variant')},
                  rule=context['selected_rule'], nb=12, topology=topology)
@@ -169,7 +165,6 @@ def input_identity(run, sequence, arm):
     for name in ('SOURCE_MANIFEST.json', 'PREPARE_RECEIPT.json'):
         if (run / name).is_file():
             files[name] = pin(run / name)
-    # Native full time-grid/terminal checks below independently enforce 350 ns.
     return dict(run_id=run.name, run_directory=str(run), sequence=sequence, arm=arm,
                 N=N, expected_ns=350, files=files, reader_sha256=sha(__file__), kernels=PINS)
 
@@ -249,7 +244,6 @@ def run_read(run, sequence, arm, out):
             if all((out / r['path']).is_file() for r in cached['frames']):
                 for r in cached['frames']: need(sha(out / r['path']) == r['sha256'], 'complete_cache_changed')
                 return old
-            # Missing cache can be rebuilt; accepted small-result bytes must remain identical.
         k = load_math()
         template, select, residues = topology_selection(k, sequence, (run / 'PEP_0.itp').read_text())
         gro = (run / 'md.gro').read_bytes()

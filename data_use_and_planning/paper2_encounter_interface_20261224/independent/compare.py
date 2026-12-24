@@ -1,4 +1,4 @@
-"""Run only after both sets of independent outputs have been saved."""
+"""Compare the two sets of contact results."""
 from bind import *
 from reduce_ind import read
 from collections import defaultdict

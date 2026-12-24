@@ -1,4 +1,4 @@
-"""S16, alternatives based on solvent exposure and graph size. Run from the revision root."""
+"""Draw Figure S16: alternatives based on solvent exposure and graph size."""
 from pathlib import Path
 import csv,json
 import numpy as np

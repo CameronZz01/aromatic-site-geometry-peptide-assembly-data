@@ -1,9 +1,4 @@
-"""Replay a single archived, already-whole WFD/WDF pair (Fig. 1e).
-
-Run with Python 3; no third-party dependencies. The coordinate fixture is
-rounded for display, and is used here to check its layout, not to estimate
-trajectory frequencies or to replace the original topological unwrapping.
-"""
+"""Recompute the contact of the WFD/WDF pair shown in Figure 1e."""
 from math import dist
 from pathlib import Path
 
@@ -33,8 +28,6 @@ def centre(atoms, weights, mass_weighted):
 def sites(residue, xyz):
     beads = [centre(xyz, group, True) for group in SITES[residue]]
     if residue == "TRP":
-        # SC3 is a mass-centre virtual site of SC1, SC2, SC4 and SC5;
-        # their topology masses are all 36, so this is the equal mean.
         beads.append(tuple(sum(points[j] for points in beads)/4 for j in range(3)))
     return beads, centre(xyz, dict.fromkeys(RINGS[residue], 1), False)
 

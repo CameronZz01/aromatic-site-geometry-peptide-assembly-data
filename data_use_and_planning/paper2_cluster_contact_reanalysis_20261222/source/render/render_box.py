@@ -1,5 +1,7 @@
-"""PyMOL: one box of Figure 1c.  PyMOL -cq render_box.py -- IN.pdb OUT.png SIZE
-Dark blue, largest cluster; two light blues alternate over the other clusters; ochre, isolated peptides. One camera, one scale."""
+"""PyMOL: one box of Figure 1c.
+
+Usage: PyMOL -cq render_box.py -- IN.pdb OUT.png SIZE
+"""
 import sys
 from pymol import cmd, cgo
 pdb, png, size = [a for a in sys.argv[1:] if a != '--'][-3:]
@@ -10,7 +12,7 @@ cmd.set('connect_mode', 1); cmd.load(pdb, 'sys'); cmd.hide('everything'); cmd.al
 cmd.show('spheres', 'sys'); cmd.bg_color('white')
 for c, v in RGB.items():
     cmd.set_color('c_' + c, [x / 255 for x in v]); cmd.color('c_' + c, 'sys and chain ' + c)
-L = 190.0                                                    # one frame size for the four boxes (edges differ by < 0.5%)
+L = 190.0  # one frame size for the four boxes (edges differ by < 0.5%)
 a, b, c = cmd.get_symmetry('sys')[:3]
 corner = [(x, y, z) for x in (0, a) for y in (0, b) for z in (0, c)]
 obj = []

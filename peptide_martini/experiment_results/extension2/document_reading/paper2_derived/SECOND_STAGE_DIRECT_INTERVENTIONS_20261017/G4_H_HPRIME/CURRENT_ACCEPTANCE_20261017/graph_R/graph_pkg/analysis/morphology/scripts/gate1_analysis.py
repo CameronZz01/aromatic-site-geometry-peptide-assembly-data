@@ -1,36 +1,5 @@
 #!/usr/bin/env python3
-"""Pure statistical core for the frozen morphology Gate 1 contract.
-
-This module deliberately starts *after* measurement extraction.  It does not
-read trajectories, construct association graphs, derive morphology marks, or
-write the canonical evidence registry.  Its only responsibility is to turn
-frozen 50 ns block summaries into explicitly scoped repeatability decisions.
-
-Primary endpoints
------------------
-Topology
-    The D/F/P occupancy composition in each 50 ns block.  P occupancy is the
-    primary scalar repeatability readout, F occupancy is the aggregation
-    companion, and D is retained as the compositional reference.
-
-Morphology
-    The raw kappa2 block median of the largest finite component during
-    persistent-F support, followed by a median of block medians per run.
-    ``arcsin(sqrt(kappa2))`` is reported only as the pre-registered scale
-    sensitivity.
-
-First passage
-    Five- and ten-nanosecond dwell results are summarized as censoring-aware
-    statuses.  Ordinary ICC is explicitly forbidden for this endpoint.
-
-The ICC implementation is a one-way random-effects, absolute-agreement
-single-measure estimator generalized to unequal replicate counts.  Replicates
-are exchangeable independently initialized trajectories, *not* fixed raters.
-Sequence bootstrap intervals resample whole sequence groups, preserving
-replicate dependence within each sampled sequence.  This is not described as a
-mixed-effects model.  ``statsmodels`` is optional and is not used by the
-primary estimator.
-"""
+"""Statistics of the shape marks: first passage, repeatability and direction."""
 
 from __future__ import annotations
 
@@ -67,7 +36,7 @@ FIRST_PASSAGE_STATUSES = frozenset(
 
 
 class Gate1AnalysisError(ValueError):
-    """Raised when an input violates the frozen statistical contract."""
+    pass
 
 
 @dataclass(frozen=True)
@@ -194,9 +163,6 @@ def _icc_components(arrays: Sequence[np.ndarray]) -> _ICCComponents | None:
     if ss_between + ss_within <= (
         16.0 * np.finfo(float).eps * max(1.0, raw_scale)
     ):
-        # ICC is undefined for a numerically constant endpoint.  Do not turn
-        # round-off around an identical value into an apparently precise
-        # negative ICC.
         return None
     df_between = n_groups - 1
     df_within = total_n - n_groups
@@ -255,11 +221,7 @@ def assess_repeatability(
     random_seed: int = 20260726,
     transform: Callable[[np.ndarray], np.ndarray] | None = None,
 ) -> dict[str, Any]:
-    """Assess sequence-level absolute agreement from run summaries.
-
-    ``groups`` maps sequence identifiers to replicate/run summaries.  Only
-    sequences already meeting the support rule should be supplied.
-    """
+    """Assess sequence-level absolute agreement from run summaries."""
 
     if isinstance(n_bootstrap, bool) or not isinstance(n_bootstrap, Integral):
         raise Gate1AnalysisError("n_bootstrap must be a strict integer")
@@ -396,8 +358,6 @@ def _normalized_time_ns(
     context: str,
     required: bool,
 ) -> float | None:
-    """Read an ns field or its production ps counterpart without ambiguity."""
-
     ns_value = row.get(ns_field)
     ps_value = row.get(ps_field)
     if ns_value is None and ps_value is None:
@@ -446,8 +406,6 @@ def analyze_topology_occupancy(
     n_bootstrap: int = 2000,
     random_seed: int = 20260726,
 ) -> dict[str, Any]:
-    """Analyze the frozen 50 ns D/F/P occupancy composition endpoint."""
-
     rows = _rows(block_rows, name="topology block rows")
     expected_blocks_per_run = _strict_int(
         expected_blocks_per_run,
@@ -640,8 +598,6 @@ def analyze_topology_occupancy(
 def summarize_first_passage_status(
     event_rows: Iterable[Mapping[str, Any]],
 ) -> dict[str, Any]:
-    """Summarize 5/10 ns first-passage statuses without ordinary ICC."""
-
     rows = _rows(event_rows, name="first-passage rows")
     seen: set[tuple[str, str, str, float]] = set()
     groups: dict[tuple[str, str, float], Counter[str]] = defaultdict(Counter)
@@ -659,7 +615,7 @@ def summarize_first_passage_status(
             context=context,
             required=True,
         )
-        if dwell_ns is None:  # defensive; required=True already fails above
+        if dwell_ns is None:
             raise Gate1AnalysisError(f"{context}: missing dwell time")
         if dwell_ns not in FIRST_PASSAGE_DWELL_NS:
             raise Gate1AnalysisError(
@@ -755,14 +711,7 @@ def analyze_kappa2_marks(
     random_seed: int = 20260726,
     representation_direction_consistent: bool | None = None,
 ) -> dict[str, Any]:
-    """Analyze persistent-F largest-finite-component raw kappa2 marks.
-
-    One input row represents the selected-component status for one sampled
-    frame.  A row contributes a mark only when all of the following are true:
-    persistent state F, finite component, largest finite component, and
-    measurement eligible.  Unsupported and noncomputable rows are retained in
-    the measurement layer and are never imputed.
-    """
+    """Analyze persistent-F largest-finite-component raw kappa2 marks."""
 
     rows = _rows(frame_rows, name="kappa2 mark frame rows")
     expected_blocks_per_run = _strict_int(
@@ -1095,8 +1044,6 @@ def analyze_gate1(
     random_seed: int = 20260726,
     representation_direction_consistent: bool | None = None,
 ) -> dict[str, Any]:
-    """Run the three frozen Gate 1 statistical summaries without file I/O."""
-
     topology = analyze_topology_occupancy(
         topology_block_rows,
         n_bootstrap=n_bootstrap,

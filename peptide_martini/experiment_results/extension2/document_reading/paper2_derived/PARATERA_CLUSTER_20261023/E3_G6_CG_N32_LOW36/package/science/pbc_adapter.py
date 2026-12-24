@@ -1,4 +1,4 @@
-"""N32 molecular-domain adapter, retaining the frozen contact/statistical kernels."""
+"""Unwrap molecules in the 32-peptide boxes."""
 import numpy as np
 import frozen_math as F
 
@@ -18,7 +18,6 @@ def _mic(delta, box, label):
     return delta
 
 def whole_checked(xyz, box, edges):
-    """Unwrap all bonded/constraint/virtual-constructor edges and verify every cycle."""
     box = _box(box)
     xyz = np.asarray(xyz, dtype=float)
     F.require(xyz.ndim == 2 and xyz.shape[1] == 3 and np.isfinite(xyz).all(), 'whole_coordinate_shape')
@@ -40,7 +39,6 @@ def whole_checked(xyz, box, edges):
     return out
 
 def site_centers(xyz, box, n_molecules, site_counts):
-    """Exactly the existing ring unwrapping/mean, preserving both ring-domain checks."""
     box = _box(box)
     n = int(n_molecules); s0, s1 = map(int, site_counts); total = s0 + s1
     xyz = np.asarray(xyz, dtype=float)
@@ -85,7 +83,6 @@ def chain_site_consistency(xyz, box, atoms, edges, select, counts):
             'minimum_half_box_margin_nm': float(np.min(box / 2 - np.abs(center_mic)))}
 
 def install(reader):
-    """Adapt only the geometric domain; frozen source files remain byte-identical."""
     old_frame = reader.frame
     F.site_center_distances = site_center_distances
     reader.site_center_distances = site_center_distances

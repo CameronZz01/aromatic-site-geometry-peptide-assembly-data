@@ -1,17 +1,4 @@
-"""Pure, result-blind renderer for the adapted-M3 GGG/DWW smoke source assets.
-
-The module freezes only construction mechanics that were fixed before a smoke
-result exists:
-
-* the independently preregistered twelve-role seed ledger;
-* one generic packing entry which consumes the activated Stage-2 cg_mono/ITP
-  bytes (it never invokes build_peptide or martinize2);
-* two shared EM MDPs and identity-specific seeded NVT/NPT/10-ns MDPs.
-
-It performs no I/O, subprocess, GROMACS, HOLD/AUTH, filesystem mutation, or
-scientific-value read.  A deployment builder may write the returned exact bytes
-and must then place every physical file in the recursive source closure.
-"""
+"""Render the packing script and MDP files of the two short test runs."""
 from __future__ import annotations
 
 from decimal import Decimal, InvalidOperation
@@ -21,7 +8,7 @@ import re
 
 
 class SmokeAssetRenderError(Exception):
-    """Fail-closed refusal while deriving or validating source bytes."""
+    pass
 
 
 SCHEMA = "adapted-m3-smoke-wrapper-renderer-v0.1"
@@ -124,15 +111,6 @@ def _strict_json(raw, where):
 
 
 def validate_radii_binding(radii_raw, resolver_raw, coverage_raw):
-    """Independently cross-bind the future source-root radii to Stage-2 resolver/receipt bytes.
-
-    This validator is pure and is intended to run both while constructing the
-    immutable smoke source package and again before the one-shot claim.  Exact
-    M3 byte SHAs are necessary but not treated as a substitute for semantic
-    checks: the 43-key domain, uniform 0.210 values, receipt self-digest, zero
-    fallbacks and resolver/radii cross-links are recomputed here.  The known M2
-    radii/resolver identities are explicitly forbidden.
-    """
     radii_raw, resolver_raw, coverage_raw = bytes(radii_raw), bytes(resolver_raw), bytes(coverage_raw)
     radii_sha, resolver_sha, coverage_sha = map(_sha, (radii_raw, resolver_raw, coverage_raw))
     _require(radii_sha != M2_RADII_SHA256_FORBIDDEN, "m2_radii_reused")
@@ -476,7 +454,6 @@ printf '%s\n' "M3_SMOKE_PACK_PASS:$SEQ:insert_seed=$INSERT_SEED:genion_seed=$GEN
 
 
 def render_packing_entry():
-    """Render the sole generic packing executable, including shared-MDP byte anchors."""
     text = _PACKING_ENTRY_TEXT.replace("__MONOMER_EM_SHA256__", _sha(_MONOMER_EM))
     text = text.replace("__FULL_EM_SHA256__", _sha(_FULL_EM))
     raw = text.encode("utf-8")
@@ -537,7 +514,6 @@ def validate_packing_entry(raw):
 
 
 def render_asset_files(seed_ledger=None):
-    """Return the exact one-entry + eight-MDP physical package inventory."""
     if seed_ledger is None:
         seed_ledger = render_seed_ledger()
     validate_seed_ledger(seed_ledger)
@@ -557,7 +533,6 @@ def render_asset_files(seed_ledger=None):
 
 
 def mdp_relpaths_for_identity(identity):
-    """Return the runner's exact two-shared-plus-three-specific MDP closure."""
     _require(identity in IDENTITIES, "mdp_closure_identity_ne_frozen")
     return (
         SHARED_MDP_RELPATHS["monomer_em"], SHARED_MDP_RELPATHS["full_em"],
@@ -572,7 +547,6 @@ def validate_asset_files(files, seed_ledger=None):
         seed_ledger = render_seed_ledger()
     validate_seed_ledger(seed_ledger)
     _require(isinstance(files, dict), "asset_files_not_map")
-    # Avoid recursive validation by comparing directly against independently rendered roles.
     relpaths = [PACKING_ENTRY_RELPATH, *SHARED_MDP_RELPATHS.values()]
     relpaths.extend(IDENTITY_MDP_RELPATHS[i][r] for i in IDENTITIES
                     for r in ("nvt", "npt", "production_10ns"))
@@ -599,11 +573,6 @@ def asset_manifest(seed_ledger=None):
 
 
 def runtime_dependency_spec():
-    """Deterministic hints for the later recursive physical-closure builder.
-
-    This is not an assertion that the dependencies exist: cluster capture must
-    resolve and hash the exact Bash/coreutils/CUDA-GROMACS runtime itself.
-    """
     return {
         "direct_executables": [
             "/bin/bash", "/bin/cat", "/bin/cp", "/usr/bin/sha256sum", GMX_REALPATH,

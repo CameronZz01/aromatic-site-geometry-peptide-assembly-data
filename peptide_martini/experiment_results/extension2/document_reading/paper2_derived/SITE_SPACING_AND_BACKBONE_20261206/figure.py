@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Display figure: conditional mean of sharing O against site spacing for WFD and WDF, two atomistic configurations (147 mM, main view). Reads RESULTS.json only; no fitting."""
+"""Sharing against site spacing for WFD and WDF in the two atomistic configurations (147 mM)."""
 import json
 import pathlib
 

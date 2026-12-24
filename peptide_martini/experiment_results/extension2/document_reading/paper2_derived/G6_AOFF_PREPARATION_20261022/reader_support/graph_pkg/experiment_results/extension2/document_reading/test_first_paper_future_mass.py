@@ -1,4 +1,4 @@
-"""Bounded synthetic and archived-real-dump tests; no SSH, MD or trajectories."""
+"""Tests of first_paper_future_mass.py."""
 import base64
 import copy
 import gzip
@@ -216,8 +216,6 @@ class FutureMassTests(unittest.TestCase):
                     "source_TPR": record["files"].get("md.tpr", record["files"].get("tpr")),
                     "binding_status": "ARCHIVED_PARSE_ONLY_NOT_LIVE_TPR_REVERIFIED"})
         self.assertEqual(len(evidence["records"]), 18)
-        # No writes to the immutable deployment/source tree. The original local
-        # validation artifact is retained separately and is not regenerated here.
 
 
 if __name__ == "__main__":

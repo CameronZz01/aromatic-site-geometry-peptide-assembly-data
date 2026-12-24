@@ -1,4 +1,4 @@
-"""WFD26 PLAN_FIXED readout. Offline. The production path needs a complete dispatch and twelve unmodified local MD files."""
+"""Readout of the WFD boxes with mixed bead assignments."""
 import os,sys,math,itertools,statistics,csv
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -40,7 +40,6 @@ def exposure(uv):
 def quantities(G,linked,U,I,O):
     return dict(G_pct=100*G,linked_pct=100*linked,U=U,I=I,one=U-I,sites=U+I,O_pct=100*O)
 def event_summary(risk,con,tog,minimum):
-    # Match r2, including available (shorter) history at the start.
     risk=risk[(risk[:,4]>10)&(risk[:,1]>=minimum/N-1e-8)]
     q=tog[(con[:,3]>10)&(con[:,1]>=minimum/N-1e-8),:20]
     full=q[np.isfinite(q).all(1)]
@@ -51,7 +50,6 @@ def event_summary(risk,con,tog,minimum):
 def events(lab,edges):
     rows=[]
     with TemporaryDirectory(dir=HERE) as tmp:
-        # r2 uses a fixed basename grammar. Restore actual identifiers in the caller.
         f=Path(tmp)/'WFD_r1_A.npz'
         np.savez(f,time=np.arange(350)+.5,label=lab,edge=np.concatenate(edges),
                  offset=np.cumsum([0]+list(map(len,edges))))
@@ -155,7 +153,6 @@ def assemble(vals,ev):
         for b,p in itertools.product(cells,PACK):
             a,h=(vals[b,p,k,c] for k in 'AH')
             delta={k:h[k]-a[k] for k in a}
-            # G and one are integer counts / 180000; do not classify roundoff as a strict sign.
             d=D[b,p]=round(delta['G_pct']*1800)/1800
             one=round(delta['one']*180000)/180000
             require(eq(one,delta['sites']-2*delta['I']),(b,p,'identity'))

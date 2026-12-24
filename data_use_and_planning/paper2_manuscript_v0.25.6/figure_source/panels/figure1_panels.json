@@ -4,7 +4,7 @@
   "model": "AA-F",
   "start": "A/p1",
   "composition": "24 WFD + 8 WDF",
-  "cache_catalog_sha256": "e0e28f6624e2107cfbcea8ae2a0d9106896310a2999439bb8f28c1e520662746",
+  "cache_catalog_sha256": "7d64cd8cbff661c71a78a23c902c10224b27c6e9eed5c6b12faa3bef2cbfa138",
   "conformer_selection": "Lowest common WFD index in the near (<=0.60 nm) and separated (0.70–0.95 nm) bands at 160 ns.",
   "conformer_camera": "N-terminal N,C-alpha,C registration; common orthographic camera and zoom. Both d vectors lie in image plane.",
   "conformer_topology": {
@@ -17,14 +17,14 @@
     "separated": {
       "run": "ciaa__X24Y08__AA_F__FAR__A__p1",
       "coordinate_sha256": "af540aa585a34a76e47c953e433a51db5fd1010a402c778e4ffcba0394399c3d",
-      "manifest_sha256": "a3ab303380572f696ed936980d32dca6ecbe518833364a2801a8aeba3f7f1b06",
+      "manifest_sha256": "b37b17dbdba013166f27f00e909c903cd0a41f2ce46ff04a7319fb4b48545477",
       "molecule_number": 2,
       "ring_center_distance_nm": 0.7942700400234767
     },
     "near": {
       "run": "ciaa__X24Y08__AA_F__NEAR__A__p1",
       "coordinate_sha256": "4cd5d11c77be5b91282466b639716ed80d2dbe12f8ee26a00873ae63678722fa",
-      "manifest_sha256": "beefa0344a27c2a39d96f94b3b661567b8347646c97cceccb7cf6b18a57d89f7",
+      "manifest_sha256": "71c15fde8fb88d5217873d23968ff8dafd9f43b94f24534ef2040b8063806284",
       "molecule_number": 2,
       "ring_center_distance_nm": 0.5255750854379067
     }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent acceptance of a complete cutoff replay; read only, JSON to stdout."""
+"""Check a complete cutoff replay with separate code; prints JSON."""
 import argparse
 import hashlib
 import itertools
@@ -52,8 +52,6 @@ def load(p, digest=None):
 
 
 def upper_sets():
-    # For a fixed pair/time a mask may only acquire edges. Every upward-closed
-    # event on the 16 masks must therefore have nondecreasing integer counts.
     supers = [sum(1 << j for j in range(16) if (j & m)==m) for m in range(16)]
     states={0}
     for above in supers:
@@ -88,7 +86,7 @@ def measures(cell, label):
 
 def verify(payload):
     both=load(CI/"JOINT_LAYOUT_AUDIT_20261125/RECOUNT.json",
-              "23015e8490f5b68f317320dbaaf62544a9cc8cb0c8c857bc82e9143ede6350e4")
+              "e21f5dd6247cc5db868e01cfcdbefec08fdf7348a1cce928889d7ef27fc11796")
     reg=load(CI/"readout/READ_20261124/direction/PER_RUN.json",
              "9ec834778ef241b5d919ecca9c7207dfacfa5f4ef53112a729a743795551d67c")["runs"]
     require(both["class_order"]==CLASS, "recount class order")
@@ -148,7 +146,6 @@ def self_test():
     h=[0]*16; h[0]=F*S-1; h[1]=1
     j=h.copy();j[1]=0;j[3]=1
     nested([h,j,j],"positive")
-    # Same contact count and greater edge count, but missing original edge.
     t=h.copy(); t[1]=0; t[6]=1
     try:
         nested([h,t,t],"negative")

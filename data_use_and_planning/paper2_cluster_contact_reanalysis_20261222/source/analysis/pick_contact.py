@@ -1,9 +1,7 @@
-"""Choose one typical cluster contact per condition by rule, for the snapshots of Figure 5a. Reads only.
+"""Choose one typical cluster contact per condition by rule, for the snapshots of Figure 5a.
 
-  python pick_contact.py LABEL_DIR OUT.json      WFD, 600 peptides, adapted beads, three packings
-
-Candidates: new contacts (as in cluster_contacts.py) between two clusters that each hold at least 10% of the peptides, with 20
-frames of follow-up. Pick: the smallest squared distance of log(1 + links between the two groups) from the median curve."""
+Usage: python pick_contact.py LABEL_DIR OUT.json
+"""
 import json, sys
 from pathlib import Path
 import numpy as np

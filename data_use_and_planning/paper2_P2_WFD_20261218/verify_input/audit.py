@@ -1,8 +1,4 @@
-"""Independent read-only audit of the eight WFD pilot inputs. No grompp or dynamics.
-
-Run: python3 -B verify_input/audit.py
-Input hashes are pinned before reading any P2 result. Only gmx dump is executed.
-"""
+"""Check the eight WFD pilot inputs with gmx dump."""
 import hashlib
 import json
 import math
@@ -16,7 +12,6 @@ OLD = P2.parent / "paper2_P1_node_originals_20261218/bjb1/paper2_p1_complete_202
 FF = ["martini_v3.0.0.itp", "martini_v3.0.0_ions_v1.itp", "martini_v3.0.0_solvents_v1.itp"]
 MDP = ["em.mdp", "nvt.mdp", "npt.mdp", "production.mdp"]
 FILES = sorted(FF + MDP + ["PEP_0.itp", "index.ndx", "system.gro", "topol.top"])
-# sha256 of one lowercase sha256 plus LF per P1 file in FILES order.
 SOURCE = {
     (1, 5): "4be825f2d58c5393d66deb9f464d139d46baa8e938ef22ac6f9d9e05be3ba763",
     (1, 25): "badf1a5a199373cfd730992ea0bce0dcd7a9ae6fb4c9279361bb93ceff96476e",
@@ -53,7 +48,6 @@ def rows(path):
 
 
 def section_rows(path):
-    # Keep CPP directives in sequence so edits within inactive branches cannot hide.
     section = ""
     for line in rows(path):
         if line.startswith("[") and line.endswith("]"):
@@ -90,7 +84,6 @@ def check_coordinates(src, dst, name, centre):
         require(math.dist(x[3], w) < 0.0018 and math.dist(mean([2,3,4,5,6]), w) < 0.00036,
                 f"W centre {j//13+1}")
         dist.append(math.dist(w, f))
-    # Analytic design check only; no force field or energy evaluation.
     return n, {"original_count": len(recovered), "mean_d_nm": sum(dist)/600,
                "max_abs_initial_offset_nm": max(abs(d-centre) for d in dist)}
 
@@ -151,7 +144,6 @@ def check_mdp(src, dst, seeds):
 
 
 def dump(path):
-    # Read only: no preprocessor, trajectory processing or integration.
     return subprocess.run(["gmx", "dump", "-s", str(path)], check=True,
                           capture_output=True, text=True, timeout=30).stdout
 

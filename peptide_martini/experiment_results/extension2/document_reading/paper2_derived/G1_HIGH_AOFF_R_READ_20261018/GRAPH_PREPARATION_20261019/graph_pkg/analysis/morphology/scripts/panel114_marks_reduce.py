@@ -1,25 +1,5 @@
 #!/usr/bin/env python3
-"""Reduce 114 immutable morphology-mark shards into Gate 1 inputs.
-
-The reducer is intentionally downstream-only.  It never reads XTC, rebuilds
-an association graph, changes a morphology mark, or writes the canonical task
-matrix.  Its production path:
-
-1. verifies exactly 114 committed mark shards, 35,632 unique frames, the
-   frozen morphology-contract SHA, and every advertised artifact digest;
-2. streams component marks shard by shard and joins only the frame-selected
-   largest component to all four frozen representations;
-3. derives 50 ns block medians, medians of eligible block medians per run, and
-   sequence summaries requiring at least two replicate trajectories;
-4. evaluates the pre-registered mass-weighted versus equal-centroid direction
-   sensitivity on their *common* sequence/run support;
-5. passes that Boolean and the existing topology/first-passage tables to the
-   pure :mod:`gate1_analysis` statistical core; and
-6. commits Parquet/JSON outputs transactionally, refusing overwrite.
-
-Frames are descriptive measurement rows.  Statistical replication remains
-block -> run and exchangeable initialization replicate -> sequence.
-"""
+"""Combine the shape marks of 114 runs into the input tables of gate1_analysis.py."""
 
 from __future__ import annotations
 
@@ -88,7 +68,7 @@ PRODUCTION_RANDOM_SEED = 20_260_726
 
 
 class Panel114MarksReduceError(RuntimeError):
-    """Marks-shard, reduction, or transactional contract violation."""
+    pass
 
 
 def _canonical_bytes(value: Any) -> bytes:
@@ -190,8 +170,6 @@ def _finite_or_none(value: Any, *, field: str) -> float | None:
 
 
 def _artifact_digest_map(record: Mapping[str, Any]) -> dict[str, str]:
-    """Normalize either frozen ``files`` or ``artifact_inventory`` evidence."""
-
     files = record.get("files")
     if isinstance(files, Mapping):
         out = {str(name): str(digest) for name, digest in files.items()}
@@ -780,8 +758,6 @@ def derive_mark_summaries(
                         )
                     ] += 1
 
-    # Frame counts are checked once per run/layer/block/dwell and are
-    # representation-independent by construction.
     collapsed_counts: dict[tuple[str, str, int], set[int]] = {}
     for key, frames in block_frame_sets.items():
         run, _, _, layer, block, dwell = key
@@ -1022,8 +998,6 @@ def _spearman(values_a: Sequence[float], values_b: Sequence[float]) -> float | N
 def assess_representation_direction(
     run_rows: Sequence[Mapping[str, Any]],
 ) -> dict[str, Any]:
-    """Compare primary/centroid kappa2 on exactly common run support."""
-
     selected: dict[tuple[str, str], dict[str, Mapping[str, Any]]] = defaultdict(
         dict
     )
@@ -1173,8 +1147,6 @@ def _crosscheck_dataset_identity(
     expected_main_runs: int = EXPECTED_RUNS,
     expected_extension_runs: int = 4,
 ) -> None:
-    """Require exact run -> (sequence, replicate) identity across assets."""
-
     def collect(
         rows: Sequence[Mapping[str, Any]],
         *,
@@ -1355,8 +1327,6 @@ def reduce_panel_marks(
     n_bootstrap: int = PRODUCTION_N_BOOTSTRAP,
     random_seed: int = PRODUCTION_RANDOM_SEED,
 ) -> dict[str, Any]:
-    """Run the production 114-shard reduction and atomically commit outputs."""
-
     final = Path(output_dir).resolve()
     if final.exists():
         raise FileExistsError(f"marks_reduced_output_exists:{final}")

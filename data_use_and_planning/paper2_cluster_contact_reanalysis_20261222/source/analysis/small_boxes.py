@@ -1,9 +1,7 @@
-"""The same measures in the 32- and 200-peptide boxes that also remove orientation terms. Reads only; writes two TSVs.
+"""The same measures in the 32- and 200-peptide boxes that also remove orientation terms.
 
-  python small_boxes.py XTC_DIR RUNS.tsv OUT_runs.tsv OUT_directions.tsv [cutoff_nm]
-
-XTC_DIR holds SET@RUN_ID.xtc, one public 1 ns trajectory each (Zenodo 10.5281/zenodo.25194114); every SHA-256 is checked
-against RUNS.tsv. Definitions as in recount_partners.py. Windows: 50.5-349.5 ns, as in the larger boxes, and 300.5-599.5 ns."""
+Usage: python small_boxes.py XTC_DIR RUNS.tsv OUT_runs.tsv OUT_directions.tsv [cutoff_nm]
+"""
 import csv, hashlib, sys
 from multiprocessing import Pool
 from pathlib import Path

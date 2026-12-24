@@ -1,8 +1,4 @@
-"""Post-completion reporter; no coordinate access, rotation or file publication here.
-
-The locked wrapper authenticates all input streams and the rectangular chunk set.
-All numbers are generated in memory; generate returns (human table, JSON object).
-"""
+"""Report of the KWW/WKW geometric reference."""
 import json
 import re
 from itertools import product
@@ -48,13 +44,12 @@ def minus(a, b):
 
 
 def onecell(meta, counts, hist, spec, low, threshold):
-    """No adaptation to sample outcome. Non-full support can invalidate a full-target contrast."""
     i = 5 if spec == "kw" else 4
     mask = meta[:, i].astype(int)
     n = len(mask)
     h = np.asarray(hist, dtype=float)
     check(h.shape == (16,) and np.all(h >= 0) and np.isfinite(h).all(), "bad full histogram")
-    pop = int(h[1:].sum())  # zero bin in frozen KW may include noncontacts
+    pop = int(h[1:].sum())
     check(n <= pop and n and np.all((mask >= 1) & (mask <= 15)) and
           np.array_equal(mask, meta[:, i]) and np.array_equal(mask, meta[:, i+1]), "invalid masks/population")
     check(counts.shape == (n, 2, 18) and np.issubdtype(counts.dtype, np.integer) and
@@ -76,8 +71,6 @@ def onecell(meta, counts, hist, spec, low, threshold):
                100 * abs(by[0][k] - by[1][k])) for k in GATED}
     sampse = {}
     if n_ok == n and n > 1:
-        # Simple random sample without replacement (hash-order sample). For R use
-        # separate ratio influences on each side; MC noise is not subtracted.
         def infl(x, v, k):
             if k == "R":
                 return (x[:, MASK["BJ"]].sum(1) - v[k]*x[:, MASK["B"]].sum(1))/x[:, MASK["B"]].sum(1).mean()
@@ -129,7 +122,6 @@ def extract(table, c, aa, p, w, q, src):
 
 
 def group_data(rows, src):
-    # A low-support parent is NOT dropped to report a different "full population".
     blocked = "MIXED_SUPPORT_NO_FULL_TARGET" if src == "full-ref" and any(not x[1] for x in rows.values()) else None
     usable = {k:x[0] for k,x in rows.items() if x[0] is not None}
     if len(usable)<6 and src=="full-ref" and not blocked: blocked="INCOMPLETE_NO_FULL_TARGET"
@@ -216,8 +208,6 @@ def collect_wf(core,prm):
             row=old[f.stem]["windows"][("main","main_shift300")[wi]]
             n=int(row["D"]["X>Y"]);v=row["q"]["X>Y"]
             spans={"FOCAL2":5, "PARTNER2":3,"E3":7,"E4":15,"SAME":6,"CROSS":9,"E1":1}
-            # Only these seven grouped counts are needed; picking one member mask
-            # to represent a class here does not infer an aromatic ring identity.
             check(set(v)==set(spans), "WF category names")
             h=np.zeros(16,dtype=int)
             for label,share in v.items():

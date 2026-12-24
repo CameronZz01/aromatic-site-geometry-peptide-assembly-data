@@ -1,4 +1,4 @@
-"""Bounded local E3 complete36 audit; no ROOT acceptance writes or trajectory reads."""
+"""Check the 36 runs of the E3 set."""
 from datetime import datetime, timezone
 import importlib.util
 import json
@@ -23,8 +23,6 @@ def main():
     status = a.read(a.OUT/'LOCAL_STATUS.json')
     a.need(set(paths) == expected, 'full36_exact_scientific_identity')
     a.need(status['scopes']['E3']['scientific_count'] == 36, 'collector_complete36')
-    # The accepted audit had a single exact-coverage check requiring missing2.
-    # Replace only that historical coverage expectation; all numerical checks are unchanged.
     original_need = a.need
     def complete_need(ok, why):
         if why == 'E3:exact_coverage':

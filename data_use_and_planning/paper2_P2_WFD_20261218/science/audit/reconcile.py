@@ -1,4 +1,4 @@
-"""Compare arm and inferential tables from the main line to the independent full replay."""
+"""Compare the arm and contrast tables of the main analysis with the separate recount."""
 from audit_results import *
 
 v=json.loads((D/'verify.json').read_text())

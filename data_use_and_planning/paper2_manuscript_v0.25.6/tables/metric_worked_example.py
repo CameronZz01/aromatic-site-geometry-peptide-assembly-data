@@ -1,25 +1,15 @@
 #!/usr/bin/env python3
-"""Worked example for SI Section S29: every pair-layout quantity of the article, computed by hand-sized steps
-from the six integer counts of one matched start, then checked against the six-start values printed in the
-article.
-
-Input: figure3_arm_counts.tsv (per-start integer counts of the six layout classes in each biased arm,
-10.0-299.0 ns) and figure3_effect_summary.tsv (the six-start means and intervals of Figure 3 / Table 3).
-No trajectory is read and nothing is re-estimated.
-
-  python3 -B metric_worked_example.py            # verify and print
-  python3 -B metric_worked_example.py --write    # also write metric_worked_example.md
-"""
+"""Worked example for SI Section S29: each pair-layout quantity from the six integer counts of one matched start."""
 from pathlib import Path
 from statistics import mean
 import argparse
 import csv
 
 HERE = Path(__file__).resolve().parent
-T = 24 * 8 * 2891                     # possible unlike pair-times per run and window
+T = 24 * 8 * 2891  # possible unlike pair-times per run and window
 STARTS = ("A1", "A2", "A3", "B1", "B2", "B3")
 CLASSES = ("single", "strict_X", "strict_Y", "disjoint", "three", "four")
-ARMS = {"WFD/WDF": ("near", "far"), "KWW/WKW": ("short", "mid")}      # (closer arm, farther arm)
+ARMS = {"WFD/WDF": ("near", "far"), "KWW/WKW": ("short", "mid")}  # (closer arm, farther arm)
 
 
 def read_counts():
@@ -30,9 +20,9 @@ def read_counts():
 
 def quantities(c):
     """All quantities of one arm of one start, from its six class counts."""
-    d = sum(c.values())                                   # contacting unlike pair-times
+    d = sum(c.values())  # contacting unlike pair-times
     joint = c["disjoint"] + c["three"] + c["four"]
-    bridged = c["strict_X"] + c["three"] + c["four"]      # one partner ring touches both rings of X
+    bridged = c["strict_X"] + c["three"] + c["four"]  # one partner ring touches both rings of X
     return {
         "D": d, "f": 100 * d / T,
         "X_only": 100 * c["strict_X"] / d, "Y_only": 100 * c["strict_Y"] / d, "M": 100 * joint / d,
@@ -44,7 +34,6 @@ def quantities(c):
 
 
 def split(near, far, key):
-    """Exact split of a change in p = f*q into a contact-frequency term and a composition term (points)."""
     fn, fs, qn, qs = near["f"] / 100, far["f"] / 100, near[key] / 100, far[key] / 100
     freq, comp = (fn - fs) * (qn + qs) / 2, (qn - qs) * (fn + fs) / 2
     assert abs(freq + comp - (fn * qn - fs * qs)) < 1e-15
@@ -59,7 +48,6 @@ def main():
     assert len(counts) == 48
     q = {k: quantities(v) for k, v in counts.items()}
 
-    # 1. the six-start means of the article, recomputed from the counts
     with (HERE / "figure3_effect_summary.tsv").open() as fh:
         printed = {(r["pair"], r["config"], r["metric"]): float(r["mean_pp"]) for r in csv.DictReader(fh, delimiter="\t")}
     names = {"X2": "X2", "Y2": "Y2", "M": "M", "strict_X": "X_only", "strict_Y": "Y_only", "R": "R"}
@@ -74,7 +62,6 @@ def main():
             terms = {k: [split(q[pair, cfg, s, near], q[pair, cfg, s, far], k) for s in STARTS] for k in ("M", "X2", "Y2")}
             means[pair, cfg] = {"d" + k: mean(diff[k]) for k in diff} | {
                 k + "_freq": mean(t[0] for t in terms[k]) for k in terms} | {k + "_comp": mean(t[1] for t in terms[k]) for k in terms}
-    # numbers quoted in the main text (per possible pair-time, percentage points)
     for (pair, cfg), biased, joint in ((("WFD/WDF", "AA-C"), 2.53, None), (("WFD/WDF", "AA-F"), 2.91, (0.65, 0.76)),
                                        (("KWW/WKW", "AA-C"), 2.01, (-0.052, 0.811)), (("KWW/WKW", "AA-F"), 2.55, (0.477, 1.007))):
         m = means[pair, cfg]
@@ -86,7 +73,6 @@ def main():
     assert (round(m["dp_Y2"], 2), round(m["Y2_freq"], 2), round(m["Y2_comp"], 2)) == (1.50, 1.34, 0.16)
     assert round(m["dp_joint"], 2) == 1.41
 
-    # 2. one start written out: WFD/WDF, AA-F, start A1
     key = ("WFD/WDF", "AA-F", "A1")
     far, near = counts[*key, "far"], counts[*key, "near"]
     qf, qn = q[*key, "far"], q[*key, "near"]
@@ -118,7 +104,6 @@ def main():
     freq, comp = split(qn, qf, "M")
     row("– part from the change in contact frequency", "", "", pp(freq, 3))
     row("– part from the change in composition", "", "", pp(comp, 3))
-    # numbers quoted in the prose of SI Section S29
     joint_far, joint_near = (c["disjoint"] + c["three"] + c["four"] for c in (far, near))
     assert (joint_far, joint_near) == (3487, 12098)
     assert (far["strict_X"] + joint_far, far["strict_Y"] + joint_far) == (5213, 9450)

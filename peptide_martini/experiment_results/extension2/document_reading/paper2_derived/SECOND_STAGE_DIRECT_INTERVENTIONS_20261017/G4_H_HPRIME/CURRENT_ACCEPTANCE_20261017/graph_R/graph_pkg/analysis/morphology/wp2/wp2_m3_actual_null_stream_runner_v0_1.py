@@ -1,28 +1,4 @@
-"""WP2 adapted-M3 ACTUAL-NULL STREAMING RUNNER (CANDIDATE v0.1) -- P0-B Wave 2B.
-
-The common-null execution mechanism. It consumes ONLY the two accepted preparation receipts, merges their
-canonical 114-row ledgers MECHANICALLY into the exact 228-row box table, streams the 38 x 1000 null
-configurations through the fixed GROMACS generator one item at a time, and hands the per-config outcomes to
-the ALREADY-ACCEPTED final evaluator. It rewrites no statistics.
-
-Scope, deliberately narrow:
-  * inputs are exactly `M3_B1_PREP_PASS` + `M3_B2_PREPARATION_PHASE_PASS`; each receipt's own digest is
-    recomputed and their Stage-2 / Tier-2 closures must agree;
-  * the 228-row box table is MERGED HERE from the two 114-row ledgers -- a caller may not hand in a box table;
-  * fixed order: sequence (canonical panel38) x ordinal 0..999, seeds from the FROZEN null namespace, and
-    `box = s{1 + ordinal % 6}` resolved against THAT sequence's own six boxes;
-  * the manifest-bound raw cg_mono is never rewritten: its funct-2 sites are normalized in memory before a
-    future fixed generator serializes the temporary `-ci`; inserted molecules are normalized again and MIC
-    image offsets are derived before one frame is handed to both primary and backup graph rules;
-  * the generator is fixed; each item is consumed and reduced immediately -- only a canonical summary row is
-    retained, never 38,000 coordinate trees;
-  * the verdict comes from `wp2_m3_actual_null_final_evaluator_v0_1` alone;
-  * on dual rule failure the result is pinned to `topology = NOT_ESTIMABLE` / `production = STOP` and a
-    COMMON_NULL PASS can never be emitted.
-
-Cluster assets are UNBOUND and nothing executes here: the public entry fixes the real generator, which is
-inert until the launch entrypoint binds it under a common-null AUTH.
-"""
+"""Generate and evaluate the random-placement reference as a stream."""
 from __future__ import annotations
 
 import hashlib
@@ -34,12 +10,12 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 
-import wp2_m3_execution_contract_v0_1 as contract        # noqa: E402
-import wp2_m3_association_null_verifier_v0_1 as nullv    # noqa: E402
-import wp2_m3_actual_null_final_evaluator_v0_1 as final  # noqa: E402
-import wp2_m3_prep_runner_v0_1 as prep                   # noqa: E402
-import wp2_m3_smoke_runner_v0_1 as smoke                 # noqa: E402
-import wp2_m3_reconstruction_gates_v0_1 as recon_gates   # noqa: E402
+import wp2_m3_execution_contract_v0_1 as contract
+import wp2_m3_association_null_verifier_v0_1 as nullv
+import wp2_m3_actual_null_final_evaluator_v0_1 as final
+import wp2_m3_prep_runner_v0_1 as prep
+import wp2_m3_smoke_runner_v0_1 as smoke
+import wp2_m3_reconstruction_gates_v0_1 as recon_gates
 
 STREAM_SCHEMA = "adapted-m3-actual-null-stream-receipt-v0.2"
 NORMALIZATION_SCHEMA = "adapted-m3-actual-null-vsite-normalization-v0.1"
@@ -48,10 +24,10 @@ STATUS_CANDIDATE = "ACTUAL_NULL_STREAM_MECHANICS_CANDIDATE"
 STATUS_PASS = "M3_COMMON_NULL_PASS"
 STATUS_NOT_ESTIMABLE = "TOPOLOGY_NOT_ESTIMABLE_PRODUCTION_STOP"
 _CANON = tuple(sorted(contract.SEQUENCES))
-_SAMPLES = nullv.SAMPLES_PER_SEQUENCE          # 1000
-_N_BOXES = nullv.N_BOXES                       # 6
-_N_MOLECULES = nullv.N_MOLECULES               # 1200
-AUDIT_SAMPLE_ORDINALS = (0,)                   # the pre-declared audit sample; failures are also retained
+_SAMPLES = nullv.SAMPLES_PER_SEQUENCE
+_N_BOXES = nullv.N_BOXES
+_N_MOLECULES = nullv.N_MOLECULES
+AUDIT_SAMPLE_ORDINALS = (0,)
 OUTCOME_MANIFEST_RELNAME = "actual_null_outcome_manifest.jsonl"
 _SUMMARY_KEYS = ("sequence", "ordinal", "seed", "box_replicate", "box_row_digest",
                  "placed", "primary", "backup", "normalization_digest", "item_digest")
@@ -75,7 +51,7 @@ _NORMALIZER_SHA_CACHE = None
 
 
 class ActualNullStreamError(Exception):
-    """Fail-closed refusal in the actual-null streaming runner."""
+    pass
 
 
 def _require(cond, err):
@@ -92,8 +68,6 @@ def _delegate(fn, *a, **k):
 
 
 def _verify_prep_receipt(receipt, half):
-    """A prep receipt is admissible only with the half-specific formal status, a recomputed self-digest, a
-    physically produced box ledger, and no scientific value read."""
     expected_status = prep.STATUS_BY_HALF[half]
     _require(isinstance(receipt, dict) and receipt.get("schema") == prep.PREP_RECEIPT_SCHEMA,
              "prep_receipt_schema_ne:%s" % half)
@@ -110,8 +84,6 @@ def _verify_prep_receipt(receipt, half):
 
 
 def merge_228_box_table(b1_receipt, b2_receipt):
-    """MECHANICAL merge of the two canonical 114-row ledgers into the exact 228-row table, indexed by each
-    sequence's OWN six replicate boxes. No caller may supply a box table."""
     _require(b1_receipt.get("stage2_source_closure_digest") == b2_receipt.get("stage2_source_closure_digest"),
              "prep_halves_stage2_closure_ne")
     _require(b1_receipt.get("stage2_attempt_id") == b2_receipt.get("stage2_attempt_id"),
@@ -138,8 +110,6 @@ def merge_228_box_table(b1_receipt, b2_receipt):
 
 
 def build_box_manifest_228(box_table, b1_digest, b2_digest):
-    """The canonical 228-row box manifest: one row per (sequence, replicate) carrying the ACTUAL box and its
-    own row digest, bound to the two prep-receipt digests it was merged from."""
     rows = []
     for seq in _CANON:
         for rep in range(1, _N_BOXES + 1):
@@ -156,8 +126,6 @@ def build_box_manifest_228(box_table, b1_digest, b2_digest):
 
 
 def stream_plan():
-    """The FIXED order: sequence (canonical panel38) x ordinal 0..999, with the frozen seed and this
-    sequence's own replicate box for every item. Yields plan items lazily -- 38,000 of them, never a list."""
     for seq in _CANON:
         for ordinal in range(_SAMPLES):
             yield {"sequence": seq, "ordinal": ordinal,
@@ -170,12 +138,6 @@ def _is_sha(value):
 
 
 def _normalizer_source_sha256():
-    """Digest once the exact reconstruction-gates bytes whose accepted funct-2 helper is executed.
-
-    One stream validates 38,000 receipts.  Reopening the same immutable source file for every item would add
-    38,000 filesystem reads without strengthening the authority boundary; the future common-null AUTH binds
-    this one process-local digest before execution.
-    """
     global _NORMALIZER_SHA_CACHE
     if _NORMALIZER_SHA_CACHE is None:
         with open(os.path.abspath(recon_gates.__file__), "rb") as fh:
@@ -200,14 +162,6 @@ def _validate_topology_and_assets(sequence, topology, asset_binding):
 
 
 def _canonicalize_dependent_sites_half_open(coords, virtual_sites, box_nm):
-    """Canonicalize only dependent sites at the floating-point half-open seam.
-
-    A funct-2 target infinitesimally below zero can produce the exact upper box
-    bound after floating-point modulo.  The upper bound and either signed zero
-    represent the same periodic point, but the reconstruction contract requires
-    the canonical half-open interval ``[0, L)``.  Physical particles are never
-    changed here.
-    """
     out = [[float(value) for value in row] for row in coords]
     site_indices = {row["site"] for row in virtual_sites or []}
     for site in sorted(site_indices):
@@ -225,14 +179,6 @@ def _canonicalize_dependent_sites_half_open(coords, virtual_sites, box_nm):
 
 
 def _prepare_normalized_insert_template(sequence, raw_template_coords, topology, asset_binding):
-    """Prepare the in-memory coordinate payload that a future fixed generator must serialize as ``-ci``.
-
-    The manifest-bound ``cg_mono`` bytes remain immutable.  Its one-molecule coordinates (decoded in nm) are
-    translated into a mechanically derived canonical work box without changing internal geometry, then function-2 sites are
-    derived from the authenticated topology.  This mechanics layer binds canonical coordinate digests only;
-    exact temporary-PDB bytes, O_EXCL materialization and the ``gmx insert-molecules`` transcript remain a
-    common-null AUTH/cluster-final-bind responsibility.
-    """
     rows, graph, sites = _validate_topology_and_assets(sequence, topology, asset_binding)
     _require(isinstance(raw_template_coords, list) and len(raw_template_coords) == len(rows),
              "template_coordinate_count_ne_beads")
@@ -240,10 +186,6 @@ def _prepare_normalized_insert_template(sequence, raw_template_coords, topology,
         raw = [[float(x), float(y), float(z)] for x, y, z in raw_template_coords]
     except (TypeError, ValueError) as exc:
         raise ActualNullStreamError("template_coordinate_shape_or_value_invalid") from exc
-    # Raw martinize2 coordinates need not already be wrapped.  Translate each axis so min=1 nm and derive
-    # L=2*span+2 nm.  Thus every internal coordinate difference is strictly below L/2, mechanically avoiding
-    # a half-box ambiguity. This produces ONE template per sequence, independent of the six target boxes;
-    # rigid translation changes no pair geometry used by insert.
     lo = [min(x[a] for x in raw) for a in range(3)]
     hi = [max(x[a] for x in raw) for a in range(3)]
     span = [hi[a] - lo[a] for a in range(3)]
@@ -258,9 +200,6 @@ def _prepare_normalized_insert_template(sequence, raw_template_coords, topology,
         reconstruction = recon_gates.mic_reconstruct(normalized_work, graph, box, rows, sites)
     except recon_gates.ReconstructionGateError as exc:
         raise ActualNullStreamError("insert_template_vsite_normalization_failed:%s" % exc) from exc
-    # Undo the helper-only centering before returning the insertion geometry.  Physical rows retain their raw
-    # numeric coordinates exactly; only dependent-site rows may change.  A no-site sequence is therefore an
-    # exact coordinate-digest no-op rather than a gratuitously translated template.
     normalized = [[xyz[a] - shift[a] for a in range(3)] for xyz in normalized_work]
     site_indices = {v["site"] for v in sites}
     for i in range(len(raw)):
@@ -323,16 +262,6 @@ def _validate_template_normalization(sequence, topology, asset_binding, normaliz
 
 def _normalize_inserted_configuration(sequence, wrapped_coords, box_nm, topology, asset_binding,
                                       template_normalization_digest, n_molecules=_N_MOLECULES):
-    """Normalize every inserted molecule's dependent sites in memory before any association reducer.
-
-    ``gmx insert-molecules`` rigidly rotates/translates the manifest-bound ``cg_mono`` bytes.  Those build-stage
-    bytes carry placeholder TRP/SC3 coordinates, so a static null has no force-evaluation step that would make
-    funct-2 sites exact.  This helper consumes the Stage-2 topology and replaces only dependent-site coordinates
-    in a new in-memory list.  The physical insert output and ``cg_mono`` asset are never rewritten.
-
-    The returned ``frame`` has the exact input shape expected by the accepted graph ruler: all beads, including
-    virtual sites, remain contact candidates; image offsets come from the same accepted reconstruction gates.
-    """
     _require(type(n_molecules) is int and n_molecules == _N_MOLECULES,
              "normalization_n_molecules_ne_1200")
     _require(_is_sha(template_normalization_digest), "template_normalization_digest_invalid")
@@ -341,7 +270,6 @@ def _normalize_inserted_configuration(sequence, wrapped_coords, box_nm, topology
     _require(isinstance(wrapped_coords, list) and len(wrapped_coords) == n_molecules * n_beads,
              "inserted_coordinate_count_ne_1200_times_beads")
 
-    # Canonicalize numeric representation once, so a no-virtual-site sequence is a digest-identical no-op.
     try:
         raw = [[float(x), float(y), float(z)] for x, y, z in wrapped_coords]
     except (TypeError, ValueError) as exc:
@@ -387,7 +315,6 @@ def _normalize_inserted_configuration(sequence, wrapped_coords, box_nm, topology
 
 def _reduce_inserted_configuration(sequence, wrapped_coords, box_nm, topology, asset_binding,
                                    template_normalization, association_reducer):
-    """PRIVATE mechanics seam: normalization is completed before the fixed association reducer is called."""
     _require(callable(association_reducer), "association_reducer_not_callable")
     _validate_topology_and_assets(sequence, topology, asset_binding)
     template = _validate_template_normalization(
@@ -438,8 +365,6 @@ def _validate_normalization(item, box_nm, normalization):
 
 
 def _summarize(item, outcome, box_row_digest, box_nm):
-    """Reduce ONE generated configuration to its canonical summary row. The configuration itself is released
-    here -- only failures and the pre-declared audit sample keep their full payload."""
     _require(isinstance(outcome, dict)
              and {"placed", "primary", "backup"} <= set(outcome), "outcome_keys_ne")
     _require(outcome["placed"] == _N_MOLECULES, "outcome_placed_ne_1200:%s/%d"
@@ -461,9 +386,6 @@ def _summarize(item, outcome, box_row_digest, box_nm):
 
 
 def _stream_core(*, b1_receipt, b2_receipt, generator, outcome_sink):
-    """PRIVATE mechanics core (tests inject the generator + sink). Streams every item, PERSISTS a canonical
-    38,000-row summary manifest (seed / box / result / digest), and hands the result to the ACCEPTED final
-    evaluator with the REAL box-row digests."""
     _require(callable(generator) and callable(outcome_sink), "generator_or_sink_not_callable")
     box_table = merge_228_box_table(b1_receipt, b2_receipt)
     box_manifest, box_index = build_box_manifest_228(
@@ -474,7 +396,7 @@ def _stream_core(*, b1_receipt, b2_receipt, generator, outcome_sink):
     running = hashlib.sha256()
     for item in stream_plan():
         seq = item["sequence"]
-        box_nm = box_table[seq][item["box_replicate"]]                   # this sequence's OWN box
+        box_nm = box_table[seq][item["box_replicate"]]
         box_row_digest = box_index[(seq, item["box_replicate"])]
         outcome = generator(item, box_nm)
         row = _summarize(item, outcome, box_row_digest, box_nm)
@@ -491,7 +413,7 @@ def _stream_core(*, b1_receipt, b2_receipt, generator, outcome_sink):
                      "template_normalization_drift_within_sequence:%s" % template_key)
         else:
             template_digests[template_key] = template_digest
-        outcome_sink(row)                                                # STREAMED to the manifest
+        outcome_sink(row)
         running.update(row["item_digest"].encode("utf-8"))
         per_sequence[seq]["samples"].append(row)
         produced += 1
@@ -505,13 +427,8 @@ def _stream_core(*, b1_receipt, b2_receipt, generator, outcome_sink):
     _require(set(template_digests) == set(_CANON), "template_normalization_digests_ne_panel38")
     outcome_manifest_digest = running.hexdigest()
 
-    # the evaluator receives the REAL box-row digests -- never a `box_<SEQ>_s<N>` placeholder
     evaluator_box_input = {s: {r: box_index[(s, r)] for r in range(1, _N_BOXES + 1)} for s in _CANON}
     evaluation = _delegate(final.run_actual_null_final_evaluation, per_sequence, evaluator_box_input)
-    # The ACCEPTED evaluator digests statistical OUTCOMES, which legitimately do not move when only the box
-    # changes. So the stream binds the evaluator's INPUT here: the real box identities plus the per-item
-    # outcome stream. A changed box therefore moves this digest (and the stream receipt) without touching
-    # the evaluator's own contract.
     evaluation_input_digest = contract.digest({"box_input": evaluator_box_input,
                                                "outcome_manifest_digest": outcome_manifest_digest})
     dual_failed = evaluation["rule_selection"]["active_rule"] == "P_assoc_NO_GO"
@@ -543,7 +460,7 @@ def _stream_core(*, b1_receipt, b2_receipt, generator, outcome_sink):
                "lifecycle_topology": evaluation["lifecycle_topology"],
                "production": evaluation["production"],
                "reads_scientific_value": False}
-    if dual_failed:      # a COMMON_NULL PASS can never be emitted on dual failure
+    if dual_failed:
         _require(receipt["lifecycle_topology"] == "NOT_ESTIMABLE" and receipt["production"] == "STOP",
                  "dual_failure_not_pinned")
         _require(receipt["status"] != STATUS_PASS, "dual_failure_emitted_pass")
@@ -553,9 +470,6 @@ def _stream_core(*, b1_receipt, b2_receipt, generator, outcome_sink):
 
 
 class _FileOutcomeSink:
-    """Streams each canonical summary row to a JSONL manifest -- one line per item, never a 38,000-row list
-    held in memory, and never a coordinate tree."""
-
     def __init__(self, path):
         _require(not os.path.lexists(path), "outcome_manifest_path_pre_exists:%s" % path)
         self.path = path
@@ -578,15 +492,11 @@ class _FileOutcomeSink:
 
 
 def _fixed_null_generator(item, box_nm):
-    """The FIXED GROMACS generator (`gmx insert-molecules` under the frozen null contract). Inert until the
-    launch entrypoint binds the real boundary under a common-null AUTH; it never silently succeeds."""
     raise ActualNullStreamError("null_generator_unbound_until_common_null_auth:%s/%d"
                                 % (item["sequence"], item["ordinal"]))
 
 
 def run_actual_null_stream(b1_prep_receipt_path, b2_prep_receipt_path):
-    """PUBLIC entry -- STRICTLY the two preparation receipt paths. The 228-row box table is merged here from
-    those receipts and the generator is FIXED; a caller can supply neither."""
     b1, _s1 = smoke._read_json(b1_prep_receipt_path)
     b2, _s2 = smoke._read_json(b2_prep_receipt_path)
     sink = _FileOutcomeSink(os.path.join(os.path.dirname(os.path.abspath(b1_prep_receipt_path)),
@@ -599,6 +509,6 @@ def run_actual_null_stream(b1_prep_receipt_path, b2_prep_receipt_path):
     receipt = dict(out["receipt"])
     receipt.pop("stream_receipt_digest", None)
     _require(stat["rows"] == receipt["outcome_manifest_rows"], "outcome_manifest_rows_ne_streamed")
-    receipt["outcome_manifest"] = stat                      # path / size / sha256 / rows
+    receipt["outcome_manifest"] = stat
     receipt["stream_receipt_digest"] = contract.digest(receipt)
     return receipt

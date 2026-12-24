@@ -1,4 +1,4 @@
-"""Recompute WFD P2a contrasts in percentage points independently of the report layer."""
+"""Recompute the WFD contrasts in percentage points."""
 from recount import *
 from statistics import mean,stdev
 
@@ -6,7 +6,6 @@ def st_ts(p):
     with p.open()as f:return list(csv.DictReader(f,delimiter='\t'))
 
 def component_contact(labels,ix,edges,minimum):
-    # Original components at t, direct molecule edges at s; one outcome for each original pair.
     obs=[]
     for t,comp in enumerate(labels[:-1]):
         sizes=np.bincount(comp,minlength=600)

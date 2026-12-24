@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""Independently audit saved distance-cell counts to the descriptive report.
-
-Only existing JSON is read. No NPZ/trajectory is opened and no registered reader,
-distance_resolved function, or other scientific code is imported. Fractions and
-the standard library independently reconstruct arithmetic after binning. Output
-is deterministic JSON on stdout; this script does not write files.
-"""
+"""Check the distance-resolved report against the saved counts."""
 import hashlib
 import json
 import math
@@ -27,7 +21,7 @@ PINS = {
     "direction/PER_RUN.json": "9ec834778ef241b5d919ecca9c7207dfacfa5f4ef53112a729a743795551d67c",
     "geometry/GEOMETRY_GATE.json": "436d328898def6f740ef59e87fe52b2fb692201ebde411e21a7d5aaf6334b7f6",
     "geometry/GEOMETRY_FIXED.json": "e183ff56a7301d28b4d65b1d0570f95d716ee802cf136cab5762a41496571440",
-    "../reference/C_REFERENCE_CELLS.json": "7f5f3d33cfe8f7ee223a946d312563f6263da0a1dfee37752c2a3e486a7fd5c7",
+    "../reference/C_REFERENCE_CELLS.json": "024fedeb6f64ff09905fe6d4411523dd077a321fe48890aaa50eefc19c4cc739",
     "../../production/package/contract/RUNS.json": "b19906540a3c3df33b25504fe6eb2224868ba2ac6a611b9fe434593e94cd2e41",
 }
 

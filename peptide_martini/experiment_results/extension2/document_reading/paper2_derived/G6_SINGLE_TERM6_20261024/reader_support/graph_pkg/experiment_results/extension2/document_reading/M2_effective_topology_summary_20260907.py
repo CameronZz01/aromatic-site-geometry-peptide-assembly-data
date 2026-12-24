@@ -1,8 +1,4 @@
-"""Bounded local verification of nine saved M2 TPR topology excerpts.
-
-No network, GROMACS invocation, file writes, trajectory reads, or authority changes.
-This parser deliberately accepts the one observed dump/ITP schema, not arbitrary FFs.
-"""
+"""Compare topology excerpts of nine Martini 2.1 run inputs with their ITP files."""
 import base64
 from collections import Counter
 from decimal import Decimal
@@ -35,7 +31,6 @@ def canonical(value):
 
 
 def display_check(token, expected):
-    """Round only to the recorded mixed/single precision, then dump display precision."""
     expected_float32 = struct.unpack("f", struct.pack("f", expected))[0]
     resolution = float(Decimal(10) ** Decimal(token).as_tuple().exponent)
     tolerance = 0.500001 * resolution + 1e-12
@@ -130,7 +125,7 @@ def verify_record(row, binding, prior, excerpt):
         require(actual['path'] == '<node>/runs_panel38/' + tpr['relpath'], "tpr_path_ne")
         require((actual['size'], actual['sha256']) == (tpr['size'], tpr['sha256']), "tpr_identity_ne")
     hashes = {name: item['sha256'] for name, item in row['files'].items()}
-    hashes['md_600.tpr'] = None  # Explicit original registry epoch, not fallback.
+    hashes['md_600.tpr'] = None
     require(sha(canonical(hashes)) == row['topology_source_digest'] == binding['topology_source_digest'] ==
             prior['prior_analysis_topology_source_digest'], "historical_source_digest_ne")
     dump = row['dump']
@@ -186,7 +181,6 @@ def verify_record(row, binding, prior, excerpt):
     expected_nonzero = {'Bond': 18, 'G96Angle': 36, 'Improper Dih.': 10, 'Constraint': 18}
     require({key: int(value) for key, value in counts.items() if int(value)} == expected_nonzero,
             "additional_or_missing_interaction_family")
-    # nr counts flattened [parameter-type, atoms...] entries, not physical interactions.
     require(len(effective) == 23, "interaction_object_count_ne23")
     bonds = [x['atoms_1based'] for x in effective if x['family'] in ('BONDS', 'CONSTR')]
     expected_exclusions = {i: {i} for i in range(1, 12)}

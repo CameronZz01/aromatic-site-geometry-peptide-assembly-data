@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fixed new contrasts, using formal HEPTA numerical helpers; no target file read."""
+"""Contrasts of the tetrapeptide, additional and heptapeptide sequences."""
 import argparse
 import ast
 import hashlib
@@ -8,7 +8,7 @@ from prepare_local import D, WORK, pinned_module, require
 from main_readout_draft import READ_BEFORE, READ_BEFORE_SHA
 
 BASE=D/'second_paper_hepta3_tables_v2_20261004_final.py'
-BASE_SHA='e5afa477c5c0d36ff24f74f3eaf3b63166c86d09242a9ac5455f01e48520322e'
+BASE_SHA='395b2eb0a508f5dcd4af03d7abfb151fd51a70ede7c9daaaa238f59e5ed85d80'
 FAMILIES=(
  ('G1_N_KFF','tetra6','SFKF','SKFF','tri','FKF','KFF','penta','SFKFS','SKFFS',False),
  ('G1_N_FFK','tetra6','SFKF','SFFK','tri','FKF','FFK','penta','SFKFS','SFFKS',False),
@@ -28,17 +28,10 @@ def family_rows():
  return [dict(zip(('id','cohort','focus','reference','main_old_layer','main_old_focus','main_old_reference','other_old_layer','other_old_focus','other_old_reference','exploratory'),r)) for r in FAMILIES]
 
 def cell(runs,missing,holds,model,family,window,quantity,old_layers):
- """Only explicit validated inputs; caller must bind production receipts first.
-
- old_layers maps the literal tri/penta role to the original _layer objects for
- both windows. No primary-reference fallback. This is not a file reader or GO.
- """
  b=base(); f=next(r for r in family_rows() if r['id']==family)
  require(model in b.MODELS and window in b.WINDOWS and quantity in b.QUANT,'judge_cell_axis_ne')
  b.FOCAL=f['focus']
- # The formal label's sole sequence literal becomes the selected fixed focus;
- # range comparison, aggregation, missing/coverage and release holds unchanged.
- text=BASE.read_text(); node=next(n for n in ast.parse(text).body if isinstance(n,ast.FunctionDef) and n.name=='within_zh')
+ text=BASE.read_text(); node=next(n for n in ast.parse(text).body if isinstance(n,ast.FunctionDef) and n.name=='within_label')
  label=ast.get_source_segment(text,node); require(label.count('"SSFKFSS "')==1,'judge_label_anchor_ne')
  exec(compile(label.replace('"SSFKFSS "','FOCAL + " "'),' <fixed_focus_label>','exec'),b.__dict__)
  per={name:b.batch_cell(runs,missing,holds,model,f['reference'],window,quantity,reps) for name,reps in b.BATCHES.items()}
@@ -63,9 +56,6 @@ def cell(runs,missing,holds,model,family,window,quantity,old_layers):
    record.update(status='DIRECTION_AVAILABLE',batch_A=a,batch_B=z,migration=b.cross(a,z))
   if cnew is None: mag,rule=None,'not_computed'
   else:
-   # Fixed new contract permits descriptive |Cnew|-|Cold| for nonzero same-sign
-   # pooled values even when old ranges overlap. Numeric helper unchanged; its
-   # comparison-availability switch is true because this old layer is present.
    mag,rule=b.magnitude(cnew,old['pooled'],True)
   record.update(abs_C_new_minus_abs_C_old=mag,magnitude_rule=rule)
   out['old_references'][layer]=record
@@ -77,7 +67,7 @@ def build():
          'status':'FIXED_RULES_CODE_CLOSED_LOCAL_NO_NEW_TARGET_VALUES_READ_NOT_ADOPTED',
          'contract_sha256':READ_BEFORE_SHA,'formal_numeric_helper_source_sha256':BASE_SHA,
          'formal_helpers_unchanged':['sep','mean','_layer','_direction','value','collect','batch_cell','within_cross','against','cross','magnitude'],
-         'sequence_label_only_override':'within_zh sole SSFKFSS literal -> fixed FOCAL',
+         'sequence_label_only_override':'within_label sole SSFKFSS literal -> fixed FOCAL',
          'families':families,'models':list(b.MODELS),'windows':b.WINDOWS,'quantities':b.QUANT,
          'n_new_cells':len(families)*len(b.MODELS)*len(b.WINDOWS)*len(b.QUANT),
          'primary_reference_never_replaced_when_missing':True,'no_new_direction_preassigned':True,

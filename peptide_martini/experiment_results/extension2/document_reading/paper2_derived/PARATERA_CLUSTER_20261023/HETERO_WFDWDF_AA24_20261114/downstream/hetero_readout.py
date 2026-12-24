@@ -1,27 +1,5 @@
 #!/usr/bin/env python3
-"""Readings and labels for the hetero WFD/WDF boxes (design C v0.3, sections 3 to 5).
-
-  hetero_readout.py --arm (AA|CG) --tables DIR [DIR ...] --out DIR --locks DIR --collected DIR [--row3 RESULTS.json]
-
-Input: one TABLES.npz + TABLES.json per run (hetero_tables.py of this folder). Output: DIR/RESULTS.json and DIR/RESULTS.md.
-Every table is first passed through hetero_tables.gate_tables(), before any table is opened. The readout takes every
-planned run of the arm that was read and no other. The AA arm needs --row3, the pure-system read that gives the
-numerical reference B' (sha256 pinned in KNOWN_INPUTS.json).
-
-X = WFD (the two aromatic residues adjacent), Y = WDF (one residue apart). Site 1 of both is Trp, site 2 is Phe.
-Hetero record pool: X focal, Y partner. Unit of analysis: the packing (run). Nothing here is a significance test.
-
-  The only reading with a direction label is Delta' = q(Y dual) - q(X dual) in the hetero pool (design 3.2).
-  unit (5.1)            configuration x composition x window x batch, three packings: ALL_POSITIVE, ALL_NEGATIVE, UNRESOLVED,
-                        or LOW_CONTACT_OPPORTUNITY / NOT_ESTIMABLE / PLAN_INCOMPLETE
-  configuration (5.2)   AA arm, per composition and window, from the two batches: POSITIVE (both units all positive), NEGATIVE,
-                        BATCHES_DISAGREE, otherwise the reason codes of the batches are kept (no single "unresolved")
-  joint table (5.3)     AA arm, primary window, one table per composition: which of the three extrapolation rules is
-                        compatible with both force fields. The two compositions are neither merged nor chosen between.
-  matched CG arm (4)    the unit label is set against the registered expectation Delta' > 0; no joint table.
-Everything else (landing-site split, partner-type differences, g, two-on-two, three-edge share, successors, O, contact
-opportunities, ring geometry, six-run summaries) is reported with values and raw signs only.
-"""
+"""Readings and labels of the mixed WFD/WDF boxes."""
 import argparse
 import importlib.util
 import json
@@ -37,11 +15,10 @@ PLANNED = 3
 PACKINGS = ('p1', 'p2', 'p3')
 PRIMARY = 'main'
 DIRECTIONAL = ('POSITIVE', 'NEGATIVE')
-# Sign of Delta' each extrapolation rule gives, per force field (design C section 4; locked 2026-11-10/11).
 RULES = {1: 'arrangement class', 2: 'pure-system inter-site distance', 3: 'pure-system two-site use'}
 RULE_SIGN = {'AA_C': {1: +1, 2: -1, 3: -1}, 'AA_F': {1: +1, 2: -1, 3: +1}}
-CG_EXPECTATION = +1                      # newly registered analogy, not a replication (design C section 4)
-ZH = {'ALL_POSITIVE': 'all positive', 'ALL_NEGATIVE': 'all negative', 'UNRESOLVED': 'unresolved', 'LOW_CONTACT_OPPORTUNITY': 'low contact opportunity', 'NOT_ESTIMABLE': 'not estimable',
+CG_EXPECTATION = +1
+WORDING = {'ALL_POSITIVE': 'all positive', 'ALL_NEGATIVE': 'all negative', 'UNRESOLVED': 'unresolved', 'LOW_CONTACT_OPPORTUNITY': 'low contact opportunity', 'NOT_ESTIMABLE': 'not estimable',
       'PLAN_INCOMPLETE': 'plan incomplete', 'POSITIVE': 'positive', 'NEGATIVE': 'negative', 'BATCHES_DISAGREE': 'batch directions disagree', 'NOT_DIRECTIONAL': 'cannot be determined'}
 
 
@@ -71,7 +48,6 @@ def mean(values):
 
 
 def window_readings(H, static, n_t):
-    """Shares of the contact records of every pair type, Delta' with its landing-site split, and the report-only readings."""
     D, q, by_mask = {}, {}, {}
     for i, ty in enumerate(H.TYPES):
         D[ty] = int(static[i][1:].sum())
@@ -86,8 +62,8 @@ def window_readings(H, static, n_t):
                                       'delta_on_Trp': m[3] - m[5], 'delta_on_Phe': m[12] - m[10]}
     if delta is not None:
         need(abs(delta - (landing['delta_on_Trp'] + landing['delta_on_Phe'])) < 1e-12 and abs(q['Y>X']['FOCAL2'] - het['PARTNER2']) < 1e-12, 'delta_identity')
-    report = {'partner_type_Y': diff(q['Y>X']['FOCAL2'], q['Y>Y']['FOCAL2']),        # q_dual(Y on X partners) - q_dual(Y on Y partners)
-              'partner_type_X': diff(het['FOCAL2'], q['X>X']['FOCAL2']),             # q_dual(X on Y partners) - q_dual(X on X partners)
+    report = {'partner_type_Y': diff(q['Y>X']['FOCAL2'], q['Y>Y']['FOCAL2']),  # q_dual(Y on X partners) - q_dual(Y on Y partners)
+              'partner_type_X': diff(het['FOCAL2'], q['X>X']['FOCAL2']),  # q_dual(X on Y partners) - q_dual(X on X partners)
               'three_edge_share_hetero': het['E3'], 'g_hetero_minus_g_YY': diff(g[HET], g['Y>Y']), 'g_hetero_minus_g_XX': diff(g[HET], g['X>X']),
               'two_on_two_X_on_Y_minus_on_X': diff(two[HET], two['X>X']), 'two_on_two_Y_on_X_minus_on_Y': diff(two['Y>X'], two['Y>Y'])}
     return {'D': D, 'q': q, 'g': g, 'two_on_two': two, 'delta_prime': delta, 'landing': landing, 'report_only': report,
@@ -95,7 +71,6 @@ def window_readings(H, static, n_t):
 
 
 def successor(H, np, T):
-    """Specified end-point successors in the hetero pool (X>Y orientation: Y dual = partner double, X dual = focal double)."""
     c = H.CLASSES
 
     def frac(rows, cols):
@@ -107,7 +82,6 @@ def successor(H, np, T):
 
 
 def species_O(np, I, U, species):
-    """O in its original form on this grid: per frame the mean of I/U over the peptides of one species with U > 0, then the mean over frames."""
     out = {}
     for name in (X, Y):
         cols = [i for i, s in enumerate(species) if s == name]
@@ -123,8 +97,6 @@ def species_O(np, I, U, species):
 
 
 def read_run(H, np, folder, meta, seen):
-    """Open the tables of one gated run. Identity is taken from inside TABLES.npz; the sidecar must agree with it and with
-    the registered configuration, otherwise the run is refused."""
     with np.load(Path(folder) / 'TABLES.npz', allow_pickle=False) as z:
         arrays = {k: z[k] for k in z.files}
     inside = {k: str(arrays[k]) for k in ('run_id', 'arm', 'kind', 'sites_sha256', 'species_source', 'program_sha256')}
@@ -141,7 +113,6 @@ def read_run(H, np, folder, meta, seen):
 
 
 def per_run(H, np, arm, run_id, arrays):
-    """Readings of one run. Windows, lags and n_t are those of the registered program; nothing is taken from a sidecar."""
     cfg, identity = H.ARMS[arm], H.parse_run_id(run_id)
     species = [str(s) for s in arrays['species']]
     nx = sum(s == X for s in species)
@@ -169,8 +140,6 @@ def per_run(H, np, arm, run_id, arrays):
     return out
 
 
-# ---------------------------------------------------------------- labels (design C 5.1 to 5.3)
-
 def unit_label(values, states, missing):
     need(len(values) <= PLANNED, 'more_runs_than_planned_packings')
     if missing or len(values) != PLANNED:
@@ -183,7 +152,6 @@ def unit_label(values, states, missing):
 
 
 def configuration_label(batch_labels):
-    """Design C 5.2, from the unit labels of the batches of one configuration, composition and window."""
     found = sorted(set(batch_labels.values()))
     if found == ['ALL_POSITIVE']:
         return 'POSITIVE'
@@ -191,11 +159,10 @@ def configuration_label(batch_labels):
         return 'NEGATIVE'
     if found == ['ALL_NEGATIVE', 'ALL_POSITIVE']:
         return 'BATCHES_DISAGREE'
-    return 'NOT_DIRECTIONAL'            # the reason codes of the batches are reported next to it and are not merged
+    return 'NOT_DIRECTIONAL'
 
 
 def joint_row(label_c, label_f):
-    """Design C 5.3: the rules compatible with both force fields, for one composition."""
     signs = {'POSITIVE': +1, 'NEGATIVE': -1}
     if label_c in DIRECTIONAL and label_f in DIRECTIONAL:
         rules = [k for k in RULES if RULE_SIGN['AA_C'][k] == signs[label_c] and RULE_SIGN['AA_F'][k] == signs[label_f]]
@@ -249,7 +216,6 @@ def build_units(runs, windows, expected=None, absent=None):
 
 
 def configurations(units, windows):
-    """Design C 5.2 for every configuration, composition and window; batches None (matched CG) give the unit label itself."""
     table = {}
     for u in units:
         table.setdefault((u['configuration'], u['composition'], u['window']), {})[u['batch'] or '-'] = u['label']
@@ -274,7 +240,6 @@ def joint_tables(config_rows):
 
 
 def six_run_summary(runs, windows):
-    """Design C 5.5 (report only): per configuration, composition and window the Delta' of all runs: mean, range, runs > 0."""
     groups = {}
     for r in runs:
         for win in windows:
@@ -288,7 +253,6 @@ def six_run_summary(runs, windows):
 
 
 def between_compositions(runs, windows):
-    """Three-edge share of the hetero pool, Y-rich against X-rich packings of the same configuration, batch and window (report only)."""
     groups = {}
     for r in runs:
         i = r['identity']
@@ -299,8 +263,6 @@ def between_compositions(runs, windows):
 
 
 def baseline(row3, runs):
-    """Design C 3.5: B' = pure s(Y) - s(X) from the pure high-condition read (six runs per sequence, equal weight), primary
-    window only, and the three-term split  Delta' - B' = -(g_Y - g_X) + (Y dual - pure q_dual of Y) - (X dual - pure q_dual of X)."""
     pure = [r for r in row3['runs'] if r['condition'] == 'high_E12']
     need(len(pure) == 24, 'row3_high_runs')
     out = {'source_reading_note_sha256': row3.get('reading_note_sha256'), 'window': PRIMARY, 'per_configuration': {}, 'per_run': []}
@@ -327,16 +289,14 @@ def baseline(row3, runs):
     return out
 
 
-# ---------------------------------------------------------------- report
-
 def fmt(x, digits=4):
     if x is None:
         return '—'
     return '%+.*f' % (digits, x) if isinstance(x, float) else str(x)
 
 
-def zh(code):
-    return ZH.get(code, code)
+def wording(code):
+    return WORDING.get(code, code)
 
 
 def markdown(result):
@@ -352,25 +312,25 @@ def markdown(result):
         gone = '' if not u['missing_runs'] else ' (missing %s)' % ', '.join(g['run_id'].split('__')[-1] for g in u['missing_runs'])
         lines.append('| %s | %s | %s | %s | %s | %s | %s | %s | %s |' % (
             u['configuration'], u['composition'], u['batch'] or '—', u['window'], (' / '.join(fmt(v) for v in u['values']) or '—') + gone, fmt(u['mean']),
-            zh(u['label']), ' / '.join(fmt(v) for v in u['on_Trp']) or '—', ' / '.join(fmt(v) for v in u['on_Phe']) or '—'))
+            wording(u['label']), ' / '.join(fmt(v) for v in u['on_Trp']) or '—', ' / '.join(fmt(v) for v in u['on_Phe']) or '—'))
     if arm == 'AA':
         lines += ['', '## 2. Label per configuration and per composition (design 5.2; the original primary window is used for the judgement, the shifted primary window only as a horizon check)', '',
                   '| Configuration | Composition | Window | Batch A | Batch B | Label |', '|---|---|---|---|---|---|']
         for c in result['configurations']:
-            lines.append('| %s | %s | %s | %s | %s | %s |' % (c['configuration'], c['composition'], c['window'], zh(c['batch_labels'].get('A', '—')),
-                                                          zh(c['batch_labels'].get('B', '—')), zh(c['label'])))
+            lines.append('| %s | %s | %s | %s | %s | %s |' % (c['configuration'], c['composition'], c['window'], wording(c['batch_labels'].get('A', '—')),
+                                                          wording(c['batch_labels'].get('B', '—')), wording(c['label'])))
         lines += ['', '## 3. Joint outcome (design 5.3; one table per composition, not merged, not selected between)', '',
                   '| Composition | Window | AA-C | AA-F | Rules compatible with both configurations |', '|---|---|---|---|---|']
         for j in result['joint_tables']:
             lines.append('| %s | %s | %s (%s; %s) | %s (%s; %s) | %s |' % (
-                j['composition'], j['window'], zh(j['AA_C']), zh(j['AA_C_batches'].get('A')), zh(j['AA_C_batches'].get('B')),
-                zh(j['AA_F']), zh(j['AA_F_batches'].get('A')), zh(j['AA_F_batches'].get('B')), j['statement']))
+                j['composition'], j['window'], wording(j['AA_C']), wording(j['AA_C_batches'].get('A')), wording(j['AA_C_batches'].get('B')),
+                wording(j['AA_F']), wording(j['AA_F_batches'].get('A')), wording(j['AA_F_batches'].get('B')), j['statement']))
         lines += ['', 'Rule 1 arrangement class (positive in both); rule 2 pure-system inter-site distance (negative in both); rule 3 pure-system two-site use (AA-C negative, AA-F positive). '
                   'A rule hit supports the extrapolation rule, not a mechanism, and does not adjudicate between the force fields.']
     else:
         lines += ['', '## 2. Against the registered analogy expectation (Δ′ > 0; not a replication, not a gate for the AA reading)', '', '| Composition | Window | Unit label | Against expectation |', '|---|---|---|---|']
         for u in result['units']:
-            lines.append('| %s | %s | %s | %s |' % (u['composition'], u['window'], zh(u['label']), result['cg_expectation'][u['composition'] + '|' + u['window']]))
+            lines.append('| %s | %s | %s | %s |' % (u['composition'], u['window'], wording(u['label']), result['cg_expectation'][u['composition'] + '|' + u['window']]))
     lines += ['', '## 4. Report-only readings (values and raw signs, no labels)', '',
               '| run | Window | Y toward unlike minus toward like | X toward unlike minus toward like | Three-edge share in unlike pool | g(unlike) − g(Y→Y) | g(unlike) − g(X→X) |', '|---|---|---:|---:|---:|---:|---:|']
     for r in result['runs']:
@@ -415,7 +375,7 @@ def main(argv=None):
     H = load_tables_module()
     gated = []
     try:
-        for folder in a.tables:                               # gate first: only the sidecar is read and the table file is hashed
+        for folder in a.tables:
             meta, seen = H.gate_tables(folder, a.locks, a.collected)
             H.req(meta.get('arm') == a.arm and seen['kind'] == H.NEW_KINDS[a.arm] and not meta.get('fixture'), 'not a full %s table of this pack: %s' % (a.arm, folder))
             gated.append((folder, meta, seen))
@@ -452,7 +412,7 @@ def main(argv=None):
               'rules': RULES, 'rule_sign': RULE_SIGN, 'program_sha256': {name: H.sha(HERE / name) for name in H.DOWNSTREAM_FILES}, 'plan': plan, 'inputs': inputs,
               'runs': runs, 'units': units, 'configurations': config_rows, 'joint_tables': joint_tables(config_rows) if a.arm == 'AA' else None,
               'cg_expectation': None if a.arm == 'AA' else {u['composition'] + '|' + u['window']: (
-                  zh(u['label']) if u['label'] not in ('ALL_POSITIVE', 'ALL_NEGATIVE') else 'same direction as expectation' if (u['label'] == 'ALL_POSITIVE') == (CG_EXPECTATION > 0) else 'opposite direction to expectation')
+                  wording(u['label']) if u['label'] not in ('ALL_POSITIVE', 'ALL_NEGATIVE') else 'same direction as expectation' if (u['label'] == 'ALL_POSITIVE') == (CG_EXPECTATION > 0) else 'opposite direction to expectation')
                   for u in units},
               'six_run_summary': six_run_summary(runs, windows), 'three_edge_between_compositions': between_compositions(runs, windows),
               'baseline': baseline(json.loads(a.row3.read_text()), runs) if a.row3 else None,

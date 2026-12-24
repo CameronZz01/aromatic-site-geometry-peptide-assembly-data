@@ -1,13 +1,5 @@
 #!/usr/bin/env python3
-"""Canonical bin encoder for the mono-peptide AA/CG distribution protocol.
-
-This is a pure numerical adapter.  It performs no trajectory decoding, IAT
-estimation, molecular dynamics, filesystem access, or scientific decision.
-Every output column is one complete readout consumed by
-``mono_distribution_statistics``.  In particular, a two-dimensional readout
-is flattened into one categorical column; passing its two marginal axes as
-two columns is not a joint distribution.
-"""
+"""Bins of the single-peptide distributions."""
 
 from __future__ import annotations
 
@@ -35,7 +27,7 @@ COLUMN_NAMES = (
 
 
 class MonoBinContractError(ValueError):
-    """Raised when raw numerical values violate the frozen bin interface."""
+    pass
 
 
 def _finite_float(value: object, name: str) -> float:
@@ -75,8 +67,6 @@ class LinearAxis:
             return 0
         if numeric_decimal > upper_decimal:
             return self.n_regular + 1
-        # Regular bins are left-closed/right-open, except that the final upper
-        # endpoint belongs to the last regular bin.
         if numeric_decimal == upper_decimal:
             return self.n_regular
         regular = int((numeric_decimal - origin_decimal) // width_decimal)
@@ -168,8 +158,6 @@ PRIMARY_CONTRACT = GridContract(
 
 SENSITIVITY_CONTRACT = GridContract(
     name=SENSITIVITY,
-    # Widths are doubled and origins are shifted by half the corresponding
-    # PRIMARY width: 0.025, 0.05, 15 degrees, and 5 degrees respectively.
     d_1d=LinearAxis("d_1d_nm", 0.025, 0.10, 20),
     d_joint=LinearAxis("d_joint_nm", 0.05, 0.20, 10),
     phi=PeriodicAxis("phi_deg", -165.0, 60.0, 6),
@@ -240,8 +228,6 @@ def _column_metadata(contract: GridContract) -> tuple[ColumnMetadata, ...]:
 
 
 def contract_metadata(grid: str = PRIMARY) -> BinContractMetadata:
-    """Return immutable, deterministic metadata for one frozen grid."""
-
     contract = _contract(grid)
     return BinContractMetadata(
         SCHEMA,
@@ -279,12 +265,7 @@ def encode_seven_readouts(
     theta_bbb_deg: object,
     grid: str = PRIMARY,
 ) -> EncodedSevenReadouts:
-    """Encode four raw vectors as seven stable categorical readout columns.
-
-    The returned rows and metadata are tuples.  No input is mutated and no
-    frame is dropped.  Any non-finite value or vector-length mismatch stops the
-    complete call.
-    """
+    """Encode four raw vectors as seven stable categorical readout columns."""
 
     contract = _contract(grid)
     d_values = _finite_vector(d_nm, "d_nm")

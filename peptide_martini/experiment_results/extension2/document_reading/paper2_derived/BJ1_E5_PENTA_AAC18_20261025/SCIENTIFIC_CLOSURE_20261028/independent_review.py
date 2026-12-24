@@ -1,8 +1,4 @@
-"""Second implementation: verify saved-array evidence, not native coordinates.
-
-No imports of the reviewed audit scripts or their statistical reducers; no MD,
-trajectory decoding, bootstrap or six-start qualification is performed.
-"""
+"""Check the saved arrays with separate code."""
 from pathlib import Path
 import ast
 from collections import Counter
@@ -64,7 +60,6 @@ def linear_indices(x, origin, width, n):
     indices = np.floor((x-origin)/width).astype(int)+1
     indices[x < origin] = 0; indices[x > upper] = n+1
     indices[x == upper] = n
-    # Re-evaluate only numerical boundary candidates with the published decimal rule.
     candidates = np.where(np.abs((x-origin)/width - np.round((x-origin)/width)) < 1e-11)[0]
     o, w = Decimal(str(origin)), Decimal(str(width)); u = o+w*n
     for j in candidates:

@@ -1,4 +1,4 @@
-"""Read the named KWW completion receipt and its bound output, not MD arrays."""
+"""Check the completion record of the KWW runs and the output it names."""
 import argparse
 import hashlib
 import json

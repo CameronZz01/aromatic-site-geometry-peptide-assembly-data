@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Stage 1.4a: Compile 28 longer-chain CG isomer contrasts (and full 34-contrast reference) across M3 and M2.
-
-Reads verified source/fig48/isomers.tsv (already cross-verified against SI Tables S23 and S24)
-and outputs full-precision tables and direction summaries across main (0.5-299.5 ns) and late (300.5-599.5 ns) windows.
-"""
+"""Isomer contrasts of the 28 longer chains and the full set of 34, for both coarse-grained models."""
 import csv
 from pathlib import Path
 
@@ -22,8 +18,6 @@ def main():
     for r in long_rows:
         d_m, o_m, u_m = float(r["d_main"]), float(r["O_main"]) * 100.0, float(r["U_main"])
         d_l, o_l, u_l = float(r["d_late"]), float(r["O_late"]) * 100.0, float(r["U_late"])
-        # Note: O_main, d_main, U_main are (1,3 isomer) minus (adjacent isomer).
-        # "Higher-O isomer also has higher U" <=> O * U > 0
         higher_o_higher_u_main = (o_m * u_m) > 0
         higher_o_higher_u_late = (o_l * u_l) > 0
         # "Closer isomer also has higher U" <=> d * U < 0

@@ -1,9 +1,4 @@
-"""Pair-labelled branch for the candidate protocol; array-in/array-out, no file reader.
-
-Pass the archived residue keys for ONE frame. A key is low*(2*N)+high;
-an endpoint is 2*molecule+site. Return focal-row counts, not fitted probabilities.
-Keep this module separate from partner-blind geometry: no feature is constructed here.
-"""
+"""Contact counts per focal residue from the contact keys of one frame."""
 import numpy as np
 
 
@@ -31,6 +26,5 @@ def frame_counts(keys, species, x="WFD", y="WDF"):
     X, Y = np.where(xi[a//2] >= 0, a, b), np.where(xi[a//2] >= 0, b, a)
     masks = np.zeros((len(xs), len(ys)), dtype=np.uint8)
     np.bitwise_or.at(masks, (xi[X//2], yi[Y//2]), (1 << (2*(X%2) + Y%2)).astype(np.uint8))
-    # Bits (0,2) or (1,3) share an actual Y site on this particular Y molecule.
     bridges = ((masks & 5) == 5) | ((masks & 10) == 10)
     return xs, (masks != 0).sum(axis=1), bridges.sum(axis=1)

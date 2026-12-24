@@ -1,4 +1,4 @@
-"""Check GROMACS's own GRO reader against the archived uncompressed xyz."""
+"""Check the GROMACS GRO reader against the archived uncompressed coordinates."""
 from prepare import HERE,io,js,sha,need,TRRFile,np,now
 from pathlib import Path
 from tempfile import TemporaryDirectory

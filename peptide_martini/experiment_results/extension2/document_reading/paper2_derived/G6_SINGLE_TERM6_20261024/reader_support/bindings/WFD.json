@@ -68,7 +68,7 @@
   {
    "context": {
     "path": "<node>/null_run_m3_v0_1/prod/results/context_0_60.json",
-    "sha256": "f77a40c240ee4be70fff02cd7f010355d795e835d3141889e79ff8053d59946c",
+    "sha256": "b82f3645255e9d3d32886ca4bfd122c0d3d0fc16a29ba5e822394e06d81b280c",
     "size": 300378
    },
    "cutoff_nm": 0.6,

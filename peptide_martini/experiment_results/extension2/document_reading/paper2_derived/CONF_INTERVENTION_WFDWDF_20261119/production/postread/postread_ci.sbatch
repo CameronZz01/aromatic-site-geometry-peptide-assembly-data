@@ -1,8 +1,4 @@
 #!/bin/bash
-# Raw read of the 24 finished restrained runs on a compute node (the login node is not used for it; the dry-run too reads every
-# production file in full). No resource defaults: submit with explicit partition, account, qos, GPUs/CPUs and wall time, under
-# the author's authorisation for this pack.
-# Arguments: ROOT READER_DIR LOCKS ATTEMPT WORKERS PER_RUN_TIMEOUT_SECONDS ANALYSIS_ENV_TGZ [--dry-run]
 #SBATCH --job-name=p2ci-postread
 #SBATCH --no-requeue
 set -euo pipefail

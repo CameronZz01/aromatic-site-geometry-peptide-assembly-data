@@ -1,8 +1,7 @@
-"""Download single trajectories out of the public Zenodo tar files by byte range and check each SHA-256. No login needed.
+"""Download single trajectories from the public Zenodo tar files by byte range and check each SHA-256.
 
-  python fetch_public.py RECORD.json RUNS.tsv MANIFEST_DIR OUT_DIR
-
-RECORD.json: https://zenodo.org/api/records/25194114/files; RUNS.tsv and the *.MANIFEST.tsv files come with the release."""
+Usage: python fetch_public.py RECORD.json RUNS.tsv MANIFEST_DIR OUT_DIR
+"""
 import csv, hashlib, json, math, re, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path

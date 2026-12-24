@@ -1,15 +1,4 @@
-"""Render byte-bound future-analysis plans; no MD, SSH, statistics or execution.
-
-render_plan(spec_file, binding_file, package_root) returns one job in the exact
-future_batch plan format, or raises PlanError(status='MISSING_INPUTS'|'STOP').
-All PACKAGE_MANIFEST.json entries are checked; every listed .py enters job.code.
-The bindings file is inputs[0]; nested identities and package data are deduplicated
-by canonical absolute path. Large inputs, including XTC/TPR, are hashed in chunks.
-
-This verifies byte availability and identity, not scientific null/TPR eligibility.
-The reader remains responsible for its scientific and production admission gates.
-Only --out writes a new O_EXCL plan; existing plans are never overwritten.
-"""
+"""Build the job list for first_paper_future_batch.py."""
 from __future__ import annotations
 
 from contextlib import contextmanager
@@ -77,7 +66,6 @@ def _absolute(path):
 
 
 def file_identity(path):
-    """Streaming SHA-256; never materialize an XTC, TPR or executable in memory."""
     path = _absolute(path)
     with _io(path):
         before = _snapshot(path)
@@ -127,7 +115,6 @@ def _read_json(identity):
         except json.JSONDecodeError as exc:
             raise PlanError("STOP", "invalid_json", path) from exc
         require(_snapshot(path) == before, "json_changed_during_read", path)
-    # JSON files are small metadata; verify the same file identity after parsing.
     verify_identity(identity)
     return value
 
@@ -211,7 +198,6 @@ def _binding_structure(binding, spec):
 
 
 def render_plan(spec_file, binding_file, package_root):
-    """Read-only rendering. Any missing/mismatched bound file prevents a job return."""
     spec_identity, binding_identity = file_identity(spec_file), file_identity(binding_file)
     try:
         spec = ID.validate_spec(_read_json(spec_identity))
@@ -221,13 +207,12 @@ def render_plan(spec_file, binding_file, package_root):
     _binding_structure(binding, spec)
     program, code, data, manifest = _package(package_root)
     inputs = {}
-    _put(inputs, binding_identity)  # Reader contract: binding manifest is always element zero.
+    _put(inputs, binding_identity)
     _put(inputs, manifest)
     for value in data:
         _put(inputs, value)
     for value in _nested_identities(binding):
         _put(inputs, value)
-    # Verify after deduplication; one physical XTC is never hashed once per reference.
     for value in inputs.values():
         verify_identity(value)
     return {"schema": PLAN_SCHEMA, "jobs": [{"program": program, "spec": spec_identity,
@@ -235,7 +220,6 @@ def render_plan(spec_file, binding_file, package_root):
 
 
 def merge_plans(plans):
-    """Combine rendered plans only, recheck their byte identities and reject duplicate runs."""
     jobs, specs = [], []
     for plan in plans:
         require(type(plan) is dict and set(plan) == {"schema", "jobs"}
@@ -260,7 +244,6 @@ def merge_plans(plans):
 
 
 def write_plan(plan, output):
-    """Output only after successful rendering; exact future_batch schema, O_EXCL no overwrite."""
     path = _absolute(output)
     raw = ID.canonical(plan) + b"\n"
     try:

@@ -1,10 +1,4 @@
-"""Run with /opt/anaconda3/bin/python3 -B extract.py. Original 350 ns runs only.
-
-graphs.txt: model seq start arm t N m [u v a b]... (t+0.5 ns; 0 <= u < v < N).
-a,b are counts of distinct focal aromatic sites contacting aromatic sites
-on the other endpoint, or -1 for unmeasured FFK/KFF. No site threshold
-is used to select graph edges. P0 window 'lcc' is manuscript G, not P0 'G'.
-"""
+"""Extract the contact graphs of the original 350-ns runs."""
 import csv
 import hashlib
 import json
@@ -26,18 +20,18 @@ def digest(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-assert digest(PREV / "overlap.py") == "653f6ad63d45d470d956cff51e10fa4eececb506ae5843e761c890432251bf05"
+assert digest(PREV / "overlap.py") == "e461b7e812a3078857bbd0e76466005ee0533ed9a94a03daca85ba535ef82fb9"
 sys.path.insert(0, str(PREV))
 import overlap as w
 import numpy as np
 from scipy.sparse import csr_matrix, csgraph
 
 assert w.WORK == BASE and w.OUT == PREV
-previous = w.load(PREV / "provenance.json", "72c0c62291662fe884bcb501c10630723cc4c7675aa7b6fa11308cf8e1645b67")
+previous = w.load(PREV / "provenance.json", "1c86d2e7d88f3fb26b2d0e385db568bb84b4a9dfaf9e77d1860201b5c8ab52d4")
 w.pin(PREV / "overlap.py", previous["script_sha256"])
 wfd_ref = w.table(PREV / "figure1_checks_and_box.tsv", "606fe3e468f9e495b54c86a8aadc160a34a581b316d4dda44c7ec0d3726de066")
 class_ref = w.table(PREV / "by_packing.tsv", "33f7c3117c070da9ade37bc0cbd2263d3dbd0a5708b3f2e26cb81ba37626a907")
-accept = w.load(w.ORG / "ROOT_ACCEPTANCE_1A_1B_20261119.json", "5b10d01a8a383f6798eb87feb40c57937e775355fcec50c7cdebcbbf1e61a7e1")
+accept = w.load(w.ORG / "ROOT_ACCEPTANCE_1A_1B_20261119.json", "8ae3b3284e183fc3c5e47d851cd1a45ca18eed64e0bf5b7c3a9a85a725d49029")
 key = "analysis_1b/ROOT_REVIEW/VERIFICATION.json"
 records = w.load(w.ORG / key, accept["bindings"][key])["array_bindings"]
 audit = w.load(w.NAT / "science/native/extraction.json", "c2569176b0abc770096dfdb13220bc64427abbf84947a846c0465bbd9ec6918d")
@@ -57,7 +51,6 @@ def wfd(model, start, arm):
         ru, rv = divmod(sites, 2*n)
         i, j = ru//2, rv//2
         assert np.all((0 <= i) & (i < j) & (j < n))
-        # Collapse partners' sites, keeping only distinct focal sites per ordered pair.
         index = np.unique(np.r_[2*(i*n+j) + ru%2, 2*(j*n+i) + rv%2])
         pairs, uses = np.unique(index//2, return_counts=True)
         assert np.array_equal(np.bincount(pairs//n, minlength=n), union)

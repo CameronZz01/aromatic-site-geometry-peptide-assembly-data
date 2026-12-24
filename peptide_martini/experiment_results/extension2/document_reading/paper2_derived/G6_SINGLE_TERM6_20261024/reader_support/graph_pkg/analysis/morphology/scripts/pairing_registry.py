@@ -1,21 +1,5 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""Authoritative Martini bead-type registry for pairing production.
-
-The registry is deliberately fail-hard.  Martini types come from the ordered
-``[ atoms ]`` rows in ``PEP_A.itp`` and must agree, ordinal by ordinal, with
-the atom-name and textual type-name arrays embedded in the TPR.  GRO atom
-names are validation data only; they are never used as a force-field type
-fallback.
-
-The panel entry point writes a self-contained directory:
-
-    panel_registry_manifest.json
-    assets/<run-tag>.registry.json
-
-The directory is staged and renamed only after all twelve runs pass.  An
-existing output is never overwritten.
-"""
+"""Bead types of the Martini topologies."""
 
 from __future__ import annotations
 
@@ -48,7 +32,7 @@ _RUN_RE = re.compile(
 
 
 class RegistryContractError(ValueError):
-    """A production registry input violates the frozen contract."""
+    pass
 
 
 def _error(code: str, detail: str = "") -> RegistryContractError:
@@ -56,7 +40,6 @@ def _error(code: str, detail: str = "") -> RegistryContractError:
 
 
 def canonical_json(value: Any) -> bytes:
-    """Canonical UTF-8 JSON used by every registry digest."""
     try:
         text = json.dumps(
             value,
@@ -79,7 +62,6 @@ def _is_hex64(value: Any) -> bool:
 
 
 def full_sha256(path: os.PathLike[str] | str, chunk_size: int = 8 << 20) -> str:
-    """Full SHA-256, rejecting a file that changes while it is read."""
     p = os.fspath(path)
     try:
         before = os.stat(p)
@@ -125,7 +107,6 @@ def _without_semicolon_comment(line: str) -> str:
 
 
 def _section_blocks(text: str) -> dict[str, list[list[tuple[int, str]]]]:
-    """Return every section occurrence, preserving line numbers and raw rows."""
     sections: dict[str, list[list[tuple[int, str]]]] = {}
     current: list[tuple[int, str]] | None = None
     for lineno, raw in enumerate(text.splitlines(), 1):
@@ -143,7 +124,6 @@ def _section_blocks(text: str) -> dict[str, list[list[tuple[int, str]]]]:
 def parse_itp_text(
     text: str, molecule_name: str = MOLECULE_NAME
 ) -> dict[str, Any]:
-    """Parse the authoritative ordered ``PEP_A.itp`` atom template."""
     sections = _section_blocks(text)
     molecule_sections = sections.get("moleculetype", [])
     atom_sections = sections.get("atoms", [])
@@ -226,7 +206,6 @@ def parse_itp(
     return parse_itp_text(_read_text(path), molecule_name=molecule_name)
 
 
-# Friendly explicit alias for callers.
 parse_pep_itp = parse_itp
 
 
@@ -235,7 +214,6 @@ def parse_topology_text(
     molecule_name: str = MOLECULE_NAME,
     expected_ncopies: int = N_COPIES,
 ) -> dict[str, Any]:
-    """Validate the textual include and the exact ``[ molecules ]`` row."""
     if isinstance(expected_ncopies, bool) or not isinstance(expected_ncopies, int):
         raise _error("expected_ncopies_not_integer")
     if expected_ncopies <= 0:
@@ -555,7 +533,6 @@ def parse_tpr_dump_text(
     }
 
 
-# Common caller spelling.
 parse_gmx_dump = parse_tpr_dump_text
 
 
@@ -575,7 +552,6 @@ def verify_template_identity(
     tpr: Mapping[str, Any],
     source_label: str = "md.tpr",
 ) -> list[dict[str, Any]]:
-    """Require exact name/type equality at every bead ordinal."""
     left = _canonical_name_type_template(itp)
     right = _canonical_name_type_template(tpr)
     if len(left) != len(right):
@@ -628,7 +604,6 @@ def parse_ndx(path: os.PathLike[str] | str, group_name: str = "Solute") -> list[
 
 
 def parse_gro_text(text: str) -> dict[str, Any]:
-    """Parse fixed-width GRO records without assigning force-field types."""
     lines = text.splitlines()
     if len(lines) < 3:
         raise _error("gro_too_short")
@@ -693,7 +668,6 @@ def verify_gro_ndx_order(
     itp: Mapping[str, Any],
     expected_ncopies: int = N_COPIES,
 ) -> dict[str, int]:
-    """Validate all molecule blocks and the exact 0..N-1 Solute index."""
     template = list(itp["template"])
     bpm = len(template)
     expected_n_solute = expected_ncopies * bpm
@@ -897,7 +871,6 @@ def _expanded_rows(
 def registry_columns(
     rows_or_result: Sequence[Mapping[str, Any]] | Mapping[str, Any]
 ) -> dict[str, list[Any]]:
-    """Return a column-oriented static table without requiring PyArrow."""
     if isinstance(rows_or_result, Mapping):
         rows = list(rows_or_result["registry_rows"])
     else:
@@ -919,7 +892,6 @@ def registry_columns(
 def registry_table(
     rows_or_result: Sequence[Mapping[str, Any]] | Mapping[str, Any]
 ) -> Any:
-    """Build a PyArrow table lazily when the production asset layer needs one."""
     try:
         import pyarrow as pa
     except ImportError as exc:
@@ -962,7 +934,6 @@ def build_authoritative_registry(
     require_long_tpr: bool = False,
     expected_ncopies: int = N_COPIES,
 ) -> dict[str, Any]:
-    """Build and fully validate one run's authoritative static registry."""
     if isinstance(expected_ncopies, bool) or not isinstance(expected_ncopies, int):
         raise _error("expected_ncopies_not_integer")
     if expected_ncopies <= 0:
@@ -1035,7 +1006,6 @@ def build_authoritative_registry(
         )
         long_template = verify_template_identity(itp, long_tpr, "md_600.tpr")
         if long_template != canonical_template:
-            # Kept as a separate backstop even though both were compared to ITP.
             raise _error("md_and_md_600_registry_mismatch")
         tpr_records["md_600.tpr"] = {
             **long_dump_provenance,
@@ -1053,7 +1023,6 @@ def build_authoritative_registry(
     final_hashes = {label: full_sha256(path) for label, path in paths.items()}
     if final_hashes != initial_hashes:
         raise _error("run_inputs_changed_during_registry_build", canonical_run)
-    # The key is always present, making absence of a long TPR explicit.
     bound_hashes: dict[str, str | None] = {
         "PEP_A.itp": final_hashes["PEP_A.itp"],
         "topol.top": final_hashes["topol.top"],
@@ -1110,7 +1079,6 @@ def build_authoritative_registry(
     }
 
 
-# Short import name used by orchestrators.
 build_registry = build_authoritative_registry
 
 
@@ -1154,7 +1122,6 @@ def _asset_bytes(asset: Mapping[str, Any]) -> bytes:
 
 
 def _atomic_write_new(path: str, payload: bytes) -> None:
-    """Atomically publish one new file without overwriting an existing file."""
     target = os.path.abspath(path)
     parent = os.path.dirname(target)
     os.makedirs(parent, exist_ok=True)
@@ -1173,8 +1140,6 @@ def _atomic_write_new(path: str, payload: bytes) -> None:
         except FileExistsError:
             raise
         except OSError as exc:
-            # Hard-link publication is the no-clobber primitive.  Do not
-            # silently degrade to os.replace(), which could overwrite.
             raise _error("atomic_no_clobber_publish_failed", str(exc)) from exc
     finally:
         try:
@@ -1214,7 +1179,6 @@ def _extract_twelve_runs(input_path: str) -> list[str]:
             and loaded.get("n_ok") == 114
             and isinstance(loaded.get("rows"), list)
         ):
-            # Reuse the already frozen, fail-hard result-independent selector.
             try:
                 import pairing_A_plan as plan
             except ImportError as exc:
@@ -1301,7 +1265,6 @@ def build_panel_registry(
     dump_generator: Callable[[str], str | bytes] | None = None,
     expected_ncopies: int = N_COPIES,
 ) -> dict[str, Any]:
-    """Build twelve run assets as one no-clobber transactional directory."""
     source_path = os.path.abspath(os.fspath(input_path))
     root_path = os.path.abspath(os.fspath(root))
     target = os.path.abspath(os.fspath(out_dir))
@@ -1335,9 +1298,6 @@ def build_panel_registry(
                 require_long_tpr=(replicate == 1),
                 expected_ncopies=expected_ncopies,
             )
-            # The production orchestrator consumes Parquet directly.  Reuse
-            # pairing_asset's hardened constructor so both sides share the
-            # exact column and metadata contract.
             try:
                 import pairing_asset as pairing_asset_module
             except ImportError as exc:
@@ -1396,8 +1356,6 @@ def build_panel_registry(
         _atomic_write_new(
             os.path.join(stage, PANEL_MANIFEST_NAME), manifest_payload
         )
-        # Re-check the source after all runs; the top digest must bind the same
-        # bytes that selected the panel.
         if full_sha256(source_path) != source_sha:
             raise _error("panel_input_changed_during_registry_build")
         if os.path.lexists(target):

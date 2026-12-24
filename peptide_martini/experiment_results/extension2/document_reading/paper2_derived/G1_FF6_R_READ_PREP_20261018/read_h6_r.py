@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Original FF6 decoder plus accepted G1 R mathematics; six native H sources only."""
+"""Partner retention R of the six FF6 H runs."""
 import argparse
 import hashlib
 import importlib.util
@@ -81,7 +81,6 @@ def main():
     need(all(go.get(key)==value for key,value in expected.items()),'exact_ROOT_GO')
     need(os.nice(0)>=19,'nice19')
     for name in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS'):need(os.environ.get(name)=='1','single_thread:'+name)
-    # Bind all six actual templates/GROs after GO, before the first XTC decode.
     for row in plan['runs']:
         _,ns,_,_=ff.frozen();ff.bind_run(row,ns)
     out=Path(a.output);out.mkdir(exist_ok=False);audits=[];completed=[]

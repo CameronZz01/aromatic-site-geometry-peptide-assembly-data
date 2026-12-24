@@ -1,4 +1,4 @@
-"""Independent replay tests without any simulation output."""
+"""Tests of the native-bead readout on constructed inputs."""
 from measure_native import *
 import networkx as nx
 from itertools import combinations

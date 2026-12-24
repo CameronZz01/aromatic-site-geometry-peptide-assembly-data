@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""Mixed KWW/WKW N200 reader, preserving the signed 1 ns N200 definitions.
-
-The new element is a per-molecule topology/coordinate map. Contact, geometry,
-and endpoint kernels are imported unchanged. One preselected target is the
-comparison unit. Full-box d and keys are saved on the same 600-frame grid;
-no dense-grid, cluster, lifetime, or sampling claim is added here.
-"""
+"""Read the mixed KWW/WKW boxes of 200 peptides."""
 from __future__ import annotations
 import os
 for _name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
@@ -121,7 +115,6 @@ def require_all_a(text):
 
 
 def smoke_run(run, gro):
-    """One real initial coordinate check, not a production/science result."""
     run, gro = Path(run).resolve(), Path(gro).resolve()
     row = json.loads((run/"RUN_IDENTITY.json").read_text())
     need(row["N"] == 200 and row["target_id_0based"] == 0, "registered_N200_target")
@@ -138,7 +131,6 @@ def smoke_run(run, gro):
 
 
 def mixed_frame(xyz, box, specs, mapping):
-    """Same numerical kernels, now selecting each molecule's own ordered sites."""
     box = np.asarray(box, dtype=float)
     need(box.shape == (3,) and np.all(box > 2.2), "orthorhombic_box_required")
     xyz = np.asarray(xyz, dtype=float)

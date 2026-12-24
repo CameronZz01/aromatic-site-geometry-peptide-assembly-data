@@ -1,6 +1,6 @@
-"""Read cached probabilities/counts and frozen manifests only; no XTC, new pose, or result write.
+"""Check the stored probabilities and counts of the geometric reference.
 
-Usage: /opt/anaconda3/bin/python -B audit_release.py /path/to/GEOMETRIC_REFERENCE_KW_20261203
+Usage: python audit_release.py GEOMETRIC_REFERENCE_KW_20261203
 """
 import collections
 import hashlib
@@ -27,7 +27,6 @@ def equal(a, b):
 
 
 def values(v):
-    # Construct the bipartite graph by bit position, independently of reporting code.
     x2 = []; y2 = []; junction = []
     for m in range(16):
         edges = [(i,j) for i in range(2) for j in range(2) if m & (1 << (2*i+j))]

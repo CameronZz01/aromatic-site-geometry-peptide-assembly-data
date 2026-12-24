@@ -1,4 +1,4 @@
-"""Check every singleton event on the union of the three prespecified contact gates."""
+"""Check every single-frame event with the union of the three contact cutoffs."""
 from trace import *
 from concurrent.futures import ProcessPoolExecutor
 def links(x,b,A,B):

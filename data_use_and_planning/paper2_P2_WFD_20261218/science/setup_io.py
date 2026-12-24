@@ -1,4 +1,4 @@
-"""P2a: input release and fixed four-arm grid, no fitting or remote access."""
+"""Paths, input checks and time grid of the four WFD arms."""
 import os,sys,json,csv,hashlib,datetime as dt
 from pathlib import Path
 for v in 'OMP_NUM_THREADS VECLIB_MAXIMUM_THREADS OPENBLAS_NUM_THREADS MKL_NUM_THREADS NUMEXPR_NUM_THREADS'.split():os.environ[v]='1'

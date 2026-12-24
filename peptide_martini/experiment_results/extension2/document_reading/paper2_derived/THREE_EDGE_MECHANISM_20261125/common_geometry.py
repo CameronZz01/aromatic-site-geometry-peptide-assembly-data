@@ -1,4 +1,4 @@
-"""Fixed common-support diagnostic; never reconstructs contacts from ring geometry."""
+"""Compare the arms on their common geometric support."""
 import argparse
 import hashlib
 import json

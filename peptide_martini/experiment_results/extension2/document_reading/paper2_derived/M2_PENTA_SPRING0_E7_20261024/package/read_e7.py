@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""E7 auto-reader: accepted O/d/site-count/R kernels, M2 17-bead input adapter.
-
-Association-qualified graph is deliberately not inferred from the M3/G6 null.
-The E7 question concerns E-spring conditional effects, not a new graph claim.
-"""
+"""Read the Martini 2.1 pentapeptide runs without backbone springs."""
 import argparse,fcntl,importlib.util,inspect,json,re
 from pathlib import Path
 from datetime import datetime,timezone
@@ -12,7 +8,6 @@ HERE=Path(__file__).resolve().parent
 s=importlib.util.spec_from_file_location('e7_source',HERE/'read_single_source.py')
 base=importlib.util.module_from_spec(s);s.loader.exec_module(base)
 base.SITE_COUNTS=(4,4)
-# Only atom-count input adapter; decoder, time grid, cache and coordinates unchanged.
 decoder=inspect.getsource(base.decode)
 assert decoder.count('N * 12')==2
 exec(compile(decoder.replace('N * 12','N * 17'),'<E7-17-bead-input-adapter>','exec'),base.__dict__)

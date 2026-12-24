@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent set/Counter replay; never imports the event producer kernel."""
+"""Recompute the partner-identity events with sets and counters."""
 from collections import Counter
 from datetime import datetime, timezone
 import hashlib

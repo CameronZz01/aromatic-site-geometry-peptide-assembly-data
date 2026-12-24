@@ -1,4 +1,4 @@
-"""Extract and verify the plotted data. Args: manuscript26, wfd25-by-run TSV, event archive directory."""
+"""Extract and check the plotted data."""
 import csv
 import hashlib
 import json

@@ -1,8 +1,4 @@
-"""Offline tests, using only synthetic objects and one historical diagonal.
-
-python3 -B test_grid_read.py --reference
-No production snapshot, new trajectory or accepted output is read or written.
-"""
+"""Tests of grid_read.py on constructed inputs."""
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory

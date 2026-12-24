@@ -1,14 +1,5 @@
 #!/usr/bin/env python3
-"""Bound Martini 2.1 bead-mass map for the fixed panel38 topology.
-
-The masses in ``[ atomtypes ]`` are *defaults*, not universally the resolved
-per-particle masses: an optional mass in a molecule ``[ atoms ]`` row can
-override them.  The panel38 topology audit found no such overrides, so the
-bound defaults below equal the final TPR masses for this panel.  Callers must
-acknowledge that audit explicitly when requesting ``resolved_mass_amu``.
-
-These are Martini model/dynamical masses, not atomistic physical masses.
-"""
+"""Bead masses of the Martini 2.1 topologies."""
 
 from __future__ import annotations
 
@@ -21,7 +12,7 @@ from typing import Iterable, Mapping
 
 
 class Martini21MassMapError(ValueError):
-    """Raised when force-field provenance or a mass mapping is invalid."""
+    pass
 
 
 BOUND_FORCEFIELD_PATH = (
@@ -31,8 +22,6 @@ BOUND_FORCEFIELD_SHA256 = (
     "b3528ace6f92ad619d7dae5c11990a88a449c3a39b75649c415c1f69821952c7"
 )
 
-# These are all and only the Martini types observed in the fixed panel38
-# peptide templates.  Use exact names; do not infer mass from an ``S`` prefix.
 PANEL_TYPE_TO_MASS_AMU = MappingProxyType(
     {
         "AC1": 72.0,
@@ -84,12 +73,6 @@ def parse_atomtype_masses(
     *,
     expected_sha256: str | None = None,
 ) -> dict[str, float]:
-    """Parse exact ``name -> default mass`` values from ``[ atomtypes ]``.
-
-    This function deliberately does not call the result "resolved": it cannot
-    inspect molecule-level ``[ atoms ]`` overrides.
-    """
-
     path = Path(forcefield_path)
     if not path.is_file():
         raise Martini21MassMapError(f"forcefield_not_found:{path}")
@@ -136,8 +119,6 @@ def parse_atomtype_masses(
 def load_bound_panel_mass_map(
     forcefield_path: str | Path = BOUND_FORCEFIELD_PATH,
 ) -> dict[str, float]:
-    """Load the SHA-bound force field and verify the fixed panel mass map."""
-
     parsed = parse_atomtype_masses(
         forcefield_path, expected_sha256=BOUND_FORCEFIELD_SHA256
     )
@@ -162,13 +143,6 @@ def map_registry_types_to_resolved_mass_amu(
     type_to_mass_amu: Mapping[str, object] = PANEL_TYPE_TO_MASS_AMU,
     no_particle_mass_overrides: bool,
 ) -> tuple[float, ...]:
-    """Map ordered registry types to ordered final model masses.
-
-    The function is pure: it performs no file access and preserves input
-    order.  ``no_particle_mass_overrides=True`` is mandatory because atomtype
-    defaults are not generally final per-particle masses.
-    """
-
     if no_particle_mass_overrides is not True:
         raise Martini21MassMapError(
             "resolved_mass_requires_verified_absence_of_atoms_overrides"
@@ -197,8 +171,6 @@ def map_registry_types_to_resolved_mass_amu(
 
 
 def bound_forcefield_provenance() -> dict[str, object]:
-    """Return self-contained provenance after validating the bound file."""
-
     masses = load_bound_panel_mass_map()
     return {
         "forcefield_path": str(BOUND_FORCEFIELD_PATH),

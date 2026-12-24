@@ -1,4 +1,4 @@
-"""Run via PyMOL -cq render.py in this directory. Input PDBs are already in the fixed camera basis."""
+"""Render the panels with PyMOL; the PDB files are already in the camera frame."""
 import json
 import math
 from pathlib import Path

@@ -1,4 +1,4 @@
-"""Local retrospective audit; see METHOD.md. Run: python3 -B recount.py (numpy, scipy)."""
+"""Recount the pair layouts of the restrained runs (retrospective; see METHOD.md)."""
 from pathlib import Path
 from collections import defaultdict
 import hashlib, json, re
@@ -36,8 +36,6 @@ def recount_array(path, rid, kind, registered, digest):
         geo=z['chemical_geometry'][:,:,0] if kind=='natural' else None
     need(list(sorted(sp))==['WDF']*8+['WFD']*24 and np.all(np.diff(tm)==100),'species/time '+rid)
     need(len(offsets)==len(tm)+1 and offsets[0]==0 and offsets[-1]==len(keys) and min(np.diff(offsets))>=0,'offsets '+rid)
-    # Each key is an unordered pair of site IDs, 0..63. Aggregate only heterotypic
-    # edges, always with WFD as row, WDF as column, by (frame,WFD-ID,WDF-ID).
     frame=np.repeat(np.arange(len(tm)),np.diff(offsets)); a,b=np.divmod(keys,64)
     need(np.all((a>=0)&(a<b)&(b<64)&((a//2)!=(b//2))),'keys '+rid)
     use=sp[a//2]!=sp[b//2]; a,b,frame=a[use],b[use],frame[use]; swap=sp[a//2]=='WDF'

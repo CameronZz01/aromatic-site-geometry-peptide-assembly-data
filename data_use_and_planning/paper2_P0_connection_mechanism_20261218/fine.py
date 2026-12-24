@@ -1,4 +1,4 @@
-"""Post hoc native-cadence test, reuse measured P1 graph definition."""
+"""The same graph measure at the native output interval (post hoc)."""
 from track import *
 import struct
 from MDAnalysis.lib.formats.libmdaxdr import XTCFile

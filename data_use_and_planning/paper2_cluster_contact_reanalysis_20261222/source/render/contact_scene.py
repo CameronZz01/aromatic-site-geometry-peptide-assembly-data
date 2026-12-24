@@ -1,11 +1,6 @@
 """Display scenes for Figure 5a: one typical contact between two WFD clusters with the torsion retained and one without it.
 
-The contacts were chosen by rule (analysis/pick_contact.py, data/contact_pick.json). Only the peptides that formed the two
-clusters just before contact are drawn, coloured by that membership at all later times. Every frame is drawn whole across the
-periodic boundary and turned so that the line between the two cluster centres is horizontal and the next longest direction
-of the pair is vertical. All six views share one scale.
-
-  python contact_scene.py PROJECT_ROOT TRAJ_DIR      TRAJ_DIR holds the public 1 ns peptide trajectories WFD_sfd<r>_<arm>*.xtc
+Usage: python contact_scene.py PROJECT_ROOT TRAJ_DIR
 """
 import json, sys
 from pathlib import Path
@@ -21,7 +16,6 @@ AFTER = (0, 5, 15); record = []
 
 
 def whole(x, box, a, b):
-    """Coordinates of the members of a and b, drawn in one piece; the parts that are not linked keep their closest image."""
     ids = np.r_[a, b]; y = x[ids]; e = M.qualified_edges(y, box); label, ranked, counts = M.components(len(y), e); out = y.copy(); done = None
     for l in ranked:
         m = np.flatnonzero(label == l); piece = M.unfold_component(y, box, e, m)[m] if len(m) > 1 else y[m]

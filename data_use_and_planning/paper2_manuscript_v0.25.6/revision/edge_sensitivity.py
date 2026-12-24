@@ -1,4 +1,4 @@
-"""All late frames: targeted vs uniform single-edge deletion, in peptide units."""
+"""Late frames: targeted against uniform deletion of single edges, in units of peptides."""
 from pathlib import Path
 import csv, sys
 from statistics import mean
@@ -17,7 +17,6 @@ def tab(name,rows):
         wr.writerows(rows)
 
 def measure(codes,n=N):
-    """Use bridge subtrees in every component. Allow another component to take over."""
     adj=[[] for i in range(n)]
     assert len(codes)==len(set(codes))
     for c in codes:
@@ -58,7 +57,6 @@ def measure(codes,n=N):
                 worst=max(losses,default=0),sum_loss=total,
                 random_loss=total/len(codes) if codes else 0.)
 
-# A chain of six and a chain of five: cutting the long chain cannot cost more than one.
 edges=[(i,i+1) for i in (0,1,2,3,4,6,7,8,9)]
 assert measure([11*i+j for i,j in edges],11)['worst']==1
 assert measure([12*i+j for i,j in edges+[(10,11)]],12)['worst']==0

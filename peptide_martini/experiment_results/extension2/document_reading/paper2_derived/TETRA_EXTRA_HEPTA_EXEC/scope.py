@@ -1,4 +1,4 @@
-"""Single portable sequence authority for the bounded 132-run low/E plan."""
+"""Sequences of the 132 low-concentration runs."""
 COHORTS = {
     'tetra6': {'kind': 'tetrapeptide', 'family': 'G1', 'length': 4,
                'sequences': ('SKFF', 'SFKF', 'SFFK', 'KFFS', 'FKFS', 'FFKS'),

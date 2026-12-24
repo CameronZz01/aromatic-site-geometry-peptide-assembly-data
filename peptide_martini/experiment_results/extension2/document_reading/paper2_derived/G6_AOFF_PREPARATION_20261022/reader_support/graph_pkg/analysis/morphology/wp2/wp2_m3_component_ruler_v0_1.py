@@ -1,30 +1,4 @@
-"""WP2 adapted-M3 aggregation COMPONENT ruler (CANDIDATE v0.1) -- master-plan M3-3, item 3.
-
-Consumes ONE graph v0.2 receipt (wp2_m3_graph_ruler_v0_2.py, schema pinned below) and, for each connected
-component, resolves whether the aggregate is a bounded (FINITE) cluster or a PERCOLATING one that reconnects
-to itself across the periodic boundary -- via the integer winding of the edge cocycle.
-
-Method (standard PBC-percolation homology; NO cross-frame lineage, NO persistent-F, NO null p-values, NO
-SASA/H0, NO visualization):
-  - Each edge (u, v) with u < v carries the graph's unique CORRECTED integer shift s (the box-vector
-    translation from u's image to v's). The directed relation is t_v = t_u + s (and t_u = t_v - s).
-  - Build a deterministic BFS spanning tree from root = min(members); propagate integer lattice offsets t.
-  - Every NON-tree edge (chord) yields a cycle residual r = t_u + s - t_v in Z^3.
-  - winding_rank = rank over Q of the chord residuals (0..3). finite <=> winding_rank == 0 <=> every
-    residual is zero. A nonzero TREE shift alone does NOT make a component infinite (a cluster straddling
-    the boundary is still finite); only a nonzero CYCLE residual does.
-  - For a finite component the offsets t are path-independent, so finite_lattice_offsets = {member: t} places
-    every molecule in one contiguous image relative to the root. rank 1/2/3 => 1D fiber / 2D sheet / 3D
-    network percolation; offsets are None.
-  - largest_finite_component = the finite component with the most members; ties broken by the
-    lexicographically smallest member tuple (fully deterministic).
-
-The ruler is coordinate-free and mass-free: it reads only the graph receipt's integer topology. It binds to
-a genuine, untampered graph receipt by recomputing that receipt's digest, and cross-checks the stated
-components against the edges (a component the edges do not connect, or an edge crossing a component boundary,
-STOPs). The corrected-shift sign is the graph's; rank and finiteness are sign-invariant, so this ruler makes
-no independent physical sign claim -- the finite offsets are internally consistent with the graph's cocycle.
-"""
+"""Classify connected components as finite or percolating."""
 from __future__ import annotations
 
 import hashlib
@@ -39,17 +13,6 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 
-# v0.1.2: HONEST trust boundary (adversarial review found v0.1.1 overclaimed). What can be re-derived from the
-# graph receipt alone IS enforced -- exact key sets, VALUE-pinned comparator/cutoff/shift-formula/contract-SHA/
-# schema/min-matching, u<v, witness bead-disjoint with size == matching_size >= 2, and
-# n_edges/components/n_peptides/largest/histogram re-derived from the edges. What this coordinate-free, byte-
-# free ruler CANNOT re-derive is NOT authenticated on a deserialized receipt: the per-edge corrected_shift
-# (which alone decides finite vs percolating) and the contract_bound/association-SHA/reconstruction-SHA
-# provenance are trusted AS-PROVIDED. receipt_digest is a plain keyless sha256, so a re-sealed receipt with a
-# tampered shift or forged provenance is NOT caught here. The ONLY authoritative path is the in-process
-# coordinator run_final_graph_to_component, which rebuilds the graph from real coordinates + verified contract
-# bytes with no serialization gap; every output receipt carries `source_authenticated` to say which path made
-# it (True only via the coordinator).
 COMPONENT_RULER_SCHEMA = "wp2-adapted-m3-component-ruler-v0.1.2"
 ACCEPTED_GRAPH_SCHEMA = "wp2-adapted-m3-aggregation-graph-ruler-v0.2.1"
 FROZEN_ASSOCIATION_CONTRACT_SHA256 = "75fd31b3610d34f2386e1eae3892ab1187226949962f4d1c633419992e02f81c"
@@ -67,7 +30,7 @@ _EDGE_KEYS = frozenset({"u", "v", "matching_size", "witness", "corrected_shift"}
 
 
 class ComponentRulerError(Exception):
-    """Fail-closed refusal while summarizing adapted-M3 aggregation components."""
+    pass
 
 
 def _require(cond, err):
@@ -90,12 +53,6 @@ def _is_sha(value):
 
 
 def _verify_graph_receipt(receipt):
-    """Structurally validate the graph v0.2.1 receipt. Exact key set (no rogue fields) and VALUE-pinned
-    contract-defining fields (comparator, cutoff, shift formula, contract-SHA, schema, min-matching), mass-
-    free, valid provenance shape, and a self-consistent digest. NOTE: contract_bound / association_contract_
-    sha256 / reconstruction_source_sha256 are SELF-ASSERTED by the receipt -- this coordinate-free, byte-free
-    ruler cannot verify them; only run_final_graph_to_component (which holds the bytes + coords in-process)
-    makes them authoritative. Structural COUNT claims are re-derived separately."""
     _require(isinstance(receipt, dict), "graph_receipt_not_dict")
     _require(frozenset(receipt) == _GRAPH_RECEIPT_KEYS, "graph_receipt_keys_ne")
     _require(receipt["schema"] == ACCEPTED_GRAPH_SCHEMA, "graph_schema_ne_accepted")
@@ -116,9 +73,6 @@ def _verify_graph_receipt(receipt):
 
 
 def _edges_by_pair(receipt):
-    """Validate every edge and key it by (u, v) with u < v (the graph always emits u < v; no orientation
-    guessing here). Each edge must carry exactly the edge keys, an int3 shift, and a bead-disjoint witness
-    whose size equals matching_size >= 2 (both endpoints' bead indices distinct)."""
     edges = {}
     for e in receipt["edges"]:
         _require(isinstance(e, dict) and frozenset(e) == _EDGE_KEYS, "edge_keys_ne")
@@ -174,10 +128,6 @@ def _cross_check_components(receipt, edges):
 
 
 def _verify_graph_structural_claims(receipt, edges, components):
-    """Re-derive the graph receipt's OWN aggregate claims from its edges/components and require they match.
-    A re-sealed receipt with lying COUNTS/COMPONENTS/HISTOGRAM cannot pass here. This does NOT protect the
-    per-edge corrected_shift or the provenance fields -- those are not re-derivable without coordinates/bytes;
-    see run_final_graph_to_component for the authoritative path."""
     _require(receipt["n_edges"] == len(edges), "graph_n_edges_ne")
     _require(receipt["n_components"] == len(components), "graph_n_components_ne")
     _require(receipt["n_peptides"] == sum(len(c) for c in components), "graph_n_peptides_ne")
@@ -190,7 +140,6 @@ def _verify_graph_structural_claims(receipt, edges, components):
 
 
 def _integer_lattice_rank(vectors):
-    """Rank over Q of integer 3-vectors (0..3), via exact fraction-free-ish Gaussian elimination."""
     rows = [[Fraction(int(c)) for c in v] for v in vectors]
     pivot = 0
     for col in range(3):
@@ -254,17 +203,6 @@ def _analyze_component(members, edges):
 
 
 def build_component_summary(graph_receipt):
-    """Summarize every connected component of one graph v0.2.1 receipt. Returns a mass-free receipt:
-    per-component {members, size, winding_rank, finite, cycle_residuals, finite_lattice_offsets, ...}, the
-    deterministically-selected largest finite component, and digests over the input.
-
-    This ruler is coordinate-free/byte-free. It NEVER authenticates provenance and takes no authority flag a
-    caller could abuse: every receipt it emits is stamped `source_authenticated=False` /
-    `DESERIALIZED_AS_PROVIDED`. It cannot re-derive corrected_shift (the finite-vs-percolating verdict) nor
-    verify the contract/reconstruction SHAs, so those inputs are trusted AS-PROVIDED. An authoritative verdict
-    can only come from the reconstruction producer coordinator (contract v0.2), which validates the full
-    reconstruction receipt (identity + digests + gauge/MIC/support gates) BEFORE projecting to a graph frame;
-    a standalone or raw-frame path can never produce source_authenticated=True."""
     _verify_graph_receipt(graph_receipt)
     edges = _edges_by_pair(graph_receipt)
     components = _cross_check_components(graph_receipt, edges)
@@ -285,7 +223,6 @@ def build_component_summary(graph_receipt):
         "winding_convention": WINDING_CONVENTION,
         "reads_mass": False,
         "reads_coordinates": False,
-        # This ruler authenticates nothing about provenance; it is ALWAYS the non-authoritative floor.
         "source_authenticated": False,
         "source_authority": "DESERIALIZED_AS_PROVIDED",
         "provenance_note": ("corrected_shift + contract/reconstruction SHAs TRUSTED AS-PROVIDED (not "
@@ -308,21 +245,13 @@ def build_component_summary(graph_receipt):
 
 
 def run_raw_frame_association_only(frame, association_contract_bytes):
-    """RAW-FRAME path: verify only the association-contract bytes in-process, build the graph, and summarize
-    components. This is NOT the authoritative path -- it accepts an arbitrary raw frame and does NOT validate
-    any reconstruction provenance (the frame's reconstruction_source_sha256 is merely a 64-hex string to the
-    graph; per-bead offsets, bead identity, registry/producer-closure/payload digests, gauge, MIC and
-    unique-image support are ALL unchecked here). It therefore reports the honest authority triplet with
-    source_authenticated=False. A source_authenticated=True verdict can ONLY come from the reconstruction
-    producer coordinator (contract v0.2, next batch), which validates the full reconstruction receipt before
-    projecting to a graph frame. Returns {"graph", "component", "authority"}."""
-    import wp2_m3_graph_ruler_v0_2 as graph   # lazy: only the coordinator is graph-coupled
+    import wp2_m3_graph_ruler_v0_2 as graph
     graph_receipt = graph.build_final_aggregation_graph(frame, association_contract_bytes)
     authority = {
         "authority": "RAW_FRAME_ASSOCIATION_ONLY",
-        "association_authenticated": True,          # association-contract bytes SHA-verified in-process
-        "reconstruction_authenticated": False,      # no reconstruction receipt validated; raw frame accepted
-        "source_authenticated": False,              # NOT authoritative: the producer coordinator is not built
+        "association_authenticated": True,
+        "reconstruction_authenticated": False,
+        "source_authenticated": False,
         "note": ("raw-frame path: association contract verified only. reconstruction provenance (identity, "
                  "registry/producer-closure/payload digests, per-peptide gauge, deterministic MIC, unique-"
                  "image support) is NOT validated. source_authenticated=True requires the reconstruction "

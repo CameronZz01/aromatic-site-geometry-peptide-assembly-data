@@ -25,9 +25,9 @@ from audit_panel_alignment import require_matplotlib_panel_alignment
 
 W_IN = 178 / 25.4
 INK, MUTED, GRID, FRAME, PALE = "#203347", "#546778", "#dbe2e7", "#8d9aa6", "#edf1f4"
-MODEL = {"AA-C": ("#0072ad", "o"), "AA-F": ("#b34e11", "s")}        # the two atomistic configurations
-PURPLE, GREEN = "#804799", "#08786b"                                   # biased peptide, unrestrained partner
-CG = "#596876"                                                         # coarse-grained models
+MODEL = {"AA-C": ("#0072ad", "o"), "AA-F": ("#b34e11", "s")}  # the two atomistic configurations
+PURPLE, GREEN = "#804799", "#08786b"  # biased peptide, unrestrained partner
+CG = "#596876"  # coarse-grained models
 ARM = {"A": ("#203347", "-"), "H": ("#a23b72", (0, (5, 1.8))), "OFF": ("#8a6d00", (0, (1.3, 1.3)))}
 SITE, SITE_BG, NEUTRAL_BG = "#23567d", "#e8f2fa", "#f0f1f3"
 DASH = (0, (2.4, 2.4))
@@ -74,13 +74,11 @@ def letter(ax, code, title="", dx=0.0, dy=6.0, gap=12.0):
 
 
 def rows_axis(ax):
-    """Horizontal dot plot: categories on y, no y axis line."""
     ax.spines["left"].set_visible(False)
     ax.tick_params(axis="y", length=0)
 
 
 def gate(fig, stem, checks):
-    """Render-time alignment gate. `checks` is a list of (suffix, require_labels, options)."""
     QA.mkdir(exist_ok=True)
     fig.canvas.draw()
     for suffix, labels, options in checks:
@@ -107,7 +105,6 @@ def picture(name, crop=None):
 
 
 def content_box(names, margin):
-    """One crop (hence one scale) for a set of renders: the union of their non-background pixels plus a margin."""
     boxes = []
     for name in names:
         with Image.open(PANELS / name) as im:
@@ -130,10 +127,8 @@ def place(ax, array, left, bottom, width):
     return height
 
 
-# ------------------------------------------------------------------------------------------------ Figure 6
-
-EDGE_BITS = {1: (0, 0), 2: (0, 1), 4: (1, 0), 8: (1, 1)}       # mask bit -> (site of X, site of Y), 0 = first site
-CLASSES = (                                                    # order chosen so that every quantity is one bar
+EDGE_BITS = {1: (0, 0), 2: (0, 1), 4: (1, 0), 8: (1, 1)}  # mask bit -> (site of X, site of Y), 0 = first site
+CLASSES = (
     ("one\nedge", (1, 2, 4, 8)),
     ("partner\nonly", (3, 12)),
     ("two\ndisjoint", (9, 6)),
@@ -183,7 +178,6 @@ def _ring(ax, coords, doubles, hetero=None, trims=(0.0, 0.0)):
 
 
 def phenyl(ax, x, y):
-    """Benzyl side chain; same geometry as the v0.22 design panel."""
     r = 0.31
     points = [(x + r * np.cos(i * np.pi / 3), y + r * np.sin(i * np.pi / 3)) for i in range(6)]
     _ring(ax, points, (0, 2, 4))
@@ -193,8 +187,6 @@ def phenyl(ax, x, y):
 
 
 def indole(ax, x, y):
-    """Indol-3-ylmethyl side chain; same geometry as the v0.22 design panel. The two bonds to N stop short of
-    the NH label instead of running under a white mask."""
     p5 = [(x - 0.12, y + 0.19), (x - 0.40, y + 0.28), (x - 0.56, y + 0.04), (x - 0.40, y - 0.20), (x - 0.12, y - 0.16)]
     p6 = [p5[0], (x + 0.14, y + 0.34), (x + 0.40, y + 0.19), (x + 0.40, y - 0.16), (x + 0.14, y - 0.31), p5[4]]
     _ring(ax, p5, (1,), hetero=3, trims=(0.135, 0.165))
@@ -227,7 +219,6 @@ def figure6():
             side.set(visible=True, linestyle=(0, (3, 2)), linewidth=0.6, edgecolor=FRAME)
         return ax
 
-    # a: the four tripeptides and their aromatic sites (drawing units of 0.6114 in, as in the v0.22 design panel)
     unit = half / 5.6
     a = box(x0, top1, half, h1, units=(5.6, h1 / unit))
     letter(a, "a", "Aromatic sites", dx=5, dy=-15)
@@ -249,7 +240,6 @@ def figure6():
     a.text(0.34, 0.56, "K   –(CH₂)₄–NH₃⁺", fontsize=7.5, va="center")
     a.text(0.34, 0.24, "D   –CH₂–COO⁻", fontsize=7.5, va="center")
 
-    # b: 24 biased + 8 unrestrained molecules and the two distance bands of each mixture (units: inches)
     b = box(x0 + half + gut, top1, half, h1)
     letter(b, "b", "Ring-distance restraints", dx=5, dy=-15)
     b.add_patch(Rectangle((0.42, 1.05), 2.58, 0.80, lw=0.8, edgecolor="#6f7b88", facecolor="#f8fafc"))
@@ -273,7 +263,6 @@ def figure6():
         b.text(1.16, y, near, fontsize=7.5, va="center")
         b.text(2.16, y, far, fontsize=7.5, va="center")
 
-    # c-f: renders written by plate_panels.py; one crop per pair of images keeps one scale within c,d and within e,f
     crop_cd = content_box(("conformer_separated.png", "conformer_near.png"), 30)
     crop_ef = content_box(("pair_wdf_two_to_one.png", "pair_joint_three_edges.png"), 30)
     tiles = (("c", f'Separated, {context["conformers"]["separated"]["ring_center_distance_nm"]:.2f} nm',
@@ -310,7 +299,6 @@ def figure6():
         g.text((left + x) / 2, y_head, name, ha="center", va="center", fontsize=7.5, linespacing=1.05)
         x += group_gap
     assert abs(x - group_gap - (W_IN - 2 * x0 - 0.10)) < 0.02
-    # key
     g.plot(0.20, 1.97, marker="o", ms=4.8, mfc=PURPLE, mec=PURPLE, ls="none")
     g.text(0.36, 1.97, "X: biased peptide", fontsize=7.5, va="center")
     g.plot(0.20, 1.80, marker="s", ms=4.3, mfc=GREEN, mec=GREEN, ls="none")
@@ -359,8 +347,6 @@ def figure6():
     save(p.fig, "figure6")
 
 
-# ------------------------------------------------------------------------------------------------ Figure 7
-
 def figure7():
     from mixture_counts import FORCEFIELDS, PAIRS, STARTS, interval, paired_effects, read_local
     arms, _ = read_local()
@@ -387,7 +373,7 @@ def figure7():
             assert -14 < min(v) and max(v) < 34
             mu, lo, hi = interval(v)
             colour, marker = MODEL[cfg]
-            for i, x in enumerate(v):                                  # fixed start order, not sorted by outcome
+            for i, x in enumerate(v):
                 ax.plot(x, y - 0.13 + (i - 2.5) * 0.034, marker=marker, ms=3.2, ls="none", mfc="white", mec=colour, mew=0.75)
             ax.errorbar(mu, y + 0.15, xerr=[[mu - lo], [hi - mu]], color=colour, fmt=marker, ms=4.6, elinewidth=1.2,
                         capsize=2.0, capthick=0.9, zorder=3)

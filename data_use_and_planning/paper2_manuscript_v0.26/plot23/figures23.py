@@ -1,8 +1,4 @@
-"""Regenerate Figures 2 and 3 from four local packing-level tables.
-
-Requirements: NumPy, Matplotlib, Arial, PyMuPDF, Pillow; expose the
-nature-figure QA scripts on PYTHONPATH. Run: python figures23.py
-"""
+"""Draw Figures 2 and 3 from four packing-level tables."""
 import csv
 import json
 import sys
@@ -97,7 +93,6 @@ class Figure:
         plt.close(fig)
         audit("audit_figure_collisions", stem, f"{stem}.pdf", "--json-out", f"qa/{stem}.collision.json",
               "--overlay-pdf", f"qa/{stem}.collision.pdf", "--strict")
-        # The CLI writes an overlay only for nonempty findings. Replace any stale diagnostic.
         findings = json.loads((QA / f"{stem}.collision.json").read_text())["findings"]
         write_overlay_pdf(BASE / f"{stem}.pdf", QA / f"{stem}.collision.pdf", findings)
         audit("audit_pdf_text", stem, f"{stem}.pdf", "--min-pt", "8")
@@ -235,7 +230,6 @@ def figure3():
                        weight="bold" if k == 0 else "normal")
         a.hlines(y+15, 0, 496, colors=MID if i == 4 else RULE, linewidths=.6)
 
-    # Coefficient levels are discrete settings, not a continuous or fitted response.
     fields = ("spacing_nm", "sharing_pct", "largest_pct")
     metrics = (("Site spacing (nm)", (.5, 1.2), (.6, .8, 1., 1.2), INK),
                ("Sharing (% of partners)", (0, 40), (0, 10, 20, 30, 40), INK),

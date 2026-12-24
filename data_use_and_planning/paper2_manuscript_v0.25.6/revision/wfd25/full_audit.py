@@ -1,4 +1,4 @@
-"""Extend the independent implementation to all 4,200 time frames at 0.60 nm."""
+"""Extend the separate check to all 4,200 frames at 0.60 nm."""
 from read import HERE,digest,ROOT
 from audit import check
 import csv,json,itertools,numpy as np

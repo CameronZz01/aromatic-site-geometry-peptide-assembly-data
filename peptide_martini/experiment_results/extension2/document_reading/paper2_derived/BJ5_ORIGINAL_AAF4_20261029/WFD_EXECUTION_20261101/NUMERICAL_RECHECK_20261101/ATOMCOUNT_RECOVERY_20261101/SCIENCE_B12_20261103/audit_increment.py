@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Replay only complete original WFD600 small outputs; no trajectory decode.
-
-This is a dated independent candidate, not ROOT acceptance. Earlier signed A1
-outputs remain untouched. Selection is explicit and is retained in the output.
-"""
+"""Recompute the results of the completed WFD runs from the stored arrays."""
 from pathlib import Path
 import argparse, datetime, hashlib, importlib.util, json, math, os, sys
 for key in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS'):
@@ -73,7 +69,6 @@ for row in rows:
         if path.is_file():pin(path)
     print(json.dumps({'run':rid,'status':'STATIC_AND_IDENTITY_REPLAY_PASS'}),flush=True)
 
-# Signed A1 inputs are revalidated for transparent integration, not re-accepted.
 a1root=N/'SCIENCE_A1_20261101/ROOT_ACCEPTANCE.json'
 pin(a1root)
 a1review=N/'SCIENCE_A1_20261101/A1_SCIENTIFIC_REPLAY.json'

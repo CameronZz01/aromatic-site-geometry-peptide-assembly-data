@@ -1,4 +1,4 @@
-"""Content-based readout checks, no change to the original acceptance or protocol."""
+"""Content checks of the readout tables."""
 from setup_io import *
 import re,statistics
 log=P/'experiment_log/WFD/science_readout/WFD-B-261219-001.md'

@@ -1,23 +1,7 @@
 #!/usr/bin/env python3
-"""Random-orientation geometric reference (scheme M) for the KWW/WKW intervention pack. Execution line, 2026-12-03.
+"""Random-orientation geometric reference (scheme M) for the KWW/WKW pairs.
 
-Port of GEOMETRIC_REFERENCE_M_20261129/scheme_m.py (pair 1, WFD/WDF). Zero MD. Reads the 24 archived production
-trajectories through the reader that the frozen batch readout used. Not registered, not accepted by the expert line.
-
-  python3 -B scheme_m_kw.py selftest              synthetic checks of masks, slot order, rotations, estimators
-  python3 -B scheme_m_kw.py pool                  technical qualification of the whole contact pool (no random poses):
-                                                  every contacted KWW-WKW pair-time on the registered grid, frozen-reader
-                                                  masks vs an independent minimum-image calculation, histograms vs the
-                                                  frozen readout, mask recomputed from unwrapped molecules, hard core
-  python3 -B scheme_m_kw.py timing                cost of random-pose proposals on 96 records; mask counts are discarded
-  python3 -B scheme_m_kw.py smoke                 end-to-end run of `full` and `tables` with a stub in place of the random
-                                                  poses (reference := observed mask); checks reference == observed; deletes
-  python3 -B scheme_m_kw.py full PLAN_SHA         the single run; refuses unless PLAN_FIXED.md is present with that sha
-  python3 -B scheme_m_kw.py resume PLAN_SHA       completes the missing chunks of an interrupted run (same seeds per record)
-  python3 -B scheme_m_kw.py tables PLAN_SHA       aggregation into TABLES.txt / RESULTS.json
-
-The run parameters (records per arm-window, poses per record, streams, cap, budget) are read from PLAN_FIXED.md's
-machine block; nothing in this file fixes them.
+Usage: python scheme_m_kw.py (selftest | pool | timing | smoke | full PLAN_SHA | resume PLAN_SHA | tables PLAN_SHA)
 """
 import hashlib
 import importlib.util
@@ -42,13 +26,13 @@ ADAPTER = D2 / "KW_PREFLIGHT_20261129/accept_preflight.py"
 PAIR1 = D2 / "GEOMETRIC_REFERENCE_M_20261129"
 PAIR1_PER_RUN = D2 / "CONF_INTERVENTION_WFDWDF_20261119/readout/READ_20261124/direction/PER_RUN.json"
 PINNED = {
-    ADAPTER: "7b6bf9ae9db8782a17f9f33fcb0dfa6588733a3accad2adfe40f6d6bb4a33dfc",
+    ADAPTER: "e557f413a11da745e546dde86903670817dda7e3c804de3407d5e14a25c8a9dd",
     D2 / "PARATERA_CLUSTER_20261023/HETERO_AA24_CG6_20261110/package/reader_aa/hetero_adapter.py":
-        "75d630f7dc34f79f87b2067504a027abd0825b5f416bd68eaac33d9bb8933861",
-    RUNTIME / "frame_layout_candidate.py": "1988d757887b6a511177f67dc30fc214f99d00d7e3e847d2a208fcc405dbb0cb",
-    RUNTIME / "window_counts_candidate.py": "2996ea90eba7c14c509d5e09e2bd6b37eb97219283dc0c7e491563e6322e7e54",
-    RUNTIME / "layout_counts_candidate.py": "81cd28448101bfe16f497a282fdc61d97158ce0be0c3fb2480b412282b6a106c",
-    FROZEN / "FROZEN_BATCH_READOUT.json": "11bedb6d796b5d1197d73baafb8af5315d919d01464bceff595bb0621e426c0c",
+        "1e4604dce5fefa868b38be615fd00b22b35661a73c9b78a71722a54657a8dd7a",
+    RUNTIME / "frame_layout_candidate.py": "246de04beb938700d4c148b360e89335879781361cae8c3376b78c05824d613c",
+    RUNTIME / "window_counts_candidate.py": "6910d3d4e2506d6da8c6624703a46ddbf5d846e336b13c268c1c606b377fe419",
+    RUNTIME / "layout_counts_candidate.py": "8e289157482dca06fda6e5b33ef9bd7ae81db137fa41faef9f2d17b8dcd9d09b",
+    FROZEN / "FROZEN_BATCH_READOUT.json": "809c6bff97b65e411db7669d805c5120ff82fb3e390b27694cf66f6c8b8a826c",
     FROZEN / "INPUT_AUDIT.json": "d024bd191019d329d851d4f392e2e18518467346ab18bd454e51d356874c1b17",
     PAIR1_PER_RUN: "9ec834778ef241b5d919ecca9c7207dfacfa5f4ef53112a729a743795551d67c",
 }
@@ -89,7 +73,6 @@ def check_pins():
 
 
 def runs():
-    """24 production run ids with their XTC paths and frozen-readout keys, bound to INPUT_AUDIT."""
     audit = json.loads((FROZEN / "INPUT_AUDIT.json").read_bytes())["input_streams"]
     require(len(audit) == 24, "INPUT_AUDIT does not list 24 streams")
     out = []
@@ -109,7 +92,6 @@ def mic(d, box):
 
 
 def masks(bx, by):
-    """Registered layout mask: bit 2*s_X + s_Y set when any bead of X site s_X is within CUT of any bead of Y site s_Y."""
     close = np.linalg.norm(bx[..., :, None, :] - by[..., None, :, :], axis=-1) <= CUT
     m = np.zeros(close.shape[:-2], dtype=np.int64)
     for sx in (0, 1):
@@ -128,9 +110,6 @@ def rotations(rng, n):
 
 
 def mc(hx, bx, hy, by, rsum, sep, rng, target, cap, block):
-    """Pair-1 scheme M proposals: X fixed (centred on its aromatic midpoint); Y rotated uniformly about its own midpoint and
-    placed at a uniformly random direction at the observed midpoint separation. Counts masks of poses that pass the hard
-    core; stops at `target` poses with an aromatic contact or at `cap` proposals."""
     counts = np.zeros(16, dtype=np.int64)
     valid = proposals = 0
     while proposals < cap and counts[1:].sum() < target:
@@ -148,8 +127,6 @@ def mc(hx, bx, hy, by, rsum, sep, rng, target, cap, block):
 
 
 class Geometry:
-    """Per-configuration constants from the frozen reader: M3 bead matrices, ring atoms, heavy atoms and radii."""
-
     def __init__(self, cfg):
         adapter = load_module(ADAPTER, "kw_frozen_adapter_" + cfg)
         self.reader, self.ids = adapter.reader_for(cfg)
@@ -196,7 +173,6 @@ class Geometry:
                     hy=(hy - mY).astype(np.float32), by=(bY - mY).astype(np.float32))
 
 
-# ---------------------------------------------------------------------------------------------------------------- pool
 def pool_worker(run):
     from MDAnalysis.lib.formats.libmdaxdr import XTCFile
     sys.path.insert(0, str(RUNTIME))
@@ -261,9 +237,8 @@ def pool():
     print(summary["status"], json.dumps(summary["totals"]))
 
 
-# ------------------------------------------------------------------------------------------------- sampling and runs
+# sampling and runs
 def ordered(rid, w, t, x, y):
-    """Indices of a run-window's contact records in identity-hash order (independent of layout)."""
     keys = [hashlib.sha256(f"{rid}|{int(t[k])}|{int(x[k])}|{int(y[k])}".encode()).hexdigest() for k in range(len(t))]
     return np.argsort(np.array(keys), kind="stable")
 
@@ -334,7 +309,7 @@ def execute(prm, outdir, stub, skip_done=False):
     params = dict(target=prm["target_contact_poses_per_stream"], cap=prm["cap_proposals_per_stream"], block=prm["block"],
                   seeds=prm["seeds"], chunk=prm["chunk"])
     todo = jobs(params, outdir, stub, prm["records_per_run_window"])
-    if skip_done:          # records are seeded per record, so a resumed chunk is identical to an uninterrupted one
+    if skip_done:
         todo = [j for j in todo if not (Path(outdir) / f"{j['run']['rid']}__w{j['window']}__r{j['ranks'][0]:05d}.npz").exists()]
     t0, done = time.time(), 0
     with Pool(prm["workers"]) as p:
@@ -363,9 +338,7 @@ def full(plan_sha, resume=False):
     print("FULL DONE", done, "records in", round(secs / 3600, 2), "h")
 
 
-# ------------------------------------------------------------------------------------------------------------- tables
 def tint(v):
-    """Paired t over the parents where the quantity is estimable; fewer than five parents -> not reported."""
     from scipy import stats
     v = np.asarray(v, float)
     v = v[np.isfinite(v)]
@@ -395,7 +368,6 @@ SOURCES = ("full", "samp", "ref", "full-ref", "samp-ref")
 
 
 def contrast(S, cfg, hi, lo, p, wname, q, src):
-    """Change from arm `lo` to arm `hi` for one parent, in points; 'full-ref' and 'samp-ref' subtract the reference change."""
     if src in ("full-ref", "samp-ref"):
         o = src.split("-")[0]
         return 100 * ((S[cfg, hi, p, wname][o][q] - S[cfg, lo, p, wname][o][q]) - (S[cfg, hi, p, wname]["ref"][q] - S[cfg, lo, p, wname]["ref"][q]))
@@ -447,8 +419,7 @@ def comparison_lines(S, res, prefix, hi, lo, windows, say):
 
 
 def summarize(meta_mask, counts, low_min):
-    """Arm-window estimates on one set of records: sampled observed (registered masks) and reference (stream mean)."""
-    n = counts[:, :, 1:16].sum(axis=2)                                    # contact poses per record and stream
+    n = counts[:, :, 1:16].sum(axis=2)  # contact poses per record and stream
     keep = (n >= low_min).all(axis=1)
     m, c = meta_mask[keep].astype(int), counts[keep][:, :, :16].astype(float)
     pr = {k: (c[:, :, MASKSET[k]].sum(axis=2) / n[keep]) for k in ("X2", "Y2", "B", "M", "BJ", "SDX", "SDY")}
@@ -549,8 +520,6 @@ def pair1_full(per_run, rid, wname):
 
 
 def pair1_lines(low, res, stub=False):
-    """Same estimators on GEOMETRIC_REFERENCE_M_20261129/records (N = 250 per run-window, two streams). With stub=True the
-    saved counts are replaced by all poses on the registered mask, so no pair-1 reference value is formed."""
     per_run = json.loads(PAIR1_PER_RUN.read_bytes())["runs"]
     lines, S = [], {}
     for p in sorted((PAIR1 / "records").glob("*.npz")):
@@ -568,7 +537,6 @@ def pair1_lines(low, res, stub=False):
     return "\n".join(lines)
 
 
-# ----------------------------------------------------------------------------------------------- timing, smoke, selftest
 def timing_unit(job):
     from MDAnalysis.lib.formats.libmdaxdr import XTCFile
     run, w, rank, target = job
@@ -582,7 +550,7 @@ def timing_unit(job):
     rng = np.random.default_rng([99, w, rank])
     t0 = time.perf_counter()
     _, _, proposals = mc(g["hx"], g["bx"], g["hy"], g["by"], G.rsum, g["sep"], rng, target, 131072, 4096)
-    return time.perf_counter() - t0, proposals            # the mask counts are not returned
+    return time.perf_counter() - t0, proposals
 
 
 def timing():
@@ -613,7 +581,7 @@ def smoke():
         prm = dict(records_per_run_window=3, target_contact_poses_per_stream=400, cap_proposals_per_stream=131072, block=4096,
                    seeds=[1, 2], chunk=2, workers=12, wall_hours_cap=0.5)
         done, secs = execute(prm, tmp, stub=True)
-        victim = sorted(tmp.glob("*.npz"))[7]                      # resume: only the missing chunk is recomputed
+        victim = sorted(tmp.glob("*.npz"))[7]
         before = {k: v.copy() for k, v in np.load(victim).items()}
         victim.unlink()
         redone, _ = execute(prm, tmp, stub=True, skip_done=True)
@@ -634,22 +602,19 @@ def selftest():
     # masks: slot order and bit convention (bit = 2*s_X + s_Y)
     bx = np.zeros((10, 3)); by = np.full((10, 3), 5.0)
     bx[5:] = [2.0, 0, 0]
-    by[:5] = [2.3, 0, 0]                                    # Y site 0 touches X site 1 only
+    by[:5] = [2.3, 0, 0]
     require(int(masks(bx, by)) == 1 << (2 * 1 + 0), "bit for X site 1 / Y site 0")
-    by[:5] = [1.0, 0, 0]                                    # Y site 0 between the two X sites: both within 0.6? no (1.0)
+    by[:5] = [1.0, 0, 0]
     require(int(masks(bx, by)) == 0, "no contact at 1.0 nm")
     bx[:5] = [0.5, 0, 0]; bx[5:] = [1.5, 0, 0]; by[:5] = [1.0, 0, 0]
     require(int(masks(bx, by)) == 5, "one Y ring touching both X rings is mask 5 (SDX)")
-    # class bookkeeping
     require(sum(MASKSET[k].sum() for k in CLASS) == 15 and not any(MASKSET[k][0] for k in CLASS), "16 masks, six classes")
     require(MASKSET["B"].sum() == 7 and MASKSET["BJ"].sum() == 5 and MASKSET["M"].sum() == 7, "bridged / joint sets")
-    # rotations are proper and isotropic
     rng = np.random.default_rng(3)
     R = rotations(rng, 20000)
     require(np.allclose(np.einsum("nij,nkj->nik", R, R), np.eye(3), atol=1e-9) and np.allclose(np.linalg.det(R), 1), "proper")
     v = np.einsum("nij,j->ni", R, [0.0, 0.0, 1.0])
     require(np.abs(v.mean(axis=0)).max() < 0.02 and np.abs(v.T @ v / len(v) - np.eye(3) / 3).max() < 0.02, "isotropic")
-    # estimators: stub counts (all poses on the observed mask) reproduce the observed shares exactly
     rng = np.random.default_rng(5)
     m = rng.integers(1, 16, size=500)
     c = np.zeros((500, 2, 18), dtype=np.int64)
@@ -661,7 +626,6 @@ def selftest():
     c2 = c.copy(); c2[:10, 1, :16] = 0; c2[np.arange(10), 1, m[:10]] = 10
     obs2, ref2, info2 = summarize(m, c2, 50)
     require(info2["low"] == 10 and abs(obs2["X2"] - MASKSET["X2"][m[10:]].mean()) < 1e-12, "low support")
-    # identity order does not depend on masks
     t = np.arange(10_000, 20_000, 100); x = np.zeros(len(t), int); y = np.full(len(t), 24)
     require(np.array_equal(ordered("r", 0, t, x, y), ordered("r", 0, t.copy(), x.copy(), y.copy())), "deterministic order")
     print("SELFTEST PASS")

@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Independent G6 small-result audit; imports no production/collector summary code.
-
-This verifies fixed-sample arithmetic and source bindings, not equilibrium sampling.
-Run from any directory. It reads only this G6 task's accepted small snapshots.
-"""
+"""Check the arithmetic and sources of the G6 results with separate code."""
 import ast
 from datetime import datetime, timezone
 import hashlib
@@ -82,7 +78,6 @@ def audit_acc(acc, starts, tag):
 
 
 def audit_caches():
-    """Re-aggregate scalar caches; independently rebuild contacts in 36 selected frames."""
     import numpy as np
     from scipy.spatial import cKDTree
     path = HERE/'REMOTE_SOURCE_AUDIT.json'
@@ -123,7 +118,6 @@ def audit_caches():
                 out=gm['crosslayer']['d_group_'+group]
                 close(statistics.mean(values) if values else None,out['d_mean_nm_frame_equal_mean'],rid+':'+w+':cache_group_d:'+group)
                 check(len(set().union(*(set(f['groups'][group]) for f in sg))) == out['distinct_peptides'],rid+':'+w+':cache_group_identity:'+group)
-        # Parse atom rows afresh, rather than executing the production topology selector.
         atoms=[]; section=''
         for line in (BASE/'itp'/f'{seq}_{arm}.itp').read_text().splitlines():
             clean=line.split(';',1)[0].strip()
@@ -139,7 +133,6 @@ def audit_caches():
                 box=np.diag(f['box']); wrapped=np.mod(xyz.reshape(4800,3),box)
                 oldrow=json.loads(str(f['row'])); oldcounts=json.loads(str(f['counts']))
                 check(oldrow==frames[j]['row'] and oldcounts==frames[j]['counts'],rid+':sample_scalar_identity:'+str(j))
-                # Independent set construction from bead-neighbour pairs.
                 mol=np.repeat(np.arange(600),8);site=np.tile(np.array([0]*5+[1]*3),600)
                 partners=[[set(),set()] for _ in range(600)]; contacts=set()
                 for left,right in cKDTree(wrapped,boxsize=box).query_pairs(.600):
@@ -177,7 +170,6 @@ def main():
     check(collected['candidate_sha256'] == sha(BASE/'package'/'candidate.json'), 'candidate_sha')
     for rel, digest in collected['source_sha256'].items():
         check(sha(REMOTE/rel) == digest, 'collected_source:'+rel)
-    # Get literal hash pins only; do not execute/import the production reader.
     tree = ast.parse((BASE/'read_g6.py').read_text())
     pins = next(ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign)
                 and any(isinstance(t, ast.Name) and t.id == 'PINS' for t in n.targets))
@@ -231,7 +223,6 @@ def main():
                 if key == 'O_frames_with_coverage':
                     close(value, sum(z[key] for z in b['blocks']), tag+':block_total:'+key)
                 else:
-                    # All 300 frames have O coverage here; no weighting ambiguity.
                     check(all(z['O_frames_with_coverage'] == 50 for z in b['blocks']), tag+':O_coverage_frames')
                     close(value, statistics.mean(z[key] for z in b['blocks']), tag+':block_mean:'+key)
             for field in COUNT:

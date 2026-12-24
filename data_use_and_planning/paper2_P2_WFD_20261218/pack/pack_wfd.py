@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build P2a s1..s6, locally and once. No mdrun. Use --check for readback."""
+"""Pack the six WFD starting boxes (s1-s6); --check reads them back."""
 import argparse
 import hashlib
 import importlib.util
@@ -90,7 +90,6 @@ def verify(folder):
 
 
 def run_cmd(logdir, i, name, argv, env, cwd, outputs, stdin):
-    # Reuse the archived post-conditioning monomer. Only dispatch G6 steps 4..8.
     if i <= 3:
         require(name == ("monomer_box", "monomer_grompp", "monomer_em")[i - 1], name)
         if i == 3:

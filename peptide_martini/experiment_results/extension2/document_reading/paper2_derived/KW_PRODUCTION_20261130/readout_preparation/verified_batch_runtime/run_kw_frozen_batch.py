@@ -1,9 +1,4 @@
-"""Run the entire passed KW batch under the frozen scientific definitions.
-
-No layout is decoded until all sealed input bytes are validated and the
-preread manifest is saved. Reports are published together after every arm
-and cross-check succeeds; results still require scientific acceptance.
-"""
+"""Read the whole KWW/WKW batch and write all reports together."""
 import argparse
 import hashlib
 import importlib.util
@@ -34,7 +29,6 @@ def digest(path):
 
 
 def publish(path, payload):
-    # Only publish a complete object; no replace of an accepted file.
     tmp=path.with_name("."+path.name+".tmp")
     with tmp.open("x",encoding="utf-8") as f:
         json.dump(payload,f,indent=2,ensure_ascii=False,allow_nan=False)
@@ -51,8 +45,6 @@ def worker(meta, snapshot, expected_hash, adapter_path, expected_adapter):
     spec=importlib.util.spec_from_file_location("kw_frozen_preflight",adapter_path)
     adapter=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(adapter)
-    # Exactly one trajectory per spawned process. Frozen module state is not
-    # shared between trajectories.
     rd,ids=adapter.reader_for(meta["cfg"])
     before=snapshot.stat()
     with XTCFile(str(snapshot),"r") as decoder:
@@ -78,8 +70,6 @@ def main():
     bound=plan_batch(lock,index,receipts,summary,INDEPENDENT_SUMMARY)
     if bound["status"]!="CANDIDATE_METADATA_ONLY_NOT_SCIENCE_RELEASE" or len(bound["streams"])!=24:
         raise ValueError("both configurations must close before decoding")
-    # Output path is exclusive, so two concurrent readers cannot publish the
-    # same batch run. An earlier verify-only run uses a separate path.
     a.outdir.mkdir(mode=0o700)
     source=Path(__file__).resolve().parent
     adapter=root.parent/"KW_PREFLIGHT_20261129"/"accept_preflight.py"
@@ -94,8 +84,6 @@ def main():
     hashes={n:digest(source/n) for n in MODULES}
     ingested={}
     rows={}
-    # Private seekable snapshots keep the decoder on the same verified bytes
-    # even if a public collected/ path is replaced. Output only counts/results.
     with tempfile.TemporaryDirectory(prefix="kw_read_snapshot_",dir=a.outdir) as tmp:
         snapshots={}
         for key,item in sorted(bound["streams"].items()):

@@ -1,13 +1,5 @@
 #!/usr/bin/env python3
-"""Single-peptide references: intramolecular aromatic-site separations from accepted small files.
-
-No trajectory is read.  Pentapeptide values are the per-start means stored in the accepted
-diagnosis files; WFD/WDF values and the free coarse-grained contrasts are parsed from the
-accepted integration and acceptance notes.  All atomistic units carry the sampling status
-NOT_YET_SUFFICIENT; the table is a finite-duration description, not a model comparison.
-
-Run:  python3 -I -B free_monomer_references.py
-"""
+"""Single-peptide references: separation of the two aromatic sites within one peptide."""
 import itertools
 import json
 import math

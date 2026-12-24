@@ -1,4 +1,4 @@
-"""Draw the four-cell WFD contrast. Place the figure QA modules on PYTHONPATH."""
+"""Draw the four-cell WFD contrast."""
 import json
 from pathlib import Path
 import subprocess

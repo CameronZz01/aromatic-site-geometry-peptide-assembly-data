@@ -1,4 +1,4 @@
-"""Reconstruct S17 from packing records, then verify against archived summaries."""
+"""Rebuild the data of Figure S17 from the packing records and check them against the archived summaries."""
 from collections import defaultdict
 import csv
 from pathlib import Path

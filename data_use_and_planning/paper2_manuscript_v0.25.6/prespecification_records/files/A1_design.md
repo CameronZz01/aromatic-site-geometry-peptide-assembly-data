@@ -253,5 +253,5 @@ Source: the full registered pool of the 12 unblinded unrestrained C parent runs 
 - The original v0.4 bytes are preserved; the production manifest, intervention inputs, sample and the Section 7 primary judgments are unchanged.
 - Section 8 and the automatic output synchronized: LOO serves only as a descriptive error magnitude; prediction contrasts are bound to their respective reference support and coverage and are not mixed into a full-pool comparison.
 - Sections 0, 5, 10, 11, 15: premature mechanistic conclusions withdrawn; Section 14 records the author's authorization specific to this package; the old C authorization was not carried over.
-- The reference cell table remains fixed as SHA256 `7f5f3d33cfe8f7ee223a946d312563f6263da0a1dfee37752c2a3e486a7fd5c7`; the formal freeze time and all program digests are governed by the lock files.
+- The reference cell table remains fixed as SHA256 `024fedeb6f64ff09905fe6d4411523dd077a321fe48890aaa50eefc19c4cc739`; the formal freeze time and all program digests are governed by the lock files.
 

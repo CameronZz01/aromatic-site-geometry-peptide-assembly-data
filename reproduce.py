@@ -1,22 +1,11 @@
 #!/usr/bin/env python3
-"""Re-create the figure and table outputs of this repository and compare them with the released files.
+"""Run the figure, table and checking scripts in a copy of the repository and compare every file with the released one.
 
     python3 reproduce.py [--out DIR] [--with-pymol]
 
-The two data folders (data_use_and_planning/, peptide_martini/) and third_party/ are copied to DIR (default:
-../paper2_reproduce_run), every figure, table and checking script listed in MANUSCRIPT_MAP.md is run there, and each
-released file is compared with the file in DIR afterwards. The repository itself is not modified.
-
-PDF and SVG files are compared after removing what matplotlib writes at run time: the creation date (PDF
-/CreationDate and the startxref offset that follows from its length; SVG <dc:date>) and the random SVG element
-identifiers (p, m or image followed by ten hexadecimal digits). A PDF that still differs counts as equal if every page
-has the same size, the same words at the same places and the same 200 dpi image (some font subsets depend on the
-library versions); an SVG that still differs counts as equal if its numbers agree within 2e-6. All other files must be
-byte-identical.
-
-The two PyMOL panel scripts (plate_panels.py and snapshot_panels.py) re-render the molecular panels of Figure S23 and
-Figure S13. They run only with --with-pymol and need PyMOL 3.1.8 at /Applications/PyMOL.app (plate_panels.py also
-accepts the environment variable PAPER2_PYMOL). Without them, the figure scripts use the released panel images.
+PDF and SVG files count as equal if they differ only in dates, element identifiers, font subsets (same page image) or
+the last digit of SVG coordinates. All other files must be byte-identical. --with-pymol also re-renders the molecular
+panels of Figures S13 and S23 (PyMOL 3.1.8).
 """
 import argparse
 import hashlib
@@ -35,10 +24,7 @@ M26 = 'data_use_and_planning/paper2_manuscript_v0.26'
 RING = 'data_use_and_planning/paper2_ring_atom_and_context_analyses_20261224'
 AUDIT = 'third_party/nature_figure_scripts'
 FOLDERS = ('data_use_and_planning', 'peptide_martini', 'third_party')
-# (name, script relative to the repository root, extra arguments, requirement);
-# '{DER}' is replaced by the derived folder in DIR. Scripts in MS (manuscript version 0.25.6) run with MS/figure_source
-# on PYTHONPATH, all others with AUDIT. The first 17 jobs belong to manuscript version 0.29.1; the names of the other
-# jobs keep the figure numbers of version 0.25.6 (MANUSCRIPT_MAP.md gives the current numbers).
+# name, script, arguments, requirement; job names from 'figure1' on keep the figure numbers of manuscript version 0.25.6
 JOBS = [
     ('v0291_figure1', RING + '/08_stage2_figures/build_figure1.py', [], ''),
     ('v0291_figure2', M29 + '/source/f2/render.py', [], ''),
@@ -124,7 +110,6 @@ def same_pdf(a, b):
 
 
 def same(a, b, suffix):
-    """Equal up to run-time fields, or (PDF, SVG) equal as drawn."""
     a, b = norm(a, suffix), norm(b, suffix)
     return a == b or (suffix == '.svg' and same_svg(a, b)) or (suffix == '.pdf' and same_pdf(a, b))
 

@@ -1,10 +1,4 @@
-"""Future arms: byte-bound sparse XTC reader, actual TPR masses, matched null.
-
-Runs as the program of first_paper_future_batch; reads one request on stdin.
-No MD, legacy production authentication, trajectory writes or rule tuning.
-Physical run receipt, explicit segment layout, actual TPR and new null are
-required. Geometry/statistics primitives are reused; old modules stay intact.
-"""
+"""Sparse XTC reader with bead masses from the run input and a matched reference."""
 from __future__ import annotations
 import hashlib
 import json
@@ -41,8 +35,6 @@ def read_bound(identity):
 
 
 def bootstrap(request):
-    # The batch copies this entry point into .partial. Imports therefore use
-    # the explicitly bound code list, not this copied program's directory.
     files = request['code']
     require(files, 'bound_code_empty')
     for row in files:
@@ -85,8 +77,6 @@ def validate_run_binding(spec, binding, receipt):
     require(receipt['trajectory']['md_gro_sha256'] == binding['gro']['sha256'], 'physical_GRO_ne')
     require(receipt.get('pipeline') == spec['pipeline'], 'physical_pipeline_ne')
     require(not receipt.get('incomplete_reasons'), 'physical_receipt_incomplete_reasons')
-    # The explicit manifest is allowed to describe legacy -noappend or append.
-    # Each selected physical file must already be represented by the run receipt.
     trajectory = receipt['trajectory']
     described = []
     if isinstance(trajectory.get('md_xtc'), dict):
@@ -135,11 +125,6 @@ def validate_null_binding(context, spec, binding, receipt, registry):
 
 
 def scan_selected(segment, wanted, scanner_source):
-    """Reuse frozen header/byte scanner with explicit segment time origins.
-
-    Only its two zero-origin expressions are generalized. All atom/grid/hash/
-    compressed-payload checks remain byte-for-byte the same source.
-    """
     from second_paper_m3_xtc_grid_readonly_20260907 import scanner_namespace
     replacements = {
         'expected_step = frame_index * expected_step_delta':
@@ -219,8 +204,6 @@ def representations(graph_frame, association, masses, beads, marks_module):
     box = np.asarray(graph_frame['box'])
     for ordinal, pid in enumerate(members):
         peptide = graph_frame['peptides'][pid]
-        # Exactly the reconstruction representation used by the frozen ruler,
-        # not the virtual-site constructor's higher-precision surrogate.
         xyz = np.asarray(peptide['coords']) + np.asarray(peptide['image_offsets']) * box
         shift = np.asarray(selected['finite_lattice_offsets'][pid]) * box
         molecule_index = int(pid[1:]) - 1 if pid.startswith('p') else int(pid)

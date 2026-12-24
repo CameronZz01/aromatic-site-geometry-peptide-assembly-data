@@ -1,11 +1,4 @@
-"""Local-only M3 smoke manifest and non-execution HOLD mechanics.
-
-This module is the deterministic seam between the FILLED smoke source package and
-the path-only smoke runner.  It creates no file, runs no command, mints no AUTH,
-and contains no retry or execution entry point.  A caller must supply the future
-live final bindings; the resulting HOLD remains DENY until a separate reviewed
-authorization is explicitly minted elsewhere.
-"""
+"""Manifest of the two short test runs."""
 from __future__ import annotations
 
 import hashlib
@@ -32,8 +25,6 @@ TOOLCHAIN_JIT_RELPATH = "control/M3_STABLE_CUDA_PHYSICAL_JIT_RECEIPT_v0.1.json"
 AUTHORITY_DEPLOYMENT_ROOT = "<node>/m3_smoke_authority_v0_2"
 CODE_DEPLOYMENT_ROOT = "<node>/m3_smoke_mechanics_v0_2"
 STABLE_CUDA_ROOT = stable_cuda.STABLE_ROOT
-# This is the exact environment exposed by the independently re-hashed stable-CUDA
-# physical-JIT receipt.  No conda package-cache locator is execution authority.
 EXECUTION_ENV = dict(stable_cuda.EXECUTION_ENV)
 MIN_REQUIRED_BYTES = runner.SMOKE_SCRATCH_BYTES_REQUIRED
 _require_capacity_constants_equal = (
@@ -58,8 +49,6 @@ _TOOLCHAIN_KEYS = frozenset({
     "gmx_version_rc",
 })
 _CODE_FILES = {
-    # Complete transitive local-module closure of the remote smoke runner,
-    # source/HOLD validators and Tier-2 packager.  Order is frozen.
     "b2_execution_plan": "wp2_b2_execution_plan.py",
     "b2_reference_v1": "wp2_b2_reference_construction_contract_v0_1.py",
     "b2_reference_v2": "wp2_b2_reference_construction_contract_v0_2.py",
@@ -82,7 +71,7 @@ _CODE_FILES = {
 
 
 class SmokeManifestHoldError(Exception):
-    """Fail-closed local manifest/HOLD refusal."""
+    pass
 
 
 def _require(condition, reason):
@@ -107,7 +96,6 @@ def _digest(value):
 
 
 def _canonical_file_bytes(value):
-    """Exact persisted JSON form: canonical UTF-8 payload plus one LF, never CRLF."""
     return _canonical_bytes(value) + b"\n"
 
 
@@ -144,7 +132,6 @@ def _validate_authority_file(row, expected_root, expected_relpath, expected_payl
 
 
 def validate_source_jit_receipt(package, receipt):
-    """Independently bind a FILLED package to its fixed physical-JIT receipt."""
     _require(source.validate_source_package_structure(package) == source.SOURCE_PACKAGE_FILLED,
              "source_package_not_filled")
     _exact_keys(receipt, ("schema", "status", "package_digest", "seed_preregistration_digest",
@@ -184,9 +171,6 @@ def validate_source_jit_receipt(package, receipt):
         relpaths.append(row["relpath"])
     _require(len(relpaths) == len(set(relpaths)), "runner_source_relpath_duplicate")
     _require(closure["closure_digest"] == _digest(rows), "runner_source_closure_digest_ne")
-    # v0.1 deliberately registered an empty recursive closure.  Therefore the
-    # FILLED package determines every runtime source row; a re-sealed JIT receipt
-    # may not add an unreviewed include/other file.
     expected_closure = source.compile_runner_source_closure(package, [])
     _require(closure == expected_closure, "runner_source_closure_ne_filled_package")
     _require(sum(row["role"] == "mdp" for row in rows) == 8,
@@ -200,7 +184,6 @@ def validate_source_jit_receipt(package, receipt):
 
 
 def local_code_rows():
-    """Hash local review bytes but bind their immutable remote deployment paths."""
     base = os.path.dirname(os.path.abspath(__file__))
     rows = []
     for role, filename in _CODE_FILES.items():
@@ -233,7 +216,6 @@ def _validate_code_rows(rows, *, rehash):
 
 
 def validate_toolchain_jit_receipt(receipt):
-    """Consume the independently re-hashed stable-CUDA receipt without filesystem I/O."""
     try:
         validated = stable_cuda.validate_stable_cuda_jit_receipt(receipt)
     except stable_cuda.StableCudaJitError as exc:
@@ -279,7 +261,7 @@ def _validate_final_bindings(bindings, package, receipt, toolchain_jit_receipt):
     node = bindings["node_binding"]
     try:
         runner.gate.validate_node_binding(node)
-    except Exception as exc:  # typed conversion at this local integration seam
+    except Exception as exc:
         raise SmokeManifestHoldError("node_binding_invalid:%s" % exc) from exc
     toolchain_jit_receipt = validate_toolchain_jit_receipt(toolchain_jit_receipt)
     _require((node["hostname"], node["boot_id"])
@@ -468,7 +450,6 @@ def _tier2_energy_plan(bundles, gmx):
 
 
 def build_manifest(package, source_jit_receipt, toolchain_jit_receipt, final_bindings):
-    """Build a fully bound runner manifest payload, without persisting or executing it."""
     closure = validate_source_jit_receipt(package, source_jit_receipt)
     jit = validate_toolchain_jit_receipt(toolchain_jit_receipt)
     toolchain = _validate_toolchain_binding(
@@ -509,7 +490,6 @@ def build_manifest(package, source_jit_receipt, toolchain_jit_receipt, final_bin
         },
         "tier2_energy_plan": energy,
     }
-    # Runner validators are pure here except the intentional physical source rehash gate.
     runner.validate_smoke_gmx_argv(bundles, output, dict(toolchain,
         gpu_support="CUDA", mpi_library="thread_mpi", precision="mixed", simd="AVX2_256"))
     runner.validate_tier2_energy_plan(energy, bundles, toolchain["gmx_realpath"])
@@ -536,7 +516,6 @@ def _toolchain_jit_hold_binding(receipt, file_row):
 
 def build_deny_hold(package, source_jit_receipt, toolchain_jit_receipt, manifest,
                     final_bindings):
-    """Build the exact canonical review HOLD.  AUTH is explicitly absent, never synthesized."""
     closure = validate_source_jit_receipt(package, source_jit_receipt)
     jit = validate_toolchain_jit_receipt(toolchain_jit_receipt)
     toolchain = _validate_toolchain_binding(stable_cuda.toolchain_binding_from_receipt(jit), jit)
@@ -641,9 +620,6 @@ def validate_deny_hold(hold, package, source_jit_receipt, toolchain_jit_receipt,
     _exact_keys(hold["final_bindings"], (
         "authorized_smoke_root", "consumed_ledger_path", "scratch_path", "data_path",
         "node_binding", "capacity", "fresh_roots"), "hold_final_bindings")
-    # A re-sealed HOLD is not allowed to alter paths, node/capacity facts, stage
-    # argv/env/cwd/output plans, or either authority-file row.  Reconstruct the
-    # complete deterministic input and require the supplied manifest byte model.
     deterministic_bindings = dict(hold["final_bindings"])
     deterministic_bindings["source_package_file"] = dict(binding["filled_package_file"])
     deterministic_bindings["source_jit_receipt_file"] = dict(
@@ -665,7 +641,6 @@ def validate_deny_hold(hold, package, source_jit_receipt, toolchain_jit_receipt,
 
 
 def canonical_roundtrip(value):
-    """Strict canonical JSON round-trip used by the local persistence layer."""
     raw = _canonical_bytes(value)
     parsed = json.loads(raw.decode("utf-8"))
     _require(_canonical_bytes(parsed) == raw, "canonical_roundtrip_ne")

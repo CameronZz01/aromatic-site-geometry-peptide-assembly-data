@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Render the two main mixture figures from packaged integer-count tables.
-
-  python -B mixture_figures.py       # both, or --figure 3 / --figure 4
-  python mixture_counts.py --help    # rebind the local tables to accepted inputs
-"""
+"""Draw the two mixture figures from the integer-count tables."""
 import argparse
 from pathlib import Path
 from statistics import mean
@@ -68,7 +64,6 @@ def plot3(arms):
             v = [effects[pair,cfg,st][metric] for st in STARTS]
             mu, lo, hi = interval(v)
             col, marker = STYLE[cfg]
-            # Fixed start order for the small vertical offsets, not sorted by outcome.
             for i, x in enumerate(v):
                 ax.plot(x, y - .12 + (i-2.5)*.033, marker=marker, ms=3,
                         ls="none", mfc="white", mec=col, mew=.72)

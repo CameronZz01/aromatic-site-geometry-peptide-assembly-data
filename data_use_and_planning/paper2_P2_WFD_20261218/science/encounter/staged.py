@@ -1,4 +1,4 @@
-"""Wait for local per-arm watermark, 3 concurrent processes, stop on error."""
+"""Run the per-arm encounter jobs, three at a time."""
 from summarize import *
 from time import sleep,monotonic
 def staged():

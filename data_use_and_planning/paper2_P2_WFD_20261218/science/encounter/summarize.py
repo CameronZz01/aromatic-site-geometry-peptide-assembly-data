@@ -1,4 +1,4 @@
-"""Postprocess local per-opportunity histories. No independence assumption for events."""
+"""Summaries of the per-opportunity histories."""
 from trace import *
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
@@ -14,7 +14,6 @@ def count(rows,key,val):
 def raw(r):
     return {**r,'n_small':min(int(r['na']),int(r['nb'])),'n_large':max(int(r['na']),int(r['nb']))}
 def overlaps(rows,labels):
-    """Axis-aligned support diagnostic; not a joint density or matching."""
     xs,ys=[[r for r in rows if r['status']==z] for z in labels]
     out=dict(x=labels[0],y=labels[1],nx=len(xs),ny=len(ys))
     valid=bool(xs and ys)

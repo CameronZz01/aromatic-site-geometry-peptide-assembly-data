@@ -1,4 +1,4 @@
-"""Verify the exact per-arm topology against the project release before interpreting areas."""
+"""Check the topology of each arm before computing surface areas."""
 from sasa import ROOT, P2, RUNS, HERE, MAIN, inputs, read, sha, dump, beads
 import os
 

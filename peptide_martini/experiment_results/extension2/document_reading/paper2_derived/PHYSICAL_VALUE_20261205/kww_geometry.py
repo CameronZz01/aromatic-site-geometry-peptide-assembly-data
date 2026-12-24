@@ -1,4 +1,4 @@
-"""In-memory primitives for the low-concentration pure-KWW candidate. No file reader or CLI."""
+"""Site geometry of KWW."""
 from dataclasses import dataclass
 from math import atan2, degrees, fsum, hypot
 
@@ -17,7 +17,6 @@ def _finite(x, name):
 
 
 def proper_deg(points):
-    """Four ordered, already molecule-whole points: cis=0, signed dihedral in degrees."""
     p = _finite(points, "points")
     if p.shape != (4, 3):
         raise ValueError("ordered quartet expected")
@@ -35,7 +34,7 @@ def proper_deg(points):
 
 
 def circular_summary(phi_deg, term):
-    """One box; q is a fraction, R a length. Frames and all 32 molecules have equal weight."""
+    """One box; q is a fraction, R a length."""
     if term not in PHASE_DEG:
         raise ValueError("unknown registered term")
     x = _finite(phi_deg, term)
@@ -45,17 +44,12 @@ def circular_summary(phi_deg, term):
         raise ValueError("signed degrees outside reader convention")
     mu = PHASE_DEG[term] - 180.0
     delta = (x - mu + 180.0) % 360.0 - 180.0
-    # Fused population about a fixed direction is distinct from concentration about any direction.
     q = float(np.mean(np.abs(delta) <= 30.0))
     rad = np.deg2rad(x)
     return q, hypot(float(np.cos(rad).mean()), float(np.sin(rad).mean()))
 
 
 def common_indices(time_ps, representation):
-    """Verify the complete native low-pure export; return the 290 exact common-time indices.
-
-    Aligns windows only. There is no molecule, trajectory or snapshot pairing across models.
-    """
     t = _finite(time_ps, "time_ps")
     if representation == "AA":
         native = np.arange(10_000, 300_001, 100)
@@ -77,16 +71,12 @@ class BoxScore:
     model: str
     batch: str
     packing: int
-    parent: str  # identity-bound packing key; CG A and OFF share this key, not just slot number
+    parent: str
     score: float
 
 
 def summarize_q(rows):
-    """Equal packings then equal batches; drop a *physical* parent (two rows for paired CG).
-
-    Input = one q in [0,1] per box for ONE registered angle, using the complete common window.
-    Returns all batch/arm means and a sensitivity envelope for each named contrast (not CI).
-    """
+    """Equal packings then equal batches; drop a *physical* parent (two rows for paired CG)."""
     rows = tuple(rows)
     slots = {(m, b, p) for m in MODELS for b in ("A", "B") for p in (1, 2, 3)}
     by_slot = {(r.model, r.batch, r.packing): r for r in rows}

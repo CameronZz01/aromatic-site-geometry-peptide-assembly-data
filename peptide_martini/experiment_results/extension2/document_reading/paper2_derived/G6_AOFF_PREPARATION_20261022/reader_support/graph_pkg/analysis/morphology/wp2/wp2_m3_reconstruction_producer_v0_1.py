@@ -1,16 +1,4 @@
-"""WP2 adapted-M3 reconstruction PRODUCER (CANDIDATE v0.1) -- Lane B (local).
-
-Produces a canonical reconstruction receipt for contract v0.2.4
-(``reconstruction_output_contract_v0.2.4.json``). It NEVER grants authority: the receipt has
-no source_authenticated field -- only wp2_m3_reconstruction_pipeline_coordinator may stamp authentication, and
-only on the OUTER pipeline receipt. Geometry only (uses the frozen-contract de-risk gates for the byte-exact
-MIC reconstruction + the support bound); reads no GROMACS or science value. Mass values carried on identity
-rows are authenticated topology metadata; no morphology mass calculation occurs here.
-
-Each peptide input carries its identity rows, wrapped coordinates, the ITP physical bond/constraint graph and
-any function-2 dependent-site definitions. The producer computes all image offsets and support evidence, then
-assembles the exact v0.2.4 envelope and its payload/receipt digests.
-"""
+"""Reconstruct whole molecules and write a receipt."""
 from __future__ import annotations
 
 import os
@@ -20,7 +8,7 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 
-import wp2_m3_reconstruction_gates_v0_1 as gates   # noqa: E402
+import wp2_m3_reconstruction_gates_v0_1 as gates
 
 CONTRACT_VALUE = "wp2-adapted-m3-whole-molecule-reconstruction-output-v0.2.4"
 SCHEMA_VERSION = "0.2.4"
@@ -33,7 +21,7 @@ _CLOSURE_INPUT_KEYS = frozenset({"registry_digest", "native_itp_manifest_digest"
 
 
 class ReconstructionProducerError(Exception):
-    """Fail-closed refusal while producing a reconstruction receipt."""
+    pass
 
 
 def _require(cond, err):
@@ -42,11 +30,6 @@ def _require(cond, err):
 
 
 def build_reconstruction_receipt(box, peptides, closure):
-    """Return a canonical v0.2.4 reconstruction receipt. ``peptides`` is an ordered list of
-    {peptide_id, sequence, identity_rows, wrapped_coords, bonded_edges, bonded_graph, row_ordinals,
-    virtual_sites};
-    `closure` supplies {registry_digest, native_itp_manifest_digest, producer_source_sha256,
-    source_closure_manifest}. No authority is granted here."""
     _require(isinstance(box, (list, tuple)) and len(box) == 3, "box_shape_invalid")
     _require(isinstance(peptides, list) and peptides, "peptides_empty")
     _require(isinstance(closure, dict) and frozenset(closure) == _CLOSURE_INPUT_KEYS, "closure_keys_ne")

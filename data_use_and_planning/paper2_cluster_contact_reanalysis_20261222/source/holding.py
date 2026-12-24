@@ -1,8 +1,4 @@
-"""How long two clusters stay together after contact, for the 23 matched comparisons of directions.py.
-
-Kept = probability that a random member of each cluster is in the same cluster, averaged over 0-19 ns after contact, then
-over the contacts of a run (data/cluster_contacts_runs.tsv, made by analysis/cluster_contacts.py and contact_tables.py).
-Clusters of at least 5% of the box; in the pair with original beads, where few reach 5%, clusters of at least six peptides."""
+"""How long two clusters stay together after contact, for the 23 matched comparisons of directions.py."""
 import csv
 import numpy as np
 from style import DATA
@@ -18,7 +14,6 @@ CHANGE = {"one": ("unmodified", "aromatic term"), "both": ("unmodified", "both t
 
 
 def kept(group, seq, note, packs, which=0):
-    """Before and after, one value per packing (which: 0 kept, 1 meetings per 1000 pair-ns, 2 contacts followed)."""
     beads, limit = ("original", "6 peptides") if note == "original beads" else ("adapted", "5%"); n = 200 if note == "200 peptides" else SIZE.get(seq, 600); a, b = CHANGE.get(note) or CHANGE[group]
     return tuple(np.array([R[limit, beads, n, seq, c, str(p)][which] for p in packs]) for c in (a, b))
 

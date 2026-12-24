@@ -1,4 +1,4 @@
-"""Offline WFD audit; run with /opt/anaconda3/bin/python3 -B audit/check.py."""
+"""Check the WFD partner counts with separate code."""
 import csv
 import hashlib
 import json
@@ -51,10 +51,6 @@ def measure(w, f, edges):
 
 
 def full_graph(i, j, a, b):
-    # In a bipartite contact set a matching of size 2 exists iff both
-    # endpoints span >=2 distinct beads: a pair of contacts using two
-    # left beads either works, or shares a right bead; then any other
-    # right bead works with at least one of those two contacts.
     pairs, index = np.unique(i * N + j, return_inverse=True)
     index = index.reshape(-1)
     aa, bb = np.zeros((2, len(pairs)), dtype=np.uint16)

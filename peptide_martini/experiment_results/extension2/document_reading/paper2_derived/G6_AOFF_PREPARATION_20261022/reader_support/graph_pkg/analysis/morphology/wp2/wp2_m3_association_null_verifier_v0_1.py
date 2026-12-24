@@ -1,28 +1,4 @@
-"""WP2 adapted-M3 matched static null -- SYNTHETIC VERIFIER (CANDIDATE v0.1).
-
-Pure-synthetic verifier for the null one-page candidate spec
-(experiment_results/extension2/M3_ADAPTED_ASSOCIATION_NULL_CANDIDATE_SPEC_v0.2.md). It checks only the DETERMINISTIC and
-STATISTICAL cores that can be validated without any real data:
-
-  * seed derivation, golden-anchored (AMF/0 = 1650411872, YWK/999 = 1393654389), ordinal in 0..999;
-  * the s1-s6 box map  box = s{1 + ordinal % 6};
-  * the P-null one-sided 95% Clopper-Pearson gate (x=4 -> 0.00912995 PASS, x=5 -> 0.01048408 FAIL at n=1000);
-  * the F-tail Monte-Carlo exceedance p_geom = (1 + #{null >= observed}) / (B + 1), ties in the upper tail;
-  * the raw-state priority NA_technical > P > F > D;
-  * the global primary -> backup -> NO-GO fallback, with NO-GO -> P_assoc disabled and the M3 lifecycle marks
-    topology = NOT_ESTIMABLE + production STOP, while analysis continues F/marks on a DETERMINATE graph
-    (analysis_graph_rule = primary/bead-disjoint);
-  * an exact-key, typed candidate-receipt schema.
-
-STATUS: SYNTHETIC_NULL_CANDIDATE_ACCEPTED / CLUSTER_ASSETS_UNBOUND / NOT_FROZEN (design accepted 2026-08-19;
-cluster assets bound only after Lane A / preparation; final freeze is a separate user sign-off). Items that
-change scientific release (canonical panel38 exact-38/exact-1000 enforcement; real p_geom(L=1200)<=0.01
-execution) are DEFERRED to the future actual-null runner's single final evaluator, not enforced here. This
-module NEVER calls gmx / martinize2 (there is no
-subprocess import), reads no real trajectory, and produces no real scientific null value. The packing-radii
-bytes + M3 resolver, the 38-row cg_mono manifest, and the s1-s6 actual boxes are cluster assets bound only
-after Lane A / preparation. Excludes SASA / H0.
-"""
+"""Checks of the random-placement reference on constructed data."""
 from __future__ import annotations
 
 import hashlib
@@ -33,7 +9,7 @@ STATUS = "SYNTHETIC_NULL_CANDIDATE_ACCEPTED / CLUSTER_ASSETS_UNBOUND / NOT_FROZE
 SCHEMA = "adapted-m3-association-null-verifier-v0.1"
 CANDIDATE_RECEIPT_SCHEMA = "adapted-m3-association-null-candidate-v0.3"
 
-NULL_SEED_NAMESPACE = "adapted-m3-association-null-v0.2-20260819"   # fixed; date is a protocol id
+NULL_SEED_NAMESPACE = "adapted-m3-association-null-v0.2-20260819"
 SEED_DERIVATION = "sha256(namespace\\0sequence\\0ordinal)[:8] big-endian ; seed = 1 + value % (2**31 - 2)"
 _SEED_MOD = 2 ** 31 - 2
 GOLDEN_SEEDS = {("AMF", 0): 1650411872, ("YWK", 999): 1393654389}
@@ -41,11 +17,11 @@ GOLDEN_SEEDS = {("AMF", 0): 1650411872, ("YWK", 999): 1393654389}
 SAMPLES_PER_SEQUENCE = 1000
 N_SEQUENCES = 38
 N_MOLECULES = 1200
-N_BOXES = 6                                        # s1..s6 (master-plan M3-8)
+N_BOXES = 6
 INSERT_RADIUS_NM = 0.21
 BOX_ROUNDTRIP_TOL_NM = 1e-4
 
-P_NULL_CONF = 0.95                                 # one-sided
+P_NULL_CONF = 0.95  # one-sided
 P_NULL_MAX_UPPER = 0.01
 P_NULL_ALLOWED_X_AT_1000 = 4
 F_TAIL_B = 1000
@@ -53,12 +29,12 @@ F_TAIL_ALPHA = 0.01
 STATE_PRIORITY = ("NA_technical", "P", "F", "D")
 PRIMARY_RULE = "bead_disjoint_matching_ge_2"
 BACKUP_RULE = "residue_disjoint_matching_ge_2"
-BACKUP_ACTIVATION = "global_all_38_only_if_primary_fails_pre_registered_P_null_gate"   # contract L36
-F_TAIL_NONDEGENERACY = "min_achievable_p_geom_at_L_1200_le_0.01"                       # contract L73
+BACKUP_ACTIVATION = "global_all_38_only_if_primary_fails_pre_registered_P_null_gate"
+F_TAIL_NONDEGENERACY = "min_achievable_p_geom_at_L_1200_le_0.01"
 
 
 class NullVerifierError(Exception):
-    """Fail-closed refusal in the synthetic null verifier."""
+    pass
 
 
 def _require(cond, err):
@@ -67,7 +43,7 @@ def _require(cond, err):
 
 
 def _is_int(x):
-    return type(x) is int                          # rejects bool (type(True) is bool)
+    return type(x) is int
 
 
 def _digest(value):
@@ -75,25 +51,22 @@ def _digest(value):
                                      ensure_ascii=False, allow_nan=False).encode("utf-8")).hexdigest()
 
 
-# ---- seed derivation (exact mirror of association_null.py:_seed) --------------------------------------
 def derive_seed(sequence, ordinal, namespace=NULL_SEED_NAMESPACE):
     _require(isinstance(namespace, str) and namespace, "namespace_empty")
     _require(isinstance(sequence, str) and sequence, "sequence_empty")
-    _require(_is_int(ordinal) and 0 <= ordinal < SAMPLES_PER_SEQUENCE, "ordinal_out_of_range")   # 0..999
+    _require(_is_int(ordinal) and 0 <= ordinal < SAMPLES_PER_SEQUENCE, "ordinal_out_of_range")
     payload = ("%s\0%s\0%d" % (namespace, sequence, ordinal)).encode("ascii")
     value = int.from_bytes(hashlib.sha256(payload).digest()[:8], "big")
     return 1 + value % _SEED_MOD
 
 
 def box_index_for_ordinal(ordinal):
-    """s1-s6 box map: box = s{1 + ordinal % 6}. Returns the 1-based box index (1..6)."""
+    """s1-s6 box map: box = s{1 + ordinal % 6}."""
     _require(_is_int(ordinal) and 0 <= ordinal < SAMPLES_PER_SEQUENCE, "ordinal_out_of_range")
     return 1 + ordinal % N_BOXES
 
 
 def seed_box_grid_digest(sequences):
-    """Build the 38x1000 (seed, box) grid, enforce global seed uniqueness, verify the golden anchors, and
-    return a canonical digest. `sequences` = canonical panel38 order (exactly 38 unique strings)."""
     _require(isinstance(sequences, list) and len(sequences) == N_SEQUENCES, "sequences_count_ne_38")
     _require(len(set(sequences)) == N_SEQUENCES, "sequences_not_unique")
     grid, seen = [], {}
@@ -112,8 +85,6 @@ def seed_box_grid_digest(sequences):
 
 
 def assert_seeds_disjoint(sequences, other_seed_sets):
-    """Verify the 38x1000 null seeds do not intersect any provided production seed set (e.g. M3-1368 /
-    M2.1-B2-684). The real production sets are cluster assets; pass them at binding time."""
     _require(isinstance(other_seed_sets, dict), "other_seed_sets_not_dict")
     null_seeds = {derive_seed(s, o) for s in sequences for o in range(SAMPLES_PER_SEQUENCE)}
     for name, other in other_seed_sets.items():
@@ -122,7 +93,6 @@ def assert_seeds_disjoint(sequences, other_seed_sets):
     return len(null_seeds)
 
 
-# ---- P-null: one-sided Clopper-Pearson upper bound ---------------------------------------------------
 def _binom_cdf(x, n, p):
     """P(K <= x) for K ~ Binomial(n, p), stable via lgamma-based log-pmf."""
     if p <= 0.0:
@@ -138,7 +108,6 @@ def _binom_cdf(x, n, p):
 
 
 def clopper_pearson_upper(x, n, conf=P_NULL_CONF):
-    """One-sided (conf) upper bound: the U solving BinomCDF(x; n, U) = 1 - conf (bisection, no interpolation)."""
     _require(_is_int(x) and _is_int(n) and n > 0 and 0 <= x <= n, "cp_bad_x_n")
     _require(isinstance(conf, float) and 0.0 < conf < 1.0, "cp_bad_conf")
     if x == n:
@@ -147,7 +116,7 @@ def clopper_pearson_upper(x, n, conf=P_NULL_CONF):
     lo, hi = 0.0, 1.0
     for _ in range(200):
         mid = (lo + hi) / 2.0
-        if _binom_cdf(x, n, mid) > alpha:          # CDF is decreasing in p
+        if _binom_cdf(x, n, mid) > alpha:  # CDF is decreasing in p
             lo = mid
         else:
             hi = mid
@@ -155,8 +124,6 @@ def clopper_pearson_upper(x, n, conf=P_NULL_CONF):
 
 
 def p_null_gate(x_by_sequence, n=SAMPLES_PER_SEQUENCE):
-    """Per-sequence P-null verdict. Each sequence PASSES iff its one-sided 95% CP upper <= 0.01
-    (equivalently x <= 4 at n=1000). Returns {primary_ok, per_sequence:{seq:{x,upper,pass}}}."""
     _require(isinstance(x_by_sequence, dict) and x_by_sequence, "x_by_sequence_empty")
     per, ok = {}, True
     for seq, x in x_by_sequence.items():
@@ -169,21 +136,18 @@ def p_null_gate(x_by_sequence, n=SAMPLES_PER_SEQUENCE):
     return {"primary_ok": ok, "n": n, "per_sequence": per}
 
 
-# ---- F-tail: conservative Monte-Carlo exceedance -----------------------------------------------------
+# F-tail: conservative Monte-Carlo exceedance
 def f_tail_p_geom(observed_largest, null_largest, b=F_TAIL_B):
-    """p_geom = (1 + #{null_largest >= observed}) / (B + 1). Ties count in the UPPER tail (>=); no
-    quantile interpolation. `null_largest` must have exactly B entries."""
+    """p_geom = (1 + #{null_largest >= observed}) / (B + 1)."""
     _require(_is_int(observed_largest) and 0 <= observed_largest <= N_MOLECULES, "observed_largest_bad")
     _require(isinstance(null_largest, list) and len(null_largest) == b, "null_largest_len_ne_B")
     for v in null_largest:
         _require(_is_int(v) and 0 <= v <= N_MOLECULES, "null_largest_value_bad")
-    count = sum(1 for v in null_largest if v >= observed_largest)      # >= : ties in upper tail
+    count = sum(1 for v in null_largest if v >= observed_largest)  # >= : ties in upper tail
     return (1 + count) / (b + 1)
 
 
-# ---- raw state (priority) ----------------------------------------------------------------------------
 def raw_state(*, technical_na, p_assoc_enabled, winding_rank_gt0, p_geom, alpha=F_TAIL_ALPHA):
-    """Raw instantaneous state by frozen priority NA_technical > P > F > D."""
     for flag in (technical_na, p_assoc_enabled, winding_rank_gt0):
         _require(isinstance(flag, bool), "state_flag_not_bool")
     _require(isinstance(p_geom, float) and math.isfinite(p_geom), "p_geom_not_finite")
@@ -196,12 +160,7 @@ def raw_state(*, technical_na, p_assoc_enabled, winding_rank_gt0, p_geom, alpha=
     return "D"
 
 
-# ---- global primary -> backup -> NO-GO fallback (with dual NO-GO semantics) ---------------------------
 def select_rule(primary_all38_pass, backup_all38_pass):
-    """Global rule selection (never per-sequence switching). On dual failure (NO-GO): P_assoc is disabled and
-    the M3 lifecycle marks topology = NOT_ESTIMABLE + production STOP, BUT analysis may still compute F/marks --
-    and that analysis is pinned to a DETERMINATE graph: analysis_graph_rule = the PRIMARY (bead-disjoint) rule.
-    (Without a pinned graph, "continue F" would be undefined.)"""
     for flag in (primary_all38_pass, backup_all38_pass):
         _require(isinstance(flag, bool), "fallback_flag_not_bool")
     if primary_all38_pass:
@@ -211,13 +170,12 @@ def select_rule(primary_all38_pass, backup_all38_pass):
     else:
         active, analysis_rule, p_enabled, topo, prod = "P_assoc_NO_GO", PRIMARY_RULE, False, "NOT_ESTIMABLE", "STOP"
     return {"active_rule": active, "per_sequence_rule_switching": False,
-            "P_assoc_enabled": p_enabled,                              # false only on dual failure
-            "analysis_graph_rule": analysis_rule,                      # determinate graph for F/marks (primary on NO-GO)
-            "analysis_continue_F_and_marks": True,                     # analysis contract, always
+            "P_assoc_enabled": p_enabled,
+            "analysis_graph_rule": analysis_rule,
+            "analysis_continue_F_and_marks": True,
             "lifecycle_topology": topo, "production": prod}
 
 
-# ---- exact-key, typed candidate-receipt schema -------------------------------------------------------
 _UNBOUND = "CLUSTER_ASSETS_UNBOUND"
 _RECEIPT_EXACT_KEYS = {
     "schema", "status", "namespace", "seed_derivation", "ordinal_range", "box_map",
@@ -228,7 +186,6 @@ _RECEIPT_EXACT_KEYS = {
 
 
 def validate_candidate_receipt(receipt):
-    """Exact-key, typed validation of a synthetic candidate receipt. Fail-closed; returns a digest."""
     _require(isinstance(receipt, dict), "receipt_not_dict")
     _require(set(receipt.keys()) == _RECEIPT_EXACT_KEYS, "receipt_key_set_ne")
     _require(receipt["schema"] == CANDIDATE_RECEIPT_SCHEMA, "schema_ne")
@@ -280,7 +237,7 @@ def validate_candidate_receipt(receipt):
     _require(isinstance(ca, dict) and set(ca) == {"packing_radii", "cg_mono_manifest", "actual_boxes_s1_s6"},
              "cluster_assets_keys_ne")
     for k, v in ca.items():
-        _require(v == _UNBOUND, "cluster_asset_bound_in_candidate:%s" % k)   # must be UNBOUND in a candidate
+        _require(v == _UNBOUND, "cluster_asset_bound_in_candidate:%s" % k)
 
     _require(receipt["exclusions"] == ["H0", "SASA", "real_scientific_value",
                                        "real_trajectory", "remote_gmx_execution"], "exclusions_ne")
@@ -288,7 +245,6 @@ def validate_candidate_receipt(receipt):
 
 
 def candidate_receipt_template():
-    """The canonical (all-cluster-assets-UNBOUND) candidate receipt this verifier accepts."""
     return {
         "schema": CANDIDATE_RECEIPT_SCHEMA, "status": STATUS, "namespace": NULL_SEED_NAMESPACE,
         "seed_derivation": SEED_DERIVATION, "ordinal_range": [0, SAMPLES_PER_SEQUENCE - 1],

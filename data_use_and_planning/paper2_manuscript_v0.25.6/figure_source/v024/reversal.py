@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plot the paired WFD bead-assignment contrast. Run: python -B reversal.py"""
+"""Plot the paired WFD bead-assignment contrast."""
 import csv
 from pathlib import Path
 from statistics import fmean
@@ -53,7 +53,6 @@ def read_rows(file, keys, expected):
 
 
 def checked_values():
-    # Use directly measured O (a conditional average), not mean I / mean U.
     levels = read_rows("levels.tsv", ("model", "start", "arm"), 12)
     diff = read_rows("differences.tsv", ("model", "start"), 6)
     comp = read_rows("composition.tsv", ("model", "packing"), 8)
@@ -96,7 +95,6 @@ def heading(ax, letter, title, dy):
 
 
 def level_panel(ax, key, arm):
-    """Offsets are fixed by packing, never obtained from the response."""
     ymax = 40 if key == "O" else 100
     step = 10 if key == "O" else 20
     ax.set(xlim=(0, 2), ylim=(0, ymax))

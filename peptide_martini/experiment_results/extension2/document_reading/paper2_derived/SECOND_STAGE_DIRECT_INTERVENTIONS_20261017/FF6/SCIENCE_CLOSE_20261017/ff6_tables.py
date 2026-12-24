@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Literal A/H/OFF member response tables; fixed FKF-A, never rejudge old OFF."""
+"""Response tables of the FF6 arms A, H and OFF."""
 import argparse
 import csv
 import hashlib
@@ -54,7 +54,6 @@ def build(a_path,h_path,off_path,out):
                 **means,'three_start_ranges':{k:[min(r[k] for r in rows),max(r[k] for r in rows)] for k in ('A','H','OFF','H_minus_A','OFF_minus_A','H_minus_OFF')},
                 'r_mean':signed_ratio(means['H_minus_A'],means['OFF_minus_A']),
                 'denominator_stable_same_sign':stable,'ratio_interpretation':'SIGNED_DESCRIPTION_ONLY_NO_EQUIVALENCE' if stable else 'DENOMINATOR_UNSTABLE_NO_INTERPRETATION'})
-      # Site counts currently exist only for H; no fabricated A/OFF values.
       for name,row in H.items():counts.append({'run':name,'window':window,'arm':'H',**row['count_layers'][window],
                                             'A_OFF_site_counts':'NOT_READ_IN_THIS_SCOPE'})
     result={'schema':'paper2-ff6-three-arm-response-v1','status':'COMPLETE_SCIENCE_TABLES_PENDING_ROOT_ACCEPTANCE','n_H_runs':6,

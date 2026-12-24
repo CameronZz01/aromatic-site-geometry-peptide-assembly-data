@@ -1,4 +1,4 @@
-"""Summarize archived frame totals only at the fixed P0-C levels. No fitting or resampling."""
+"""Average the per-frame surface areas of each run and compute the contrasts between arms."""
 from sasa import HERE, read, dump, sha, np, json, sys, GRID, PROBES, SINGLE, DOUBLE, MAIN, REF, REF_SHA256
 import csv, gzip, io, math
 
@@ -9,7 +9,6 @@ GROUPS = ["total","aro","other","BB","D","K","W","F"]
 KPI = [f"{group}_{metric}" for group in GROUPS for metric in ("self","full","buried","buried_pct")]
 KPI += ["aro_share_pct","aro_minus_other_buried_pp"]
 def frame_area(z,p,n):
-    """Group names are indexed directly by the -output selections. No group is inferred from the old S91a table."""
     labels=list(map(str,z["labels"]))
     v={}
     for ext in ("self","full"):
@@ -32,7 +31,6 @@ def frame_area(z,p,n):
     return v
 
 def summarize(main_only=False):
-    # Local verbatim copy of the v0.27.2 aggregation_propensity.tsv table (whole-box reference only).
     assert sha(REF)==REF_SHA256,REF
     top=read(HERE/"topology.tsv")
     ap={(r["sequence"],r["arm"],int(r["start"])):r for r in read(REF) if r["beads"]=="adapted"}

@@ -1,17 +1,5 @@
 #!/usr/bin/env python3
-"""Early fine grid for the G4 operation arms: 0-50 ns, one frame every 100 ps (501 frames per run).
-
-Same per-frame quantities, array names and dtypes as org_arrays_extract.py (v2), from the same unchanged original
-functions and first-paper graph code.  No signed read exists on this grid, so the acceptance test is different: every
-frame that the fine grid shares with the already regressed 1 ns arrays (0 ps and 0.5, 1.5 ... 49.5 ns, 51 frames per
-run) must be identical in every stored array.  A run counts only with status OVERLAP_EXACT.
-
-Raw arrays only: no window statistic is computed here.  md.xtc is opened read-only and its sha256 is checked over the
-whole file by the frozen scanner.  Writes only under --out.
-
-usage: org_arrays_early.py --base org_arrays_extract_v2.py --package PKG --plan PLAN_G4.json --ref OUT_V2 --out OUTDIR
-                           [--runs RID,RID] [--workers N] [--smoke K]
-"""
+"""Early fine grid of the KWW and WKW runs with modified dihedrals: 0-50 ns, one frame every 100 ps."""
 import argparse
 import concurrent.futures
 import datetime
@@ -26,8 +14,8 @@ import time
 from pathlib import Path
 
 SCHEMA = 'p2-org-arrays-early-v1'
-BASE_SHA256 = '210afb70242c4e7485147d6c40107434d73bb035feca8abb5b0b19a84ae02bcd'    # org_arrays_extract.py v2
-STRIDE, LAST = 5, 2500                           # XTC frames are 20 ps apart: every 100 ps up to 50 ns
+BASE_SHA256 = '13e30fc50e7eabbbd92655f6ed6ff8ce3b2e6affaa4e86fa7c6904c9421db2cc'
+STRIDE, LAST = 5, 2500
 FIXED = ('frame_index', 'time_ps', 'box_nm', 'P', 'lcc', 'comp_label', 'd_nm', 'n_site0', 'n_site1', 'n_shared', 'phi_deg')
 RAGGED = (('comp_ptr', ('comp_size', 'comp_rank', 'comp_finite')), ('eg_ptr', ('eg_u', 'eg_v')), ('sk_ptr', ('sk_key',)))
 
@@ -143,7 +131,6 @@ def extract(job):
     need(set(A) == set(B.ARRAYS) and A['comp_ptr'][-1] == len(comp) and A['eg_ptr'][-1] == len(eg)
          and A['sk_ptr'][-1] == len(A['sk_key']), 'array_set_or_offsets_ne')
 
-    # overlap with the regressed 1 ns arrays: every shared frame identical in every array
     ref_path = Path(ref_dir) / (r['run'] + '.npz')
     ref_meta = json.loads((Path(ref_dir) / (r['run'] + '.json')).read_bytes())
     need(ref_meta['status'] == 'REGRESSION_EXACT' and B.file_sha(ref_path) == ref_meta['npz']['sha256']

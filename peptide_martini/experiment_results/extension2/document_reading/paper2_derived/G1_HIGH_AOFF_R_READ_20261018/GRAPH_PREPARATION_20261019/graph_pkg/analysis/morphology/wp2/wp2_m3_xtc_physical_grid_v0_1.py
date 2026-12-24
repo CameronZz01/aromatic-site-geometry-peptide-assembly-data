@@ -1,15 +1,4 @@
-"""Strict physical XTC time-grid evidence shared by M3 smoke and production.
-
-The public producer is path-only.  It runs exactly ``gmx check -f <xtc>`` and
-independently scans every XTC/XDR frame header from the bound physical file.
-GROMACS progress output is deliberately treated as a sparse progress display,
-not as a complete frame list.  Complete-grid authority comes from the XTC
-headers, while the fixed ``gmx check`` transcript must independently report the
-same frame count, cadence, atom count, first frame, and last frame.
-
-No trajectory coordinates are decoded, no third-party package is imported, and
-this module never opens an output file.
-"""
+"""Check the time grid of an XTC file from gmx check and from its frame headers."""
 from __future__ import annotations
 
 import hashlib
@@ -38,7 +27,7 @@ _SUMMARY_RE = re.compile(
 
 
 class XtcPhysicalGridError(Exception):
-    """Fail-closed refusal in physical XTC grid validation."""
+    pass
 
 
 def _require(condition, reason):
@@ -102,7 +91,6 @@ class _HashedReader:
 
 def _scan_stream(stream, size, *, expected_size, expected_sha256, expected_frames,
                  expected_step_delta, expected_time_delta_ps):
-    """Private pure core used by both path validation and deterministic tests."""
     _exact_int(size, "xtc_size")
     _exact_int(expected_size, "expected_xtc_size", positive=True)
     _require(size == expected_size, "xtc_size_ne_expected")
@@ -287,10 +275,6 @@ def _scan_path(path, **expected):
 def capture_and_verify_xtc_grid(*, xtc_path, gmx_realpath, cwd, xtc_relpath, evidence_env,
                                 expected_size, expected_sha256, expected_frames,
                                 expected_step_delta, expected_time_delta_ps):
-    """Produce physical grid evidence using only bound paths and a fixed read-only command.
-
-    There is intentionally no runner, transcript, stdout, or times-text parameter.
-    """
     _canonical_absolute_file(xtc_path, "xtc_path")
     _canonical_absolute_file(gmx_realpath, "gmx_realpath")
     _require(os.access(gmx_realpath, os.X_OK), "gmx_realpath_not_executable")
@@ -335,7 +319,6 @@ def capture_and_verify_xtc_grid(*, xtc_path, gmx_realpath, cwd, xtc_relpath, evi
 
 
 def validate_persisted_xtc_grid(*, xtc_path, evidence_path):
-    """Read an evidence file by path, then rehash and rescan its physical XTC."""
     _canonical_absolute_file(evidence_path, "xtc_evidence_path")
     with open(evidence_path, "rb") as stream:
         raw_evidence = stream.read()

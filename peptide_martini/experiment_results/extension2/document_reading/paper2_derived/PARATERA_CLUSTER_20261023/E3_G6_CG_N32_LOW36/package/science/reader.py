@@ -1,4 +1,4 @@
-"""E3 G6 N32 reader: M2/M3-specific aromatic sites, no large-box graph/R transfer."""
+"""Read the 32-peptide WFD and WDF boxes of both coarse-grained models."""
 import json
 from pathlib import Path
 import reader_frozen as R

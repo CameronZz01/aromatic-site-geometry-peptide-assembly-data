@@ -1,4 +1,4 @@
-"""How does the large cut result depend on minimum part size? Shared rules across all windows."""
+"""Dependence of the large-cut result on the minimum part size, with the same rules in all windows."""
 from track import *
 from P0b.roles import classify,BIG
 tr=pd.read_table(OUT/'trace.tsv').query('nm==.6 and lo>0')

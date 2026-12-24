@@ -43,7 +43,7 @@
     {
       "id": "ciaa__X24Y08__AA_F__NEAR__A__p1",
       "path": "coordinates/ciaa__X24Y08__AA_F__NEAR__A__p1/COORDINATE_MANIFEST.json",
-      "sha256": "beefa0344a27c2a39d96f94b3b661567b8347646c97cceccb7cf6b18a57d89f7",
+      "sha256": "71c15fde8fb88d5217873d23968ff8dafd9f43b94f24534ef2040b8063806284",
       "config": "AA-F",
       "configuration": "AA-F",
       "arm": "near",
@@ -52,7 +52,7 @@
     {
       "id": "ciaa__X24Y08__AA_F__FAR__A__p1",
       "path": "coordinates/ciaa__X24Y08__AA_F__FAR__A__p1/COORDINATE_MANIFEST.json",
-      "sha256": "a3ab303380572f696ed936980d32dca6ecbe518833364a2801a8aeba3f7f1b06",
+      "sha256": "b37b17dbdba013166f27f00e909c903cd0a41f2ce46ff04a7319fb4b48545477",
       "config": "AA-F",
       "configuration": "AA-F",
       "arm": "far",
@@ -75,6 +75,6 @@
   ],
   "source_manifest_sha256": "8da3992fbfc9ed1963bb2fb9dbcf3098d122a7c8a76e9c76f147b7aaeaaa039a",
   "extraction_fixed_sha256": "adefc8d91ce1d61a7d5423182849609d376abc37cad4989f64557b54c24372ba",
-  "extractor_sha256": "98677bd33f62a2880f271c3613bc6e69f669eca91f571de48a1cd0604c3829dd",
+  "extractor_sha256": "19ac90913b68f68403affeb3ae78bcd9690a34a0ddc31cc5062f5c99504f6331",
   "scientific_population_outputs": false
 }

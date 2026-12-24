@@ -1,8 +1,4 @@
-"""Local inspectable 72-AA/180-CG contract. No launch or scientific read CLI.
-
-This binds the original v2 rules, rather than sealing/adopting them. A new
-heavy-only symmetric-terminal observer is explicit; it does not rename atoms.
-"""
+"""Run list of the 72 atomistic and 180 coarse-grained single-peptide runs."""
 from __future__ import annotations
 import argparse
 import hashlib
@@ -18,11 +14,11 @@ ROLES = ("genion", "velocity", "nvt", "npt", "production")
 PINS = {
     "starts_v0_1/MANIFEST.json": "83ddcf2594356ed8880f6063d7db358ae6bb6356d0bda5794712c87c51ab19b4",
     "cg_starts_v0_1/CONFIGURATION_BINDINGS.json": "f5e5b2439cd549d07f2f7ea88137c0431f8ca5d11bc65bb9d32a0e74def6ffb8",
-    "mono_bin_contract.py": "3498379738871f0ffa443ae3f87f2f63a919a2ea14607172688e6af897ce978f",
-    "mono_sampling_diagnostics.py": "574111bb437cd5c514b58792259e5464e153b165a3c4741e0c68d185bd9ce15e",
-    "mono_distribution_statistics.py": "27cbe363f430b8eb3b656bc477eb59cbe41ff55a8212377d42e5916131d7882f",
-    "readiness_v0_1_20261007/mono_native_projection_v0_1.py": "74ff5123d1edbd065b5ab5a967cf1f03bd1dc748db815d3d9e501a39dce5c23a",
-    "readiness_v0_1_20261007/mono_physical_pbc_v0_1.py": "c15ef52be910f08fa058b52e0404ac16209f0533d028a04f12b6ecd26899b201",
+    "mono_bin_contract.py": "716e2fda4e46215f8f54bb4c7d4d5c4f8eec2f1383a3fef3c615984b11a64138",
+    "mono_sampling_diagnostics.py": "b149e12f9fea4eca03dec6d53e638fb76af39ac3caa263005952e7fea3ba0290",
+    "mono_distribution_statistics.py": "f8e9646f3970a88ed0d0934126cb14334039494f68d8b92fff44747d6a7b6cf4",
+    "readiness_v0_1_20261007/mono_native_projection_v0_1.py": "d0677ad6b76bded0200e0e8b37635d7b3be2f2d4e086ff3ff2a28fbff812e431",
+    "readiness_v0_1_20261007/mono_physical_pbc_v0_1.py": "9b9b1ed68ed9e6b9a712fc024d0540a5d8631b782c5e7f6342e78c39d317f0f2",
 }
 PROTOCOL_SHA = "aa17afdf315c309ec3ee396dc5a9e0f5d06e17df56822f4dc1a82546ba7c2e78"
 
@@ -53,7 +49,6 @@ def run_id(sequence, configuration, start):
 
 
 def seed_stream(sequence, configuration, start):
-    # The four predeclared k values share random numbers ONLY in this group.
     family = "M3-paired" if configuration.startswith("M3-") else configuration
     return sequence + "/" + family + "/" + start
 

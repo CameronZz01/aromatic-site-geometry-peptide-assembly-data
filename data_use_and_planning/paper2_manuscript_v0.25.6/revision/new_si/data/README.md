@@ -1,6 +1,6 @@
 # Source data for Tables S66–S75
 
-Tab-separated text in UTF-8. The files contain run or event summaries, not trajectories. The accompanying [check](../check.py) recalculates table entries from those summaries. Run with Python 3.10 or later, no extra packages: `python3 -B check.py` from the parent folder to check the section extract or `python3 -B check.py ../../supporting_information.md` to check the merged document. Empty or NA cells indicate unavailable or inapplicable fields; zero is a measurement. Unless noted, shares are fractions and times are in ns; columns ending in ps use ps.
+Tab-separated text in UTF-8. The files contain run or event summaries, not trajectories. The accompanying [check](../check.py) recalculates table entries from those summaries. Run with Python 3.10 or later, no extra packages: `python3 -B check.py` from the parent folder compares them with the printed rows in `../si_tables_S66_S88.md`. Empty or NA cells indicate unavailable or inapplicable fields; zero is a measurement. Unless noted, shares are fractions and times are in ns; columns ending in ps use ps.
 
 ## WFD bead assignments and sequence comparisons
 

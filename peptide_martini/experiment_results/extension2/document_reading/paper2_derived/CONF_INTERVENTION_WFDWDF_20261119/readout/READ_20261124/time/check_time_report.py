@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Independent arithmetic audit of fixed time tables; never opens raw arrays.
-
-No adapter, registered reader, or core counting/statistics function is imported.
-This checks published N/Y/X block aggregates, not raw-frame-to-block assignment.
-"""
+"""Check the arithmetic of the time tables."""
 import hashlib
 import json
 import math
@@ -117,7 +113,6 @@ def desc(xs):
 
 
 def check_text(a, text, all_books, recs, freqs):
-    """Parse every numeric display row; compare its printed precision independently."""
     win = cfg = None
     seen = dict(rows=0, arm_summaries=0, response_summaries=0, identities=0, configuration_differences=0)
     summary_books = {}

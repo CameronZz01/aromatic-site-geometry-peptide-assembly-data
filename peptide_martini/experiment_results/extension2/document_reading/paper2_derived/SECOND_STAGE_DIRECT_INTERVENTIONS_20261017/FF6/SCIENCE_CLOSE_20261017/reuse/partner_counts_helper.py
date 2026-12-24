@@ -1,8 +1,4 @@
-"""G4 integer-valued float time interface repair; original count math unchanged.
-
-The existing exact 350-time grid gate runs before the two integer range calls.
-No time is rounded; export times and old digests remain unchanged.
-"""
+"""Partner counts per peptide and frame on the 350-frame grid."""
 from numbers import Integral
 
 COUNT_FIELDS = (
@@ -57,8 +53,6 @@ def partner_counts_from_residue_keys(n, residue_keys):
                union_identity_residual_sum=sums[4]-sums[0]-sums[1]+sums[2],
                contact_identity_residual_sum=sums[5]-sums[4]-(sums[5]-sums[3])-sums[2],
                identity_residual_max_per_peptide=0, ordering_violation_count=0)
-    # Private operands never appear in the new exported frame. They support the
-    # original NumPy O arithmetic order in the payload, rather than a new mean.
     return out, partners, len(keys), edges
 
 
@@ -83,7 +77,6 @@ def summarize_counts(rows, n, expected_times_ps):
     check(bool(rows), "counts_window_empty")
     for row in rows:
         validate_count_frame(row, n)
-    # All N peptides and every planned frame, including zero-contact frames.
     out = {"n_molecules": n, "planned_frames": len(expected_times_ps),
            "valid_frames": len(rows), "technical_missing_frames": 0,
            "all_peptide_frames": n*len(rows)}

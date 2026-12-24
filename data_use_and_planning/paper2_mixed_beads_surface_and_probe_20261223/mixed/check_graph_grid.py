@@ -1,7 +1,4 @@
-"""Independent fixed-frame graph audit. Offline, diagnostic only.
-
-python3 -B check_graph_grid.py raw/Final01.json
-"""
+"""Check the contact graphs of fixed frames with separate code."""
 import argparse
 from collections import Counter, defaultdict
 from itertools import combinations, product
@@ -19,13 +16,10 @@ NB = 12
 
 
 def bead_pairs(x, box):
-    """Periodic cell list, with independent minimum-image distance checks."""
     ncell = np.floor(box / CUTOFF).astype(int)
     require(np.all(ncell >= 3), "insufficient cells for half-neighborhood traversal")
     nx, ny, nz = ncell.tolist()
     bins = defaultdict(list)
-    # Cell widths are at least the cutoff. No tree or trajectory rewrapping
-    # is used to compute distances; only the cell numbers are made periodic.
     cells = np.floor(x / (box / ncell)).astype(int) % ncell
     for atom, cell in enumerate(cells.tolist()):
         bins[tuple(cell)].append(atom)
@@ -94,7 +88,6 @@ def check_frame(fr, sample, arm):
     uv = bead_pairs(xyz, box)
     edges, G_count, U, I, one, O = independent(uv)
 
-    # Production comparisons. Compare integer counts before dividing by 600.
     i, j = rd.links(xyz, box, NB, N, CUTOFF)
     require(len(i) == len(edges) and set(zip(i, j)) == edges, (tag, "direct edges"))
     mat = rd.coo_matrix((np.ones(len(i)), (i, j)), shape=(N, N))

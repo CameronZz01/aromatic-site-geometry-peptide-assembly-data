@@ -1,16 +1,5 @@
 #!/usr/bin/env python3
-"""Stage 2.1: Build corrected Figure 1 (178 mm wide, Arial >= 7 pt, editable SVG/PDF + 600 dpi PNG).
-
-Key Stage 2.1 scientific fixes:
-  - Panel a uses GROMACS-verified AA conformers (extended: d=1.10 nm, phi=-167.6 deg vs CG ref -167.7 deg;
-    compact: d=0.60 nm, phi=+2.5 deg) overlaid with EXACT production WFD_A.itp Martini 3 beads:
-    ONLY 5 ring beads (4, 5, 6, 9, 10) undergo TC5 -> SC4; bead 4 (Trp SC3) is explicitly marked as a
-    virtual site; unchanged aromatic beads (2: TC4, 3: TN6d, 8: SC4) keep distinct teal shading so the
-    4-bead torsion (2-1-7-8) is visibly disjoint from the 5 ring substitutions.
-  - Removes the misleading 'remove torsion ->' arrow between the two AA conformers; labels them strictly
-    as 'Extended AA conformer' and 'Compact AA conformer' and reports CG ensemble means separately below.
-  - Panel c reads from the immutable v0.28.4 600-dpi source boxes via fig1c_boxes_600dpi.png.
-"""
+"""Draw Figure 1 (178 mm wide; SVG, PDF and 600-dpi PNG)."""
 import json
 from pathlib import Path
 
@@ -35,7 +24,7 @@ BLUE, NAVY, ORANGE, TEAL, AMBER, CORAL = "#205A80", "#193852", "#B75225", "#2E7D
 LIGHT_BLUE, GOLD_BOX = "#6FA6D6", "#D88C28"
 
 W_PT = 178.0 * 72.0 / 25.4  # 504.57 pt
-H_PT = 396.0                # 139.7 mm (full uncropped 4 boxes + crisp bottom margin)
+H_PT = 396.0
 
 font_manager.findfont("Arial", fallback_to_default=False)
 plt.rcParams.update({
@@ -92,7 +81,6 @@ def main():
     def frule(x1, y, x2, col=RULE, lw=0.7):
         fig.add_artist(Line2D([x1 / W_PT, x2 / W_PT], [1.0 - y / H_PT] * 2, color=col, lw=lw))
 
-    # --- Panel a: AA conformers overlaid with exact production Martini 3 beads (NO CG operation arrow!) ---
     ftext(4, 15, "a", weight="bold", fontsize=11.0)
     ftext(17, 15, "WFD conformers and production AA–CG mapping", weight="bold", fontsize=9.1)
 
@@ -105,7 +93,6 @@ def main():
     ax_ext.text(0.98, 0.96, "Asp", transform=ax_ext.transAxes, ha="right", weight="bold", fontsize=7.9, color="#A84B32")
     ax_ext.text(0.98, 0.02, "Phe", transform=ax_ext.transAxes, ha="right", weight="bold", fontsize=7.9, color=BLUE)
 
-    # Subtle vertical dashed divider separating the two AA conformers (no misleading operation arrow!)
     fig.add_artist(Line2D([151 / W_PT, 151 / W_PT], [1.0 - 140 / H_PT, 1.0 - 28 / H_PT],
                           color="#DCE3E8", lw=0.7, ls=(0, (2.5, 2.5))))
 
@@ -117,7 +104,6 @@ def main():
     ax_cmp.text(0.02, 0.02, "Trp", transform=ax_cmp.transAxes, weight="bold", fontsize=7.9, color=BLUE)
     ax_cmp.text(0.98, 0.02, "Asp", transform=ax_cmp.transAxes, ha="right", weight="bold", fontsize=7.9, color="#A84B32")
 
-    # Conformer sub-captions (exact GROMACS-verified dihedrals and mapped separations)
     ftext(76, 127, "Extended AA conformer", ha="center", weight="bold", fontsize=8.1)
     ftext(76, 137, f"d = {m_ext['d_mapped_nm']:.2f} nm · φ = {fmt_deg(m_ext['torsion_2_1_7_8_gmx_deg'])}",
           ha="center", fontsize=7.5, color=MID)
@@ -125,11 +111,9 @@ def main():
     ftext(226, 137, f"d = {m_cmp['d_mapped_nm']:.2f} nm · φ = {fmt_deg(m_cmp['torsion_2_1_7_8_gmx_deg'])}",
           ha="center", fontsize=7.5, color=MID)
 
-    # Separate CG ensemble mean line (explicitly distinguished from AA snapshots above)
     ftext(151, 150, "CG ensemble means: 1.12 nm (torsion retained) vs 0.60 nm (removed)",
           ha="center", fontsize=7.3, color=INK, style="italic")
 
-    # Two-row chemical bead legend bar matching exact production WFD_A.itp vs PEP_0.itp
     ax_leg = pt_ax(fig, 4, 156, 296, 27)
     ax_leg.set_xlim(0, 296)
     ax_leg.set_ylim(0, 27)
@@ -160,10 +144,8 @@ def main():
                 ax_leg.plot([x0 - 2.5, x0 + 6.5], [y_l, y_l], color=col, lw=1.35, ls=(0, (2.6, 1.6)))
                 ax_leg.text(x0 + 9.5, y_l, lbl, va="center", fontsize=7.0, color=INK)
 
-    # Subtle vertical separator between a and b
     fig.add_artist(Line2D([304 / W_PT, 304 / W_PT], [1.0 - 184 / H_PT, 1.0 - 6 / H_PT], color=RULE, lw=0.6))
 
-    # --- Panel b: Counting rule with FULL paper notation (N_W, N_F, L, I, U, U-I, I/U) ---
     ftext(312, 15, "b", weight="bold", fontsize=11.0)
     ftext(325, 15, "Aromatic partners of one peptide", weight="bold", fontsize=9.1)
 
@@ -219,7 +201,6 @@ def main():
     # Horizontal divider above Panel c
     frule(4, 191, W_PT - 4, MID, 0.7)
 
-    # --- Panel c: 4 boxes of 600 WFD at 200.5 ns (immutable v0.28.4 600-dpi source) ---
     ftext(4, 207, "c", weight="bold", fontsize=11.0)
     ftext(17, 207, "Boxes of 600 WFD peptides, same starting packing (200.5 ns)", weight="bold", fontsize=9.1)
 
@@ -236,7 +217,7 @@ def main():
     frule(262, 231, 496, RULE, 0.9)
 
     box_w = 492.0
-    box_h = box_w * (im_box.height / im_box.width)  # ~114.2 pt (full uncropped boxes!)
+    box_h = box_w * (im_box.height / im_box.width)
     ax_c = pt_ax(fig, 6.3, 237, box_w, box_h)
     ax_c.imshow(im_box, interpolation="lanczos")
     ax_c.set_xlim(0, im_box.width)

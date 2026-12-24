@@ -1,12 +1,4 @@
-"""Result-blind WP2/B2 execution plan and deterministic dual-root seed ledger.
-
-This module creates metadata only.  It does not build a system, write a plan,
-start GROMACS, authorize preparation/production, or read a science value.
-
-The public formal entry has no parameters.  In particular, callers cannot
-replace the frozen 38 x {s4,s5,s6} roster or either seed-domain root.  The
-immutable v0.1 asset HOLD is verified byte-for-byte before a plan is returned.
-"""
+"""Run plan and seed list of the second batch (metadata only)."""
 from __future__ import annotations
 
 import hashlib
@@ -16,7 +8,7 @@ import re
 
 
 class B2ExecutionPlanError(Exception):
-    """Fail-closed refusal while constructing or validating the plan."""
+    pass
 
 
 HOLD_SCHEMA = "wp2-b2-production-asset-preproduction-hold-v0.1"
@@ -109,7 +101,6 @@ def _shard_dir(run: str) -> str:
 
 
 def canonical_roster_114_b2() -> tuple[str, ...]:
-    """The only formal B2 roster, in deterministic sequence/replicate order."""
     return tuple(_run_id(sequence, replicate) for sequence in CANONICAL_SEQUENCES for replicate in B2_REPLICATES)
 
 
@@ -119,12 +110,6 @@ def _derive_domain_root(domain: str) -> str:
 
 
 def _derive_seed(domain_root: str, run: str, role: str) -> int:
-    """Map frozen domain/run/role bytes to a positive signed-31-bit GROMACS seed.
-
-    Values 1, 2 and 3 are deliberately outside the image so replicate labels
-    can never silently become numerical seeds.  Collision resolution is not
-    performed: a collision is a fail-closed planning error.
-    """
     if not (isinstance(domain_root, str) and _HEX64.fullmatch(domain_root)):
         raise B2ExecutionPlanError("seed_domain_root_not_hex64")
     if not (isinstance(run, str) and run) or not (isinstance(role, str) and role):
@@ -155,7 +140,6 @@ def _expected_hold_roster_rows() -> list[dict]:
 
 
 def _load_bound_hold(path: str) -> dict:
-    """Private testable byte/payload/identity verification of immutable HOLD v0.1."""
     if not isinstance(path, str) or not os.path.isfile(path):
         raise B2ExecutionPlanError(f"bound_hold_missing:{path!r}")
     actual_sha = _file_sha256(path)
@@ -188,10 +172,6 @@ def _load_bound_hold(path: str) -> dict:
 
 
 def _build_seed_ledger(*, roster=None, packing_root=None, dynamics_root=None) -> dict:
-    """Private constructor with mutation hooks for truth-table tests.
-
-    The public formal entry never exposes these hooks.
-    """
     roster = canonical_roster_114_b2() if roster is None else tuple(roster)
     if roster != canonical_roster_114_b2():
         raise B2ExecutionPlanError("seed_ledger_roster_hook_ne_canonical")
@@ -352,12 +332,10 @@ def validate_execution_plan(plan: dict) -> bool:
 
 
 def build_formal_b2_execution_plan() -> dict:
-    """Build the sole formal result-blind plan.  This signature intentionally accepts no input."""
     _load_bound_hold(_DEFAULT_HOLD_PATH)
     return _build_execution_plan()
 
 
-# Import-time binding checks: domain labels/HOLD anchors and roster bytes cannot drift silently.
 if _derive_domain_root(PACKING_DOMAIN) != PACKING_SEED_ROOT \
         or _derive_domain_root(DYNAMICS_DOMAIN) != DYNAMICS_SEED_ROOT:
     raise B2ExecutionPlanError("seed_domain_root_binding_self_check_failed")

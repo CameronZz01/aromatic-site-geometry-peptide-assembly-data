@@ -1,13 +1,5 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-morphology_engine_v2 (2026-07-23) — fixes C0/C1/M1/M2/M3/m1/m2 of v1.
-★C0 unit contract: everything in nm. Unsuffixed box/cutoff/excl are forbidden. The MDAnalysis entry converts only once (Å×0.1→nm).
-★Periodic molecular multigraph (resolves M1/M2/cluster-topology inconsistency in one step):
-  node=molecule; edge=intermolecular bead contact, keeping the integer image shift; parallel edges of the same molecule pair with different shifts are kept;
-  connected components and winding are computed on [the same molecular graph]; scan all components (no top-5); rank per cluster; the system takes the max.
-★rank only denotes the number of independent periodic directions; it does not equal "2D membrane". Periodic proximity ≠ physical binding (for the 0.6nm proximity graph see the two-layer graph of schema v0.2).
-"""
+"""Periodic contact graph and shape measures of aggregates (nm)."""
 import numpy as np
 from scipy.spatial import cKDTree
 from scipy.sparse import csr_matrix
@@ -26,9 +18,8 @@ def angstrom_to_nm(x_A):
     return np.asarray(x_A, float) * 0.1
 
 def assert_concentration(N, box_nm, expected_M, tol=0.05):
-    """panel assertion: 1200/20³ nm³ ≈ 0.249 M. Guards against mixing Å/nm (mixing would be off by 1000×)."""
-    num_density = N / (np.prod(np.asarray(box_nm, float)))     # /nm³
-    molar = num_density / 0.6022140857                          # 1 /nm³ = 1/0.602 M
+    num_density = N / (np.prod(np.asarray(box_nm, float)))
+    molar = num_density / 0.6022140857  # 1 /nm³ = 1/0.602 M
     ok = abs(molar - expected_M) / expected_M < tol
     return ok, molar
 
@@ -38,8 +29,7 @@ def _bead_mol_index(mol_ids):
     return np.array([remap[m] for m in mol_ids]), len(umol)
 
 def _winding_rank_of_edges(edges):
-    """edges: list of (u,v,jump_tuple). BFS accumulates integer offsets, non-tree edges give winding vectors, matrix_rank.
-    rank is robust to the sign of jump (rank{w}==rank{-w}), so the sign convention does not affect rank."""
+    """edges: list of (u,v,jump_tuple)."""
     if not edges:
         return 0, []
     nodes = sorted(set([e[0] for e in edges]) | set([e[1] for e in edges]))
@@ -120,9 +110,9 @@ def frame_stats(pos_nm, mol_ids, box_nm, cutoff_nm=DEFAULT_CUTOFF_NM):
     labels = g['mol_labels']; nmol = len(labels)
     sizes = np.bincount(labels)
     largest = int(sizes.max())
-    max_rank = max(g['comp_rank'].values()) if g['comp_rank'] else 0     # ★scan all components
+    max_rank = max(g['comp_rank'].values()) if g['comp_rank'] else 0
     p = sizes / nmol; m = p > 0
-    entropy = float(-(p[m] * np.log(p[m])).sum())                        # ★mask, entropy non-negative
+    entropy = float(-(p[m] * np.log(p[m])).sum())
     order = np.argsort(sizes)[::-1]
     return dict(status='ok', n_clusters=int(len(sizes)), largest_n=largest,
                 largest_frac=largest / nmol, max_winding_rank=int(max_rank),
@@ -133,8 +123,6 @@ def frame_stats(pos_nm, mol_ids, box_nm, cutoff_nm=DEFAULT_CUTOFF_NM):
 
 def rigid_null(mono_nm, N, box_nm, exclusion_nm=DEFAULT_EXCLUSION_NM, cutoff_nm=DEFAULT_CUTOFF_NM,
                n_samples=1, rng=None, max_attempts_factor=60):
-    """Rigid-body random null. ★C1: placed_N != N raises an error for the whole batch (does not silently return a smaller N). ★M3: Haar rotation.
-    Returns frame_stats + placed/requested/tries/acceptance for each sample."""
     if rng is None: rng = np.random.default_rng()
     box = np.asarray(box_nm, float); mono = np.asarray(mono_nm, float); bpm = len(mono)
     results = []
@@ -142,7 +130,7 @@ def rigid_null(mono_nm, N, box_nm, exclusion_nm=DEFAULT_EXCLUSION_NM, cutoff_nm=
         placed = []; ids = []; tree = None; nok = 0; tries = 0; maxtries = N * max_attempts_factor
         while nok < N and tries < maxtries:
             tries += 1
-            R = special_ortho_group.rvs(3, random_state=rng)      # Haar uniform
+            R = special_ortho_group.rvs(3, random_state=rng)  # Haar uniform
             center = rng.random(3) * box
             beads = _wrap((mono @ R.T) + center, box)
             if placed:

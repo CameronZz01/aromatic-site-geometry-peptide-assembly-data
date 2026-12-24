@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""After recovery: original SWWKS six-start AA-F diagnosis, two mappings.
-
-Only this previously incomplete unit is recomputed. It never promotes sampling
-or AA-CG compatibility, and produces a candidate awaiting independent ROOT review.
-"""
+"""Six-start diagnostics of the SWWKS AA-F runs with both mappings."""
 import argparse,hashlib,importlib.util,json,os,sys
 from pathlib import Path
 for k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS'):os.environ[k]='1'

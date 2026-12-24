@@ -1,16 +1,4 @@
-"""WP2 adapted-M3 TIER-2 PACKAGE BUILDER (CANDIDATE v0.1) -- P0-B Wave 1, module 2.
-
-Consumes ONLY a smoke PASS receipt and binds the technical evidence into one package: the EDR / TPR / log
-artefacts, the toolchain, and the source closure. It emits the FOUR EDR inner anchors and the package outer
-digest that the prep snapshot is later recast against.
-
-**The real EDR anchor values stay UNBOUND.** An anchor may only be bound from a physically read EDR artefact
-at smoke time; a test fixture, a sentinel, a blank, a `TBD`, or a repeated-character digest is REFUSED as a
-fake. While any anchor is unbound the package state is `TIER2_ANCHORS_UNBOUND` and `assert_frozen()` fails —
-so a synthetic fixture can never become a final anchor.
-
-Reads no scientific value: the anchors are technical reproducibility fingerprints, never physics results.
-"""
+"""Collect the EDR, TPR and log files of the short test runs."""
 from __future__ import annotations
 
 import hashlib
@@ -24,8 +12,8 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 
-import wp2_m3_execution_contract_v0_1 as contract    # noqa: E402
-import wp2_m3_smoke_runner_v0_1 as smoke             # noqa: E402
+import wp2_m3_execution_contract_v0_1 as contract
+import wp2_m3_smoke_runner_v0_1 as smoke
 
 PACKAGE_SCHEMA = "adapted-m3-tier2-package-v0.3"
 STATE_UNBOUND = "TIER2_ANCHORS_UNBOUND"
@@ -38,7 +26,7 @@ _FAKE_TOKENS = ("", contract.UNBOUND, "TBD", "tbd", "N/A", "null", "None", "FIXT
 
 
 class Tier2PackageError(Exception):
-    """Fail-closed refusal in the Tier-2 package builder."""
+    pass
 
 
 def _require(cond, err):
@@ -51,7 +39,6 @@ def _is_sha(s):
 
 
 def _reject_fake(value, where):
-    """A 'bound' value that is a sentinel / blank / TBD / repeated-character digest is a FAKE, not a binding."""
     _require(value not in _FAKE_TOKENS, "anchor_value_is_sentinel:%s" % where)
     if isinstance(value, str) and len(value) >= 8:
         _require(len(set(value)) > 2, "anchor_value_repeated_character:%s" % where)
@@ -66,16 +53,10 @@ def _validate_toolchain(toolchain):
 
 
 def unbound_anchor_set():
-    """The four EDR inner anchors, all unbound -- the honest pre-smoke state."""
     return {name: contract.UNBOUND for name in EDR_ANCHORS}
 
 
 def build_package(smoke_receipt, artefacts, toolchain, source_closure_digest):
-    """Assemble the four-stage Tier-2 package from an authenticated smoke receipt.
-
-    ``artefacts`` is GGG/DWW x monomer_em/full_em/nvt/npt x EDR/TPR/GRO/log.  It is retained as an explicit
-    input for the package builder but must equal the physical rows already emitted by the fixed smoke entry.
-    """
     _require(isinstance(smoke_receipt, dict) and smoke_receipt.get("schema") == smoke.SMOKE_SCHEMA,
              "smoke_receipt_schema_ne")
     _require(smoke_receipt.get("status") == smoke.STATUS_PASS, "smoke_receipt_not_pass")
@@ -146,7 +127,7 @@ def build_package(smoke_receipt, artefacts, toolchain, source_closure_digest):
                 _require(bound_artefacts[rid][stage][role]["relpath"] == os.path.join(rid, planned[role]),
                          "tier2_artefact_root_relpath_ne_plan:%s:%s:%s" % (rid, stage, role))
 
-    anchors = unbound_anchor_set()      # ALWAYS four UNBOUND anchors: there is no injection parameter
+    anchors = unbound_anchor_set()
 
     package = {"schema": PACKAGE_SCHEMA, "smoke_receipt_digest": smoke_receipt["smoke_receipt_digest"],
                "run_ids": sorted(run_ids), "artefacts": bound_artefacts, "toolchain": bound_toolchain,
@@ -178,8 +159,6 @@ _TRANSCRIPT_KEYS = frozenset({"argv", "rc", "stdout_sha256", "stdout_text", "sou
 
 
 def _verify_transcript(transcript, edr_bytes, expected_relpath):
-    """A GROMACS transcript is evidence only when it is BOUND to the physical EDR it describes: exact argv,
-    rc == 0, a stdout digest that matches the recorded text, and the artefact's own size + sha256."""
     _require(isinstance(transcript, dict) and frozenset(transcript) == _TRANSCRIPT_KEYS,
              "edr_transcript_keys_ne")
     _require(isinstance(transcript["argv"], list) and transcript["argv"], "edr_transcript_argv_empty")
@@ -213,7 +192,6 @@ def _verify_transcript(transcript, edr_bytes, expected_relpath):
 
 
 def _derive_anchors_from_edr(edr_bytes, edr_text):
-    """Derive per-stage technical metadata; EDR bytes are never decoded, only hashed."""
     _require(isinstance(edr_bytes, (bytes, bytearray)) and edr_bytes, "edr_bytes_empty")
     times, terms = [], []
     for line in str(edr_text).splitlines():
@@ -238,13 +216,11 @@ def _gro_identity(raw, where):
     except (UnicodeDecodeError, IndexError, ValueError) as exc:
         raise Tier2PackageError("gro_identity_unreadable:%s" % where) from exc
     _require(n_atoms > 0 and len(lines) == n_atoms + 3, "gro_identity_line_count_ne:%s" % where)
-    # Fixed-width residue/atom/serial columns are the ordered identity; coordinates are intentionally absent.
     order = [line[:20] for line in lines[2:2 + n_atoms]]
     return {"n_atoms": n_atoms, "atom_order_digest": contract.digest(order)}
 
 
 def _bind_edr_anchors_core(package, edr_root, transcripts):
-    """Bind GGG's four fresh stage EDR SHAs after authenticating all 2 x 4 stage packages."""
     toolchain = _validate_toolchain(package.get("toolchain"))
     _require(isinstance(edr_root, str) and edr_root, "edr_root_invalid")
     energy_plan = package.get("energy_plan")
@@ -356,7 +332,6 @@ def _simple_relpath(value, where):
 
 
 def _validate_package_energy_plan(package):
-    """Validate the persisted plan without relying on JSON mapping insertion order or caller state."""
     plan = package["energy_plan"]
     _require(isinstance(plan, dict) and frozenset(plan) == _ENERGY_PLAN_KEYS,
              "tier2_energy_plan_keys_ne")
@@ -450,7 +425,6 @@ def _validate_measured_throughput(row, n_runs):
 
 
 def assert_frozen(package):
-    """Independently validate every persisted Tier-2 authority field, not merely its outer digest."""
     _require(isinstance(package, dict) and frozenset(package) == _PACKAGE_KEYS, "tier2_package_keys_ne")
     _require(package["schema"] == PACKAGE_SCHEMA, "tier2_package_schema_ne")
     expected_runs = sorted(smoke.smoke_run_id(seq) for seq in contract.SMOKE_SEQUENCES)
@@ -556,7 +530,6 @@ def _run_energy(argv, cwd, env, stdin_text):
 
 
 def _parse_real_energy_menu(text, selected_terms):
-    """Map frozen term names to unique live indices; numeric indices are deliberately post-run facts."""
     marker = "Select the terms"
     _require(str(text).count(marker) == 1, "energy_menu_select_marker_ne_exactly_one")
     body = str(text).split(marker, 1)[1]
@@ -606,7 +579,6 @@ def _canonicalize_xvg(raw, selected_terms):
 
 
 def _fixed_edr_transcript_producer(package, edr_root):
-    """Fixed menu -> name lookup -> derived stdin -> XVG producer, with no caller text channel."""
     plan = package["energy_plan"]
     transcripts = {}
     for rid in package["run_ids"]:
@@ -661,11 +633,9 @@ def _fixed_edr_transcript_producer(package, edr_root):
 
 
 def bind_edr_anchors_from_paths(package, edr_root):
-    """PUBLIC binder -- package + root only. The GROMACS transcripts are produced by the FIXED internal
-    producer; there is no parameter through which a caller can supply them."""
     _validate_toolchain(package.get("toolchain"))
     try:
-        smoke.revalidate_cuda_toolchain_record(package["toolchain"])  # physical JIT gate before producer
+        smoke.revalidate_cuda_toolchain_record(package["toolchain"])
     except smoke.SmokeRunnerError as exc:
         raise Tier2PackageError("tier2_%s" % exc) from exc
     transcripts = _fixed_edr_transcript_producer(package, edr_root)

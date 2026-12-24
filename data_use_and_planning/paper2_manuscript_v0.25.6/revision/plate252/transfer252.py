@@ -1,4 +1,4 @@
-"""Reproduce the WFD matched-packing figure with the local alignment helper."""
+"""Draw the WFD matched-packing figure."""
 import csv
 from pathlib import Path
 import sys
@@ -81,7 +81,6 @@ def plot_panel(ax, index, levels):
         for k, (x, side) in enumerate([(26, "right"), (187, "left")]):
             shift = 0
             if index == 0 and k == 1:
-                # The two post-removal sharing fractions differ by only 2.69 points.
                 shift = 1.8 if model == "adapted" else -1.8
             ax.annotate(f"{center[k]:.2f}", (x, center[k]), (0, shift),
                         textcoords="offset points", ha=side, va="center",

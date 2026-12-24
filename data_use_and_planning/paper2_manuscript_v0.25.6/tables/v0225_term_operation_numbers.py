@@ -1,18 +1,5 @@
 #!/usr/bin/env python3
-"""v0.22.5: every number newly printed about the term-by-term removal of the
-two designated orientation dihedrals, computed from the accepted result files
-at full precision and rounded once.
-
-Run without arguments to (re)write
-    tables/v0225_term_operation_tables.md   (Table 5, Tables S46-S49 as markdown)
-    tables/v0225_term_operation_numbers.tsv (long table, full precision)
-Run with --check to verify that the generated tables and the listed prose
-numbers are present verbatim in manuscript.md / supporting_information.md.
-
-No trajectory is read. No new analysis is defined: all inputs are window means
-already accepted (50.5-349.5 ns for the 600- and 1,200-peptide boxes,
-0.5-299.5 ns for the 32-peptide boxes).
-"""
+"""Tables on removing the two orientation dihedrals one by one (Table 5, Tables S46-S49); --check compares the text."""
 import json
 import pathlib
 import re
@@ -46,7 +33,7 @@ def mean(v):
 def collect():
     """Return {peptide: {arm: {q: [three start values]}}} for q in d, O, LCC."""
     out = {}
-    # ---- KWW four arms, WKW two arms (600 peptides)
+    # KWW four arms, WKW two arms (600 peptides)
     t = load("kww_site")["windows"]["primary"]
     kww = {a: {} for a in ARMS}
     for q in ("d", "O"):
@@ -72,14 +59,13 @@ def collect():
             if r["reference"] == "matched_WKW_OFF":
                 wkw["OFF"]["LCC"] = list(r["reference_values"])
     out["KWW"], out["WKW"] = kww, wkw
-    # ---- WFD four arms (600 peptides)
+    # WFD four arms (600 peptides)
     t = load("wfd_four")["tables"]["primary"]
     wfd = {a: {} for a in ARMS}
     for q, key in (("d", "d_nm"), ("O", "O"), ("LCC", "LCC"), ("nF", "nF")):
         for a in ARMS:
             wfd[a][q] = list(t[key]["WFD_members"][a]["values"])
     out["WFD"] = wfd
-    # ---- WDF two arms; WFD A/OFF cross-check from the same collector
     runs = {r["run_id"]: r["windows"]["primary"] for r in load("g6_aoff")["runs"]}
     wdf = {"A": {}, "OFF": {}}
     for a in ("A", "OFF"):
@@ -94,7 +80,7 @@ def collect():
             for x, y in zip(wfd[a][q], [f(runs[i]) for i in chk]):
                 assert abs(x - y) < 1e-12, (a, q, x, y)
     out["WDF"] = wdf
-    # ---- KFF family, largest component with both retained / both removed (1,200 peptides)
+    # KFF family, largest component with both retained / both removed (1,200 peptides)
     cells = load("g1")["cells"]
     for s in ("KFF", "FFK", "FKF"):
         out[s] = {a: {"LCC": [cells[f"{s}_saz{i}_{a}"]["windows"]["primary"]["metrics"]["LCC_fraction"]
@@ -213,11 +199,9 @@ def table_n32(N):
 
 
 def prose(D, C, N):
-    """Numbers printed in running text: (file, exact string)."""
     m = lambda p, a, q: mean(D[p][a][q])
     P = []
     ms, si = "manuscript.md", "supporting_information.md"
-    # main text, term paragraph
     P += [(ms, f"from {f3(m('KWW','A','d'))} to {f3(m('KWW','H','d'))} nm"),
           (ms, f"from {pct(m('KWW','A','O'))}% to {pct(m('KWW','H','O'))}%"),
           (ms, f"left the separation at {f3(m('KWW','HPRIME','d'))} nm"),
@@ -229,14 +213,12 @@ def prose(D, C, N):
           (ms, f"by {abs(m('WFD','HPRIME','nF')-m('WFD','A','nF')):.2f} per peptide")]
     kd = [h - a for h, a in zip(D["KWW"]["HPRIME"]["d"], D["KWW"]["A"]["d"])]
     P += [(ms, f"by no more than {max(abs(x) for x in kd):.3f} nm at any start")]
-    # isomer paragraph
     P += [(ms, f"increased by {C[('KWW','WKW','d')]['d_iso']:.3f} nm in WKW and {C[('WFD','WDF','d')]['d_iso']:.3f} nm in WDF"),
           (ms, f"fell by {abs(100*C[('KWW','WKW','O')]['d_iso']):.1f} and {abs(100*C[('WFD','WDF','O')]['d_iso']):.1f} points"),
           (ms, f"{min(100*r['share_adj'] for r in C.values()):.0f}–{max(100*r['share_adj'] for r in C.values()):.0f}%"),
           (ms, f"larger separation by {abs(C[('KWW','WKW','d')]['c_arom_only']):.3f} nm and the smaller shared fraction by {100*C[('KWW','WKW','O')]['c_arom_only']:.1f} points"),
           (ms, f"closer by {C[('KWW','WKW','d')]['c_both']:.3f} nm and shared {abs(100*C[('KWW','WKW','O')]['c_both']):.1f} points more"),
           (ms, f"{abs(C[('WFD','WDF','d')]['c_arom_only']):.3f} nm and {100*C[('WFD','WDF','O')]['c_arom_only']:.1f} points, then {C[('WFD','WDF','d')]['c_both']:.3f} nm and {abs(100*C[('WFD','WDF','O')]['c_both']):.1f} points")]
-    # connectivity
     def dl(p, a):
         return [x - y for x, y in zip(D[p][a]["LCC"], D[p]["A"]["LCC"])]
     kh, wh = dl("KWW", "H"), dl("WFD", "H")
@@ -249,7 +231,6 @@ def prose(D, C, N):
     assert all(x > 0 for x in rises) and all(x < 0 for x in falls), (rises, falls)
     P += [(ms, f"smallest rise was {min(rises):.3f}"),
           (si, "KFF the corresponding changes were " + ", ".join(sgn(x) for x in dl("KFF", "OFF")[:2]) + " and " + sgn(dl("KFF", "OFF")[2]))]
-    # 32-peptide sentence: Martini 2.1 against both-removed
     dd = max(abs(a - b) for pair in ("KWW/WKW", "WFD/WDF") for a, b in zip(N[(pair, "M2", "d")], N[(pair, "M3-OFF", "d")]))
     do = max(abs(a - b) for pair in ("KWW/WKW", "WFD/WDF") for a, b in zip(N[(pair, "M2", "O")], N[(pair, "M3-OFF", "O")]))
     assert dd < 0.03 and 100 * do < 1.0, (dd, do)
@@ -264,7 +245,6 @@ def prose(D, C, N):
     assert 6.0 <= ratio < 7.0, ratio
     P += [(si, "is at least six times larger in magnitude")]
 
-    # ---- Supporting Information, Section S24 and Table S45
     def eff(p, a, q):
         return [x - y for x, y in zip(D[p][a][q], D[p]["A"][q])]
 
@@ -292,7 +272,7 @@ def prose(D, C, N):
     assert sum(x > 0 for x in khp) == 2 and sum(x > 0 for x in whp) == 1
     P += [(si, f"+{m('KWW','HPRIME','d')-m('KWW','A','d'):.3f} nm (KWW) and {fd(m('WFD','HPRIME','d')-m('WFD','A','d'))} nm (WFD) and the shared fraction by {fo(m('KWW','HPRIME','O')-m('KWW','A','O'))} and {fo(m('WFD','HPRIME','O')-m('WFD','A','O'))} points"),
           (si, f"supplies {min(100*r['share_adj'] for r in C.values()):.1f}–{max(100*r['share_adj'] for r in C.values()):.1f}% of the change")]
-    # ---- phases of the designated dihedrals, read from the topologies used
+    # phases of the designated dihedrals, read from the topologies used
     itp = {
         "KWW": DER / "G4LOW_AOFF_PREP_20261004/package/itp/KWW_A.itp",
         "WKW": DER / "G4LOW_AOFF_PREP_20261004/package/itp/WKW_A.itp",

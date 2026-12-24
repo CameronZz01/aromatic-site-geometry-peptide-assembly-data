@@ -1,4 +1,4 @@
-"""Rebuild Fig 4 and S14. Sources: frozen matched WFD summaries, not digitized figures."""
+"""Draw Figures 4 and S14 from the matched WFD summaries."""
 from pathlib import Path
 import csv,sys
 import matplotlib as mpl
@@ -91,7 +91,6 @@ b.axhline(31,color=INK,lw=.65)
 b.axhline(124,color=INK,lw=.65)
 write(f,'figure4',[a,b],'ab',cols=[['a','b']])
 
-# S14: show mean AND individual-sign uncertainty. Detail in the adjoining source tables.
 labels=['WFD, original','WFD','KWW','KFF','FFK','WFD','WFD, 200','KWW','KWW, 200','KFF','FFK','WDF','WKW','FKF','WFD, 25 to 5','WFD, 25 to 5 at 0.95 nm','WFD','KWW','75 to 25','5 to 0','25 to 5 at 0.80 nm','0.95 to 0.80 nm at 25','0.95 to 0.80 nm at 5']
 groups={0:'Aromatic term removed',5:'Both terms removed',14:'WFD: weaker term',16:'Other term removed',18:'WFD: strength or spacing'}
 y=[];starts=[];pos=0

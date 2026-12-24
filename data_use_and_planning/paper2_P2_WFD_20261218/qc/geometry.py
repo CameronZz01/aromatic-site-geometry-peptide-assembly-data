@@ -1,8 +1,4 @@
-"""Local P2a WFD geometry checks. Raw XTC in nm; no topology or assembly readout.
-
-python3 -B geometry.py --self-test
-python3 -B geometry.py --root DIR --out NEW_DIR --physical-only [--near .75 .85 --far .90 1]
-"""
+"""Geometry checks of the WFD runs (raw XTC, nm)."""
 import argparse
 import hashlib
 import json
@@ -22,7 +18,7 @@ WINDOWS = ((5, 15), (15, 25), (5, 25))
 QS = (0.01, 0.05, 0.25, 0.50, 0.75, 0.95, 0.99)
 REF = -167.7
 R0_NM = {"N": .80, "F": .95}
-K_DISTANCE = 8000.  # kJ mol^-1 nm^-2, independent of the torsion arm k=5/25
+K_DISTANCE = 8000.
 PHI_EDGES = np.arange(-180, 181, 15)
 D_EDGES = np.arange(301) / 100
 
@@ -37,18 +33,15 @@ def mic(v, box):
 
 
 def ring_center(sites, box):
-    # P1: reconstruct each ring from its own SC1 and take an unweighted mean.
     start = sites[:, :1]
     whole = start + mic(sites - start, box)
     i, j = np.triu_indices(sites.shape[1], 1)
     delta = whole[:, i] - whole[:, j]
-    # The 1 nm diameter bound implies the P1 quarter-box bound (L > 10 nm).
     require((np.einsum("ijk,ijk->ij", delta, delta) < 1).all(), "ring diameter >= 1 nm")
     return whole.mean(axis=1)
 
 
 def geometry(per, box):
-    # P1 extract.py: W SC1..5 vs F SC1..3, SC1-BB-BB-SC1. Indices are zero based.
     disp = mic(ring_center(per[:, 7:10], box) - ring_center(per[:, 1:6], box), box)
     d = np.linalg.norm(disp, axis=1)
     require((d < 3).all() and (np.abs(disp) < box / 4).all(), "invalid ring-center separation")
@@ -77,7 +70,6 @@ def identity(path):
 
 
 def check_grid(path, step_stride, nframes):
-    # Check raw compressed headers and exact EOF before passing the stream to XDR.
     digest = hashlib.sha256()
     size = path.stat().st_size
     with path.open("rb") as f:
@@ -128,12 +120,11 @@ def read_xtc(path, step_stride, nframes=NFRAMES, physical_only=False):
 
 
 def window(a, lo, hi):
-    # Right-closed blocks: no duplicated boundary and equal sample sizes.
     return a[lo * 1000 // STRIDE_PS + 1:hi * 1000 // STRIDE_PS + 1]
 
 
 def harmonic(d, r0):
-    """Distance term per peptide, evaluated at XTC precision. Positive force increases d."""
+    """Distance term per peptide, evaluated at XTC precision."""
     offset = d - r0
     energy = (.5 * K_DISTANCE) * np.square(offset)
     force = -K_DISTANCE * offset
@@ -279,7 +270,6 @@ def self_test():
     must_fail(box_lengths, np.eye(3))
     must_fail(box_lengths, np.diag(box) + np.triu(np.ones((3, 3)), 1))
 
-    # Simulate a short 7200 + solvent XTC, including actual compression/decompression.
     with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parent) as tmp:
         path = Path(tmp) / "mock.xtc"
         xyz = np.vstack((per.reshape(-1, 3), np.zeros((3, 3)))).astype("f")
@@ -295,8 +285,6 @@ def self_test():
         must_fail(check_grid, path, 1000, 2)
         must_fail(read_xtc, path, 1000, 3, True)
 
-        # Physical-only group: translate across the boundary while stretching
-        # from below to above each r0. All 600 peptides have the same known d.
         for label, r0 in R0_NM.items():
             motion = Path(tmp) / f"motion_{label}.xtc"
             offsets = np.array([-.125, 0., .05, .125])

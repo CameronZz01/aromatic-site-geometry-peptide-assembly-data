@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Four-arm fixed-horizon effects from accepted A/OFF plus six collected arms."""
+"""Combine the A, OFF and single-term arms of G6."""
 import argparse
 import hashlib
 import itertools

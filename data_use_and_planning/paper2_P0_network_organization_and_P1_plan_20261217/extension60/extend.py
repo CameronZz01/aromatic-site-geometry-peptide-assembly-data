@@ -1,4 +1,4 @@
-"""Add exactly six archived N1200 H arrays to the frozen P0 run-level tables."""
+"""Add the six 1,200-peptide H runs to the run-level tables."""
 import os, sys, json, signal, tempfile, subprocess, platform
 from pathlib import Path
 
@@ -25,10 +25,9 @@ def inputs():
     a = r.read(prior/"audit.json","d625120faa2e8f3df28efa15c8d5c7a2ca8bf7117a5590951f422e1a57e22a9f")
     for name,digest in a["hashes"].items():
         r.pin((prior if name.endswith(".tsv") else r.root)/name, digest)
-    # Hash and bind all original P0 sources again; A replay below avoids rounded differences.
     inputs54 = r.sources()
     receipt = r.read(r.org/"ROOT_ACCEPTANCE_1A_1B_20261119.json",
-                     "5b10d01a8a383f6798eb87feb40c57937e775355fcec50c7cdebcbbf1e61a7e1")
+                     "8ae3b3284e183fc3c5e47d851cd1a45ca18eed64e0bf5b7c3a9a85a725d49029")
     rel = "PRED_1A_20261111/ROOT_REVIEW/VERIFICATION.json"
     review = r.read(r.org/rel,receipt["bindings"][rel])
     check(review["status"]=="PASS_INDEPENDENT_SAVED_EDGE_AND_1A_ARITHMETIC","1a")
@@ -128,7 +127,7 @@ def run(out):
     f = pd.concat(F,ignore_index=True)
     d = pd.concat(D,ignore_index=True)
     w = pd.DataFrame(W)
-    w["lag"] = w["lag"].astype(float)  # original table also contains 0.1 ns
+    w["lag"] = w["lag"].astype(float)
     aw = w[w.arm=="A"].set_index(["run","window","lag"]).sort_index()
     old = original("windows")
     ac = old[old.run.isin(aw.index.get_level_values("run"))].set_index(aw.index.names).sort_index()

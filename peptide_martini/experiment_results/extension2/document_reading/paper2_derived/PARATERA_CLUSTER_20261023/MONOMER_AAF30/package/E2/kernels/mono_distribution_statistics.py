@@ -1,18 +1,5 @@
 #!/usr/bin/env python3
-"""Distribution statistics for the planned mono-peptide AA/CG comparison.
-
-This module deliberately starts *after* trajectory decoding and IAT/block-size
-selection.  It accepts encoded bin indices or already-normalized probability
-vectors.  It does not read trajectories, estimate IAT, decide whether sampling
-is valid, or claim simultaneous confidence across several readouts.
-
-The bootstrap keeps every physical run in the analysis, gives runs equal
-weight even when their frame counts differ, and resamples only within each run
-with circular moving blocks.  Columns of an encoded frame vector share the
-same resampled indices, while the two configurations use independent random
-streams.  The returned envelope is an approximate marginal Monte Carlo
-envelope, not an exact confidence interval.
-"""
+"""Statistics of the single-peptide distributions."""
 
 from __future__ import annotations
 
@@ -32,7 +19,7 @@ MIN_BOOTSTRAP_REPLICATES = 20
 
 
 class MonoDistributionStatisticsError(ValueError):
-    """Raised when an input violates the frozen statistical interface."""
+    pass
 
 
 def _strict_positive_int(value: object, name: str) -> int:
@@ -75,12 +62,7 @@ def validate_frequency_vector(
     name: str = "frequency",
     atol: float = 1e-10,
 ) -> np.ndarray:
-    """Validate a finite, non-negative, normalized one-dimensional vector.
-
-    The function does not silently normalize an input.  A frequency vector is
-    evidence and must already sum to one within the declared numerical
-    tolerance.
-    """
+    """Validate a finite, non-negative, normalized one-dimensional vector."""
 
     if isinstance(atol, (bool, np.bool_)):
         raise MonoDistributionStatisticsError("atol_must_be_finite_nonnegative")
@@ -169,7 +151,6 @@ def _normalize_encoded_runs(
         for component_index, count in enumerate(bins):
             column = array[:, component_index]
             if np.any(column < 0) or np.any(column >= count):
-                # Invalid frames are a hard failure.  They are never dropped.
                 raise MonoDistributionStatisticsError(
                     f"{name}[{run_index}]_component[{component_index}]_invalid_bin"
                 )
@@ -197,13 +178,6 @@ def equal_run_histogram(
     n_bins: int,
     expected_run_count: int | None = None,
 ) -> np.ndarray:
-    """Return a deterministic equal-run histogram for one encoded readout.
-
-    Every run is first normalized by its own frame count; the resulting run
-    histograms are then averaged.  Therefore a longer run never receives more
-    weight merely because it contains more stored microframes.
-    """
-
     runs, bins = _normalize_encoded_runs(
         encoded_runs,
         n_bins=n_bins,
@@ -233,19 +207,8 @@ def classify_probability_vectors(
     delta: object,
     sampling_valid: bool,
 ) -> dict[str, Any]:
-    """Classify a TVD envelope without conflating sampling and precision.
-
-    ``sampling_valid=False`` always yields ``unknown``.  When sampling is
-    valid, compatibility is concluded only if the upper envelope is at most
-    ``delta``; incompatibility is concluded only if the lower envelope is
-    strictly above ``delta``.  A radius above 0.05 is reported separately and
-    does not erase a strong compatible or incompatible result.
-    """
-
     if type(sampling_valid) is not bool:
         raise MonoDistributionStatisticsError("sampling_valid_must_be_bool")
-    # The triangle-bound noise statistic can exceed one even though TVD itself
-    # cannot.  Keep the observed radius and clip only the resulting envelope.
     r = _finite_nonnegative(radius, "radius")
     threshold = _unit_interval(delta, "delta")
     d_hat = total_variation_distance(p_x, p_y)
@@ -306,18 +269,7 @@ def centered_circular_block_bootstrap_tvd(
     sampling_valid: bool | Sequence[bool],
     expected_run_count: int = 6,
 ) -> dict[str, Any]:
-    """Compare marginal distributions using a centered block bootstrap.
-
-    Each run may be an ``(n_frames,)`` integer vector or an
-    ``(n_frames, n_components)`` integer matrix.  A row is a joint frame
-    vector: all columns share the same circular-block resampling indices.
-    Marginal TVD envelopes are then reported component by component; no joint
-    or multiplicity-adjusted confidence claim is made.
-
-    ``bmax`` and ``min_blocks_per_run`` are caller-supplied.  The module never
-    guesses an IAT or a block length.  The adequacy gate uses
-    ``floor(n_frames / bmax)`` for each physical run.
-    """
+    """Compare marginal distributions using a centered block bootstrap."""
 
     block_length = _strict_positive_int(bmax, "bmax")
     minimum_blocks = _strict_positive_int(
@@ -359,8 +311,6 @@ def centered_circular_block_bootstrap_tvd(
     point_y = _equal_run_histograms(y_runs, bins)
     noise = np.empty((replicates, len(bins)), dtype=float)
 
-    # Explicitly separate the configuration streams.  There is no outer run
-    # resampling: each of the expected physical runs appears once per replicate.
     seed_sequence = np.random.SeedSequence(seed)
     stream_x, stream_y = seed_sequence.spawn(2)
     rng_x = np.random.default_rng(stream_x)

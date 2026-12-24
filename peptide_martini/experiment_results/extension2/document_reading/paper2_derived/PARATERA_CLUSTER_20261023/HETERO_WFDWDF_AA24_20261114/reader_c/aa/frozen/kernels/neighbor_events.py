@@ -1,8 +1,4 @@
-"""Saved integer aromatic-residue keys -> bounded identity endpoint events.
-
-No trajectories, MD, clustering or sampling upgrades. uint32 masks retain
-molecule IDs and sampled original keys retain both aromatic residue slots.
-"""
+"""Partner-identity events at the two ends of a time lag, from saved contact keys."""
 import argparse
 import datetime as dt
 import fcntl

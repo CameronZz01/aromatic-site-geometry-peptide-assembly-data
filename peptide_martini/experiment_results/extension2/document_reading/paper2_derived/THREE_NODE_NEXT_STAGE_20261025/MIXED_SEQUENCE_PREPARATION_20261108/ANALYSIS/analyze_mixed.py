@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""Integrate the original mixed24 under READING_NOTE ef383b68, without new gates.
-
-One preselected target per run. Opportunity-normalized endpoint layout entry;
-equal-defined-frame O and equal-defined-time-pair R. Paired design blocks, A/B
-separate, both windows/lags; pooled six blocks supplementary only. No predictor,
-new sampling gate, significance test, trajectory read, or MD dispatch.
-"""
+"""Combine the 24 mixed KWW/WKW runs."""
 from pathlib import Path
 from datetime import datetime,timezone
 from collections import Counter

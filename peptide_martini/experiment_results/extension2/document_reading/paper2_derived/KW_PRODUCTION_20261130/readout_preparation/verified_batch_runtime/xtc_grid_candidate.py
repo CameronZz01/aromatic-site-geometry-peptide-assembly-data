@@ -1,8 +1,4 @@
-"""Validated grid-to-counter glue. NO path / production CLI / release credential.
-
-The caller owns receipt verification and supplies an already bound decoder and
-frozen mapping. Nothing here may be used to open an arm before whole-batch release.
-"""
+"""Pass decoded frames of a checked time grid to the counters."""
 import numpy as np
 from frame_layout_candidate import masks_from_positions
 from window_counts_candidate import Window, BOUNDS, frame_masks
@@ -12,9 +8,6 @@ def check(cond, message):
     if not cond:
         raise ValueError(message)
 
-# Independent integer rows in the two archived, cell-registered identity
-# records (AA-C 6a11bd80..., AA-F 2bbdb5eb...). Do not accept ring swaps:
-# those preserve M and R while swapping the reported identity of the bridge.
 REGISTERED_ROWS=np.array([[4,5,6,7,8,10,11,12,13,14]]*24+
                          [[1,2,3,4,5,10,11,12,13,14]]*8)
 
@@ -59,8 +52,6 @@ def stream_window(decoder, reader, site_ids, name, contact_blocks):
     for t_ps in range(lo,hi+1,100):
         selected,box=sample(decoder,reader,site_ids,t_ps)
         entries=frame_keys(reader,selected,box)
-        # Independently recompute every heterotypic mask at the registered
-        # cutoff, in addition to six-block parity against technical acceptance.
         expected=masks_from_positions(selected,box,cutoff=.60)
         check(np.array_equal(frame_masks(entries[.60])[:24,24:],expected), "independent heterotypic masks")
         for c in counters:

@@ -1,22 +1,4 @@
-"""M3 mass-consistency correction: read-only, subset-reconstruction, TPR-mass centres (CANDIDATE, 2026-09-14).
-
-Target (author ruling 2026-09-14): the M3 primary shape representation is the mass-weighted molecular centre with
-per-bead masses taken from the ACTUAL production TPR (virtual sites zero).  The recorded M3 results used the
-coordinator's native-type reference masses (TC5=36 where the TPR has SC4=54 on Phe/Tyr ring beads).
-
-Scope of this pass (nothing else changes):
-  * per frame and lane, the selected finite component's member list is taken from the sealed completed stream;
-  * ONLY those member peptides are reconstructed (sealed producer) and run through the sealed public pipeline
-    (sealed graph ruler at the lane cutoff + sealed component ruler) -> finite_lattice_offsets for the same members;
-  * the existing representation adapter is called unchanged on that subset -> it must REPRODUCE the stream's
-    recorded marks (kappa2 / b / c for all four representations) within fixed tolerances, and the coordinator's
-    native-mass molecule centres must equal a local re-computation to 1e-12;
-  * on the SAME unwrapped coordinates the centres are recomputed with TPR masses (gmx dump of the bound TPR,
-    cross-checked against the registry model_mass) and kappa2 is taken from the same morphology_marks primitive.
-Any reproduction failure STOPs the run (worker JOB_STOP, no retry, no frame deletion).  Whole-box D/F/P state,
-"largest finite" selection and support are INHERITED from the sealed stream, never re-derived here.
-No MD, no null regeneration, no sealed-module edits; the cutoff worker/template/deploy mechanics are reused.
-"""
+"""Shape measures with bead masses from the run inputs (adapted Martini 3)."""
 import argparse
 import ast
 import base64
@@ -172,8 +154,6 @@ def _correction_compare(ours, ref, tol):
     if ours['computable'] and ref['computable']:
         out['kappa2_abs_diff'] = abs(ours['kappa2'] - ref['kappa2'])
         ok = out['computable_equal'] and out['kappa2_abs_diff'] <= tol['kappa2_abs']
-        # b and c are eigenvalue combinations; the three eigenvalues themselves are compared so that a uniform
-        # scale change (which leaves kappa2, b and c unchanged) cannot pass unnoticed.
         for key in ('b_nm2', 'c_nm2', 'lambda1_nm2', 'lambda2_nm2', 'lambda3_nm2'):
             d = abs(ours[key] - ref[key])
             out[key + '_abs_diff'] = d
@@ -223,7 +203,7 @@ def runtime_compute_frame(task):
                     for mol in range(1200)]
         lanes = {}
         for lane, cutoff in zip(CORRECTION['lanes'], CORRECTION['cutoffs_nm']):
-            ref_lane = corr['lanes'][lane]   # every adopted lane is present (asserted at setup); no silent skipping
+            ref_lane = corr['lanes'][lane]
             lane_started = time.monotonic()
             require(binding['decoded_peptide_xyz_f32le_sha256'] == ref_lane['xyz_sha256'][slot], 'correction_decoded_xyz_ne_stream:' + lane)
             members = ref_lane['members'][slot]
@@ -338,7 +318,6 @@ def _bitset(members):
 
 
 def _lane_entry(frames, lane_key, source):
-    """600 frame rows -> per-slot member bitsets, decode digests and reference marks for one lane."""
     bits, xyz, ref = [None] * 600, [None] * 600, {rep: [None] * 600 for rep in REPS}
     for fr in frames:
         require(fr['status'] == 'TECHNICAL_FRAME_PASS', 'M3_reference_frame_not_pass')
@@ -357,8 +336,6 @@ def _lane_entry(frames, lane_key, source):
 
 
 def build_payload(spec, baseline_rows, cutoff_dirs, lanes):
-    """One run -> gzip/base64 payload holding, for EVERY adopted lane, 600 member bitsets, decode digests and reference marks.
-    Fail-closed: a run whose sources cannot supply an adopted lane is refused here, never silently rendered with fewer lanes."""
     stem = spec['arm'] + '__' + spec['physical_run_id']
     base = [r for r in baseline_rows if r['spec']['run_id'] == spec['run_id']]
     require(len(base) == 1, 'M3_baseline_job_not_unique:' + spec['run_id'])
@@ -429,7 +406,6 @@ def prepare_candidate(*, roster, output_root, remote_root, cutoff_dirs, lanes=LA
 
 def _template_and_jobs(candidate):
     manifest = json.loads(Path(candidate['source_manifest']['path']).read_bytes())
-    # JSON round-trips sort dict keys and the program embeds repr(literal): rebuild the live literal and require equality.
     literal = correction_literal(candidate['remote_root'], tuple(candidate['lanes']))
     require(literal == candidate['correction_literal'], 'M3_correction_literal_ne_candidate')
     template, jobs = None, []
@@ -494,12 +470,10 @@ def prepare_detached(candidate_path, *, adopted_file_sha256, local_root, scope='
 
 
 def deploy_detached(local_root):
-    """Same bootstrap as the cutoff batch (three-file archive, fresh remote root, claim absent, worker sha pinned)."""
     M3C.deploy_detached(local_root)
 
 
 def collect_detached(local_root):
-    """Read-only: fetch events and completed streams from the remote root into <local_root>/streams; verify identities."""
     root = Path(local_root)
     record = json.loads((root / 'detached_plan.json').read_bytes())
     plan = record['remote_plan']
@@ -545,9 +519,6 @@ def collect_detached(local_root):
 
 
 def summarize(local_root):
-    """Per run and lane: reproduction status, timing, descriptive TPR-minus-reference kappa2 differences (no gate).
-    A run is COMPLETE only with 600 passing frames covering every adopted lane; anything else is marked
-    INCOMPLETE_DIAGNOSTIC_ONLY and excluded from the scientific summary list."""
     import statistics as st
     root = Path(local_root)
     record = json.loads((root / 'detached_plan.json').read_bytes())

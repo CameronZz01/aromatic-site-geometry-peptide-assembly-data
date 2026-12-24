@@ -1,7 +1,7 @@
 {
   "schema": "g4-aa-whole-center-MIC-guard-v1",
-  "original_adapter_sha256": "c98fdd9d5643cd7c131c0ffca945f65db1066be060d778c85b2970d59a387509",
-  "original_frozen_math_sha256": "84303d0b313c6169ebf549a344c2e1220455059acaf1d8190b98f489f992793c",
+  "original_adapter_sha256": "520d502b60f7d67ccc72145313003e06ecb67bddb7b5410e617bfdfd50c650a1",
+  "original_frozen_math_sha256": "98a0fb6638032dd68572df50c8908ad40232654dd13deba4ccc06e7274d10550",
   "scope": "Only whole-molecule projected aromatic sites emitted by original FrameReader.mapped_frame; no wrapped-site reader or general CG kernel replacement",
   "unchanged": [
     "native whole-molecule reconstruction and projection",

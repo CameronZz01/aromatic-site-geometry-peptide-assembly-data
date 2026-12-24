@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Independent spot check (does not import normalize_transitions.py, nor the original WFD integration core).
-
-Rebuilds the four states from the per-frame site contacts site_partner_presence in TARGET_EVENTS.npz, counts per time pair with Counter by index_old/index_new,
-recomputes all counts, opportunity counts, proportions and coverage of the 60 runs, then recomputes the four-corner paired responses and the within-batch three-box means with explicit formulas, and compares them with the results item by item.
-Once everything agrees, writes SPOT_CHECK.json and ROOT_ACCEPTANCE.json (exclusive write). Usage: python3 -B spot_check.py
-"""
+"""Recompute the transitions of selected runs with separate code."""
 import collections
 import csv
 import datetime

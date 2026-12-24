@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Original batch rules and fixed low references; local tables, no SSH/MD.
-
-Transport parser is the already audited xb3n parser with locator-only changes.
-New inputs remain separate from old accepted reference streams and split runs.
-"""
+"""Check and tabulate 60 runs with the range rules of each batch."""
 import argparse,ast,json,math,pathlib,sys
 sys.dont_write_bytecode=True
 from read_candidate import HERE,DOC,DER,SPECS,load,save,sha
@@ -13,11 +9,11 @@ import fixed_judge_draft as fixed
 import old_reference_draft as oldref
 QUANT={'O':'O_mean_covered_peptides','d':'distance_mean_nm','A':'residue_contact_degree_all_peptides','U':'aromatic_partner_degree_all_peptides'}
 WINDOWS={'main':(.5,299.5),'late':(300.5,599.5)}
-PARSER=OLD/'accept_existing33.py';PARSER_SHA='d90c6ef965d66dce6ea25bdb8533796cce3faae94a4a27c2cabe0e99134b791e'
+PARSER=OLD/'accept_existing33.py';PARSER_SHA='7c5acf39dd52e9061a7d0c54201f4a6805e66419ca8d302421f9130523395d5c'
 KEYS=tuple(k for k in SPECS if k!='pentaG1B')
 T18=DER/'MONO_AA_CG/production_candidate_v0_1_20261007/reader_closure_local_candidate/crosshost_AAF_candidate_v0_1_20261008/MONO_SIX_START_SCIENTIFIC_CLI_CANDIDATE_v0_2_20261009/working/SCI2_CPU6_CURRENT_20261012/RESULT_CAPTURE/actual_20261013/xb1n_metadata/read18_adapter'
 PENTA=DOC/'second_paper_penta8h_tables_v2_20261004_final.py'
-PENTA_SHA='44d45e982aaf000656385313571121aaaa33acc271dc1c00e64084a4db1011c9'
+PENTA_SHA='58a9c994653ebb0f319aa898c380ef48b377bbdbd2092325903495973fc6f466'
 def parser(root=HERE,node='xb1n'):
  assert sha(PARSER)==PARSER_SHA
  source=PARSER.read_text();tree=ast.parse(source);ns={'HERE':root,'json':json,'sha':sha,'math':math,'QUANT':QUANT,'WINDOWS':WINDOWS}
@@ -29,7 +25,7 @@ def parser(root=HERE,node='xb1n'):
  return ns['parse']
 def label_base(focus):
  b=fixed.base();b.FOCAL=focus
- source=fixed.BASE.read_text();n=next(n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef)and n.name=='within_zh')
+ source=fixed.BASE.read_text();n=next(n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef)and n.name=='within_label')
  s=ast.get_source_segment(source,n);assert s.count('"SSFKFSS "')==1
  exec(compile(s.replace('"SSFKFSS "','FOCAL + " "'),'<actual focus label>','exec'),b.__dict__)
  return b
@@ -41,7 +37,6 @@ def run_context(results,model,seqs,held_ids=()):
  held={(model,r['sequence'],r['replicate']):['A9_qc_600ns']for r in selected if r['run_id']in held_ids}
  return runs,missing,held
 def three_layers(results,model,focus,reference,q,held_ids=()):
- """Explicit both-batch availability; partial source not replaced by another layer."""
  b=label_base(focus);r,m,h=run_context(results,model,(focus,reference),held_ids);out={}
  for w in WINDOWS:
   per={bt:b.batch_cell(r,m,h,model,reference,w,q,reps)for bt,reps in b.BATCHES.items()}
@@ -94,7 +89,6 @@ def high_cells(key,results,held_ids,pentaj,pentaruns):
  for f in fixed.family_rows():
   if f['cohort']!=cohort0:continue
   b=label_base(f['focus']);r,m,h=run_context(results,model,(f['focus'],f['reference']),held_ids)
-  # The contract fixes same-name low as primary. Other high layers stay separate.
   tri_f=f['main_old_focus']if f['main_old_layer']=='tri'else f['other_old_focus']
   tri_r=f['main_old_reference']if f['main_old_layer']=='tri'else f['other_old_reference']
   pent_f=f['main_old_focus']if f['main_old_layer']=='penta'else f['other_old_focus']

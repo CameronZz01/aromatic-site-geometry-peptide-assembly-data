@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fixed graph18 successor: five-minute metadata polling, small-result capture."""
+"""Collect the 18 graph results from the compute node."""
 import argparse
 import base64
 import datetime

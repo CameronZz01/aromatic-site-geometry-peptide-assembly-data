@@ -1,13 +1,4 @@
-"""BLINDED DEVELOPMENT — aggregate integer counts only; no trajectory/file I/O.
-
-Descriptive companion to frozen KW sections 8.1–8.3 and the topology supplement.
-X=KWW (W2,W3); Y=WKW (W1,W3); mask bit index = 2*x+y. A mask is a
-single pair-time, not an event or an independent start. A shared-block arm is
-not the other arm. A caller must validate provenance, opportunities, per-parent
-identity and joint release BEFORE handing data to any production implementation.
-This candidate issues no labels. No geometry, crowding, time-block or alternate
-cutoff readout can be inferred from these aggregate counts.
-"""
+"""Secondary tables from aggregated integer counts."""
 from fractions import Fraction as F
 from math import log, sqrt
 from numbers import Integral
@@ -28,7 +19,6 @@ def ratio(n, d):
 
 
 def transpose(h):
-    # Bit indices 1 and 2 exchange; others unchanged. The remapping is involutive.
     return tuple(h[(m & 9) | ((m & 2) << 1) | ((m & 4) >> 1)] for m in range(16))
 
 
@@ -42,7 +32,6 @@ def _role(h):
 
 
 def arm_values(hist):
-    """Return raw denominators/counts and exact arithmetic values (except log OR)."""
     h = tuple(hist)
     if len(h)!=16 or any(not isinstance(i,Integral) or isinstance(i,bool) or i<0 for i in h):
         raise ValueError("need exactly 16 nonnegative integer counts")
@@ -71,18 +60,12 @@ def arm_values(hist):
 
 
 def contact_only_values(contact_counts):
-    """Legacy natural band tables omit zero-edge opportunities.
-
-    Compute *only* the invariants of an unknown no-contact count; never expose
-    f, opportunity-normalised levels or the all-opportunity decomposition.
-    """
     h=tuple(contact_counts)
     _,v=arm_values((0,*h))
     return {k:x for k,x in v.items() if k!="f" and not k.startswith("opportunity/")}
 
 
 def _split(s,m):
-    """Exact symmetric product differences; NOT mediated or causal shares."""
     ans={}
     for obj in OBJS:
         f0,f1,q0,q1=m["f"],s["f"],m["contact/"+obj],s["contact/"+obj]
@@ -123,20 +106,12 @@ def _welch(f,c):
 
 
 def describe(rows, *, source="synthetic", unavailable=None):
-    """Rows keyed (cfg,parent,arm,window), h[0] genuinely zero-edge opportunities.
-
-    Only synthetic or archived natural (true within-band opportunities) data
-    allowed during development. To prevent silent omission, every absent row
-    needs its own explicit unavailability reason. No five-parent primary labels.
-    """
     if source not in ("synthetic","archived_natural"):
         raise ValueError("not a production entry point")
     return _describe(rows,source=source,unavailable=unavailable)
 
 
 def _describe(rows, *, source, unavailable=None):
-    # Pure arithmetic. The separately validated complete-batch report adapter
-    # is responsible for production authorization and input identity.
     unavailable={} if unavailable is None else unavailable
     if (set(rows)|set(unavailable)!=EXPECTED or set(rows)&set(unavailable) or
             any(not isinstance(r,str) or not r.strip() for r in unavailable.values())):

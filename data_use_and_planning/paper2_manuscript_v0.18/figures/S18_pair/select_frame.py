@@ -1,4 +1,4 @@
-"""One fixed frame; writes deterministic heavy-atom PDBs and role masks, not population data."""
+"""Select one frame and write its heavy-atom PDB files and role masks."""
 import hashlib, json, re, sys
 from pathlib import Path
 import numpy as np

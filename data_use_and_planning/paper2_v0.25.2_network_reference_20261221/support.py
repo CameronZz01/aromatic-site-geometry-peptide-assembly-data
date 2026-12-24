@@ -1,4 +1,4 @@
-"""Post-freeze diagnostic for choosing a future design only, not supplied to reviewers."""
+"""Overlap of the per-frame measures of the two bead assignments, used to choose a later design."""
 from pathlib import Path
 import pandas as pd
 root = Path(__file__).resolve().parent

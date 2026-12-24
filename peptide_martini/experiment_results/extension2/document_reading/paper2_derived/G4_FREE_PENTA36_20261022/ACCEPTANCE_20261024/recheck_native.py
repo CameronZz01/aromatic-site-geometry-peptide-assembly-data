@@ -1,4 +1,4 @@
-"""Read-only source-byte recheck of the completed finite36; no XDR decode."""
+"""Check the file digests of the 36 completed pentapeptide runs."""
 from pathlib import Path
 import json,shlex,subprocess
 HERE=Path(__file__).resolve().parent

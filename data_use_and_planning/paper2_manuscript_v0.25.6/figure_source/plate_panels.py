@@ -1,14 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 1c-f panel images for the v0.22.1 plate. Copy of lean_plate.py (v0.18.1/v0.22): same accepted caches, same checks,
-same PyMOL renders and camera. Only compose() differs: the two conformer renders and the two registered pair renders are
-saved as separate files under figure_source/panels/, and plates.py places them on the common grid.
-
-Figure 1 molecular plates from accepted *technical* caches and original PyMOL renders.
-
-Run: python3 -B source/render_panels.py
-Environment variable PAPER2_PYMOL can point to the PyMOL executable.
-No trajectory decoding, population estimates or scientific-endpoint reclassification.
-"""
+"""Panel images of Figure 1c-f: two conformers and two contact pairs."""
 from __future__ import annotations
 
 import hashlib
@@ -111,7 +102,7 @@ elif __name__ == "__main__":
     DERIVED = PROJECT / "peptide_martini/experiment_results/extension2/document_reading/paper2_derived"
     CACHE = DERIVED / "GEOMETRIC_OPPORTUNITY_20261124/adequacy"
     RENDER = DERIVED / "CI_RENDER_20261125"
-    CATALOG_SHA = "e0e28f6624e2107cfbcea8ae2a0d9106896310a2999439bb8f28c1e520662746"
+    CATALOG_SHA = "7d64cd8cbff661c71a78a23c902c10224b27c6e9eed5c6b12faa3bef2cbfa138"
     FAR = "ciaa__X24Y08__AA_F__FAR__A__p1"
     NEAR = "ciaa__X24Y08__AA_F__NEAR__A__p1"
     ITP = DERIVED / f"CONF_INTERVENTION_WFDWDF_20261119/production/package/aa/inputs/{NEAR}/peptide_WFD.itp"
@@ -208,7 +199,6 @@ elif __name__ == "__main__":
         return (x - ca) @ basis, (rings - ca) @ basis
 
     def compose(out_dir: Path, directory: Path, far_img, near_img, pair_data, context):
-        """v0.22.1: keep the four panel images as separate files; the plate itself is assembled by plates.py."""
         import shutil
         panels = Path(__file__).resolve().parent / "panels"
         panels.mkdir(exist_ok=True)
@@ -225,8 +215,6 @@ elif __name__ == "__main__":
             payload[arm], bindings[arm] = load_array(run, catalog)
         pair_data = [verify_pair(entry, payload["separated"]) for entry in PAIRS]
 
-        # Technical selection fixed before viewing any conformer: first common WFD
-        # molecule index in the prescribed distance bands at the registered 160 ns frame.
         ring_d = {arm: np.linalg.norm(z["ring_centers_nm"][:, 1] - z["ring_centers_nm"][:, 0], axis=1) for arm, z in payload.items()}
         m = next(i for i in range(24) if ring_d["near"][i] <= 0.60 and 0.70 <= ring_d["separated"][i] <= 0.95)
         ref = payload["separated"]
@@ -240,8 +228,6 @@ elif __name__ == "__main__":
             arm: orient_to_trp(z["whole_heavy_nm"][m], z["ring_centers_nm"][m], index)
             for arm, z in payload.items()
         }
-        # One shared orthographic camera: both ring-center vectors lie in the
-        # viewing plane, so neither drawn ring-center span is foreshortened.
         e = normalized(aligned["separated"][1][1] - aligned["separated"][1][0])
         n = normalized(np.cross(e, aligned["near"][1][1] - aligned["near"][1][0]))
         cam = np.column_stack([e, np.cross(n, e), n])

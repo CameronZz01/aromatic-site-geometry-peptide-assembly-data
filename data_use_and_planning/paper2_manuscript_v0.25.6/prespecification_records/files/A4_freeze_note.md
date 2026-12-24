@@ -12,11 +12,11 @@ ROOT has read the design section by section and examined the r2/r3 differences a
 
 ## Identities
 
-- Design: 76f18f640781b69c1c6a94c664fb464f9b29b098b2239061e6d922e8ca5c4a43
+- Design: ee5d9bd7d2e4712f98972088228be7e468d9f8c2afc5215765bc1a1e2be1a497
 - Manifest: ac8af01004ccc61b6aace7546c265abc6692f49803d1f62020772ce63df9e796
 - Contract: b19906540a3c3df33b25504fe6eb2224868ba2ac6a611b9fe434593e94cd2e41
-- Reader r3: 41da22e57bf53b3e76c31515a0a24e13fc50e222000f888e55ab1bcc424fe5c6
-- Reference: 7f5f3d33cfe8f7ee223a946d312563f6263da0a1dfee37752c2a3e486a7fd5c7
+- Reader r3: 583d8e4406a34618da683b5e319975497ba58a6d62c8d1e0b42b001308d41c29
+- Reference: 024fedeb6f64ff09905fe6d4411523dd077a321fe48890aaa50eefc19c4cc739
 - Test record: 7fe247c154a355edaf28ab0469a1d75663fa60645a6f236a280bf2f523b966e3
 
 ## Proofs not completed in this round

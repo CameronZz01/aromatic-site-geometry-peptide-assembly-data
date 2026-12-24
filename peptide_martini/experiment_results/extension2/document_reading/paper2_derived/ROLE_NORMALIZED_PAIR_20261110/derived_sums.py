@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Adds up the per-run composition in RESULTS.json into two measures (parallel readings appended after the results had been seen; not on the primary reading list):
-  multi-edge share          = 1 − q(one edge)                                                          unchanged when the two peptides are swapped
-  target-view shared share  = share of records in which both target sites have a contact (summed over classes)   not O; O is not redefined
-Also lists, for the like X|X cell, p(one edge → row strict dual / column strict dual), for comparison with the unlike pairings.
-Usage: python3 -I -B derived_sums.py    reads only RESULTS.json, writes DERIVED_SUMS.tsv
-"""
+"""Two sums over the composition in RESULTS.json: multi-edge share and target-view shared share (post hoc)."""
 import csv
 import json
 import pathlib
@@ -27,7 +22,7 @@ for part in res['parts']:
 
     def target_shared(cell, b, win):
         r = run[(cell, b, win, 1)]
-        own = 'q.COL2' if cell == 'Y|X' else 'q.ROW2'      # in the Y|X cell, after normalization the target is the column
+        own = 'q.COL2' if cell == 'Y|X' else 'q.ROW2'
         return r[own] + r['q.SAME'] + r['q.CROSS'] + r['q.E3'] + r['q.E4']
 
     for win in ('primary', 'late'):

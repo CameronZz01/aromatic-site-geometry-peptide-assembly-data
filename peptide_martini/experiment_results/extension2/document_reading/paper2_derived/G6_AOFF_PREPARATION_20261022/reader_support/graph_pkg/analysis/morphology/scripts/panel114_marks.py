@@ -1,15 +1,5 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""Deterministically derive morphology marks from the frozen panel114 exact-PC shards.
-
-Boundaries:
-
-* does not read XTC, does not rebuild the association graph, does not change raw D/F/P;
-* component/membership/``(u,v,s)`` come entirely from the frozen ``G_assoc`` assets;
-* a finite component takes its smallest molecule id as anchor and is unwrapped by ``U[v]=U[u]+s``;
-* shape formulas call only :mod:`morphology_marks`;
-* each run is committed atomically, ``PASS.json`` is written last, overwriting is refused.
-"""
+"""Derive shape marks from the saved graphs of 114 runs."""
 from __future__ import annotations
 
 import argparse
@@ -493,8 +483,6 @@ def derive_tables(
         or np.any(mc_raw < 0)
     ):
         raise Panel114MarksError("membership_frame_or_value_invalid")
-    # the written assets are grouped by cluster, so molecule_id cannot be assumed sorted; explicitly scatter into a
-    # frame×molecule dense partition, and require each frame to cover 0..1199 exactly once.
     mc = np.empty((n_frames, 1200), dtype=np.int64)
     expected_molecules = np.arange(1200, dtype=np.int64)
     for index in range(n_frames):
@@ -803,8 +791,6 @@ def derive_run_marks(
             }
             for path in sorted((component_path, frame_path))
         ]
-        # across PyArrow versions identical Parquet bytes are not required; numerical reproduction is checked with a very small,
-        # fixed-order digest of the selected component science rows. The full component assets are still bound by file SHA.
         selected_science_rows = [
             {
                 key: row.get(key)
@@ -896,7 +882,6 @@ def derive_shard(
     output_dir: str,
     contract_path: str,
 ) -> dict[str, Any]:
-    """Compatibility wrapper for an explicit final output directory."""
     final = Path(output_dir).resolve()
     if final.name != Path(shard_dir).resolve().name:
         raise Panel114MarksError("output_dir_name_must_match_raw_shard_name")

@@ -1,8 +1,4 @@
-"""Verify the output-only overlay. Run: python3 -B verify_input/check_trr.py.
-
-Build two throwaway production TPRs per job using the original packed GRO.
-No mdrun, no restart, no writes to production/ or trr/.
-"""
+"""Check that the TRR output option changes only the output."""
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
@@ -58,7 +54,6 @@ def verify(job, original, new_sha, original_tpr):
         ob, ot = compile_one(old)
         nb, nt = compile_one(new)
     require(digest(ob) == original_tpr, f"{job}: original TPR not reproduced")
-    # XDR stores a 32-bit big-endian nstxout. Independently match this to the dump.
     diffs = [i for i, (x,y) in enumerate(zip(ob,nb)) if x != y]
     require(len(ob) == len(nb) and len(diffs) == 2 and diffs[1] == diffs[0]+1, "binary changes")
     offset = diffs[0]-2

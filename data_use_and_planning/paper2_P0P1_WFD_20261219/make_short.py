@@ -1,4 +1,4 @@
-"""Build new pair-specific velocities with unchanged P2a targets. Original sources read only."""
+"""Write inputs and pair-specific velocities of the short WFD runs."""
 from pathlib import Path
 import hashlib,json,shutil,re,os
 D=Path(__file__).resolve().parent

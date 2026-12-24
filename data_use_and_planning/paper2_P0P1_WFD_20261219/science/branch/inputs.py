@@ -1,4 +1,4 @@
-"""Static and local receipt bindings for the WFD same-mother readout."""
+"""Locate and check the input files of the WFD branch readout."""
 from pathlib import Path
 from datetime import datetime, timezone
 from itertools import product

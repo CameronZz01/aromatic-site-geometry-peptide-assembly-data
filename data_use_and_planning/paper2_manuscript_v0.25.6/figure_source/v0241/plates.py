@@ -1,4 +1,4 @@
-"""Rebuild both model-comparison plates from the unmodified archived counts."""
+"""Draw both model-comparison plates from the archived counts."""
 from pathlib import Path
 import csv
 from statistics import fmean
@@ -188,5 +188,4 @@ def checks(p):
 
 if __name__=='__main__':
     p=data()
-    # This revision changes the panel 8b label only; retain the existing Figure 7.
     checks(p)

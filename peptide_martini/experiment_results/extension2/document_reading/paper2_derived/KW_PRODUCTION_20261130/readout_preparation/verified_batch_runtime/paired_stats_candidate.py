@@ -1,11 +1,4 @@
-"""Count-only KW primary-window statistics candidate, NOT a production reader.
-
-No paths, trajectories, file I/O, or ability to open the production batch.
-Inputs must be supplied by a separately verified receipt/identity/geometry
-adapter. A geometry PASS refers to the *primary* window; a terminal failure
-here means the technical disposition has been closed in writing, not a
-provisional failure. Never feed this function partial scientific inputs.
-"""
+"""Paired statistics of the primary window from counts."""
 from dataclasses import dataclass
 from fractions import Fraction
 from math import isfinite, sqrt
@@ -49,8 +42,6 @@ def _six(values):
 
 
 def _interval(center, se, df):
-    # Zero variance in both groups (or a constant paired sample): continuous
-    # zero-width limit. No finite Welch degrees of freedom in the former case.
     half = 0.0 if se == 0 else float(t.ppf(0.975, df)) * se
     return dict(mean=center, lower=center-half, upper=center+half, df=df)
 
@@ -82,14 +73,6 @@ def classify(metric, lo, hi):
 
 
 def evaluate(dispositions, counts, window="primary"):
-    """Evaluate one batch after written technical disposition of ALL 24.
-
-    Keys are (configuration, canonical parent slot, arm). Callers supply
-    status PENDING or a FINAL value per key; missing entries are pending.
-    counts may be None until joint release. No numerical output if pending.
-    Failed primary geometry or technical disqualification blocks that
-    configuration, even for 'shift'. Shift never yields primary labels.
-    """
     if window not in ("primary", "shift"):
         raise ValueError("unsupported window")
     if set(dispositions)-EXPECTED or set(dispositions.values())-(FINAL|{"PENDING"}):
@@ -99,8 +82,6 @@ def evaluate(dispositions, counts, window="primary"):
         return dict(status="pending", pending=missing, configuration=None, cross=None)
     if counts is None or set(counts)-EXPECTED:
         raise ValueError("closed batch requires explicit valid count mapping")
-    # Unavailable arms never need to be read. Reject numbers attached to an
-    # unavailable arm, and never mistake a missing scientific input for zero.
     if any(dispositions[k] != "PASS" for k in counts):
         raise ValueError("counts supplied for unusable arm")
     if any(not isinstance(v, Counts) for v in counts.values()):
@@ -114,13 +95,8 @@ def evaluate(dispositions, counts, window="primary"):
                 if dispositions[k] != "PASS":
                     terms[k] = dispositions[k]
                 elif k not in counts:
-                    # Missing required count packet is an engineerable input
-                    # error, not a scientific zero, failure, or subset read.
                     raise ValueError(f"missing counts for usable arm: {k}")
                 elif window == "primary" and not counts[k].contacts:
-                    # Even if a caller supplied PASS for this contradictory
-                    # record, the mandatory contact-conditional geometry
-                    # gate in the PRIMARY window could not have passed.
                     terms[k] = "ZERO_DENOMINATOR"
         if terms:
             result[cfg] = dict(status="not interpretable", issues=list(terms.items()))
@@ -132,8 +108,6 @@ def evaluate(dispositions, counts, window="primary"):
             empty = [(cfg,p,a) for p in PARENTS for a in ARMS
                      if counts[cfg,p,a].rate(metric) is None]
             if empty:
-                # Descriptive shifted-window M may lack support while S,
-                # marginalized over all opportunities, remains estimable.
                 out[key] = dict(status="not estimable", missing_denominators=empty)
                 continue
             v = [float(100*(counts[cfg,p,"short"].rate(metric)

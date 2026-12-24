@@ -1,9 +1,4 @@
-"""Pre-release KW accumulator for ordered site keys; no filesystem or XTC entry.
-
-One window and one cutoff per call. Input keys come from the separately bound
-M3/periodic contact adapter. At 0.55 and 0.65 only the joint-use sensitivity
-is required. Keys include ALL molecule pairs, not just heterotypic contacts.
-"""
+"""Accumulate ordered site contacts over a time window."""
 import numpy as np
 
 BOUNDS = {"primary": (10000, 299000), "shift": (310000, 599000)}
@@ -39,13 +34,11 @@ class Window:
         _require(time_ps == self.lo + 100 * self.n and time_ps <= self.hi, "grid: skipped, repeated or out of window")
         masks = frame_masks(keys)
         h = masks[:24, 24:]
-        block = self.n // 482   # 482,482,482,482,482,481 (matches frozen technical blocks)
+        block = self.n // 482
         self.blocks[block] += np.bincount(h.ravel(), minlength=16)
         if self.by_k is not None:
             ii, jj = np.nonzero(h)
             adj = (masks | masks.T) != 0
-            # Exclude the two focal molecules, include third-party neighbours
-            # of either partner only once, including homotypic neighbours.
             k = (adj[ii] | adj[jj+24]).sum(axis=1) - 2
             _require(np.all((0 <= k) & (k <= 30)), "invalid crowd level")
             np.add.at(self.by_k, (np.minimum(k, 12), h[ii, jj]), 1)

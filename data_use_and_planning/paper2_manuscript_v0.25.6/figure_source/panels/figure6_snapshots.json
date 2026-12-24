@@ -3,9 +3,9 @@
   "time_ns": 150.5,
   "start_index": 2,
   "renderer": "render_fig6d.py (PyMOL, ray traced)",
-  "renderer_sha256": "a8dda2ec117495e9225bbfda4e0c9388c190b47815304a6c78f6071c0cde4342",
-  "display_scenes_sha256": "485cf6da6e947b061373fba0d23b9139ba31eabe7d43f601cf94d4866f62eb20",
-  "manifest_sha256": "d385bb42c03834a1fab6c2cefd2603ac82a0a3552dfe0d272ce552b7bbbbce85",
+  "renderer_sha256": "4f913525a4928f89f6520cc07737029be278414f776531b728151672fb77c28f",
+  "display_scenes_sha256": "495675f503ea50fd51df7b6076da463529cf495a11af093bcd1fea207218d9fc",
+  "manifest_sha256": "41b0a13ead558da8b2303dcb1327a03cc23916468e84419f0941077268735fe6",
   "picture": "largest component in the colour of its arm, all other peptides grey (shades alternate between components); components that do not span the box are drawn whole; box origin translated periodically; one camera, one scale",
   "scenes": [
     {

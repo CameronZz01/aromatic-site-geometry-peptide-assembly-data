@@ -1,4 +1,4 @@
-"""Feasibility only. Overlap mass on the existing primary-window .05 nm distance grid."""
+"""Overlap of the distance distributions on a 0.05-nm grid (primary window)."""
 import numpy as np
 from pathlib import Path
 import pandas as pd

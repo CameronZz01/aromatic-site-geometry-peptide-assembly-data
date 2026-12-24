@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Two overview sheets of the rendered scenes. Captions are read from the scene json files; nothing is computed here."""
+"""Two overview sheets of the rendered scenes."""
 import json, sys
 from pathlib import Path
 import matplotlib

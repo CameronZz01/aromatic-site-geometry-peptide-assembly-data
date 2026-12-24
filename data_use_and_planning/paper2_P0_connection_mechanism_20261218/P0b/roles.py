@@ -1,4 +1,4 @@
-"""Per-frame undirected edge roles; no trajectory access."""
+"""Roles of the undirected edges of each frame."""
 from random import Random
 
 BRIDGE, BIG, CYCLE, TRIANGLE = 1, 2, 4, 8
@@ -12,8 +12,6 @@ def classify(n, codes):
         adj[x].add(y)
         adj[y].add(x)
 
-    # DFS lowlinks. A bridge child and its descendants form one side of
-    # the cut; the complement is local to this connected component.
     seen = [0] * n
     tick = 0
     bridge = {}

@@ -1,8 +1,7 @@
-"""When does the largest cluster first hold 95% of the peptides, and when does it keep them?
+"""First frame in which the largest cluster holds 95% of the peptides, and the frame from which it keeps them.
 
-  python one_cluster_times.py DATA_DIR
-Reads largest_cluster_time.tsv (largest cluster in every 1 ns frame of every box). Writes one_cluster_boxes.tsv and
-one_cluster_pairs.tsv. First: first frame at 95% or more. Kept: first of 20 successive frames at 95% or more."""
+Usage: python one_cluster_times.py DATA_DIR
+"""
 import csv, sys
 from pathlib import Path
 import numpy as np

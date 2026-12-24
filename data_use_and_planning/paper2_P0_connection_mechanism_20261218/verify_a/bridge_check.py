@@ -1,9 +1,9 @@
-"""Independent 0.60 nm bridge check. Local coordinates only. Run python3 -B bridge_check.py."""
+"""Check the bridges at the 0.60-nm cutoff with separate code."""
 from verify import here,root,need,digest,frame,N,np,ctypes,subprocess,os,tempfile,sys,csv,json
 import networkx as nx
 from scipy.spatial import cKDTree
 sys.path.insert(0,str(root))
-from fine import subframes   # coordinate IO only; no bridge or classification routines imported
+from fine import subframes
 from pathlib import Path
 A=root/'P0a'
 keys='ring_ring ring_any DK_SC BB lost_no_DK_SC lost_no_ring_SC lost_no_BB'.split()
@@ -78,8 +78,6 @@ def disjoint(mat):
     return pairs>0
 
 def classification(x,box,classes,e):
-    # Periodic candidate search, then independently compute the full bead-by-bead
-    # boolean contact matrix for every candidate molecule pair.
     nb=len(classes)
     c=x.reshape(N,nb,3)
     i,j=cKDTree(x%box,boxsize=box).query_pairs(.6000001,output_type='ndarray').T//nb
@@ -120,7 +118,6 @@ def verify_profile(lib,run,profiles,identities):
             tested['bridge']+=1
             unique.add(code)
             pairs=np.argwhere(mat[index])
-            # Explicit exhaustive two-contact search for every selected bridge.
             for typ,name in [(None,None),(0,'lost_no_BB'),(1,'lost_no_ring_SC'),(2,'lost_no_DK_SC')]:
                 selected=[(a,b) for a,b in pairs if typ is None or (classes[a]!=typ and classes[b]!=typ)]
                 ok=any(a!=c and b!=d for a,b in selected for c,d in selected)

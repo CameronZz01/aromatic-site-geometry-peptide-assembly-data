@@ -1,4 +1,4 @@
-"""P0d-1. Read-only archive, no other project code imported. Local single process."""
+"""Bridges, cut sizes and contact profiles rebuilt from the archived graphs."""
 import os
 for var in "OMP_NUM_THREADS VECLIB_MAXIMUM_THREADS OPENBLAS_NUM_THREADS MKL_NUM_THREADS NUMEXPR_NUM_THREADS BLIS_NUM_THREADS".split():
     os.environ[var] = "1"
@@ -58,9 +58,6 @@ def save(name, values):
 
 
 def cuts(e):
-    # For each DFS subtree, sum +1 toward earlier vertices and -1 toward
-    # later ones. Internal edges cancel. No DFS cross-edges in undirected
-    # graphs; a single crossing means the parent edge is a bridge.
     check(np.all((e >= 0) & (e < N*N) & (e//N < e%N)) and np.all(e[1:] > e[:-1]), 'edge IDs')
     adj = [[] for _ in range(N)]
     for key in e.tolist():
@@ -99,7 +96,6 @@ def cuts(e):
             sizes = (part, nc-part) if i == child else (nc-part, part)
             if min(sizes) >= 8:
                 found[i*N+j] = sizes
-    # Independent rescan for both sides of every large bridge.
     def label(keys):
         g = csr_matrix((np.ones(len(keys)), (keys//N, keys%N)), shape=(N, N))
         return csgraph.connected_components(g, directed=False)
@@ -186,7 +182,6 @@ def coords(run, targets, n_atoms):
           and meta['gmx_check']=='PASS' and meta['natoms']==n_atoms and meta['frames']==17501, run)
     receipts[run] = dict(archive=str(path.relative_to(ROOT)), receipt_sha256=meta['sha256'],
                          size=meta['bytes'], natoms=n_atoms, decoded=len(targets))
-    # Index via fixed-size XTC headers only; decode only targeted frames.
     selected = {}
     with path.open('rb') as f:
         for h in range(meta['frames']):
@@ -232,7 +227,6 @@ def rebuild(x, box, labels, keys, big, U, I):
     m = np.einsum('ijkl,ijkl->ijk', d,d) <= .36
     ok = qualifies(m)
     check(np.array_equal(codes[ok], keys), 'full edge set')
-    # Test aromatic partners before graph admission, in both directions.
     masks = []
     for side in ['TRP','PHE']:
         test = (sites==side)[:,None] & rings[None,:]

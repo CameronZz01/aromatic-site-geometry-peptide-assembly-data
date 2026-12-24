@@ -1,4 +1,4 @@
-"""Rebuild S17 with plotting QA helpers on PYTHONPATH."""
+"""Draw Figure S17; needs the nature-figure scripts on PYTHONPATH."""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -86,7 +86,6 @@ def compared(tag,top,title,note,labels):
         for i,group in enumerate(labels):
             y = 36+i*16
             u,v,d = pairs[group][:,j]
-            # Cancel floating-point noise at exact half steps before display only.
             shown = Decimal(str(round(float(d),10)))
             lab(base,y,f"{u:.{digits}f}")
             lab(base+44,y,f"{v:.{digits}f}",green)
@@ -103,7 +102,6 @@ fig.text(20/W,8/H,"Δ = removed − retained; bars show the change from zero.   
          fontsize=8.3,ha="left",va="center",color=muted)
 fig.canvas.draw()
 require_matplotlib_panel_alignment(fig,axes=[a,b,c],panel_ids=list("abc"),
-    # Only the scatter panel requires room for a horizontal axis and its title.
     column_groups=[["a","b"],["b","c"]],json_out=str(HERE/"alignment.json"),
     tolerance_pt=1.5,gutter_tolerance_pt=1.5,require_panel_labels=True,strict=True)
 fig.savefig(out.with_suffix(".pdf"), metadata={"CreationDate":None})

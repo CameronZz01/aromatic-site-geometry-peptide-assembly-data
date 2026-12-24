@@ -1,10 +1,4 @@
-"""In-memory WFD_CANDIDATE evaluation. No file, trajectory or release interface.
-
-evaluate accepts either column arrays or an iterable of row mappings; source
-identity, FAR selection, feature-before-label sealing and old-population replay
-are separate upstream contracts. Fractions, differences and Brier all use
-0–1 scale, not percentage points. Unestimable cells are None, never zero.
-"""
+"""Evaluate the WFD predictions."""
 from collections.abc import Mapping
 from itertools import product
 from math import lcm
@@ -28,8 +22,6 @@ def _check(ok, message):
 
 
 def _d_bins(d):
-    # Boundaries are the representable decimal tenths i/10; even nextafter
-    # just below an edge must not enter the upper bin when d*10 rounds up.
     _check(np.all((d > 1e-8) & (d < 2**49)), "invalid d_nm or unresolvable 0.1 nm bins")
     b = np.floor(10 * d).astype(np.int64)
     b -= (d < b / 10).astype(np.int64)
@@ -108,7 +100,6 @@ def _range(v):
 
 
 def _s_hist_quantiles(histograms):
-    """Inverse ECDF with *exact* 5%/95% ties; each represented parent = one."""
     hs = [(h, int(h.sum())) for h in histograms if h.sum()]
     if not hs:
         return None
@@ -199,8 +190,6 @@ def _design(x, keep, knots, features):
 
 
 def _fit(X, y, w):
-    # Average contact loss; row y=k/n is sufficient for Bernoulli log loss.
-    # Newton with line search and fixed convergence criteria; no intercept penalty.
     mu = float(w @ y)
     if not (0 < mu < 1):
         return None
@@ -236,7 +225,7 @@ def _fit(X, y, w):
 def _models(train, intervals):
     bins = sorted(intervals)
     edges = sorted({t for b in bins for t in (b, b+1)})
-    knots = edges[1:-1]   # each inner boundary of the actually supported bins
+    knots = edges[1:-1]
     masks = [_retained(x, intervals) & (x["n"] > 0) for x in train]
     diag = {"knots_nm": [t/10 for t in knots], "S_varies_within_bin": None,
             "S_adds_design_rank_over_d_G": None, "coefficients": {}, "failures": []}
@@ -315,8 +304,6 @@ def _parent(x, intervals, knots, fits, d_eligible=None):
         return out
     for model, features in MODELS.items():
         p = expit(_design(x, cm, knots, features) @ fits[model])
-        # Mixed successes/failures within a molecule-time are distinct partners:
-        # never use (k/n-p)^2.
         L = (k[cm] @ (1-p)**2 + (n[cm]-k[cm]) @ p**2) / keepD
         pred = float(n[cm] @ p / keepD)
         out["model"][model] = {"prediction": pred, "brier": float(L),
@@ -362,13 +349,6 @@ def _summarize(parents, required):
 
 
 def evaluate(rows):
-    """Score a *complete* adapter-validated 12-FAR-run, two-window joined cohort.
-
-    Invalid identity/grid/geometry/counts raise ValueError. Scientific lack of
-    support, a single outcome class or solver failure instead returns reported
-    unavailable results. No approval, inference or physical size threshold is
-    implied by the engineering diagnostics.
-    """
     boxes = _prepare(rows)
     folds, parents = [], []
     for hold in SPLITS:
@@ -404,7 +384,6 @@ def evaluate(rows):
                 for c in CONFIG:
                     sm["batch"][ba]["config"][c][kind] = _stats([p["means"].get(c) for p in part],3)
         windows[win] = sm
-    # Stop criteria and direction summaries are not an automatic acceptance rule.
     primary = [x for x in parents if x["window"] == "primary"]
     full_support = all(x["retained_D_fraction"] is not None and x["retained_D_fraction"] >= .5 and
                        len(x["model"]) == 4 for x in primary) and all(

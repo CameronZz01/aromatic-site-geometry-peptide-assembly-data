@@ -1,6 +1,7 @@
-"""Do the local counts still differ once both matched 200-peptide boxes hold a single cluster? Last 100 ns, 500.5-599.5 ns.
+"""Local counts once both matched 200-peptide boxes hold a single cluster (500.5-599.5 ns).
 
-  python after_merging.py XTC_DIR OUT.tsv      XTC_DIR as for small_boxes.py; reads only"""
+Usage: python after_merging.py XTC_DIR OUT.tsv
+"""
 import csv, sys
 from multiprocessing import Pool
 from pathlib import Path

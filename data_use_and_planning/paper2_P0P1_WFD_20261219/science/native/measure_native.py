@@ -1,4 +1,4 @@
-"""P1-N only. Run with python -B; --read needs a technical receipt."""
+"""Measure the native-bead WFD runs."""
 import datetime as dt
 import hashlib
 import json
@@ -34,11 +34,11 @@ PINS={
     OLD/'READ_PLAN.md':'5ff5023caea240e281ee691ea2450f2ee83dd0e8a6473e5d5f91eb5886180bf1',
     OLD/'results/frames.tsv':'6d64e807dea08b41c8a2752f794eb0f44f26da13a5724d278936416b821ffafa',
     OLD/'results/run_windows.tsv':'9e25ae83e64130ccd08c2b4f7d25dd2eb2ef83a6b9f979d8b2b43e674e0099b1',
-    P2/'science/measure.py':'db7d24cd04cc4a6f54089cb49ac42855987876a1a4e958180120ddeff7282904',
-    P2/'science/setup_io.py':'4cd82d6f9fbd027759810074405f8e18384f7b312db86b353421654a1a5655dc',
-    P2/'surface/surface.py':'351d11018d381ca0f70b94a9d8ac1cdd585505f3d60c97044822e4c6ef2b16c0',
-    G6/'read_single.py':'ccbd76aad0f4df4c2e7a668bb7fbdb4cbae9c2e44d9de71deb8ac538e5ad4096',
-    G4/'org_arrays_extract.py':'210afb70242c4e7485147d6c40107434d73bb035feca8abb5b0b19a84ae02bcd',
+    P2/'science/measure.py':'506c8d5ff18bbfba98fdc2fc2213520a455949339c30ff69d7ff0b9b3dbc1a65',
+    P2/'science/setup_io.py':'2fadd70b19ba989865794308b862c4974704b33b131a5453e13201cb9a7430c8',
+    P2/'surface/surface.py':'4d54de29c1ec8f04ecfb9fc9c9e808ed60bd857c4b84dc94cf07d16797073749',
+    G6/'read_single.py':'e1515f74ea1fff26d69c5545ad0c7d999f16bf3bd492be312a1149f69ac67fe9',
+    G4/'org_arrays_extract.py':'13e30fc50e7eabbbd92655f6ed6ff8ce3b2e6affaa4e86fa7c6904c9421db2cc',
 }
 
 def sha(p):
@@ -85,7 +85,6 @@ def engine(p):
     return re.search(r'^GROMACS version:\s+(\S+)',p.read_text(errors='replace'),re.M)[1]
 
 def inspect(name,receipt):
-    """Check the ordered full-system grid against final GRO and technical manifest."""
     d=folder(name)
     for f in ('md.tpr','md.gro','md.log'):
         need(sha(d/f)==receipt['files'][str((d/f).relative_to(RAW))],(name,f))
@@ -109,7 +108,6 @@ def inspect(name,receipt):
                 read_frames=350,first_ps=500,last_ps=349500,natoms=len(atoms),water=nw,precision_per_nm=1000)
 
 def contacts(x,b):
-    """P2a measure.frame generalised to all radii using a single candidate search."""
     per=x.reshape(N,12,3)
     d=per-per[:,:1]
     d-=b*np.rint(d/b)
@@ -133,7 +131,6 @@ def contacts(x,b):
         def multi(a):
             return np.maximum.reduceat(a[order],ix)!=np.minimum.reduceat(a[order],ix)
         edges=keys[ix[multi(u)&multi(v)]]
-        # Same-partner sharing does not require a qualified all-bead edge.
         p,q=SITE[u%12],SITE[v%12]
         m=(p>=0)&(q>=0)
         codes=np.r_[ij[m]*2+p[m],(v[m]//12*N+u[m]//12)*2+q[m]]
@@ -157,7 +154,6 @@ def contacts(x,b):
 GRAPH=['O','G','second','degree','closure','components','isolates','wedges','closed','edges']
 
 def water_counts(x,b,water):
-    """P2a read_water.count; use one sparse search, preserve bead x W counts."""
     pairs=cKDTree(x%b,boxsize=b).sparse_distance_matrix(
         cKDTree(water%b,boxsize=b),R[-1],output_type='ndarray')
     c=np.array([np.bincount(pairs['i'][pairs['v']<=r],minlength=7200) for r in R])

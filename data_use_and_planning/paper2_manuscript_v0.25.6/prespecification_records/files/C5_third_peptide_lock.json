@@ -8,7 +8,7 @@
   "files": {
     "PROTOCOL.md": "3a1354ebbc11668c4fd2fc39dced9211bf72c3907025498fd06431582d506db3",
     "PILOT_FREEZE.json": "f29de9184c8792c75bb71d1c2d235f42ba96ec7b9f9d1860b65f341c13ebf4c9",
-    "support_audit.py": "35a9af34e080ae8d3ac92536a09b501089425443de5283bfc3b6c6ba4bdc3afd",
+    "support_audit.py": "540c9761a9787bb7acac7d662297230bc213646c35091e0402e5caa4dfa6afc7",
     "SUPPORT.json": "b3a2e090d9dabf42e31dd444d1d0beea92b49d0561936d8945155ec4e2c526f6",
     "B_ANALYSIS_PLAN.md": "4e3696333620d8064ca4ecebd0b39726c372e25535439527df985a0ddf785c71",
     "B_COVARIATE_FREEZE.json": "d5f31033cabf8ec6fe68b3114b5e3a714acc8e4c0056e5b1616df3fd523d7d80",

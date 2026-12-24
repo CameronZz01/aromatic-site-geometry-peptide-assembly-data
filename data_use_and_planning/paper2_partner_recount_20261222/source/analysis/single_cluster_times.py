@@ -1,13 +1,7 @@
-"""When does a box become a single cluster? Every adapted single-sequence tripeptide box of 200 or more peptides. Reads only.
+"""When does a box become a single cluster? Every adapted single-sequence tripeptide box of 200 or more peptides.
 
-  python single_cluster_times.py SMALL_DIR LARGE_DIR FRAMES.tsv OUT_frames.tsv OUT_times.tsv OUT_pairs.tsv
-
-SMALL_DIR as for small_boxes.py (200 peptides, 600 ns); LARGE_DIR holds RUN__E1_peptide_1ns_grid.xtc for the 600- and
-1,200-peptide boxes (350 ns); FRAMES.tsv is the paper's tables/p1/frames.tsv (WFD and KWW with the aromatic term retained or
-removed, 700 ns), which replaces the 350 ns trajectories of the same runs.
-Single cluster: the largest cluster holds at least `share` % of the peptides in `keep` successive 1 ns frames; the time is the
-first of them. The paper-facing definition is 95% and 20 frames; the other combinations test how much that choice matters.
-A pair is compared over the time both boxes were simulated. It is open if neither box had become a single cluster by then."""
+Usage: python single_cluster_times.py SMALL_DIR LARGE_DIR FRAMES.tsv OUT_frames.tsv OUT_times.tsv OUT_pairs.tsv
+"""
 import csv, sys
 from multiprocessing import Pool
 from pathlib import Path
@@ -57,7 +51,7 @@ if __name__ == "__main__":
         if r["k"] in ("75", "0"): big.setdefault((600, r["seq"], {"75": "unmodified", "0": "aromatic term"}[r["k"]], r["start"]), []).append((float(r["t_ns"]), 100 * float(r["lcc"])))
     for k, v in big.items():
         v = np.array(sorted(v)); assert len(v) == 700
-        if k in S: assert np.allclose(v[:350], S[k], atol=1e-6), k          # table and trajectory agree on the shared 350 ns
+        if k in S: assert np.allclose(v[:350], S[k], atol=1e-6), k  # table and trajectory agree on the shared 350 ns
         S[k] = v
     write(args[3], [dict(peptides=k[0], sequence=k[1], change=k[2], packing=k[3], time_ns=t, largest_cluster_pct=f"{g:.4f}") for k, v in sorted(S.items()) for t, g in v])
     D = [(95, 20)] + [(s, n) for s in (90, 95, 99) for n in (10, 20, 50) if (s, n) != (95, 20)]

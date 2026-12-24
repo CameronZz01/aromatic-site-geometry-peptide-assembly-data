@@ -14,8 +14,8 @@
  "missing_runs": [],
  "pinned": {
   "parent_binding_sha256": "f1b004486ff82b44227dacd5f9964ea8c9208e0c4f21025f2259326c8d479717",
-  "registered_C_reading_sha256": "da173bb015b3faa5e61cd8459e73a4fd1d837b22bf58ae154b542f13d01aacc1",
-  "entry_sha256": "54c40ca4cf01d7d057ad6b782fdd3a5795c11b53f6fa1f59a201c2a4ff4f0122"
+  "registered_C_reading_sha256": "940e15e590dc9c5e11bb23bdb3d3ab40b7a31e5f0326daeffbbdb17e405ad968",
+  "entry_sha256": "4b5ffd6cf390b380fb0932fa45e72eedbc551452f939a3bcd3128271fc61d011"
  },
  "geometry_gate": {
   "near": "COMPARABLE",
@@ -1023,9 +1023,9 @@
   "geometry_gate_sha256": "436d328898def6f740ef59e87fe52b2fb692201ebde411e21a7d5aaf6334b7f6",
   "geometry_fixed_UTC": "2026-11-24T09:26:43Z",
   "locks": {
-   "SCIENCE_LOCK.json": "5321f415f90b36066365876a942680af1963802abbe3eea05ff5612b1ddb7767",
-   "READER_REGISTRATION.json": "9951531bb92902d40b888a65f5446722a613fad8d6a4f8adc96a607163cc74fa",
-   "design_sha256": "76f18f640781b69c1c6a94c664fb464f9b29b098b2239061e6d922e8ca5c4a43",
+   "SCIENCE_LOCK.json": "274acad8f050c62452e06d3ec1a427503d004c735a6995da5e7bbaee2195893b",
+   "READER_REGISTRATION.json": "5fcecf26934310f5facf596d7da429860c0c9760178f34fd7f20eaccc7c7ef17",
+   "design_sha256": "ee5d9bd7d2e4712f98972088228be7e468d9f8c2afc5215765bc1a1e2be1a497",
    "package_manifest_sha256": "ac8af01004ccc61b6aace7546c265abc6692f49803d1f62020772ce63df9e796"
   },
   "not_read": {}

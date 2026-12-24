@@ -1,24 +1,4 @@
-"""WP2 adapted-M3 PREPARATION RUNNER (CANDIDATE v0.1) -- P0-B Wave 2A.
-
-ONE implementation for both halves: `half="B1"` is panel38 x s1-s3 and `half="B2"` is panel38 x s4-s6, each
-exactly 114 runs. It reuses the Wave-0/Wave-1 mechanics unchanged (execution contract, typed bundle,
-finite-stage core with its embedded command spy, Tier-1 parser, deployment gate) and adds only what is
-specific to preparation:
-
-  * the FINITE prep stage list packing -> EM -> NVT -> NPT -> production_grompp;
-  * **production mdrun is FORBIDDEN** -- the stage list may not contain it, no argv may invoke `mdrun`
-    against the production TPR, and the emitted receipt asserts `production_mdrun_count == 0`;
-  * per-TPR binding of identity, adapted types, charges, masses, bead order, topology includes, the MDP,
-    the seed, the cg_mono lineage, the actual NPT-final box, and the TPR-initial box cross-equality;
-  * a 114-row TPR/box manifest -- the receipt schema Wave 2B's null runner and Wave 3's production manifests
-    will consume.
-
-The PUBLIC entry takes ONLY a manifest path + an authorization path; the executor and the post-run evidence
-producer are FIXED inside. `_run_prep_core` is the PRIVATE injectable mechanics seam. Cluster values are
-final-bind slots that FAIL CLOSED while unbound. It reads no scientific value (no aggregation, no kappa2,
-no SASA, no H0, no per-frame F/D/P). Import, HOLD construction, and validation run no GROMACS; only the
-later explicitly authorized public supervisor can dispatch the bound preparation commands.
-"""
+"""Run the preparation stages of the two halves of the panel (114 runs each)."""
 from __future__ import annotations
 
 import base64
@@ -37,28 +17,27 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 
-import wp2_m3_execution_contract_v0_1 as contract    # noqa: E402
-import wp2_m3_execution_bundle_v0_1 as bundle_mod    # noqa: E402
-import wp2_m3_finite_stage_core_v0_1 as core         # noqa: E402
-import wp2_m3_tier1_parser_v0_1 as tier1             # noqa: E402
-import wp2_m3_deployment_gate_v0_1 as gate           # noqa: E402
-import wp2_m3_smoke_runner_v0_1 as smoke             # noqa: E402
-import wp2_m3_bundle_plan_v0_1 as plan_mod           # noqa: E402
-import wp2_m3_tier2_package_v0_1 as tier2            # noqa: E402
-import wp2_m3_stage2_assets_v0_1 as assets           # noqa: E402
-import wp2_m3_prep_physical_formats_v0_1 as physical # noqa: E402
-import wp2_m3_prep_pack_v0_1 as prep_pack             # noqa: E402
-import wp2_m3_prep_source_package_v0_1 as prep_source # noqa: E402
-import wp2_m3_stable_cuda_jit_v0_1 as stable_cuda     # noqa: E402
+import wp2_m3_execution_contract_v0_1 as contract
+import wp2_m3_execution_bundle_v0_1 as bundle_mod
+import wp2_m3_finite_stage_core_v0_1 as core
+import wp2_m3_tier1_parser_v0_1 as tier1
+import wp2_m3_deployment_gate_v0_1 as gate
+import wp2_m3_smoke_runner_v0_1 as smoke
+import wp2_m3_bundle_plan_v0_1 as plan_mod
+import wp2_m3_tier2_package_v0_1 as tier2
+import wp2_m3_stage2_assets_v0_1 as assets
+import wp2_m3_prep_physical_formats_v0_1 as physical
+import wp2_m3_prep_pack_v0_1 as prep_pack
+import wp2_m3_prep_source_package_v0_1 as prep_source
+import wp2_m3_stable_cuda_jit_v0_1 as stable_cuda
 
 PREP_RECEIPT_SCHEMA = "adapted-m3-preparation-receipt-v0.6"
 PREP_AUTH_SCHEMA = "adapted-m3-preparation-authorization-v0.2"
 PREP_MANIFEST_SCHEMA = "adapted-m3-preparation-manifest-v0.3"
-STATUS_MECHANICS = "PREP_MECHANICS_TEST_ONLY"          # all the PRIVATE core may emit
-# the PUBLIC status is HALF-SPECIFIC: B1 reaches a terminal PASS, B2 only a PHASE pass (common-null follows)
+STATUS_MECHANICS = "PREP_MECHANICS_TEST_ONLY"
 STATUS_BY_HALF = {"B1": "M3_B1_PREP_PASS", "B2": "M3_B2_PREPARATION_PHASE_PASS"}
-PACKING_SEEDS = plan_mod.PACKING_SEED_FIELDS        # ("insert_seed", "genion_seed")
-DYNAMICS_SEEDS = plan_mod.DYNAMICS_SEED_FIELDS      # velocity/nvt_ld/npt_ld/production_ld
+PACKING_SEEDS = plan_mod.PACKING_SEED_FIELDS  # ("insert_seed", "genion_seed")
+DYNAMICS_SEEDS = plan_mod.DYNAMICS_SEED_FIELDS
 FROZEN_SEED_LEDGER_DIGEST = plan_mod.EXPECTED_SEED_LEDGER_DIGEST
 PRODUCTION_MDRUN_FORBIDDEN = True
 
@@ -88,9 +67,6 @@ B2_NPT_GRO_GATE_SCHEMA = "adapted-m3-b2-npt-gro-terminal-gate-v0.1"
 PREP_RUNS_PER_LANE = contract.RUNS_PER_ARM // contract.LANES_PER_NODE
 PREP_MECHANICS_ROOT = "<node>/m3_prep_mechanics_v0_8"
 
-# Preparation is deliberately a different one-shot generation for each half.  These are final-bind
-# locators, not defaults a caller may override.  The local mechanics can be reviewed while Tier-2 is
-# UNBOUND, but no AUTH can be minted until all exact paths and Tier-2 bytes have been supplied.
 PREP_AUTHORITY_ROOT_BY_HALF = {
     "B1": "<node>/m3_b1_prep_authority_v0_6",
     "B2": "<node>/m3_b2_prep_authority_v0_1",
@@ -175,8 +151,6 @@ _AUTH_KEYS = frozenset({"schema", "status", "action", "authorization_digest", "h
                         "user_go_sha256", "user_go_digest", "consumed_ledger_path",
                         "max_executions"})
 
-# PRE-RUN plan row: identity + roles + expected relpaths + closure digests ONLY. Boxes and artefact SHAs are
-# POST-RUN facts and may not appear here.
 _PLAN_ROW_KEYS = frozenset({"execution_run_id", "sequence", "replicate", "plan_run_id", "shard_dir",
                             "md_tpr_relpath", "npt_gro_relpath", "adapted_types", "charges", "masses",
                             "mass_sources", "particle_roles", "bead_order", "topology_includes",
@@ -184,7 +158,7 @@ _PLAN_ROW_KEYS = frozenset({"execution_run_id", "sequence", "replicate", "plan_r
 
 
 class PrepRunnerError(Exception):
-    """Fail-closed refusal in the M3 preparation runner."""
+    pass
 
 
 def _require(cond, err):
@@ -275,7 +249,7 @@ def _read_json_exact(path, *, final_lf):
     try:
         value = json.loads(body.decode("utf-8"), object_pairs_hook=_json_pairs,
                            parse_constant=_json_constant)
-    except Exception as exc:                                            # noqa: BLE001
+    except Exception as exc:
         raise PrepRunnerError("json_unreadable:%s:%s" % (path, exc)) from exc
     _require(body == _canonical_bytes(value), "json_body_not_exact_canonical:%s" % path)
     return value, _sha(raw), len(raw)
@@ -417,11 +391,6 @@ def fixed_prep_locators(half):
 
 
 def build_unbound_manifest_hold(half, code_closure):
-    """A reviewable DENY object.  It intentionally carries no fake Tier-2 value and can never authorize.
-
-    The four EDR anchors, terminal identity and measured throughput are temporal outputs of the real smoke.
-    Their honest local state is therefore ``UNBOUND`` until the Tier-2 terminal physically exists.
-    """
     _require(isinstance(code_closure, list) and code_closure
              and code_closure == sorted(code_closure, key=lambda row: row.get("path", "")),
              "hold_code_closure_empty_or_unsorted")
@@ -571,8 +540,6 @@ def _validate_tier2_and_stage2(preflight, auth, stage2_activation):
              and throughput["min_ns_per_day"] == binding["min_ns_per_day"]
              and throughput["max_ns_per_day"] == binding["max_ns_per_day"],
              "prep_tier2_throughput_ne_binding")
-    # Correct recast: Tier-2 carries two source identities.  Preparation must compare Stage-2 to the
-    # dedicated ``stage2_source_closure_digest`` field, never to the smoke wrapper/source closure field.
     stage2_digest = stage2_activation.get("source_closure_digest")
     _require(_is_sha(stage2_digest), "prep_stage2_source_closure_digest_invalid")
     _require(package["stage2_source_closure_digest"] == stage2_digest,
@@ -632,13 +599,9 @@ def _load_stage2_activation(preflight, auth):
     try:
         outer = json.loads(raw.decode("utf-8"), object_pairs_hook=_json_pairs,
                            parse_constant=_json_constant)
-    except Exception as exc:                                            # noqa: BLE001
+    except Exception as exc:
         raise PrepRunnerError("prep_stage2_activation_unreadable:%s" % exc) from exc
     _require(isinstance(outer, dict), "prep_stage2_activation_not_object")
-    # The activated Stage-2 v0.1 receipt predates self-digest fields: its authority is the exact,
-    # canonical, O_EXCL-written file itself.  Do not require a field which the physical activation
-    # schema never emitted (and do not retrofit/modify the sealed receipt).  The prep manifest binds
-    # both the file SHA and this independently recomputable canonical payload digest.
     _require(raw == _canonical_bytes(outer), "prep_stage2_activation_not_canonical_bytes")
     claimed = _digest(outer)
     _require(_is_sha(preflight["stage2_activation_receipt_digest"])
@@ -666,7 +629,6 @@ def _load_stage2_activation(preflight, auth):
 
 
 def _bind_packing_configs_to_stage2(manifest, auth, activation):
-    """Bind every per-run packing config to the activated exact38 cg/ITP manifests before claim."""
     native_root = _canonical_absolute(auth["stage2_native_root"], "prep_stage2_native_root",
                                       must_exist=True, directory=True)
     manifests_root = os.path.join(native_root, "manifests")
@@ -716,7 +678,7 @@ def _validate_jit_payload_row(row, where, digest_key):
     try:
         value = json.loads(raw.decode("utf-8"), object_pairs_hook=_json_pairs,
                            parse_constant=_json_constant)
-    except Exception as exc:                                            # noqa: BLE001
+    except Exception as exc:
         raise PrepRunnerError("%s_jit_json_unreadable:%s" % (where, exc)) from exc
     _require(isinstance(value, dict) and value.get(digest_key) == row["payload_digest"]
              and _is_sha(row["payload_digest"]), "%s_jit_payload_digest_ne" % where)
@@ -805,7 +767,6 @@ def validate_prep_manifest(manifest, auth, hold):
 
 
 def _preclaim_physical_gate(manifest_path, authorization_path):
-    """Every deterministic, physical, JIT, live, freshness and capacity check before max1 is consumed."""
     auth, manifest, hold, go = _load_and_validate_authority_chain(manifest_path, authorization_path)
     summary = validate_prep_manifest(manifest, auth, hold)
     registry, registry_sha, activation = _load_stage2_activation(manifest["preflight"], auth)
@@ -840,14 +801,11 @@ def _preclaim_physical_gate(manifest_path, authorization_path):
 
 
 def assert_no_production_mdrun(bundles):
-    """Preparation may GROMPP the production TPR but must never RUN it: `production_mdrun` may not appear in
-    any stage list, and no argv may invoke mdrun."""
     for bun in bundles:
         names = [s["name"] for s in bun["stages"]]
         _require("production_mdrun" not in names, "production_mdrun_stage_present:%s" % bun["run_id"])
         for stage in bun["stages"]:
             argv = stage["argv"]
-            # a shell wrapper (`bash -lc "gmx mdrun ..."`) must not smuggle mdrun past a token check
             _require(not any(("mdrun" in token) for token in argv),
                      "production_mdrun_argv_present:%s:%s" % (bun["run_id"], stage["name"]))
             _require(argv[0] not in ("bash", "sh", "/bin/bash", "/bin/sh", "zsh", "env"),
@@ -870,11 +828,6 @@ def _simple_relpath(value, where):
 
 
 def validate_static_prep_lane_plan(half, lane_plan, bundles):
-    """The only preparation parallelism: three immutable lane rosters, 38 runs per lane, GPUs 0/1/2.
-
-    Flattening lane keys in sorted order must reproduce the canonical half roster byte-for-byte.  This is a
-    fixed partition, not a queue and not a scheduler; no worker may steal or migrate a run.
-    """
     _require(isinstance(lane_plan, dict) and len(lane_plan) == contract.LANES_PER_NODE,
              "prep_lane_plan_ne_3")
     _require(isinstance(bundles, list) and len(bundles) == contract.RUNS_PER_ARM,
@@ -969,12 +922,6 @@ def _validate_grompp_dataflow(command, source_by_path, bundle, where, phase, pri
 
 
 def validate_prep_subcommand_ledger(half, ledger, bundles, source_rows, toolchain, candidate_root):
-    """Expand the five logical stages into eighteen exact direct subprocesses per run.
-
-    Packing is not an opaque shell: all six grompp and four mdrun calls (including monomer conditioning)
-    have their own argv/env/cwd/input/output ledger row.  The three
-    helper calls are byte-bound, non-GROMACS filesystem/receipt operations only.
-    """
     _require(isinstance(ledger, dict) and frozenset(ledger) ==
              {"schema", "half", "runs", "ledger_digest"}, "prep_subcommand_ledger_keys_ne")
     _require(ledger["schema"] == PREP_SUBCOMMAND_LEDGER_SCHEMA and ledger["half"] == half,
@@ -1096,8 +1043,6 @@ def validate_prep_subcommand_ledger(half, ledger, bundles, source_rows, toolchai
 
 
 def load_frozen_plan_index():
-    """Consume the REAL frozen bundle plan: validate it, pin the GLOBAL seed-ledger digest, and index its
-    228 rows by (sequence, replicate) so each execution identity maps 1:1 to a plan identity."""
     plan = _delegate(plan_mod.build_formal_m3_bundle_plan)
     _delegate(plan_mod.validate_m3_bundle_plan, plan)
     ledger = plan["seed_ledger"]
@@ -1114,9 +1059,6 @@ def load_frozen_plan_index():
 
 
 def validate_plan_row(row, plan_index):
-    """One PRE-RUN row bridged 1:1 to the FROZEN plan. The plan identity
-    (`runs_panel38/cg_<SEQ>_adapted_m3_path_sN`) and its shard dir are DISTINCT from the execution identity
-    (`<SEQ>_sN`); the six seeds are taken from the plan, never from the row."""
     _require(isinstance(row, dict) and frozenset(row) == _PLAN_ROW_KEYS, "plan_row_keys_ne")
     rid = _delegate(contract.run_id, row["sequence"], row["replicate"])
     _require(row["execution_run_id"] == rid, "plan_row_execution_id_ne_identity:%s" % row["execution_run_id"])
@@ -1150,12 +1092,6 @@ def validate_plan_row(row, plan_index):
 
 
 def bind_plan_rows_to_stage2_registry(rows, plan_index, registry):
-    """Bind every AUTH-declared prep row to the already-activated Stage-2 registry before any stage runs.
-
-    Stage-2 is the authority for all-38 ITP semantics.  Preparation consumes that result; it does not repeat
-    the Stage-2 topology/E2E pipeline.  Three replicate rows for one sequence therefore all compare to the
-    same ordered registry bead facts.
-    """
     _require(isinstance(rows, list) and len(rows) == contract.RUNS_PER_ARM,
              "prep_registry_bind_rows_ne_114:%d" % (len(rows) if isinstance(rows, list) else -1))
     _require(isinstance(registry, dict) and registry, "stage2_registry_invalid")
@@ -1191,7 +1127,6 @@ def _matrix_is_legal(matrix, where):
 
 
 def parse_tpr_initial_box(dump_text):
-    """Strict full 3x3 TPR box from the physical ``gmx dump -s`` transcript."""
     return _delegate(physical.parse_tpr_initial_box, dump_text)
 
 
@@ -1200,7 +1135,6 @@ def _parse_gro(raw):
 
 
 def parse_gro_box(gro_bytes):
-    """Strict UTF-8 GRO box as a full 3x3 matrix; exactly 3 or 9 finite fields are legal."""
     return _parse_gro(gro_bytes)["box_matrix_nm"]
 
 
@@ -1222,14 +1156,6 @@ _PACKING_ASSET_KEYS = frozenset({"native_itp", "martini_ff", "ions_itp", "solven
 
 
 def _include_matches_physical_source(item, source):
-    """Compare physical identity, not two intentionally distinct relpath namespaces.
-
-    ``item.relpath`` is the topology include spelling written into ``topol.top``
-    (for example ``martini3/martini_v3.0.0.itp``), whereas
-    ``source.relpath`` is the immutable deployment-tree locator (for example
-    ``forcefield/martini_v3.0.0.itp``).  The absolute canonical path plus exact
-    size/SHA is the shared physical identity.
-    """
     return (isinstance(item, dict) and isinstance(source, dict)
             and source.get("role") == "include"
             and all(source.get(key) == item.get(key)
@@ -1349,12 +1275,6 @@ def _validate_packing_receipt(value, row, plan_summary, source_rows, base):
 
 
 def validate_physical_tpr_closure(row, plan_summary, source_rows, evidence, toolchain, base):
-    """Close one physical production TPR against all pre-registered inputs and the actual NPT GRO.
-
-    The physical dump supplies both each atom's type index and its type name.  Their one-to-one map is
-    reconstructed and sealed in this closure; masses, charges, atom order, coordinates, box and the
-    production LD seed independently come from those same bound TPR bytes.
-    """
     rid = row["execution_run_id"]
     _require(isinstance(evidence, dict) and frozenset(evidence) ==
              {"tpr_dump", "tpr_bytes", "npt_gro_bytes", "packing_receipt"},
@@ -1380,8 +1300,6 @@ def validate_physical_tpr_closure(row, plan_summary, source_rows, evidence, tool
     packing_raw = _read_nofollow(os.path.join(base, "packing_receipt.json"))
     _require(packing_raw == _canonical_file_bytes(packing, final_lf=False),
              "packing_receipt_bytes_ne_evidence:%s" % rid)
-    # ACQUISITION PROJECTION -- the frozen 600 ns output control read back OUT of THIS compiled TPR,
-    # reusing the SAME already-bound dump (no second GROMACS launch).
     acq = _delegate(physical.project_acquisition, rid,
                     {"relpath": tpr_rel, "size": len(tpr_bytes), "sha256": _sha(tpr_bytes)},
                     raw_dump, transcript["argv"], gmx, base)
@@ -1480,7 +1398,6 @@ def validate_physical_tpr_closure(row, plan_summary, source_rows, evidence, tool
 
 
 def _b2_npt_gro_source_rows(b1_receipt):
-    """Project complete physical B1 inputs without claiming a natural B2 bound."""
     expected = _delegate(contract.enumerate_arm, "B1")
     _require(isinstance(b1_receipt, dict)
              and b1_receipt.get("schema") == PREP_RECEIPT_SCHEMA
@@ -1532,12 +1449,6 @@ def _b2_npt_gro_source_rows(b1_receipt):
 
 
 def derive_b2_npt_gro_operational_ceiling(b1_receipt):
-    """Freeze ``max(B1 physical 114)`` as a no-margin acceptance ceiling.
-
-    Packing seeds can alter solvent deletion, so this is explicitly not a
-    physical or mathematical claim that B1 naturally bounds B2.  A B2 row
-    above U is a valid fail-closed generation burn; U is never auto-raised.
-    """
     rows = _b2_npt_gro_source_rows(b1_receipt)
     ceiling = max(row["npt_gro_size"] for row in rows)
     result = {
@@ -1564,7 +1475,6 @@ def derive_b2_npt_gro_operational_ceiling(b1_receipt):
 
 
 def validate_b2_npt_gro_operational_ceiling(bound, b1_receipt=None):
-    """Validate U, optionally reconstructing it from the physical B1 receipt."""
     required = {
         "schema", "source_half", "target_half",
         "source_b1_prep_receipt_digest", "source_rows",
@@ -1630,7 +1540,6 @@ def validate_b2_npt_gro_operational_ceiling(bound, b1_receipt=None):
 
 
 def enforce_b2_npt_gro_terminal_gate(bound, b2_closures):
-    """Require all 114 physical B2 NPT GROs to stay within frozen U."""
     validate_b2_npt_gro_operational_ceiling(bound)
     expected = _delegate(contract.enumerate_arm, "B2")
     _require(isinstance(b2_closures, list) and len(b2_closures) == len(expected)
@@ -1673,8 +1582,6 @@ def enforce_b2_npt_gro_terminal_gate(bound, b2_closures):
 
 def build_prep_receipt(half, rows, plan_index, *, status, source_authenticated,
                        box_ledger=None, extra=None):
-    """The 114-row prep receipt. PRE-RUN rows carry plan identity + roles; the actual-box ledger is only
-    present once PHYSICAL post-run evidence produced it."""
     _require(half in ("B1", "B2"), "half_invalid:%r" % (half,))
     expected = _delegate(contract.enumerate_arm, half)
     _require(isinstance(rows, list) and len(rows) == contract.RUNS_PER_ARM, "prep_rows_ne_114:%d" % len(rows))
@@ -1707,8 +1614,6 @@ def build_prep_receipt(half, rows, plan_index, *, status, source_authenticated,
 
 
 def _run_prep_core(*, half, bundles, launch_context, rows, plan_index, runner, probe, log_reader):
-    """PRIVATE mechanics core (tests inject runner/probe/log_reader). It may only emit
-    `PREP_MECHANICS_TEST_ONLY` with `source_authenticated=false` -- never a formal PASS."""
     for fn in (runner, probe, log_reader):
         _require(callable(fn), "seam_not_callable")
     _require(half in ("B1", "B2"), "half_invalid:%r" % (half,))
@@ -1719,13 +1624,13 @@ def _run_prep_core(*, half, bundles, launch_context, rows, plan_index, runner, p
     for bun in bundles:
         _require(bun["kind"] == "prep", "bundle_kind_ne_prep:%s" % bun["run_id"])
         _require(bun["arm"] == half, "bundle_arm_ne_half:%s" % bun["run_id"])
-    assert_no_production_mdrun(bundles)                                   # production mdrun is FORBIDDEN
+    assert_no_production_mdrun(bundles)
     _delegate(gate.validate_node_binding, launch_context["node_binding"])
     _require(launch_context.get("fresh_roots") is True, "prep_roots_not_fresh")
 
     executed = 0
     for bun in bundles:
-        _delegate(core.run_bundle, bun, runner, probe)                    # finite stages, first rc!=0 stops
+        _delegate(core.run_bundle, bun, runner, probe)
         verdict = _delegate(tier1.parse_technical, log_reader(bun["run_id"]), stage="production_grompp")
         _delegate(tier1.require_clean, verdict)
         executed += 1
@@ -1735,7 +1640,6 @@ def _run_prep_core(*, half, bundles, launch_context, rows, plan_index, runner, p
 
 
 def _fixed_prep_executor(stage):
-    """Fixed no-shell/no-retry boundary.  The caller can supply neither a runner nor a shell string."""
     _require(isinstance(stage, dict) and frozenset(stage) == _SUBCOMMAND_KEYS,
              "prep_executor_stage_keys_ne")
     _delegate(contract.assert_argv_clean, stage["argv"])
@@ -1747,9 +1651,6 @@ def _fixed_prep_executor(stage):
 
 
 class _PersistedRun:
-    """A CompletedProcess-compatible result whose stdout/stderr were read back OFF DISK, plus the paths the
-    child wrote them to."""
-
     __slots__ = ("returncode", "stdout", "stderr", "stream_files")
 
     def __init__(self, returncode, stdout, stderr, stream_files):
@@ -1763,12 +1664,6 @@ PREP_RAW_STREAMS_RELROOT = "_raw_streams"
 
 
 def stream_relpaths(run_id, command_name):
-    """Return candidate-root-relative diagnostics paths derived only from run and command identity.
-
-    The stream files must not live in the command cwd: ``packing_prepare`` correctly requires that cwd
-    to be empty before it materializes the first packing inputs.  A sibling diagnostics domain preserves
-    that invariant while retaining O_EXCL/fsync/readback and an exact, immutable output census.
-    """
     for value, where in ((run_id, "run_id"), (command_name, "command_name")):
         _require(isinstance(value, str) and value and "/" not in value and ".." not in value,
                  "prep_stream_%s_invalid:%r" % (where, value))
@@ -1777,7 +1672,6 @@ def stream_relpaths(run_id, command_name):
 
 
 def _open_stream_file(path, name, role):
-    """O_EXCL so a stream file is never silently reused, and the child gets the descriptor DIRECTLY."""
     try:
         return os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
     except OSError as exc:
@@ -1785,10 +1679,6 @@ def _open_stream_file(path, name, role):
 
 
 def _run_with_persisted_streams(stage):
-    """The child writes stdout/stderr into O_EXCL files it holds open itself, so the diagnostic survives a
-    kill of THIS controller. Capturing through a PIPE and saving afterwards loses exactly the failures that
-    matter most -- an early CUDA abort, an OOM kill, a signalled mdrun.  Nothing is inferred: the bytes are
-    fsynced, read back off disk, and returned."""
     name = stage["name"]
     base = stage["cwd"]
     candidate_root = os.path.dirname(base)
@@ -1852,7 +1742,7 @@ def _validate_failure_binary_row(row, where):
              "prep_failure_binary_row_invalid:%s" % where)
     try:
         raw = base64.b64decode(row["base64"].encode("ascii"), validate=True)
-    except Exception as exc:                                            # noqa: BLE001
+    except Exception as exc:
         raise PrepRunnerError("prep_failure_base64_invalid:%s:%s" % (where, exc)) from exc
     _require(len(raw) == row["size"] and _sha(raw) == row["sha256"],
              "prep_failure_binary_bytes_ne:%s" % where)
@@ -1878,8 +1768,6 @@ def validate_subcommand_failure_evidence(path):
              and isinstance(body["expected_outputs"], list)
              and isinstance(body["observed_outputs"], list),
              "prep_subcommand_failure_body_invalid")
-    # the two child-written raw streams are bound here too: a failure whose diagnostic was lost is not
-    # admissible evidence, and this is the only place the bytes survive a controller kill.
     streams = body["raw_streams"]
     _require(isinstance(streams, dict) and set(streams) == {"stdout", "stderr"},
              "prep_subcommand_failure_raw_streams_ne")
@@ -1951,7 +1839,6 @@ _DIAGNOSTIC_NATIVE_LOG = {
 
 
 def _step_pdb_rows_in_run(base):
-    """Census the exact GROMACS step-PDB namespace before sealing it into a finite archive."""
     rows = []
     for name in sorted(os.listdir(base)):
         if not (name.startswith("step") and name.endswith(".pdb")):
@@ -1981,8 +1868,6 @@ def _archive_step_pdbs_no_replace(base, rows):
         source, target = os.path.join(base, name), os.path.join(target_root, name)
         _require(not os.path.lexists(target), "prep_em_diagnostic_target_preexists:%s" % name)
         try:
-            # Same-filesystem, no-copy and no-overwrite. If interrupted before unlink, the duplicate source
-            # remains an unauthorized extra and the generation fails closed.
             os.link(source, target, follow_symlinks=False)
         except OSError as exc:
             raise PrepRunnerError("prep_em_diagnostic_archive_link_failed:%s:%s" % (name, exc)) from exc
@@ -2000,7 +1885,6 @@ def _archive_step_pdbs_no_replace(base, rows):
 
 
 def _bind_mdrun_diagnostics(rid, command, record, stdout, stderr):
-    """Producer-side stage-aware diagnostic gate after a successful mdrun."""
     name = command["name"]
     _require(name in _DIAGNOSTIC_MDRUNS, "prep_diagnostic_command_unknown:%s" % name)
     native_relpath = _DIAGNOSTIC_NATIVE_LOG[name]
@@ -2050,8 +1934,6 @@ def _execute_one_run(rid, commands, stop_event, dispatch_counter, dispatch_lock)
             raw = _read_nofollow(path)
             rewrite_before[relpath] = {"relpath": relpath, "size": len(raw), "sha256": _sha(raw)}
         proc = _fixed_prep_executor(command)
-        # ``subprocess.run`` returning proves that a child was actually launched.  An OSError before this
-        # point remains a true no-execution failure and may use only the terminal-only recovery path.
         with dispatch_lock:
             dispatch_counter["count"] += 1
         _require(type(proc.returncode) is int, "prep_executor_rc_not_int:%s:%s" % (rid, command["name"]))
@@ -2103,9 +1985,6 @@ def _execute_one_run(rid, commands, stop_event, dispatch_counter, dispatch_lock)
 
 
 def _bind_raw_streams(rid, command, proc, stdout, stderr):
-    """Bind the two O_EXCL raw-stream files the CHILD wrote. Their relpaths are derived from the command
-    name, their bytes are re-read off disk, and both must agree with what the executor returned -- a PIPE
-    capture could not survive a kill of this controller, so this is the only durable diagnostic."""
     rels = stream_relpaths(rid, command["name"])
     meta = getattr(proc, "stream_files", None)
     _require(isinstance(meta, dict) and set(meta) == {"stdout", "stderr"},
@@ -2145,7 +2024,7 @@ def _run_fixed_three_lanes(half, lane_plan, ledger, dispatch_counter):
                 with receipt_lock:
                     receipts[rid] = row
             return lane_rows
-        except Exception:                                               # noqa: BLE001
+        except Exception:
             stop_event.set()
             raise
 
@@ -2155,7 +2034,7 @@ def _run_fixed_three_lanes(half, lane_plan, ledger, dispatch_counter):
         for lane, future in futures.items():
             try:
                 future.result()
-            except Exception as exc:                                    # noqa: BLE001
+            except Exception as exc:
                 stop_event.set(); failures.append("%s:%s" % (lane, exc))
     _require(not failures, "prep_lane_failure:%s" % ";".join(failures))
     _require(not stop_event.is_set(), "prep_shared_stop_event_set")
@@ -2165,7 +2044,6 @@ def _run_fixed_three_lanes(half, lane_plan, ledger, dispatch_counter):
 
 
 def _fixed_post_run_producer(run_id, row, base, toolchain, evidence_env):
-    """Fixed physical TPR producer: direct bound ``gmx dump`` plus no-follow TPR/GRO/lineage reads."""
     _require(run_id == row["execution_run_id"], "post_run_identity_ne")
     _canonical_absolute(base, "post_run_base", must_exist=True, directory=True)
     tpr_rel = row["md_tpr_relpath"]
@@ -2208,7 +2086,6 @@ def _materialize_candidate(auth, run_ids):
 
 
 def _validate_mdrun_diagnostics_physical(rid, record, candidate_root):
-    """Rebuild one diagnostic verdict from immutable physical logs, streams and archived PDB bytes."""
     name = record.get("name")
     _require(name in _DIAGNOSTIC_MDRUNS, "prep_diagnostic_record_command_invalid:%s" % rid)
     diagnostics = record.get("diagnostics")
@@ -2331,7 +2208,6 @@ def _validate_exact_run_outputs(candidate_root, ledger, command_receipts, root_e
             files, directories = _validate_mdrun_diagnostics_physical(rid, record, candidate_root)
             dynamic.update(files); dynamic_directories.update(directories)
         expected.update(dynamic)
-        # The child-written streams are a separate exact domain so the run cwd remains empty for prepare.
         names = [command["name"] for command in commands]
         _require(len(set(names)) == len(names), "prep_subcommand_names_not_unique:%s" % rid)
         expected_directories = set()
@@ -2400,9 +2276,6 @@ def _validate_readonly_tree(root):
 
 
 def _validate_success_raw_streams(rid, record, root):
-    """The consumer re-reads the two child-written stream files off disk. Their digests must equal the
-    record's own stdout/stderr digests -- so a receipt can neither omit the diagnostic nor describe bytes
-    that are not there."""
     streams = record.get("raw_streams")
     _require(isinstance(streams, dict) and set(streams) == {"stdout", "stderr"},
              "prep_command_raw_streams_ne:%s:%s" % (rid, record.get("name")))
@@ -2538,9 +2411,6 @@ def _validate_receipt_physical_closures(receipt, half, root, command_digests):
                      and _sha(raw) == closure.get(prefix + "_sha256"),
                      "prep_tpr_closure_physical_bytes_ne:%s:%s" % (rid, prefix))
 
-    # ACQUISITION RE-QUALIFICATION: rebuild the half receipt from the 114 nested projections and compare
-    # it verbatim.  Without this the acquisition qualification could be deleted, or replaced by a
-    # self-consistent forgery, and no consumer would notice.
     _require(receipt.get("acquisition_digest") == physical.acquisition_digest(),
              "prep_receipt_acquisition_digest_ne_frozen")
     projections = []
@@ -2625,7 +2495,6 @@ def _persist_no_execution_failure(auth, lease, reason, candidate_present):
 def _run_prep_public_core(prep_manifest_path, prep_authorization_path, post_run_producer,
                           *, retain_resource_lease_on_success=False,
                           b2_npt_gro_operational_ceiling=None):
-    """Private injectable seam; the public entry fixes the producer and exposes only two authority paths."""
     _require(callable(post_run_producer), "post_run_producer_not_callable")
     context = _preclaim_physical_gate(prep_manifest_path, prep_authorization_path)
     auth, manifest = context["auth"], context["manifest"]
@@ -2646,7 +2515,7 @@ def _run_prep_public_core(prep_manifest_path, prep_authorization_path, post_run_
             auth["half"], manifest["lane_plan"], manifest["subcommand_ledger"], dispatch_counter)
         _validate_exact_run_outputs(auth["candidate_prep_root"], manifest["subcommand_ledger"],
                                     command_receipts)
-    except Exception as exc:                                            # noqa: BLE001
+    except Exception as exc:
         candidate_present = (candidate_present
                              or (os.path.isdir(auth["candidate_prep_root"])
                                  and not os.path.islink(auth["candidate_prep_root"])))
@@ -2655,8 +2524,6 @@ def _run_prep_public_core(prep_manifest_path, prep_authorization_path, post_run_
         elif claim is None:
             _delegate(smoke.release_global_resource_lease, lease, auth["authorization_digest"])
         elif candidate_present:
-            # Once a real subcommand has dispatched the AUTH is consumed and the exact lease remains held.
-            # Isolate the partial bytes for forensics; there is deliberately no retry or execution recovery.
             _fsync_and_freeze_tree(auth["candidate_prep_root"])
         raise
 
@@ -2684,23 +2551,15 @@ def _run_prep_public_core(prep_manifest_path, prep_authorization_path, post_run_
                           "npt_gro_relpath": closure["npt_gro_relpath"],
                           "npt_gro_size": closure["npt_gro_size"],
                           "npt_gro_sha256": closure["npt_gro_sha256"]})
-    except Exception:                                                   # noqa: BLE001
+    except Exception:
         _fsync_and_freeze_tree(auth["candidate_prep_root"])
         raise
 
-    # B2 CAPACITY ACCEPTANCE GATE -- U came from the complete physical B1 receipt
-    # before this AUTH was consumed.  It is not a natural-size theorem: a random-
-    # solvation exceedance is a legal fail-closed generation burn.  The check is
-    # nevertheless complete (114/114) and occurs before receipt write, freeze,
-    # rename or terminal creation; U is never raised from B2 observations.
     b2_npt_gro_gate = None
     if auth["half"] == "B2":
         b2_npt_gro_gate = enforce_b2_npt_gro_terminal_gate(
             b2_npt_gro_operational_ceiling, closures)
 
-    # ---- ACQUISITION GATE: 114/114 must project the SAME frozen acquisition BEFORE anything is written,
-    # frozen, renamed or made terminal.  A generation that minted scientifically insufficient production
-    # inputs must not be able to leave a receipt behind claiming otherwise.
     try:
         acquisition_receipt = _delegate(
             physical.assert_arm_acquisition_projection, auth["half"],
@@ -2783,7 +2642,6 @@ def _run_prep_public_core(prep_manifest_path, prep_authorization_path, post_run_
 
 
 def run_prep(prep_manifest_path, prep_authorization_path):
-    """PUBLIC preparation boundary: exactly two canonical authority paths and one fixed supervisor."""
     fixed_b2 = fixed_prep_locators("B2")
     _require((prep_manifest_path, prep_authorization_path) !=
              (fixed_b2["manifest_path"], fixed_b2["authorization_path"]),
@@ -2794,7 +2652,6 @@ def run_prep(prep_manifest_path, prep_authorization_path):
 def _run_b2_prep_retaining_global_lease(
         prep_manifest_path, prep_authorization_path,
         b2_npt_gro_operational_ceiling):
-    """Private fixed handoff for the single combined B2+null public boundary."""
     fixed = fixed_prep_locators("B2")
     _require(prep_manifest_path == fixed["manifest_path"]
              and prep_authorization_path == fixed["authorization_path"],
@@ -2812,7 +2669,6 @@ def _run_b2_prep_retaining_global_lease(
 
 
 def validate_prep_terminal(prep_manifest_path, prep_authorization_path, *, require_live_lease=False):
-    """Consumer-side terminal validation; it never dispatches a subcommand."""
     auth, manifest, _hold, _go = _load_and_validate_authority_chain(
         prep_manifest_path, prep_authorization_path)
     root = _canonical_absolute(auth["authorized_prep_root"], "prep_final_root",
@@ -2896,7 +2752,6 @@ def validate_prep_terminal(prep_manifest_path, prep_authorization_path, *, requi
 
 
 def inspect_prep_recovery_state(prep_manifest_path, prep_authorization_path):
-    """Read-only classification.  Recovery is terminal-only and can never execute or retry a prep command."""
     auth, manifest, _hold, _go = _load_and_validate_authority_chain(
         prep_manifest_path, prep_authorization_path)
     terminal_exists = os.path.isfile(auth["terminal_path"]) and not os.path.islink(auth["terminal_path"])
@@ -2926,7 +2781,6 @@ def inspect_prep_recovery_state(prep_manifest_path, prep_authorization_path):
 
 
 def finalize_prep_terminal_recovery(prep_manifest_path, prep_authorization_path):
-    """Seal a missing terminal for an already placed, complete prep tree.  Executes zero subcommands."""
     state = inspect_prep_recovery_state(prep_manifest_path, prep_authorization_path)
     _require(state["half"] != "B2",
              "b2_prep_recovery_requires_combined_common_null_adjudication")

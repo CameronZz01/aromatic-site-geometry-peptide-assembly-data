@@ -1,4 +1,4 @@
-"""Offline Fig.1 audit. Use /opt/anaconda3/bin/python3 -B read.py. No remote access."""
+"""Read the WFD partner counts of Figure 1."""
 from pathlib import Path
 import csv, hashlib, json, os, sys, platform
 for key in ['OMP_NUM_THREADS','MKL_NUM_THREADS','OPENBLAS_NUM_THREADS','VECLIB_MAXIMUM_THREADS']:
@@ -35,7 +35,7 @@ def pin(p,h=None):
 def inputs():
     pin(HERE/'PLAN.md','e69ee943e92330df3e936c3af877a80ca72fcf79085f4d69f8245795dea8d805')
     pin(HERE/'read.py')
-    prov=pin(REV/'edge_overlap/provenance.json','72c0c62291662fe884bcb501c10630723cc4c7675aa7b6fa11308cf8e1645b67')
+    prov=pin(REV/'edge_overlap/provenance.json','1c86d2e7d88f3fb26b2d0e385db568bb84b4a9dfaf9e77d1860201b5c8ab52d4')
     refs=json.loads(prov.read_text())['inputs_sha256']
     def get(suffix):
         p,=[pin(ROOT/path,h) for path,h in refs.items() if path.endswith(suffix)]
@@ -81,7 +81,6 @@ def native_edges(x,box):
         def two(v):
             v=v[sort]
             return np.minimum.reduceat(v,ix)!=np.maximum.reduceat(v,ix)
-        # A bipartite edge set with no two disjoint edges is a single star.
         edges=rows[ix[two(a)&two(b)]]
         sa,sb=s[a%12],s[b%12]
         ok=(sa>=0)&(sb>=0)

@@ -1,4 +1,4 @@
-"""P0. Geometry only. No post-candidate outcome joins."""
+"""Scan the starting frames for candidate pairs and their geometric capacity."""
 import sys
 sys.dont_write_bytecode = True
 from pathlib import Path

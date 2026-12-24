@@ -1,4 +1,4 @@
-"""Read archived P1b only; nm and ps. Run /opt/anaconda3/bin/python3 -B surface.py."""
+"""Surface of the clusters in the archived runs (nm, ps)."""
 import os
 for k in 'OPENBLAS_NUM_THREADS MKL_NUM_THREADS OMP_NUM_THREADS NUMEXPR_NUM_THREADS VECLIB_MAXIMUM_THREADS'.split():
     os.environ[k] = '1'

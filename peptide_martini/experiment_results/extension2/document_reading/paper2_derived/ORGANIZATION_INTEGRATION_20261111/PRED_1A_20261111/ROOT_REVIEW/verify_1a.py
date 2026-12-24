@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Independent saved-edge and arithmetic audit of the existing 1a result.
-
-No import of evaluate_1a or extraction code. No trajectories, remote access,
-new graph definitions or scientific endpoints. Winding ranks are not rebuilt:
-the arrays contain ranks but not the edge-image offsets needed for that task.
-"""
+"""Check the connectivity results from the saved edges with separate code."""
 import argparse
 from collections import Counter
 from datetime import datetime, timezone
@@ -36,7 +31,6 @@ def load(p):
 
 
 def components(u, v):
-    """Plain union-find, independent of the frozen graph implementation."""
     parent = list(range(N))
     size = [1] * N
     def find(a):
@@ -59,7 +53,6 @@ def components(u, v):
 
 
 def summary(p, lcc):
-    """Use explicit integer sums and math.fsum, not the original reduction."""
     assert len(p) == len(lcc) == 350
     counts = [sum(int(p[i]) for i in range(50 + b*50, 100 + b*50)) for b in range(6)]
     hits = [i for i, x in enumerate(p) if x]
@@ -129,7 +122,6 @@ def main():
     assert result['inputs_sha256']['signed_graph18_readout.jsonl']==sha(signed_path)
     graph_assets=load(GRAPH/'ASSETS.json')
     bind('graph_assets',GRAPH/'ASSETS.json')
-    # Validate every locally pinned small source/support file of the unchanged graph package.
     for name,entry in graph_assets['files'].items():
         candidates=[GRAPH/name,GRAPH/'graph_pkg'/name,Path(entry['original_path'])]
         existing=[f for f in candidates if f.is_file()]
@@ -147,8 +139,6 @@ def main():
         r=json.loads(line)
         if r.get('event')=='GRAPH_RUN_COMPLETE':
             x=r['result'];assert x['run'] not in all_signed
-            # Source capture keeps its original pre-admission marker; the later
-            # ROOT acceptance above binds the byte-identical capture explicitly.
             assert x['N']==N and x['status']=='G1_GRAPH18_COMPLETE_PENDING_INDEPENDENT_ADMISSION', (x['run'],x['status'])
             frames=x['graph_frames']
             assert [f['logical_time_ps'] for f in frames]==GRID.tolist()
@@ -220,7 +210,6 @@ def main():
                         assert signed['source_identity'][key]['sha256']==meta['source_identity'][name]['sha256']
                 else:
                     evaluated[rid]=summary(z['P'][1:],z['lcc'][1:])
-                    # Original JSON retains the at-zero snapshot only internally, not in displayed arm summaries.
                     counts['H_runs']+=1
     expected_rows=[]
     for seq in ('KFF','FFK'):
@@ -237,7 +226,6 @@ def main():
                 'prediction_2_main_window_lcc_H_minus_A': {'A':aa['main_window_lcc_mean'],'H':hs['main_window_lcc_mean'],'difference':hs['main_window_lcc_mean']-aa['main_window_lcc_mean'],'holds':hs['main_window_lcc_mean']<aa['main_window_lcc_mean']},
                 'reported_only_OFF_minus_H': {'main_window_lcc_difference':oo['main_window_lcc_mean']-hs['main_window_lcc_mean'],'first_full_P_block':{'H':hs['first_full_P_block'],'OFF':oo['first_full_P_block']},'block_P_frames':{'H':hs['block_P_frames'],'OFF':oo['block_P_frames']}},
                 'A':aa,'H':hs,'OFF':oo})
-    # H at-zero is retained in the original starts, so bind it explicitly from saved component data.
     for row in expected_rows:
         rid=row['start'].replace(' ','_')+'_H'
         with np.load(ARRAYS/'out_H'/(rid+'.npz'),allow_pickle=False) as z:

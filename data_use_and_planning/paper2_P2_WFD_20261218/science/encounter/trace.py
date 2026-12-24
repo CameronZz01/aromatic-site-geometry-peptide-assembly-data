@@ -1,4 +1,4 @@
-"""Local P2a secondary read §4.2. All contact, member and frame IDs start at zero."""
+"""Follow encounters between components (contact, member and frame indices start at zero)."""
 import os
 for var in 'OPENBLAS_NUM_THREADS MKL_NUM_THREADS OMP_NUM_THREADS NUMEXPR_NUM_THREADS VECLIB_MAXIMUM_THREADS'.split():
     os.environ[var]='1'
@@ -46,8 +46,6 @@ def dist2(x,y,b):
     dv-=b*np.rint(dv/b)
     return np.einsum('ij,ij->i',dv,dv)
 def candidate_minima(x,b,lab):
-    # Identify all eligible component pairs; exact squared distance re-evaluated
-    # on original 12-bead XTC positions, not cKDTree's rounded distances.
     idx=np.flatnonzero((np.bincount(lab,minlength=N)[lab]>=8).repeat(12))
     if len(np.unique(lab[idx//12]))<2:return {}
     u,v=idx[cKDTree(x[idx]%b,boxsize=b).query_pairs(1.000000001,output_type='ndarray')].T
@@ -64,8 +62,6 @@ def candidate_minima(x,b,lab):
         best.setdefault(key,(float(ds[h]),int(p[h]),int(q[h])))
     return best
 def nearest(x,b,A,B):
-    # Minimize over all beads in both original sets. Expand KD search radius
-    # by 1e-9 nm only for candidate generation, then sort by exact distance.
     ia=np.ravel(A[:,None]*12+np.arange(12)[None,:])
     ib=np.ravel(B[:,None]*12+np.arange(12)[None,:])
     tree=cKDTree(x[ib]%b,boxsize=b)
@@ -127,7 +123,6 @@ def uinfo(t,early,comp,A,B,a,b,coords):
     why='no_earlier' if t==0 else 'members_changed'
     values=dict.fromkeys(cols,'NA')
     if t and np.array_equal(np.flatnonzero(comp[t-1]==a),A) and np.array_equal(np.flatnonzero(comp[t-1]==b),B):
-        # Labels are minimum chain IDs. Identical sets require identical labels.
         x,bx=early
         m=nearest(x,bx,A,B)
         why='entry1' if m[0]>1 else 'entry08' if m[0]>.8**2 else 'already'
@@ -179,8 +174,6 @@ def run(arm):
             for cutoff in (8,60):
                 n=int((sizes>=cutoff).sum())
                 counts.append(dict(arm=arm,frame=t,t_ns=50.5+t,minimum=cutoff,total=n*(n-1)//2))
-            # Independent nearest cross check for every pair at start, middle,
-            # end and for each eligible encounter on all other frames.
             if t in [0,140,290]:
                 for a,c in itertools.combinations(np.flatnonzero(sizes>=8),2):
                     m=nearest(x,b,np.flatnonzero(lab==a),np.flatnonzero(lab==c))

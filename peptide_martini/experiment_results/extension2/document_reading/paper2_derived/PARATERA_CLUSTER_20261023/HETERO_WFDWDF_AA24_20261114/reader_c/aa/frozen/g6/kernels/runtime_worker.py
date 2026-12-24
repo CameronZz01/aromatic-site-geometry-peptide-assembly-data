@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""One-GPU, finite G4 AA queue. Uses only the Python standard library.
-
-The queue contains the already approved runs. Stages resume from their own
-checkpoint; a failed run is retained and the remaining runs continue. Scientific
-reading is a single CPU successor and can overlap the next run's MD.
-"""
+"""Queue of the G4 atomistic runs on one GPU; each stage resumes from its checkpoint."""
 from __future__ import annotations
 
 import argparse
@@ -123,8 +118,6 @@ def scan_bad_output(paths):
             continue
         with path.open(errors="replace") as stream:
             for line in stream:
-                # GROMACS prints this valid electrostatics parameter in its
-                # inputrec. No other Inf-valued record is exempted.
                 if re.fullmatch(r"\s*epsilon-rf\s*=\s*inf\s*", line, re.I):
                     continue
                 match = BAD_OUTPUT.search(line)
@@ -179,14 +172,11 @@ def normalize_queue(queue):
 
 
 class Budget:
-    """Persist actual command wall time, including interrupted commands."""
     def __init__(self, path, cap):
         self.path, self.cap = Path(path), float(cap)
         self.data = read_json(path, {"schema_version": 1, "spent_seconds": 0.0, "active": None})
         active = self.data.get("active")
         if active:
-            # A live child inherits the node lock, so reaching here means it
-            # ended. Use its last output time instead of charging downtime.
             mtimes = [Path(p).stat().st_mtime for p in active["outputs"] if Path(p).exists()]
             ended = max(mtimes, default=active["started_epoch"])
             self.data["spent_seconds"] += max(0, min(time.time(), ended) - active["started_epoch"])
@@ -332,8 +322,6 @@ class Worker:
                     row["md_completed_ns"] = progress["ns"]
                     if progress["ns"] >= 2 and not (directory / "SHORT_PERFORMANCE.json").exists():
                         seconds = time.monotonic() - started
-                        # On a resume this is only an engineering snapshot;
-                        # do not extrapolate the already completed nanoseconds.
                         row["performance_snapshot_ns"] = progress["ns"]
                         atomic_json(directory / "SHORT_PERFORMANCE.json", {"schema_version": 1,
                             "observed_utc": utc(), "observed_ns": progress["ns"], "command_wall_seconds": seconds,

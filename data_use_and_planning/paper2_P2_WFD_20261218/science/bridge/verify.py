@@ -1,4 +1,4 @@
-"""Independent table readback. Recheck bridge identity from XTC and all-bead contacts."""
+"""Recheck the bridges from the trajectories, with all-bead contacts."""
 import csv, json, hashlib, os
 from pathlib import Path
 from collections import Counter

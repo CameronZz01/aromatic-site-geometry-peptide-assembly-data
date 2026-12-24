@@ -1,8 +1,4 @@
-"""v2 pure-array consumer and native-frame reader, not a scientific read GO.
-
-Entry points take already bound trajectory transport. No filesystem science
-reader CLI is supplied until root seals the protocol and observer definition.
-"""
+"""Distributions of the single-peptide runs from arrays and native frames."""
 from __future__ import annotations
 import importlib.util
 import math
@@ -116,7 +112,6 @@ def cg_graph(itp, sequence, model):
         if section in ("bonds", "constraints"):
             f = code.split(); edges.add(tuple(sorted((int(f[0]), int(f[1])))))
     for vs in virtual:
-        # Geometric edges are NOT fictitious force-field bonds.
         for parent in vs["constructors"]: edges.add(tuple(sorted((vs["site"], parent))))
     return atoms, sorted(edges), virtual
 

@@ -1,23 +1,4 @@
-"""Bound mechanics for the adapted-M3 actual-null cluster generator.
-
-This module closes the gap between the accepted streaming/statistical layer and a real
-``gmx insert-molecules`` invocation.  It does not grant authority and it has no remote
-entrypoint.  A future B2-prep/common-null final bind must provide the physical paths,
-toolchain record, manifests and one-shot authorization before constructing the private
-``_BoundGenerator`` below.
-
-The implementation is deliberately narrow:
-
-* one deterministic normalized PDB template is serialized per sequence;
-* every item uses one exact direct argv, a fresh output path and the bound environment;
-* the physical GRO is re-read, ordered, box-checked and reduced immediately;
-* primary and backup consume the same normalized frame and the same complete MIC contact
-  set; the backup is the contract's residue-disjoint bipartite matching, not a callback;
-* only canonical command/output/normalization digests survive after a successful item.
-
-No statistical formula is implemented here.  The accepted stream runner and final
-evaluator remain the only common-null statistical kernel.
-"""
+"""Generate random placements with gmx insert-molecules."""
 from __future__ import annotations
 
 import hashlib
@@ -32,12 +13,12 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 
-import wp2_m3_actual_null_stream_runner_v0_1 as stream       # noqa: E402
-import wp2_m3_component_ruler_v0_1 as component              # noqa: E402
-import wp2_m3_exact38_itp_closure_adapter_v0_1 as adapter    # noqa: E402
-import wp2_m3_graph_ruler_v0_2 as graph                      # noqa: E402
-import wp2_m3_prep_physical_formats_v0_1 as physical         # noqa: E402
-import wp2_m3_stage2_assets_v0_1 as assets                   # noqa: E402
+import wp2_m3_actual_null_stream_runner_v0_1 as stream
+import wp2_m3_component_ruler_v0_1 as component
+import wp2_m3_exact38_itp_closure_adapter_v0_1 as adapter
+import wp2_m3_graph_ruler_v0_2 as graph
+import wp2_m3_prep_physical_formats_v0_1 as physical
+import wp2_m3_stage2_assets_v0_1 as assets
 
 GENERATOR_BINDING_SCHEMA = "adapted-m3-actual-null-cluster-generator-binding-v0.1"
 TEMPLATE_SERIALIZATION_SCHEMA = "adapted-m3-null-normalized-template-serialization-v0.1"
@@ -47,9 +28,6 @@ COORDINATE_WRAP_SCHEMA = "adapted-m3-actual-null-coordinate-wrap-v0.1"
 W_AUDIT_EVIDENCE_SCHEMA = "adapted-m3-actual-null-w-audit-evidence-v0.1"
 COORDINATE_WRAP_RULE = "componentwise_canonical_modulo_into_[0,L);x_equal_L_maps_to_0"
 GROMACS_VERSION_EXACT = "2026.0-conda_forge"
-# B3 parameterization: the molecule count is no longer a module constant; it is passed in at construction (_BoundGenerator) or at call time
-# (_validate_inserted_gro / _persist_w_audit_evidence). Below, only the default for the 0.15 M arm
-# is kept for callers to reference; nothing inside the module reads it any more.
 DEFAULT_N_MOLECULES = 600
 RADIUS_NM = 0.21
 SCALE = 1.0
@@ -63,7 +41,7 @@ FROZEN_REGISTRY_JSON_SHA256 = "d2400f1e4d9e52a3477a42cb704065d06070aeff593bd2043
 FROZEN_NATIVE_ITP_MANIFEST_SHA256 = "ca3068aeb6feed7ec5b456e563230256753a4489b82693827fadfd608c358f34"
 FROZEN_CG_MONO_MANIFEST_SHA256 = "074e21a107828b2930ffe790ed1e4c695dddf4e7c702b6afa5452f2f29d6feed"
 FROZEN_STAGE2_SOURCE_CLOSURE_DIGEST = "b043f36e1443d61cd29d80af2f2e9a3c6a87fe7e8684c0044d26df2e3882b3db"
-FROZEN_NORMALIZER_SOURCE_SHA256 = "a74bc21000ab291281b2033c4b683b311cc0fe1f00da4258d7215d9ebaa3fdae"
+FROZEN_NORMALIZER_SOURCE_SHA256 = "403c1ef69875f31060e8cf547da1a2c9670c4d0e84e7d0a7f166943089c489f1"
 _FILE_KEYS = frozenset({"path", "size", "sha256"})
 _ASSET_KEYS = frozenset({"registry_json_sha256", "native_itp_sha256", "cg_mono_sha256",
                          "normalizer_source_sha256"})
@@ -75,7 +53,7 @@ _TEMPLATE_RECEIPT_KEYS = frozenset({
 
 
 class ActualNullClusterGeneratorError(Exception):
-    """Fail-closed refusal in the physical actual-null generator mechanics."""
+    pass
 
 
 def _require(condition, reason):
@@ -197,11 +175,6 @@ def _pdb_atom_line(serial, bead_name, residue, residue_index, xyz_nm):
 
 
 def serialize_normalized_template_pdb(sequence, registry_beads, normalized_coords):
-    """Canonical PDB bytes for one normalized insertion template.
-
-    Coordinates are stored at PDB's 0.001-A precision.  The readback is checked against
-    the exact ordered registry identity and the accepted virtual-site tolerance later.
-    """
     _require(isinstance(sequence, str) and sequence, "template_sequence_invalid")
     _require(isinstance(registry_beads, list) and registry_beads,
              "template_registry_beads_empty")
@@ -225,7 +198,6 @@ def serialize_normalized_template_pdb(sequence, registry_beads, normalized_coord
 
 
 def _rigid_translate_serialized_for_gate(serialized_coords, box_nm):
-    """Place one no-box PDB molecule in the helper box without changing geometry."""
     _require(isinstance(serialized_coords, list) and serialized_coords,
              "serialized_template_coordinates_empty")
     _require(isinstance(box_nm, list) and len(box_nm) == 3,
@@ -242,7 +214,6 @@ def _rigid_translate_serialized_for_gate(serialized_coords, box_nm):
 
 def _render_normalized_template(sequence, cg_row, itp_row, registry_beads,
                                 registry_json_sha256, reader, output_path):
-    """Render the exact future template and receipt without touching ``output_path``."""
     _require(callable(reader), "template_reader_not_callable")
     _require(sequence in stream._CANON, "template_sequence_not_panel38")
     _require(registry_json_sha256 == FROZEN_REGISTRY_JSON_SHA256,
@@ -272,13 +243,6 @@ def _render_normalized_template(sequence, cg_row, itp_row, registry_beads,
     file_row = {"path": output_path, "size": len(pdb_raw), "sha256": _sha(pdb_raw)}
     parsed = _delegate(assets.parse_cg_mono_pdb, pdb_raw)
     serialized_coords = [row["xyz_nm"] for row in parsed]
-    # Prove that the bytes actually handed to GROMACS, not only the unrounded in-memory
-    # coordinates, satisfy the accepted function-2 reconstruction gate.  A ``-ci`` PDB
-    # has no periodic box and its coherent molecule may legitimately be translated
-    # outside the helper work box.  Keep those serialized bytes unchanged for GROMACS,
-    # but apply one common rigid translation before the gate whose public contract
-    # deliberately requires coordinates in [0,L).  Per-bead modulo is intentionally
-    # forbidden here: it could hide a single bead displaced by a whole helper box.
     gate_coords = _rigid_translate_serialized_for_gate(
         serialized_coords, prepared["normalization"]["canonical_work_box_nm"])
     try:
@@ -308,7 +272,6 @@ def _render_normalized_template(sequence, cg_row, itp_row, registry_beads,
 
 def preview_normalized_template(sequence, cg_row, itp_row, registry_beads,
                                 registry_json_sha256, reader, output_path):
-    """Pure deterministic preview used to pre-bind the one-shot combined control."""
     template, _raw = _render_normalized_template(
         sequence, cg_row, itp_row, registry_beads, registry_json_sha256,
         reader, output_path)
@@ -318,7 +281,6 @@ def preview_normalized_template(sequence, cg_row, itp_row, registry_beads,
 
 def prepare_normalized_template(sequence, cg_row, itp_row, registry_beads,
                                 registry_json_sha256, reader, output_path):
-    """Render, O_EXCL-persist and read back one pre-bound normalized template."""
     template, pdb_raw = _render_normalized_template(
         sequence, cg_row, itp_row, registry_beads, registry_json_sha256,
         reader, output_path)
@@ -330,12 +292,6 @@ def prepare_normalized_template(sequence, cg_row, itp_row, registry_beads,
 
 def validate_exact38_template_domain(templates, *, native_itp_manifest_sha256,
                                      cg_mono_manifest_sha256, stage2_source_closure_digest):
-    """Close the deferred A2 physical 38-row normalized-template manifest.
-
-    The aggregate Stage-2 identities are the values frozen by the v0.4 ACK.  This
-    function validates only mechanics; a future cluster final bind still has to re-read
-    the physical aggregate manifests before calling it.
-    """
     _require(isinstance(templates, dict) and set(templates) == set(stream._CANON),
              "normalized_template_domain_ne_panel38")
     _require(native_itp_manifest_sha256 == FROZEN_NATIVE_ITP_MANIFEST_SHA256,
@@ -391,7 +347,6 @@ def validate_exact38_template_domain(templates, *, native_itp_manifest_sha256,
 
 
 def _maximum_matching(candidate_pairs):
-    """Deterministic maximum bipartite matching with a canonical witness."""
     adjacency = {}
     for left, right in sorted(set(candidate_pairs)):
         adjacency.setdefault(left, []).append(right)
@@ -423,11 +378,7 @@ def _cell_index(coord, box, counts):
 
 
 def _complete_contact_map(frame, residue_indices):
-    """All inter-molecule contacts via a periodic cell list.
-
-    Cell widths are >= cutoff, so the 27 adjacent cells are complete.  Every bead pair
-    is visited once; primary and backup therefore consume exactly the same contact map.
-    """
+    """All inter-molecule contacts via a periodic cell list."""
     box, peptides = _delegate(graph._validate_frame, frame)
     pids = sorted(peptides)
     _require(isinstance(residue_indices, list) and residue_indices
@@ -520,12 +471,6 @@ def _rule_summary(pids, contacts, rule):
 
 
 def reduce_same_frame_dual_rule(frame, registry_beads, association_contract_bytes):
-    """Return primary+backup outcomes from one complete, shared normalized frame.
-
-    The primary result is cross-checked against the accepted graph ruler for small test
-    frames; production uses the equivalent cell-list contact enumeration to avoid an
-    infeasible 38,000 x O(1200^2) molecule-pair scan.
-    """
     _delegate(graph.verify_association_contract, association_contract_bytes)
     _require(isinstance(registry_beads, list) and registry_beads,
              "association_registry_beads_empty")
@@ -579,14 +524,6 @@ def _validate_inserted_gro(raw, box_nm, registry_beads, *, n_molecules):
 
 
 def canonical_wrap_coordinates(raw_coordinates, box_nm):
-    """Canonical modulo wrap of decoded physical coordinates into ``[0,L)``.
-
-    ``gmx insert-molecules`` is allowed to emit coordinates outside the primary box.
-    The raw GRO remains the physical authority and is never rewritten.  Only its decoded
-    coordinates are transformed, component by component, before virtual-site
-    normalization and both graph rules.  Exact positive multiples (including ``x==L``)
-    map to canonical ``+0.0``; non-finite inputs STOP.
-    """
     _require(isinstance(raw_coordinates, list) and raw_coordinates,
              "wrap_raw_coordinates_empty")
     _require(isinstance(box_nm, list) and len(box_nm) == 3,
@@ -609,8 +546,6 @@ def canonical_wrap_coordinates(raw_coordinates, box_nm):
             if number < 0.0 or number >= box[axis]:
                 outside += 1
             canonical = number % box[axis]
-            # Python's finite positive-divisor modulo is already [0,L), but make
-            # the equality and signed-zero convention explicit and auditable.
             if canonical == box[axis]:
                 canonical = 0.0
             if canonical == 0.0:
@@ -633,14 +568,6 @@ def canonical_wrap_coordinates(raw_coordinates, box_nm):
 def _persist_w_audit_evidence(*, work_root, item, raw_output, parsed,
                               wrapped_coordinates, coordinate_wrapping, topology,
                               first_normalized_peptide, n_molecules):
-    """Retain one independently reproducible molecule slice, never a full tree.
-
-    The complete physical GRO is already bound by size/SHA, ordered identity and box
-    before this function is called, but it is not retained after success.  This manifest
-    stores only molecule zero's raw, wrapped and post-vsite coordinates plus the exact
-    topology slice needed to reproduce them.  One molecule is not the 1200-molecule
-    coordinate tree, preserving the frozen ``full_coordinate_trees_persisted=0`` rule.
-    """
     _require((item.get("sequence"), item.get("ordinal")) == W_AUDIT_ITEM,
              "w_audit_item_identity_ne_predeclared")
     _require(isinstance(parsed, dict) and parsed.get("n_atoms") > 0,
@@ -713,11 +640,6 @@ def _persist_w_audit_evidence(*, work_root, item, raw_output, parsed,
 
 def preview_generator_binding(*, templates, gmx_realpath, gromacs_version, env,
                               work_root, radii_row, association_contract_bytes):
-    """Render the exact generator binding before any combined-AUTH write.
-
-    The radii *identity* is validated here; the materializing constructor reopens the
-    physical copy and proves it is byte-identical after the one-shot claim exists.
-    """
     _require(isinstance(templates, dict) and templates, "generator_templates_empty")
     _require(isinstance(gmx_realpath, str) and gmx_realpath.startswith("/")
              and os.path.normpath(gmx_realpath) == gmx_realpath,
@@ -772,8 +694,6 @@ def preview_generator_binding(*, templates, gmx_realpath, gromacs_version, env,
 
 
 class _BoundGenerator:
-    """Sequential fixed generator used only after a combined AUTH has been consumed."""
-
     def __init__(self, *, templates, gmx_realpath, gromacs_version, env, work_root,
                  radii_row, association_contract_bytes, command_runner, n_molecules):
         _require(isinstance(templates, dict) and templates, "generator_templates_empty")
@@ -919,8 +839,6 @@ class _BoundGenerator:
                       "output_coordinate_order_verified": True,
                       "box_roundtrip_tolerance_nm": BOX_TOLERANCE_NM}
         generation["generation_receipt_digest"] = _digest(generation)
-        # Only a completely validated item is deleted.  Any earlier failure leaves the
-        # exact output for forensic sealing and consumes the one-shot outer authorization.
         info_before = os.lstat(output_path)
         _require(stat.S_ISREG(info_before.st_mode) and not stat.S_ISLNK(info_before.st_mode),
                  "generation_output_changed_before_unlink")
@@ -943,18 +861,5 @@ class _BoundGenerator:
 
 
 def _fixed_command_runner(argv, cwd, env):
-    """The future public final bind uses this no-shell, no-retry subprocess boundary."""
     return subprocess.run(argv, cwd=cwd, env=env, stdin=subprocess.DEVNULL,
                           stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
-
-# ---- provenance note (appended by the renderer, not executed) ----------------------------------
-# This file was rendered by first_paper_b3_null_render_v0_1.py from the sealed original
-#   analysis/morphology/wp2/wp2_m3_actual_null_cluster_generator_v0_1.py
-#   sha256 8f5872c66aa2e8ebc5cc343dfe581b60ea7350b070734591856dcaf12929ce17
-# mechanically, with 13 explicit edits in total; the anchor text of each edit occurs exactly once in the original.
-# Not one byte of the sealed original was changed. The change does only one thing: the molecule count is promoted from a module constant to a construction/call parameter.
-# Back-substitution with the identity profile proves that the bytes outside the anchors are byte-for-byte identical to the original.
-# Known external dependency: wp2_m3_actual_null_stream_runner_v0_1 still hard-codes 1200
-#   (_N_MOLECULES / normalization_n_molecules_ne_1200 / outcome_placed_ne_1200),
-#   so this module can issue insert-molecules at 600, but the whole M3 random-background chain
-#   will fail-closed until stream runner v0_2 is released. See the driver first_paper_b3_m3_null_driver.py.

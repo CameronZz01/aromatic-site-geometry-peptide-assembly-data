@@ -1,4 +1,4 @@
-"""ROOT arithmetic check of the new cross-AA integration, using saved evidence."""
+"""Check the arithmetic of the tables across the two atomistic configurations."""
 import hashlib
 import json
 import math

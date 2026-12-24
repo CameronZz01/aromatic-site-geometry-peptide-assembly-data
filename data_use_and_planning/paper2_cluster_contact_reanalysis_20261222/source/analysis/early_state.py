@@ -1,7 +1,7 @@
 """Partners and clusters while the adapted-bead boxes are still weakly associated (exploratory).
 
-Input: saved per-nanosecond contact records of WFD and KWW, aromatic term retained (A) or removed (H), 600 peptides, three packings.
-  python early_state.py CONTACT_DIR OUT.tsv"""
+Usage: python early_state.py CONTACT_DIR OUT.tsv
+"""
 import csv, sys
 from pathlib import Path
 import numpy as np

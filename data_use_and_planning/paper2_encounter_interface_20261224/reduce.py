@@ -1,4 +1,4 @@
-"""Rebuild descriptive estimates from frozen same-start paths. No trajectory frame is treated as a replicate."""
+"""Estimates from the same-start branches; frames are not treated as replicates."""
 from statistics import mean, stdev
 from math import sqrt
 import json,csv,hashlib

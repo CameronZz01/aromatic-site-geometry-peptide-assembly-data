@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pinned fixed old endpoint sources. Default hashes only, no endpoint values."""
+"""Digests and locations of the earlier tripeptide and pentapeptide results used as references."""
 import argparse,json
 from pathlib import Path
 from prepare_local import D, WORK, pinned_module, require
@@ -29,11 +29,10 @@ PINS={
 
 def audit():
     b=base(); pins=dict(b.PINS)
-    # Existing HEPTA pins include all three full-precision G1 penta streams.
     for path in (b.TRI_TABLE,b.P3_RUNS,*[p for _,p in b.P3_READOUTS]): require(sha(path)==pins[path],'old_G1_or_tri_pin_ne:'+str(path))
     for rel,h in PINS.items(): require(sha(X/rel)==h,'old_endpoint_stream_pin_ne:'+rel)
     for group,(root,script,h,csha) in GROUPS.items():
-        require(sha(script)==h and sha(X<node-root>/'candidate.json')==csha,'old_candidate_or_loader_pin_ne:'+group)
+        require(sha(script)==h and sha(X / root / 'candidate.json')==csha,'old_candidate_or_loader_pin_ne:'+group)
     return {'status':'OLD_REFERENCE_SOURCE_IDENTITIES_PINNED_NO_ENDPOINT_VALUES_READ',
             'streams':{str(k):v for k,v in pins.items() if k in [p for _,p in b.P3_READOUTS]},
             'additional_streams':PINS,'groups':{k:{'directory':str(X/r),'loader_sha256':h,'candidate_sha256':c} for k,(r,_,h,c) in GROUPS.items()},
@@ -41,12 +40,11 @@ def audit():
             'primary_reference_never_replaced':True,'new_target_values_read':False,'old_endpoint_values_read':False}
 
 def load_old():
-    """Invoked only by a future authorized table build, never by default audit."""
     audit(); b=base(); runs,missing,holds,facts={},{},{},{}
     for group,(root,script,h,csha) in GROUPS.items():
         mod=pinned_module(script,h,'existing_'+group+'_formal_endpoint_loader')
-        cand=json.loads((X<node-root>/'candidate.json').read_bytes())
-        nodes=cand['programs']; paths={n:X<node-root>/('readout_'+n+'.jsonl') for n in nodes}
+        cand=json.loads((X / root / 'candidate.json').read_bytes())
+        nodes=cand['programs']; paths={n:X / root / ('readout_'+n+'.jsonl') for n in nodes}
         note=cand['declaration']['sha256']
         if group=='penta5x': result=mod.load_readouts(paths,cand,csha,note,cand['payload']['sha256'])
         else: result=mod.load_readouts(paths,cand,csha,note)

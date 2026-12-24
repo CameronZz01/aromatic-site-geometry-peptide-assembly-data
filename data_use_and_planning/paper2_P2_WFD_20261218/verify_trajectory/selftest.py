@@ -1,4 +1,4 @@
-"""Synthetic XDR written inside a transient local directory. No production outputs."""
+"""Test of the trajectory check on a small XDR file in a temporary folder."""
 import tempfile
 from verify import D, ARMS, inputs, compare, np, Path, json, DIGEST, sha, BEADS, tpr_order, need
 from MDAnalysis.lib.formats.libmdaxdr import XTCFile, TRRFile

@@ -1,10 +1,4 @@
-"""M3 B1 nine-run exploratory A/O on authenticated XTC bytes and fixed grids.
-
-One read-only SSH computation. No MD, B2, production writes, index cache or
-trajectory transfer. Full XTC SHA is checked once; only 601 selected frames/run
-are decoded in a second sparse read. JSONL stdout allows completed runs to survive
-a later read failure. All compute/scanner code is sourced from existing files.
-"""
+"""Partner sharing and site spacing of nine adapted-Martini-3 runs on a fixed frame grid."""
 from pathlib import Path
 import ast
 import hashlib
@@ -13,7 +7,6 @@ import subprocess
 import sys
 
 def scanner_namespace(scan_source, wanted):
-    """Execute unchanged frozen scanner in private memory; capture frame offsets."""
     ns = {"__name__": "_second_paper_readonly_scan"}
     exec(compile(scan_source, "<frozen_xtc_grid_source>", "exec"), ns)
     base = ns["_HashedReader"]
@@ -274,8 +267,6 @@ def main():
         proc.stdin.write(program)
         proc.stdin.close()
     except BrokenPipeError:
-        # A failed SSH handshake may close stdin before the payload is sent.
-        # Preserve the transport diagnostic; never reconnect here.
         try:
             proc.stdin.close()
         except BrokenPipeError:

@@ -26472,16 +26472,16 @@
     "science_lock_sha": "54b3709d0542c30de4a01a4cf6ad493023213e2e950f11f1cff24802f1c46e4c",
     "input_audit_sha256": "d024bd191019d329d851d4f392e2e18518467346ab18bd454e51d356874c1b17",
     "program_sha256": {
-      "run_kw_frozen_batch.py": "1b806d54806c0f9e10ae0bbe1396f7894afe7c3d0d374cea0193493d707230b9",
-      "batch_stream_binding_candidate.py": "dbd36ae8c8fbd834f538a9b353e1ec92d14f21d7b45c31b88c6f576099faf241",
-      "xtc_grid_candidate.py": "1ff063be25fbbd66287fb8ee12b51825ce8174b27a665e872839c3ca4196c0d1",
-      "frame_layout_candidate.py": "1988d757887b6a511177f67dc30fc214f99d00d7e3e847d2a208fcc405dbb0cb",
-      "window_counts_candidate.py": "2996ea90eba7c14c509d5e09e2bd6b37eb97219283dc0c7e491563e6322e7e54",
-      "layout_counts_candidate.py": "81cd28448101bfe16f497a282fdc61d97158ce0be0c3fb2480b412282b6a106c",
-      "joined_report_candidate.py": "f861806387f3e19cd000415227644f8fb762a1e8c8523999c92d824b2566bfd7",
-      "paired_stats_candidate.py": "239e994070de7e29b7ad5b3c6b849c20340d05458c6523e355f059b2f63689f4",
-      "secondary_report_candidate.py": "4dfed6cbb52b51a6bf84d6d88ee7baf7956a1821146cfb240d64fee5b9006e54",
-      "crowding_candidate.py": "239632bda121dd34164e3bce109007ac867b59876b823840ba50263221932750"
+      "run_kw_frozen_batch.py": "f2f9e529dceb98b21eec5e3671f54b31302a8a1deb8b3990e9de60fc2b58c8f3",
+      "batch_stream_binding_candidate.py": "8811f4116f2d5dbfbdffad4cb1588700b468e283b1b6987b0fc4293930175fba",
+      "xtc_grid_candidate.py": "091ce6d27194906a9aa6f311a6a5bea29d88f7d5857df7f561c426d7ddeeedb8",
+      "frame_layout_candidate.py": "246de04beb938700d4c148b360e89335879781361cae8c3376b78c05824d613c",
+      "window_counts_candidate.py": "6910d3d4e2506d6da8c6624703a46ddbf5d846e336b13c268c1c606b377fe419",
+      "layout_counts_candidate.py": "8e289157482dca06fda6e5b33ef9bd7ae81db137fa41faef9f2d17b8dcd9d09b",
+      "joined_report_candidate.py": "7240d51399d05d5c1bfb98c69b5a7c26bfa58666caae05730e61dd0168c64da4",
+      "paired_stats_candidate.py": "2ecfa0ca16d3ff2df8b11abc2fa3288024cadf05eba994191a067e1b2338aee3",
+      "secondary_report_candidate.py": "0f867b2917e52679e5569679d11ef38ffe62eb04f04426045f4d11c631436583",
+      "crowding_candidate.py": "c9884805458901459f913c06af8e0ce5640bd0d033a10f7a13256c1ef191919f"
     },
     "completed_utc": "2026-12-02T17:51:22.885165+00:00"
   },

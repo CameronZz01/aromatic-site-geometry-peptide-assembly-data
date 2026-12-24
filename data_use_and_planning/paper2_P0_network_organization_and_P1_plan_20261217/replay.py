@@ -1,4 +1,4 @@
-"""P0 descriptive network replay. Run from this directory with python3.13 -B replay.py."""
+"""Network measures of the archived contact graphs."""
 import os
 for var in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","VECLIB_MAXIMUM_THREADS","MKL_NUM_THREADS"):
     os.environ[var]="1"
@@ -29,7 +29,7 @@ def bound(folder,entries,name):
 
 def sources():
     pin(root/"PROTOCOL.md","af0829f66eddcef96fc812520aaa502a4844a0c5e92464722045581b3b55444a")
-    acc=read(org/"ROOT_ACCEPTANCE_1A_1B_20261119.json","5b10d01a8a383f6798eb87feb40c57937e775355fcec50c7cdebcbbf1e61a7e1")
+    acc=read(org/"ROOT_ACCEPTANCE_1A_1B_20261119.json","8ae3b3284e183fc3c5e47d851cd1a45ca18eed64e0bf5b7c3a9a85a725d49029")
     v="analysis_1b/ROOT_REVIEW/VERIFICATION.json"
     paths=read(org/v,acc["bindings"][v])["array_bindings"]
     check(len(paths)==36,"run count")
@@ -105,8 +105,6 @@ def runone(lib,item):
         check(lib.snapshot(n,len(e),e.ctypes.data,part[i].ctypes.data,raw[i].ctypes.data)==0,run)
     check(np.allclose(raw[:,0]/n,sizes,rtol=0,atol=1e-8),run+" lcc")
     if old is not None:
-        # Labels can differ by permutation. All vertices in the same
-        # original component must map to one root and conversely.
         for i,(a,b) in enumerate(zip(old,part)):
             idx,first=np.unique(a,return_index=True)
             check(len(idx)==raw[i,2] and np.array_equal(a[b],a),run+" labels")
@@ -135,7 +133,6 @@ def runone(lib,item):
         lag_ns=lag if grid=="std" else 0.1
         steps.append(pd.DataFrame(work,columns=dc).assign(i=np.arange(nf-lag),lag=lag_ns))
         for w,lo,hi in wins:
-            # Take only triples whose last observation falls in the window.
             u=work[lo:hi-lag].copy()
             u[-lag:,9:13]=0;u[-lag:,14]=0
             z=dict(zip(dc,map(int,u.sum(axis=0))))

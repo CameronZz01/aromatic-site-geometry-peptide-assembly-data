@@ -1,4 +1,4 @@
-"""Compose the supplementary molecular plate from the two authenticated PyMOL panels."""
+"""Compose the supplementary molecular plate from the two PyMOL panels."""
 import json
 from pathlib import Path
 import matplotlib
@@ -16,7 +16,6 @@ for col,key in enumerate(("strict","three")):
     if r is None:fig.text(off,.50,"No example in the selected frame",fontsize=9);continue
     fig.text(off+.045,.902,f'KWW #{r["X_peptide"]}  /  WKW #{r["Y_peptide"]}',fontsize=8.7,color="#494950")
     ax=fig.add_axes([off-.01,.315,.46,.58]);ax.imshow(plt.imread(h/(key+".png")));ax.axis("off")
-    # Registered 2x2 contact key; axes explicitly identify site numbers, not residue type alone.
     t=fig.add_axes([off+.17,.085,.23,.193]);t.set_xlim(0,2);t.set_ylim(2,0);t.set_aspect("equal")
     for i in range(2):
         for j in range(2):

@@ -1,8 +1,4 @@
-"""Offline input inventory; never imports a trajectory/science reader. Stdout JSON only.
-
-Default: hash all selected inputs except XTC. --hash-xtc streams the opaque bytes,
-without interpreting a frame. ZIP/NPY inspections never materialize array values.
-"""
+"""List and hash the inputs, printed as JSON; --hash-xtc also hashes the trajectories."""
 import argparse
 import ast
 import hashlib
@@ -50,12 +46,6 @@ _STRING = re.compile(r'"[^"\\\x00-\x1f]*(?:\\(?:["\\/bfnrt]|u[0-9a-fA-F]{4})[^"\
 
 
 def project_json(text, schema):
-    """Project specified JSON paths. None: validate and skip; True: selected scalar.
-
-    Unselected scalar tokens are advanced lexically; no int/float/string decoder
-    sees their lexemes. Separators, escaping and closing delimiters are checked
-    even inside skipped values. Parser errors never echo data.
-    """
     def scalar(a, b):
         return json.loads(text[a:b])
 
@@ -124,7 +114,6 @@ _REG = {
 def doc(p, schema=None):
     if schema is None:
         if p == CI/"readout/READ_20261124/direction/PER_RUN.json":
-            # Only used by wfd_adapter.label_stage AFTER the separate science gate.
             return json.loads((ROOT/p).read_bytes())
         require(p in _REG, "unspecified_metadata_projection")
         schema = _REG[p]
@@ -154,7 +143,6 @@ def checked(path, exp, source, *, size=None, dohash=True):
 
 
 def headers(path, spec):
-    """Inspect bounded .npy headers only; -1 is an unconstrained 1D key count."""
     result = {}
     with zipfile.ZipFile(ROOT / path) as z:
         names = z.namelist()

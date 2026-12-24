@@ -1,13 +1,5 @@
 #!/usr/bin/env python3
-"""Complete original WFD B batch and the two-batch ALL6 set from two preserved execution epochs.
-
-Adapted from SCIENCE_INCREMENT_20261102/A12_BATCH_20261102/integrate_batch.py (e6b708b3...): B12 is wholly in
-the atom-count recovery epoch; ALL6 joins the signed A1 epoch exactly as the A12 integration did.
-
-Static/identity math is the original kernel; only the source-root lookup joins
-A1 and A2/A3. Every event contrast/mean/range is independently checked with fsum.
-This creates a candidate, not ROOT acceptance, and never reads trajectories.
-"""
+"""Combine the WFD B batch and both batches together."""
 from pathlib import Path
 import datetime,hashlib,importlib.util,json,math,os,sys
 for key in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS'):os.environ[key]='1'
@@ -76,8 +68,6 @@ for gname,comp,data in [(g,c,v) for g in ('WFD_B','WFD_ALL6') for c,v in event_i
             expected_range=None if expected is None else[min(values),max(values)]
             need(stats['range'] is None if expected_range is None else all(abs(a-b)<1e-12 for a,b in zip(stats['range'],expected_range)),'independent_event_batch_range')
 
-# Target and all-peptide companion records are explicitly separate. The latter
-# is not a replacement for the preregistered molecule-0 intervention estimand.
 target_rows=[];whole_rows=[];whole_cells={}
 for row in selected:
     for window in core.WINDOWS:

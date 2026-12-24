@@ -1,4 +1,4 @@
-"""Validate signed WFD arm and pairing exports, then extract the primary contrast."""
+"""Check the WFD arm and pairing exports and extract the primary contrast."""
 import csv
 from hashlib import sha256
 from itertools import product

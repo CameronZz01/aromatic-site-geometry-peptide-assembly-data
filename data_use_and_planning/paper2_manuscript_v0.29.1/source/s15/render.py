@@ -1,4 +1,4 @@
-"""Render at 504 pt and run all preflights; provide nature-figure scripts on PYTHONPATH."""
+"""Draw Figure S15 and check its layout; needs the nature-figure scripts on PYTHONPATH."""
 from pathlib import Path
 import sys
 import json
@@ -79,7 +79,6 @@ for j in range(18):
     line(5 if cut else 64,y,499,y,"#aabac6" if cut else "#e2e9ed",.58 if cut else .35)
 
 def stagger(ax,xx):
-    # Separate colliding dots only across the row, never along the value axis.
     display=ax.transData.transform([(x,0) for x in xx])[:,0]/fig.dpi*72
     index=np.argsort(display)
     levels=np.zeros(len(display))
@@ -87,7 +86,6 @@ def stagger(ax,xx):
     for i in range(1,len(display)+1):
         if i==len(display) or display[index[i]]-display[index[i-1]]>=3.95:
             cluster=index[start:i]
-            # Reuse lanes when points are far enough apart.
             ends=[]
             for k in cluster:
                 lane=next((j for j,x in enumerate(ends) if display[k]-x>=3.95),len(ends))

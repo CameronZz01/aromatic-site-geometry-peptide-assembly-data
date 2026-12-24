@@ -1,4 +1,4 @@
-"""P2a: static graph cuts and adjacent edge states, not molecular lifetimes."""
+"""Bridges of the contact graphs and the states of the same edges in adjacent frames."""
 import os,sys,hashlib,datetime,json,csv
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor

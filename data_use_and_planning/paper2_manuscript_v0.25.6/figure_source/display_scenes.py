@@ -1,15 +1,4 @@
-"""Display scenes for Figure 6d: the six pinned frames, every component drawn in one piece where that is possible.
-
-Called by snapshot_panels.py.
-
-The coordinates, the association graph and the component of every molecule are those of the validated gallery scenes
-(MORPHOLOGY_RENDER_20261112): the frame is read from the same dumped coordinates with the same functions, and the
-chain letter of every molecule is required to equal the one stored in the pinned scene file. Only the picture changes:
-  * a component that does not connect to its own periodic image is put together across the periodic boundaries;
-  * the box origin, which is arbitrary under periodic boundaries, is translated so that as little as possible of these
-    components lies outside the box frame (and, for a component that spans the box, so that the frame cuts as few of
-    its links as possible); a spanning component has no single whole image and stays folded into the box.
-"""
+"""Display scenes for Figure 6d: six frames, each component drawn in one piece where possible."""
 import hashlib
 import json
 import sys
@@ -55,7 +44,6 @@ def build(morpho, run, time_ps, pinned, out, grid=16, cut_weight=40.0):
              if rank_of[int(label[m])] < len(B.RANK_CHAINS) else 'G' for m in range(n)]
     assert chain == chains_of_pdb(pdb, len(atoms)), 'component of some molecule differs from the pinned scene'
     assert int(counts[0]) == meta['six_largest_sizes'][0] and n == meta['molecules'] == 600
-    # rigid bodies: every non-spanning component in one piece; the molecules of a spanning component one by one
     bodies, spanning_links, spanning = [], [], []
     for l, c in zip(ranked, counts):
         members = np.flatnonzero(label == l)
@@ -90,7 +78,6 @@ def build(morpho, run, time_ps, pinned, out, grid=16, cut_weight=40.0):
     shown = x.copy()
     for (members, coords), off, c in zip(bodies, offsets, np.mod(centres - shift, box)):
         shown[members] = (off + c).reshape(coords.shape)
-    # a display placement must not change any molecule's internal geometry nor any link of the graph
     assert np.allclose(shown - shown.mean(axis=1, keepdims=True), x - x.mean(axis=1, keepdims=True), atol=1e-9)
     assert np.array_equal(M.qualified_edges(M.wrap_by_molecule(shown, box), box), edges)
     out.mkdir(parents=True, exist_ok=True)

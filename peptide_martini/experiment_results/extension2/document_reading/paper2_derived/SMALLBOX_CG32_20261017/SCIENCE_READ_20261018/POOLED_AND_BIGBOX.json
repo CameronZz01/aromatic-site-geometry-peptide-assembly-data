@@ -37,7 +37,7 @@
             "B4": "computed"
           },
           "category": "both_batches_same_direction",
-          "category_zh": "\u4e24\u6279\u540c\u5411\u5206\u79bb",
+          "category_label": "both batches separated in the same direction",
           "label": "WKW-KWW",
           "separation_direction": {
             "B3": "b_below_a",
@@ -92,7 +92,7 @@
             "B4": "computed"
           },
           "category": "both_batches_same_direction",
-          "category_zh": "\u4e24\u6279\u540c\u5411\u5206\u79bb",
+          "category_label": "both batches separated in the same direction",
           "label": "WKW-KWW",
           "separation_direction": {
             "B3": "b_above_a",
@@ -147,7 +147,7 @@
             "B4": "computed"
           },
           "category": "both_batches_same_direction",
-          "category_zh": "\u4e24\u6279\u540c\u5411\u5206\u79bb",
+          "category_label": "both batches separated in the same direction",
           "label": "WKW-KWW",
           "separation_direction": {
             "B3": "b_below_a",
@@ -202,7 +202,7 @@
             "B4": "computed"
           },
           "category": "both_batches_same_direction",
-          "category_zh": "\u4e24\u6279\u540c\u5411\u5206\u79bb",
+          "category_label": "both batches separated in the same direction",
           "label": "WKW-KWW",
           "separation_direction": {
             "B3": "b_above_a",
@@ -257,7 +257,7 @@
             "B4": "computed"
           },
           "category": "both_batches_same_direction",
-          "category_zh": "\u4e24\u6279\u540c\u5411\u5206\u79bb",
+          "category_label": "both batches separated in the same direction",
           "label": "WKW-KWW",
           "separation_direction": {
             "B3": "b_above_a",
@@ -312,7 +312,7 @@
             "B4": "computed"
           },
           "category": "both_batches_same_direction",
-          "category_zh": "\u4e24\u6279\u540c\u5411\u5206\u79bb",
+          "category_label": "both batches separated in the same direction",
           "label": "WKW-KWW",
           "separation_direction": {
             "B3": "b_below_a",
@@ -367,7 +367,7 @@
             "B4": "computed"
           },
           "category": "both_batches_same_direction",
-          "category_zh": "\u4e24\u6279\u540c\u5411\u5206\u79bb",
+          "category_label": "both batches separated in the same direction",
           "label": "WKW-KWW",
           "separation_direction": {
             "B3": "b_above_a",
@@ -422,7 +422,7 @@
             "B4": "computed"
           },
           "category": "both_batches_same_direction",
-          "category_zh": "\u4e24\u6279\u540c\u5411\u5206\u79bb",
+          "category_label": "both batches separated in the same direction",
           "label": "WKW-KWW",
           "separation_direction": {
             "B3": "b_below_a",
@@ -3537,11 +3537,11 @@
   ],
   "reference_sources": {
     "G4_AOFF350": {
-      "path": "<home>/Desktop/\u535a\u58eb\u7533\u8bf7/Gromacs-\u591a\u80bd/peptide_martini/\u5b9e\u9a8c\u7ed3\u679c/\u6269\u5c552/\u6587\u6863\u9605\u8bfb/\u7b2c\u4e8c\u7bc7\u6d3e\u751f/G4LOW_AOFF_READOUT_20261005_reread/tables/g4low_judge.json",
+      "path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/G4LOW_AOFF_READOUT_20261005_reread/tables/g4low_judge.json",
       "sha256": "07db61bf6b6e116809c7cde4d302a779225ba99cb4ec77831cf80bcd4e7cde7f"
     },
     "LOW_B34": {
-      "path": "<home>/Desktop/\u535a\u58eb\u7533\u8bf7/Gromacs-\u591a\u80bd/peptide_martini/\u5b9e\u9a8c\u7ed3\u679c/\u6269\u5c552/\u6587\u6863\u9605\u8bfb/\u7b2c\u4e8c\u7bc7\u6d3e\u751f/LOW_B34_judge_20260928.json",
+      "path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/LOW_B34_judge_20260928.json",
       "sha256": "5f978acfdf7531a3e64325c8646b9763fb9f6bf57889e997d853b606715c3058"
     }
   },

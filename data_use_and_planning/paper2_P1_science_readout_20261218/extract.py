@@ -1,4 +1,4 @@
-"""Single-process, single-thread, local P1 replay. Import the archived measurement functions."""
+"""Extract graphs and contacts from the extended WFD and KWW runs."""
 import os,sys,io,json,hashlib,csv,struct,zipfile,itertools,signal
 from pathlib import Path
 for v in 'OMP_NUM_THREADS VECLIB_MAXIMUM_THREADS OPENBLAS_NUM_THREADS MKL_NUM_THREADS NUMEXPR_NUM_THREADS'.split():os.environ[v]='1'
@@ -36,7 +36,6 @@ def data_for(n):
    result[part]=(path,meta)
  return result
 def read_xtc(n):
- # Scalar absolute grid. Off-grid checkpoints do not reset the sampling phase.
  offset=0 if '_k' in n else 350
  targets=set(range(offset*50000+25000,(offset+350)*50000,50000))
  seen=[]

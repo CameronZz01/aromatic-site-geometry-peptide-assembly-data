@@ -1,4 +1,4 @@
-"""Read-only identities and review gate for PHYSICAL_VALUE. Does not import science readers."""
+"""Check the inputs and the review record of this analysis."""
 import hashlib
 import json
 import math
@@ -70,7 +70,6 @@ def runtime(branch):
 
 
 def branch_rows(branch):
-    """Verify the bytes of THIS branch only, then return its identities (no values)."""
     need(branch in SCRIPTS, "unknown branch")
     out = []
     if branch == "wfd":
@@ -116,7 +115,6 @@ def trusted(path, expected, what):
 
 
 def review_permission(branch, stage, external_sha, approval_dir=None):
-    """Cheap gate: lock only, before any inventory or scientific input."""
     need(branch in SCRIPTS and stage in (("features","score") if branch=="wfd" else ("score",)), "wrong stage")
     folder = (HERE/"approvals" if approval_dir is None else approval_dir)/branch
     p=folder/"SCIENCE_LOCK.json"
@@ -131,7 +129,6 @@ def review_permission(branch, stage, external_sha, approval_dir=None):
     trusted(folder/"PLAN_FIXED.md",lock.get("fixed_plan_sha256"),"PLAN_FIXED.md")
     need(isinstance(lock.get("interpretation"),str) and lock["interpretation"]=="numerical_outputs_only",
          "engine does not implement scientific signoff")
-    # A reviewer owns the actual formulation. Do not invent a positive finding threshold in code.
     decisions=lock.get("interpretation_decisions",{})
     floor=decisions.get("min_mean_brier_gain")
     need(type(floor) in (float,int) and math.isfinite(floor) and 0<floor<1,

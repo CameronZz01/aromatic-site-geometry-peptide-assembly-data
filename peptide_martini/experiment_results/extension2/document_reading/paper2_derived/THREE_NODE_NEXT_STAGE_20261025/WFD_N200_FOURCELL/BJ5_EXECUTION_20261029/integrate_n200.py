@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Integrate completed fixed N200 readouts, without trajectory access or new tests.
-
-Each common box supplies paired four-cell responses. Main/late, A/B and all-six
-summaries stay distinct. Missing O is preserved; finite frames/neighbours are not
-independent replicate units. This automatic integration is not ROOT acceptance.
-"""
+"""Combine the readings of the 200-peptide WFD and WDF runs."""
 from __future__ import annotations
 import argparse
 import csv
@@ -94,7 +89,6 @@ def load_run(science, row):
                 require(value is not None or field == "O", "unexpected_null_" + field)
             require((values["O"] is None) == (values["O_coverage_fraction"] == 0), "O_coverage_null_inconsistent")
         evidence = {name: {"path": str(run / name), "sha256": sha(run / name), "bytes": (run / name).stat().st_size} for name in required}
-        # Preparation provenance does not alter fixed queue identity, values or pairing.
         exported_row = dict(row, preparation_protocol=actual.get("preparation_protocol", DEFAULT_PREPARATION_PROTOCOL))
         return {"row": exported_row, "windows": summary["windows"], "evidence": evidence}, {"status": "COMPLETE_VALIDATED"}
     except (KeyError, ValueError, RuntimeError, OSError) as error:
@@ -216,7 +210,6 @@ def integrate(science, queue, output):
     result["identity_event_integration"] = integrate_events(science, rows, valid, output)
     write_json(output / "INTEGRATION.json", result)
     member_rows, pair_rows, summary_rows = [], [], []
-    # Each member occurs once here, not repeated for ALL6 output.
     for row in rows:
         if row["run_id"] not in valid:
             continue
@@ -253,7 +246,6 @@ EVENT_ROLES = ("site1", "site2", "union")
 
 
 def load_events(science, row):
-    """Read saved JSON/NPZ hashes only, never XTC or new contact statistics."""
     source = Path(science)/row["run_id"]
     path = source/"IDENTITY/RUN_EVENTS.json"
     if not path.is_file():

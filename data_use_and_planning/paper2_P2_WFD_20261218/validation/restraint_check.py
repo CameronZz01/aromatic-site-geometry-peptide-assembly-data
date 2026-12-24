@@ -1,4 +1,4 @@
-"""Local, read-only P2a coordinate/energy cross-check. No outcome or acceptance decisions."""
+"""Cross-check of coordinates and restraint energies of the WFD runs."""
 import argparse, csv, hashlib, json, os, re, struct, subprocess, tempfile, time
 from pathlib import Path
 
@@ -52,7 +52,6 @@ def energy(path):
     pairs=np.array(re.findall(r'time:\s*(\S+)\s+step:\s*(\d+)',dump),dtype=float)
     times=np.arange(0,350001,100)
     need(np.array_equal(pairs,np.column_stack((times,times*50))),"EDR grid")
-    # gmx dump shows few decimals. Use instantaneous high-precision values, not energies averaged per interval.
     with tempfile.TemporaryDirectory(dir=D) as d:
         xvg=Path(d)/"energy.xvg"
         gmx("energy","-f",path,"-o",xvg,"-xvg","none","-dp",stdin=f"{int(index)+1}\n0\n")
@@ -64,8 +63,6 @@ def energy(path):
 
 
 def trr(path,n,digest):
-    # TRR contains xyz only, float32 with 84-byte header, 36-byte box.
-    # Interpret only the peptide block; hash but do not decode any solvent/ion coordinates.
     with path.open("rb") as f:
         for ps in T:
             raw=f.read(120+12*n)

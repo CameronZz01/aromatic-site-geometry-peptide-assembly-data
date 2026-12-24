@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bounded arithmetic successor; no new trajectory read or statistical gate."""
+"""Tables of the E3 runs from their stored results."""
 import argparse,hashlib,importlib.util,json,math
 from pathlib import Path
 HERE=Path(__file__).resolve().parent

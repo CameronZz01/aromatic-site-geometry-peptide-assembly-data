@@ -1,12 +1,4 @@
-"""Pure contract validator for the WP2-B2 v0.10 reference package.
-
-This module performs no I/O and grants no authority.  It validates the canonical
-post-construction package shape that a separately HOLD/AUTH-governed, fresh GGG+KWW
-technical construction may eventually emit.  In particular, it never accepts a
-caller-asserted raw-asset digest as the package anchor: ``derive_manifest_anchor``
-hashes canonical manifest bytes itself and returns the manifest-file SHA together
-with the independently checked payload digest.
-"""
+"""Check the layout of the reference construction package of the second batch (v0.1)."""
 from __future__ import annotations
 
 import hashlib
@@ -34,7 +26,7 @@ __all__ = [
 
 
 class ReferenceContractError(ValueError):
-    """Fail-closed contract violation."""
+    pass
 
 
 SCHEMA = "wp2-b2-v0.10-reference-package-manifest-v0.1"
@@ -45,13 +37,7 @@ FILE_ROLES = ("edr", "tpr", "gro", "log", "transcript")
 FILE_SUFFIX = {"edr": ".edr", "tpr": ".tpr", "gro": ".gro", "log": ".log",
                "transcript": ".txt"}
 EXCLUDED_LAMBDA_TERMS = ("Lamb-Solute", "Lamb-Solvent")
-# Historical v0.1-runner compatibility only.  That frozen runner predates the
-# identity-specific physical census and expects the larger KWW-shaped roster.
-# New construction/evidence code must use ``MENU_COUNTS_BY_IDENTITY``.
 MENU_COUNTS = {"nvt": (36, 34), "npt": (43, 41)}
-# Counts are bound to real Martini-2.1 EDR XDR headers.  GGG has neither of the
-# two topology-dependent terms present for KWW; each full menu additionally
-# contains exactly the two lambda terms removed by the reference projection.
 MENU_COUNTS_BY_IDENTITY = {
     "GGG": {"nvt": (34, 32), "npt": (41, 39)},
     "KWW": {"nvt": (36, 34), "npt": (43, 41)},
@@ -65,8 +51,6 @@ PRODUCTION_SEED_DOMAIN = "wp2-b2-v0.10-production"
 FRESH_ORIGIN = "GENERATED_FRESH_IN_REFERENCE_CONSTRUCTION"
 FORBIDDEN_V0_9_PATH_TOKEN = "wp2_b2_preparation_v0.9"
 
-# This describes only the state of this module/specification.  It is deliberately
-# not a HOLD object and cannot become one through a public function in this module.
 CONTROL_STATE = MappingProxyType({
     "hold_state": "NOT_MINTED",
     "authorization_state": "NOT_AUTHORIZED",
@@ -77,8 +61,6 @@ CONTROL_STATE = MappingProxyType({
     "task_eligible": 0,
 })
 
-# Exact source bytes available at specification time.  A future construction HOLD
-# must additionally bind the dynamic toolchain/closure records listed below.
 EXPECTED_FIXED_SOURCE_ASSETS = (
     ("ff_main_martini_v2_1", "peptide_martini/scripts/martini_v2.1.itp", 50393,
      "b3528ace6f92ad619d7dae5c11990a88a449c3a39b75649c415c1f69821952c7"),
@@ -109,7 +91,6 @@ DYNAMIC_SOURCE_ROLES = (
 
 
 def canonical_bytes(value):
-    """Return the one admitted UTF-8 JSON representation (no trailing newline)."""
     try:
         return json.dumps(value, sort_keys=True, separators=(",", ":"),
                           ensure_ascii=False, allow_nan=False).encode("utf-8")
@@ -181,7 +162,6 @@ def _validate_file_record(record, *, where, expected_role=None, generated=False)
 
 
 def derive_technical_seed(root_hex, run_id):
-    """Domain-separated deterministic technical seed; unrelated to production seed roots."""
     _require_sha(root_hex, "technical_seed_root_hex")
     if run_id not in RUN_IDS:
         raise ReferenceContractError(f"technical_seed_unknown_run_id:{run_id!r}")
@@ -400,7 +380,6 @@ def validate_terminal_exclusivity(terminal):
 
 
 def validate_package_manifest(manifest):
-    """Validate a decoded package manifest.  A FAIL lifecycle is never anchorable."""
     _exact_keys(manifest, ("manifest_self_digest", "payload", "payload_digest", "schema",
                            "terminal"), "manifest")
     if manifest["schema"] != SCHEMA:
@@ -455,12 +434,6 @@ def _no_duplicate_object(pairs):
 
 
 def derive_manifest_anchor(manifest_bytes):
-    """Validate exact canonical bytes and derive the only admitted outer anchor.
-
-    No observed/raw SHA argument exists.  The package-manifest file SHA is computed
-    directly from the supplied bytes; each inner asset SHA is independently validated
-    as manifest evidence, and the manifest payload digest is recomputed.
-    """
     if not isinstance(manifest_bytes, bytes):
         raise ReferenceContractError("manifest_bytes_must_be_bytes")
     try:

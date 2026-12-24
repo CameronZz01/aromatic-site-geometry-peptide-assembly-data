@@ -1,4 +1,4 @@
-"""Only local archived trajectories; no MD. All molecule and bead IDs are zero based."""
+"""Library calls and starting contacts of the check; molecule and bead indices start at zero."""
 import os,sys,ctypes as ct,tempfile,subprocess
 from pathlib import Path
 from contextlib import contextmanager

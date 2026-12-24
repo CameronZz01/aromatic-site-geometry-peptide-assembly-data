@@ -1,4 +1,4 @@
-"""Render Figures 5 and 6; optional argument: 5 or 6. Audit helpers must be on PYTHONPATH."""
+"""Render Figures 5 and 6; optional argument: 5 or 6."""
 from pathlib import Path
 import csv
 import hashlib

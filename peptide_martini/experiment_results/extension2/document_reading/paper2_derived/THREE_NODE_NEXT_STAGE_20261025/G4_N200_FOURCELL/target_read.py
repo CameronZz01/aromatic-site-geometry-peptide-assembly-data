@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""N-variable target/partner adapter, reusing the established site/geometry math.
-
-Production reading preserves the existing 0.5, 1.5, ..., 599.5 ns CG grid.
-One target is read in all four cells; whole-box companions remain distinct.
-The sparse residue keys preserve identities for later, explicitly scoped event
-analysis. They are aromatic contacts, not the all-bead qualified association graph.
-"""
+"""Read the target peptide and its partners in boxes of any size."""
 from __future__ import annotations
 import argparse
 from functools import lru_cache
@@ -36,7 +30,6 @@ def random_jaccard(a, b, pool):
 
 
 def topology(path, sequence):
-    """Parse unchanged molecular geometry. Conditional bonds are graph edges only."""
     section, atoms, edges, virtual = '', [], [], []
     for line in Path(path).read_text().splitlines():
         line = line.split(';', 1)[0].strip()
@@ -147,7 +140,6 @@ def reduce_values(values):
 
 
 def read_run(run, xtc, out):
-    """Finite read only; no restart of production and no sequence-group claim."""
     from MDAnalysis.lib.formats.libmdaxdr import XTCFile
     rid = json.loads((run/'RUN_IDENTITY.json').read_text())
     require((run/'md.tpr').is_file(), 'destination_production_TPR_required_not_engineering_EM_TPR')

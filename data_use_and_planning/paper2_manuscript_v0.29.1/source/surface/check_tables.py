@@ -1,4 +1,4 @@
-"""Read back the frozen tables and verify their agreement independently of summarize.py."""
+"""Check the surface-area tables with code separate from summarize.py."""
 from pathlib import Path
 from collections import defaultdict
 import csv, gzip, math, sys

@@ -1,4 +1,4 @@
-"""Candidate WFD self-geometry kernel; one whole molecule in nm, no reader or IO."""
+"""Site geometry of one WFD molecule (nm)."""
 import numpy as np
 
 
@@ -6,7 +6,7 @@ _SHELL = 0.45
 _CONTACT = 0.60
 _PROBE = 0.17
 _RADII = {"C": 0.170, "N": 0.155, "O": 0.152}
-_EPS2 = 1e-12  # nm²; numerical tolerance, not a physical shift
+_EPS2 = 1e-12
 _Z = np.repeat((2 * np.arange(8, dtype=np.float64) + 1) / 8 - 1, 16)
 _PHI = np.tile(2 * np.pi * np.arange(16, dtype=np.float64) / 16, 8)
 _SIDE = np.sqrt(1 - _Z**2)
@@ -24,14 +24,7 @@ def _xyz(value, shape, name):
 
 
 def wfd_scores(ring_centers_nm, site_beads_nm, site_slots, heavy_nm, heavy_elements):
-    """Return (S, G) for one WFD, each an integral multiple of 1/128.
-
-    In a single, molecule-whole image supply two chemical ring centres, the
-    eight mapped aromatic beads and their 0/1 slot ids (five W, three F), and
-    all 34 heavy atoms in fixed topology order with their elements. Reversing
-    the two slot labels and centres together leaves the two fractions unchanged.
-    This function neither infers chemical identity nor reconstructs PBC images.
-    """
+    """Return (S, G) for one WFD, each an integral multiple of 1/128."""
     centers = _xyz(ring_centers_nm, (2, 3), "ring_centers_nm")
     sites = _xyz(site_beads_nm, (8, 3), "site_beads_nm")
     heavy = _xyz(heavy_nm, (34, 3), "heavy_nm")
@@ -52,8 +45,6 @@ def wfd_scores(ring_centers_nm, site_beads_nm, site_slots, heavy_nm, heavy_eleme
         if distance <= 1e-8:
             raise ValueError("degenerate ring-centre axis")
         e1 = axis / distance
-        # Translate before the ray and proximity calculations. Topology order
-        # settles ties; the coordinate axes of the application never enter.
         midpoint = centers[0] + 0.5 * axis
         local_heavy = heavy - midpoint
         transverse = local_heavy - (local_heavy @ e1)[:, None] * e1
@@ -72,8 +63,6 @@ def wfd_scores(ring_centers_nm, site_beads_nm, site_slots, heavy_nm, heavy_eleme
         both = reached[:, slots == 0].any(axis=1) & reached[:, slots == 1].any(axis=1)
         if not both.any():
             return 0.0, 0.0
-        # Only double-reaching directions can contribute to S. Project onto
-        # the half-ray, not the infinite line: atoms behind q need not block.
         v = local_heavy[None, :, :] - q[both, None, :]
         u = directions[both]
         t_star = np.maximum(0.0, np.einsum("ijk,ik->ij", v, u))

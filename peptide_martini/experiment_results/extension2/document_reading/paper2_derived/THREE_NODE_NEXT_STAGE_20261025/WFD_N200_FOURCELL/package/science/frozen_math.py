@@ -87,8 +87,6 @@ def compute_sites_frame(xyz_nm, box_lengths_nm, n_molecules, site_counts, cutoff
             "distance_p10_nm": float(np.quantile(distances, .1)), "distance_p90_nm": float(np.quantile(distances, .9))}
 
 def site_partner_sets_with_residue_keys(xyz, box, n, site_counts, cutoff=0.600):
-    # the frozen kernel's contact test (compute_sites_frame), unchanged: wrapped periodic cKDTree pairs <= cutoff, cross-peptide
-    # only, MIC re-check <= cutoff, deduplicated to residue pairs; here kept as per-residue partner-peptide sets and peptide pairs
     mol,slot,total=site_layout(n,site_counts)
     wrapped=np.mod(xyz,box); keys=np.empty(0,dtype=np.int64)
     bead_pairs=cKDTree(wrapped,boxsize=box).query_pairs(r=float(cutoff),output_type="ndarray")
@@ -147,8 +145,6 @@ def partner_counts_from_residue_keys(n, residue_keys):
                union_identity_residual_sum=sums[4]-sums[0]-sums[1]+sums[2],
                contact_identity_residual_sum=sums[5]-sums[4]-(sums[5]-sums[3])-sums[2],
                identity_residual_max_per_peptide=0, ordering_violation_count=0)
-    # Private operands never appear in the new exported frame. They support the
-    # original NumPy O arithmetic order in the payload, rather than a new mean.
     return out, partners, len(keys), edges
 
 def dot(a, b):

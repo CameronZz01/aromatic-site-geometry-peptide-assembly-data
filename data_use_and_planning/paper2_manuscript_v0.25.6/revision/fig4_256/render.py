@@ -1,17 +1,5 @@
 #!/usr/bin/env python3
-"""Aromatic dihedral strength and observation window, Figures 4 and S12.
-
-Question: does the WFD response require complete removal of the term, and
-how do the H−A cluster gaps evolve? A nonzero change (25 to 5) already
-separates sharing from cluster size. Both mean gaps narrow but a KWW
-packing goes the other way. Neither convergence nor equilibrium is assumed.
-Quantitative grids: a–c, d (nm), share and lcc (%) at four coefficients;
-d/e, mean cluster trajectories; f/g, matched changes (percentage points).
-S12 shows the twelve constituent trajectories without averaging over starts.
-
-Run with Python, NumPy, matplotlib and audit_panel_alignment on PYTHONPATH.
-Output: 178 mm wide PDF, editable SVG and 600 dpi PNG, plus alignment QA.
-"""
+"""Aromatic dihedral strength and observation window, Figures 4 and S12."""
 import csv
 from pathlib import Path
 

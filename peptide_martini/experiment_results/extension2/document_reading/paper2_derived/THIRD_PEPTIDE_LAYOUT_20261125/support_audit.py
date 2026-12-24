@@ -1,4 +1,4 @@
-"""Read CI arrays at fixed origins only (no lagged pairing); emit feasibility JSON."""
+"""Count the usable records per time origin for the third-peptide analysis; prints JSON."""
 import argparse
 import hashlib
 import json
@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 CI = HERE.parent / "CONF_INTERVENTION_WFDWDF_20261119"
 READ = CI / "readout/READ_20261124"
 NPZ = CI / "production/DEPLOY/POSTREAD_COLLECTED_20261124/collected"
-ROOT_SHA = "7a6c9e20a1f4f985eb3a224a14048eb42c945cb42c7279c6fd0a1706d6332da2"
+ROOT_SHA = "a489f75ed9b6732f32eb1d4d7a66b5b3712e1350ccfcb81f8eedc11831a286fd"
 FULL_TIMES = np.arange(10000, 600001, 100)
 ORIGIN_TIMES = np.arange(10000, 298001, 100)
 TWO = (("dual", (3, 5, 10, 12)), ("joint2", (6, 9)))
@@ -30,12 +30,10 @@ def sha(path):
 
 
 def matrix(keys, offsets):
-    """All molecule-pair site masks, origin frames only. Store upper triangle."""
     n = len(offsets) - 1
     t = np.repeat(np.arange(n), np.diff(offsets))
     i, j = keys // 64, keys % 64
     require(np.all((i >= 0) & (j < 64) & (i // 2 < j // 2)), "unordered/self key")
-    # Keys must not be repeated at a given frame: duplicated edges could fake parity.
     key_id = t * (64 * 64) + keys
     require(np.unique(key_id).size == keys.size, "duplicate key in frame")
     masks = np.zeros((n, 32, 32), dtype=np.uint8)
@@ -141,7 +139,6 @@ def audit():
             require(offsets.shape == (len(times) + 1,) and offsets[0] == 0
                     and offsets[-1] == len(packed) and np.all(np.diff(offsets) >= 0), rid + ": ragged offsets")
             n = len(ORIGIN_TIMES)
-            # Do not decode any frame outside the origins or pair an origin with a future frame.
             seeds = matrix(packed[:offsets[n]], offsets[:n+1])
         output = measure(seeds, ORIGIN_TIMES)
         runs[rid] = dict(**{k: info[k] for k in ("configuration", "arm", "batch", "packing", "parent_run_id")},

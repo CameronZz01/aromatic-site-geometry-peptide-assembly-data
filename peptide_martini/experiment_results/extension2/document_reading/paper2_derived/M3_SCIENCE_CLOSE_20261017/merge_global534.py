@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent immutable 291+24+33 union; no SSH/XTC/GO/current-pointer writes."""
+"""Merge the records of 291, 24 and 33 runs and recompute the window means."""
 import collections, datetime, hashlib, json, math, pathlib, sys
 sys.dont_write_bytecode = True
 P = pathlib.Path
@@ -71,7 +71,6 @@ def new_rows(root, merged, count):
     return rows
 
 def audit_all_rows(rows):
-    """Recompute all 696 window means from native six-block records, not merged summaries."""
     streams = collections.defaultdict(list)
     for r in rows: streams[r['accepted_stream_path']].append(r)
     checks = 0

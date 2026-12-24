@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""The twelve saved time points of each of the six cached runs: largest piece by the display criterion (heavy atoms within 0.45 nm)
-and registered pairs in contact. Context for the single rendered frames; illustration only, not a statistic of the paper."""
+"""Largest aggregate and registered pairs in contact at the twelve saved times of the six rendered runs (illustration only)."""
 import sys
 from pathlib import Path
 import numpy as np

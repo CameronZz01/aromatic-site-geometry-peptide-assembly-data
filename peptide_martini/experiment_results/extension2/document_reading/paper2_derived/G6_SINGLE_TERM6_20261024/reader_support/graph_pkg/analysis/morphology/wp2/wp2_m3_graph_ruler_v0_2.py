@@ -1,22 +1,4 @@
-"""WP2 adapted-M3 aggregation GRAPH ruler (CANDIDATE v0.2) -- master-plan M3-3, item 1.
-
-SUPERSEDES wp2_m3_graph_ruler_v0_1.py. Bound BYTE-FOR-BYTE to the frozen association contract
-(analysis/morphology/association_dfp_contract_v0.1.json, sha256 pinned below), G_assoc:
-  - comparator `distance_MIC_nm <= cutoff_nm` (INCLUSIVE; cutoff = 0.600 nm);
-  - primary edge rule `bead_disjoint_matching_ge_2`;
-  - corrected periodic shift `s_uv = k_a - k_b - q_ab`, where q_ab = round((b - a) / L) and k_a, k_b are
-    the per-bead integer image offsets of the two contacting beads; and
-  - `all_contacts_for_one_molecule_pair_must_share_shift` -> STOP if a qualifying pair's contacts span
-    more than one CORRECTED shift.
-
-FF-agnostic, COORDINATE-ONLY, mass-free. The per-bead image offsets come from an INDEPENDENT
-whole-molecule reconstruction (qualified elsewhere) and are consumed here as input; the frame carries the
-reconstruction's provenance SHA. Because the corrected shift uses those offsets, a molecule that spans a
-periodic boundary (its wrapped beads split across the box, so raw q differs bead-to-bead) still yields ONE
-corrected shift and PASSES, while a genuine multi-image ambiguity STOPs. Each edge emits the evidence the
-component/winding ruler needs: matching size, a deterministic witness, and the unique corrected shift.
-Reads no science value; runs no GROMACS.
-"""
+"""Contact graph between molecules with periodic shifts (adapted Martini 3)."""
 from __future__ import annotations
 
 import hashlib
@@ -26,9 +8,6 @@ import re
 
 CUTOFF_NM = 0.600
 MIN_BEAD_DISJOINT_MATCHING = 2
-# v0.2.1: receipt now declares `contract_bound` (only a real, SHA-verified contract lets a receipt claim the
-# frozen SHA); candidate contacts are checked for a single shift BEFORE the matching gate; coordinates are
-# pinned to the wrapped domain [0, L). Format changed -> schema bumped so downstream binds the right version.
 GRAPH_RULER_SCHEMA = "wp2-adapted-m3-aggregation-graph-ruler-v0.2.1"
 SUPERSEDES = "wp2_m3_graph_ruler_v0_1.py"
 FROZEN_ASSOCIATION_CONTRACT_SHA256 = "75fd31b3610d34f2386e1eae3892ab1187226949962f4d1c633419992e02f81c"
@@ -39,7 +18,7 @@ _PEPTIDE_KEYS = ("coords", "image_offsets")
 
 
 class GraphRulerError(Exception):
-    """Fail-closed refusal while forming the adapted-M3 aggregation graph."""
+    pass
 
 
 def _require(cond, err):
@@ -57,8 +36,6 @@ def _digest(value):
 
 
 def verify_association_contract(contract_bytes):
-    """Confirm the association-contract bytes match the pinned SHA (so this ruler provably implements
-    THAT contract version). Returns the SHA."""
     _require(isinstance(contract_bytes, (bytes, bytearray)), "association_contract_not_bytes")
     _require(hashlib.sha256(bytes(contract_bytes)).hexdigest() == FROZEN_ASSOCIATION_CONTRACT_SHA256,
              "association_contract_sha_ne_frozen")
@@ -86,8 +63,6 @@ def _validate_frame(frame):
             for axis in range(3):
                 c = xyz[axis]
                 _require(type(c) in (int, float) and math.isfinite(c), f"bead_coord_invalid:{pid}")
-                # wrapped domain [0, L): the producer MUST hand min-image-wrapped coords, so "whole" vs
-                # "wrapped" has one unambiguous meaning and the per-bead offsets carry the whole-molecule image.
                 _require(0.0 <= c < box[axis], f"bead_coord_not_wrapped:{pid}")
         for k in offsets:
             _require(isinstance(k, (list, tuple)) and len(k) == 3 and all(type(c) is int for c in k),
@@ -96,9 +71,6 @@ def _validate_frame(frame):
 
 
 def _close_pairs(coords_a, off_a, coords_b, off_b, box, cutoff2):
-    """Close bead pairs (min-image squared distance <= cutoff^2, INCLUSIVE) with the CORRECTED integer
-    shift s = k_a - k_b - q_ab, q_ab = round((b - a) / L). The distance is min-image (k-independent);
-    only the shift uses the per-bead offsets."""
     out = []
     for i, a in enumerate(coords_a):
         for j, b in enumerate(coords_b):
@@ -108,7 +80,7 @@ def _close_pairs(coords_a, off_a, coords_b, off_b, box, cutoff2):
                 q = int(round(d / box[k]))
                 wrapped = d - box[k] * q
                 d2 += wrapped * wrapped
-                shift.append(off_a[i][k] - off_b[j][k] - q)   # s_uv = k_a - k_b - q_ab
+                shift.append(off_a[i][k] - off_b[j][k] - q)
             if d2 <= cutoff2:
                 out.append((i, j, tuple(shift)))
     return out
@@ -143,10 +115,7 @@ def _edge_evidence(entry_a, entry_b, box, cutoff2, u, v):
                                entry_b["coords"], entry_b["image_offsets"], box, cutoff2)
     if not close_pairs:
         return None
-    # Contract `all_contacts_for_one_molecule_pair_must_share_shift`: the moment ANY candidate contacts
-    # exist, they must all resolve to ONE corrected shift -- checked BEFORE the matching gate, so a bad pair
-    # with inconsistent shifts but matching < 2 STOPs instead of being silently dropped as "no edge".
-    shifts = {p[2] for p in close_pairs}                       # CORRECTED shifts (with image offsets)
+    shifts = {p[2] for p in close_pairs}
     _require(len(shifts) == 1, f"molecule_pair_shift_inconsistent:{u}~{v}:{sorted(shifts)}")
     size, witness = _matching_with_witness(close_pairs, len(entry_a["coords"]))
     if size < MIN_BEAD_DISJOINT_MATCHING:
@@ -175,12 +144,7 @@ def _connected_components(peptide_ids, edges):
 
 
 def build_aggregation_graph(frame, association_contract_bytes=None):
-    """Form the contact graph + connected components for one frame. This is the SYNTHETIC/candidate entry:
-    when `association_contract_bytes` is None the receipt is marked `contract_bound=False` and records NO
-    contract SHA (it may NOT claim a binding it does not have); when bytes are given they are SHA-verified and
-    the receipt is `contract_bound=True`. Returns a coordinate-only receipt (NO mass): per-edge
-    {matching_size, witness, corrected_shift}, components, and the bound contract/source SHAs. FINAL consumers
-    must go through build_final_aggregation_graph (forces real bytes)."""
+    """Form the contact graph + connected components for one frame."""
     contract_bound = association_contract_bytes is not None
     if contract_bound:
         verify_association_contract(association_contract_bytes)
@@ -215,8 +179,6 @@ def build_aggregation_graph(frame, association_contract_bytes=None):
 
 
 def build_final_aggregation_graph(frame, association_contract_bytes):
-    """FINAL entry: real association-contract bytes are MANDATORY (a synthetic, contract-unbound receipt may
-    not enter the final component consumer). Returns a `contract_bound=True` receipt."""
     _require(association_contract_bytes is not None, "final_graph_requires_contract_bytes")
     receipt = build_aggregation_graph(frame, association_contract_bytes)
     _require(receipt["contract_bound"] is True, "final_graph_not_contract_bound")

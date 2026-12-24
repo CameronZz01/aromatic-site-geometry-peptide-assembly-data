@@ -1,4 +1,3 @@
-# PyMOL script (run with: PyMOL -cq render_ci.py -- SCENES_DIR PNG_DIR). Illustration only; one frame per picture.
 import json, sys
 from pathlib import Path
 from pymol import cmd
@@ -30,7 +29,7 @@ for pdb in sorted(scenes.glob('*.pdb')):
     cmd.load(str(pdb), obj)
     info = json.loads(pdb.with_suffix('.json').read_text())
     if pdb.stem.endswith('_box'):
-        cmd.color('grey70', obj)                       # the object colour is what the cell is drawn in
+        cmd.color('grey70', obj)
         style(obj, False)
         cmd.show('cell', obj); cmd.set('cgo_line_width', 1.2)
         cmd.set('stick_radius', 0.22)
@@ -38,7 +37,7 @@ for pdb in sorted(scenes.glob('*.pdb')):
         for k, (fx, fy, fz) in enumerate([(i, j, l) for i in (0, 1) for j in (0, 1) for l in (0, 1)]):
             cmd.pseudoatom('corners', pos=[fx * a, fy * b, fz * c], name='P%d' % k)
         cmd.hide('everything', 'corners')
-        cmd.reset(); cmd.turn('x', -70); cmd.turn('y', 0); cmd.turn('z', 25); cmd.turn('x', 15)   # the same camera for every box
+        cmd.reset(); cmd.turn('x', -70); cmd.turn('y', 0); cmd.turn('z', 25); cmd.turn('x', 15)
         cmd.zoom('corners', 6, complete=1)
         size = (1500, 1500)
     else:

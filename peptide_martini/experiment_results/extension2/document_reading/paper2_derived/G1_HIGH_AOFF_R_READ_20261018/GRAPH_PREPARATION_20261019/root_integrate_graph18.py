@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Admit the verified graph18 and publish a result-bound, same-run integration."""
+"""Combine the checked G1 graph results with the run tables."""
 import copy
 import datetime
 import hashlib

@@ -1,11 +1,4 @@
-"""Offline P2a production geometry only. Run with python3 -B.
-
-    geometry_prod.py --self-test
-    geometry_prod.py --arm s1_k5_N [--root DIR] [--out DIR]
-    geometry_prod.py --summary [--root DIR] [--out DIR]
-
-DIR for --root contains westc and weste. No remote, graph, outcome or water reads.
-"""
+"""Geometry of the WFD production runs."""
 import argparse
 import ast
 import datetime
@@ -31,8 +24,8 @@ PINS = {
     "P2A_AUX_PREREAD.md": "df5a7ca41ba3bb7255b0d82dc92131ed46fd0503ba49bbe6e56908cf506ceb79",
     "trr/manifest.json": "c57fa1178dc364cf2bc2b9c1f00f097b970fadd3b62eabbceda1a4af4c8a97e8",
     "pilot_run.py": "97b2eeae69673735ebf2d9efc3f782360a639d1cd37f4bfeb41650d769c3c960",
-    "qc/geometry.py": "5c15fcc4fefb636903e96afa9b8bae639a2d6bf9afea4c7c08637a9ac74857a4",
-    "qc/independent.py": "ab48e957df509f5bfc8cf0e6778d16112a391ca3d6124971c2c28ba15f5dc7fb",
+    "qc/geometry.py": "e38b5fa9921f2b5d8ef409ac12c2bc52b80833ed620658e137df8c026a8aeae7",
+    "qc/independent.py": "1ef05303b5b2fbaa5bb9872d01e4fa9e906b3a463d14c1b564b37e18d7c86c4f",
 }
 
 
@@ -84,7 +77,6 @@ def check_state(arm, st):
 
 
 def grid(path, expected_sha, count, times):
-    """Authenticate all headers and payload bytes; decode only fixed observation times."""
     sha = hashlib.sha256()
     offsets = {}
     targets = set(times)
@@ -144,8 +136,6 @@ def stats(values, band):
     diag = dict(mismatch=[], max_abs_report_residual=0.)
     replay.check(result, independent, "P1", diag)
     need(not diag["mismatch"], f"independent summary: {diag}")
-    # W4 is the XTC reconstruction of the restrained pair. Only the P1 W5
-    # estimator is used for decisions, as in the pilot. W4 rounding is descriptive.
     result["independent"] = dict(max_abs_summary_difference=diag["max_abs_report_residual"],
                                  w4_reconstructed=replay.summarize(d4, angle, limits, r0),
                                  compression=replay.discrepancy(d4,d5,error))
@@ -368,7 +358,6 @@ def self_test():
     pairs = contrast(rows)
     need(len(rows) == 24 and len(pairs["k25_vs_k5"]) == 12 and
          len(pairs["d_mean_F_minus_N_nm"]) == 12 and not gates(rows,pairs), "passing matrix")
-    # Check inclusivity at all eight thresholds, then fail each independently.
     rows[arm] = dict(rows[arm],target_fraction=.90,harmonic=dict(
         abs_offset_gt_0p10_nm_fraction=.001,energy_mean_kj_mol=3,energy_p99_kj_mol=15))
     pair = pairs["k25_vs_k5"]["s1_N"]

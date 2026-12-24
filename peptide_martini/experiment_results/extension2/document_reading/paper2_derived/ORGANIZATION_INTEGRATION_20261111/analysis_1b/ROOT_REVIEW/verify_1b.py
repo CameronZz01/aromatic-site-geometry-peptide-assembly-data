@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Independent audit of frozen 1b outputs from saved edges, keys and arrays.
-
-Does not import the original implementation; no trajectory access or new metric.
-Qualified and aromatic components use scipy sparse connected_components.
-Cross-component outcomes use per-pair membership checks and integer sums.
-"""
+"""Check the connectivity readings from the saved edges, keys and arrays with separate code."""
 import csv
 from collections import Counter
 from datetime import datetime, timezone
@@ -313,7 +308,6 @@ def main():
         counts={c:sum(v['class_records'][i] for v in cells) for i,c in enumerate(CLASSES)}
         equal(counts,row['records'],'layout_consistency');equal(sum(counts.values()),row['pool_records'],'layout_consistency')
         equal(all(counts[c]==0 for c in ['TWO_BY_TWO','E3','E4']),row['consistent_with_definition'],'layout_consistency')
-    # Same-bin long table can be checked directly from independently rebuilt histograms.
     with (OLD/'SAME_BIN.tsv').open() as f: same=list(csv.DictReader(f,delimiter='\t'))
     for r in same:
         i=int(round(float(r['d_bin_low_nm'])*100));rid=r['start']+'_'+r['arm'];a=reconstructed[rid]['hist'][r['window']];b=reconstructed[r['start']+'_A']['hist'][r['window']]

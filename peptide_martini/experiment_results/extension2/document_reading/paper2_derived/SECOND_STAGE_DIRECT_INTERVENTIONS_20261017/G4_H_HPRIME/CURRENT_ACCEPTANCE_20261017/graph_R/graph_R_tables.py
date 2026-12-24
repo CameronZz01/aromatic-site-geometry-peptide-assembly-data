@@ -1,4 +1,4 @@
-"""Arithmetic-only four-arm tables; no new categories or inferential gates."""
+"""Graph and retention tables of the four arms."""
 import json
 import math
 import statistics

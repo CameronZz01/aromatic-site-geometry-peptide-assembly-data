@@ -1,6 +1,6 @@
-"""Re-read local source records only. Print a TSV; no simulation, downloads or file writes.
+"""Print the preparation, recipe or plan records as TSV.
 
-Usage: python3 check.py [preparation|recipes|plans] [path to data_use_and_planning]
+Usage: python check.py [preparation|recipes|plans] [path to data_use_and_planning]
 """
 import csv
 import json
@@ -44,7 +44,6 @@ def source_dirs():
 
 
 def console(run, stage):
-    # Old warnings were in stderr, not necessarily in GROMACS log files.
     if OLD in run.parents:
         logs = run.parents[1] / 'logs' / run.name
         if stage == 'md':

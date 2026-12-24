@@ -1,27 +1,4 @@
-"""Per-molecule derivative of the signed G4 AA bridge adapter, for mixed KWW/WKW boxes.
-
-Derived from frozen/source_tree/G4_AA_BRIDGE_PREPARATION_20261019/aa_bridge_read.py
-(FrameReader.__init__, mapped_frame, frame; L144-231) and loaded on top of the signed
-CENTER_MIC derivative in frozen/center_mic/ (unique minimum image inside half the box,
-agreement of the whole-chain ring vector with the MIC vector). What changes:
-
-* every peptide uses the identity, bond graph, chemical atom table, projection matrix
-  and aromatic site beads of ITS OWN sequence (the frozen reader used peptide 0 for all);
-* the adapter's per-frame summary dict and the legacy mean regression of site_values
-  (frozen L122-137) are not built: no frame-level or run-level mean, proportion, count
-  table or histogram of a contact quantity is formed here. The per-peptide arithmetic
-  (frozen L101-121: n1, n2, I, U, A, O = I/U per peptide) is kept; the integer sums the
-  frozen kernel forms for its own identity checks are discarded on return;
-* the centre and normal of each aromatic ring are returned (the same heavy atoms and SVD
-  as the frozen aa_chemical, regressed against its r_cc and theta_pp every frame).
-
-Unchanged and called as-is from the byte-identical copies: whole-molecule reconstruction,
-heavy-atom M2/M3 projection, local_observables, aa_chemical, the contact/partner kernel
-(site_partner_sets_with_residue_keys, partner_counts_from_residue_keys), the 0.60 nm
-cutoff with <=, random_jaccard, and the CENTER_MIC guard function.
-
-Units: nm, ps, degree. One run per process (the frozen modules are process-global).
-"""
+"""Reader adapter for the mixed KWW/WKW boxes, molecule by molecule."""
 import ast
 from functools import lru_cache
 import hashlib
@@ -41,11 +18,10 @@ ORIGINAL = HERE / "frozen/source_tree/G4_AA_BRIDGE_PREPARATION_20261019/aa_bridg
 CENTER_MIC = HERE / "frozen/center_mic/G4_AA_BRIDGE_PREPARATION_20261019/aa_bridge_read.py"
 KERNELS = HERE / "frozen/kernels"
 PEPTIDE_ITP = HERE / "frozen/peptide_itp"
-SITE_RESIDUES = {"KWW": (2, 3), "WKW": (1, 3)}      # RUNS.json site_residues; slot 0, slot 1
+SITE_RESIDUES = {"KWW": (2, 3), "WKW": (1, 3)}  # RUNS.json site_residues; slot 0, slot 1
 ATOMS_PER_PEPTIDE = 73
-TRP_RING = ("CG", "CD1", "CD2", "NE1", "CE2", "CE3", "CZ2", "CZ3", "CH2")   # frozen aa_chemical L76
+TRP_RING = ("CG", "CD1", "CD2", "NE1", "CE2", "CE3", "CZ2", "CZ3", "CH2")
 SITE_FIELDS = ("n1", "n2", "I_site", "U", "A", "O", "random_E_Jaccard")
-# Geometric domain guards (exit 43). Names are the frozen messages, unchanged.
 WHOLE_GUARDS = ("minimum_image_half_box_ambiguous", "non_tree_edge_closure_residual")
 CENTER_GUARDS = ("aromatic_site_group_diameter_ge_1nm", "aromatic_site_group_not_small_relative_to_box",
                  "aromatic_center_distance_ge_3nm", "whole_center_vector_not_equal_to_MIC",
@@ -55,7 +31,6 @@ BOX_GUARD = "contact_box_invalid"
 
 
 class ReaderError(Exception):
-    """Classified reader failure; text and detail carry technical values only."""
     exit_code, klass = 47, "M_UNCLEAR"
 
     def __init__(self, check, **detail):
@@ -97,7 +72,6 @@ def require(ok, message):
 
 
 def _functions(path, names, namespace):
-    """Compile only the named top-level functions of a frozen file; nothing else in it can run."""
     tree = ast.parse(Path(path).read_text())
     nodes = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in names]
     require(sorted(n.name for n in nodes) == sorted(names), "frozen_function_set:" + Path(path).name)
@@ -107,7 +81,6 @@ def _functions(path, names, namespace):
 
 @lru_cache(maxsize=1)
 def load():
-    """Pin every frozen byte, then load the signed CENTER_MIC derivative of the original adapter."""
     lock = json.loads(LOCK.read_text())
     for rel, row in lock["files"].items():
         require(sha(HERE / rel) == row["sha256"], "frozen_source_changed:" + rel)
@@ -121,7 +94,6 @@ def load():
 
 
 def kernels(n):
-    """Integer recheck functions of the signed chain, extracted without their summary code."""
     successor = _functions(KERNELS / "science_successor.py", ("independent_random_expectation", "independent_sites"),
                            {"np": np, "math": math, "N": n, "lru_cache": lru_cache, "require": require})
     events = _functions(KERNELS / "neighbor_events.py", ("need", "from_keys"), {"np": np, "N": n})
@@ -188,8 +160,6 @@ class MixedFrameReader:
                 itp = (self.mapped.CG / model / (s + ".itp")).read_bytes()
                 template = self.projection.project_native_frame(native, whole, itp, s, configuration, model)
                 self.mapped.virtual_check(template)
-                # Compiled from the original projector's declared atom indices,
-                # weights and masses (frozen L175-186); no new mapping group.
                 matrix = np.zeros((len(template["beads"]), 73))
                 for i, bead in enumerate(template["beads"]):
                     rows = bead["native_contributors"]
@@ -214,7 +184,6 @@ class MixedFrameReader:
         self.counts = {}
         for model in self.models:
             found = {tuple(self.context[s]["models"][model]["counts"]) for s in present}
-            # The frozen kernel's site_layout takes one (s0, s1) for the whole box.
             require(len(found) == 1, "site_bead_counts_differ_between_species")
             self.counts[model] = list(found.pop())
         self.members = {s: [i for i, x in enumerate(self.species) if x == s] for s in present}
@@ -256,7 +225,6 @@ class MixedFrameReader:
         return whole, projected, residual
 
     def rings(self, whole):
-        """Ring centre and unit normal per peptide and slot: the frozen aa_chemical L77-81 operations."""
         centers = np.empty((self.n, 2, 3))
         normals = np.empty((self.n, 2, 3))
         for mi, molecule in enumerate(whole):
@@ -269,7 +237,6 @@ class MixedFrameReader:
         return centers, normals
 
     def site_values(self, sites, box, model, cutoff_nm):
-        """Frozen adapter site_values L101-121: per-peptide n1, n2, I, U, A, O and the residue-pair keys."""
         n, site_counts = self.n, self.counts[model]
         require(cutoff_nm in (0.55, 0.60, 0.65), "cutoff_outside_candidate_set")
         xyz = np.asarray(sites, dtype=float)

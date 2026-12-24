@@ -1,14 +1,5 @@
 #!/usr/bin/env python3
-"""Stage 2.1: Build polished 4-panel Figure 7 (178 mm wide, Arial >= 7 pt, editable SVG/PDF + 600 dpi PNG).
-
-Key Stage 2.1 refinements:
-  - Panel b removes all 5 floating distance callout boxes from the 3D render (retaining only a subtle
-    purple '*' marker beside the 0.445 nm borderline dashed edge) and displays exact 3-decimal ring
-    heavy-atom distances (0.357, 0.349 and 0.342, 0.333, 0.445*) in the two 2x2 matrices below.
-  - Explicitly defines X (restrained component, 24 peptides) and Y (unrestrained partner, 8 peptides),
-    specifies near minus separated (WFD/WDF) vs short minus middle (KWW/WKW), uses 'one-sided two-site
-    contact' (no 'bridge'), and visually separates paired t rows from Welch AA-F minus AA-C rows.
-"""
+"""Draw Figure 7 (178 mm wide; SVG, PDF and 600-dpi PNG)."""
 import csv
 import json
 from pathlib import Path
@@ -34,7 +25,7 @@ INK, MID, RULE, GRID = "#22303C", "#506174", "#C9D1D8", "#E6ECEF"
 BLUE, ORANGE, AMBER, PURPLE = "#205A80", "#B75225", "#C87D20", "#853B8A"
 
 W_PT = 178.0 * 72.0 / 25.4  # 504.57 pt
-H_PT = 482.0                # 170.0 mm (right at JACS Au 170 mm height limit!)
+H_PT = 482.0
 
 font_manager.findfont("Arial", fallback_to_default=False)
 plt.rcParams.update({
@@ -153,9 +144,6 @@ def main():
     def frule(x1, y, x2, col=RULE, lw=0.7):
         fig.add_artist(Line2D([x1 / W_PT, x2 / W_PT], [1.0 - y / H_PT] * 2, color=col, lw=lw))
 
-    # =========================================================================
-    # PANEL a (Top-left): WFD single-molecule partner coexistence
-    # =========================================================================
     ftext(4, 14, "a", weight="bold", fontsize=11.0)
     ftext(16, 14, "Can sharing a partner coexist with other neighbours?", weight="bold", fontsize=8.7)
     ftext(16, 25, "All WFD peptide–frames (incl. no contact), 10–299 ns", fontsize=7.5, color=MID)
@@ -191,9 +179,6 @@ def main():
 
     fig.add_artist(Line2D([265 / W_PT, 265 / W_PT], [1.0 - 208 / H_PT, 1.0 - 6 / H_PT], color=RULE, lw=0.65))
 
-    # =========================================================================
-    # PANEL b (Top-right): 160 ns KWW/WKW 3D triad (CLEAN, NO floating numbers!) + exact 3-dec matrices
-    # =========================================================================
     ftext(273, 14, "b", weight="bold", fontsize=11.0)
     ftext(285, 14, "One peptide in two simultaneous layouts", weight="bold", fontsize=8.7)
     ftext(285, 25, "KWW/WKW triad (AA-F short, 160 ns; ring heavy atoms ≤0.45 nm)", fontsize=7.1, color=MID)
@@ -203,18 +188,15 @@ def main():
     ax_b3d.set_xlim(-0.14 * im_triad.width, 1.24 * im_triad.width)
     ax_b3d.set_ylim(im_triad.height, -0.05 * im_triad.height)
 
-    # Only clean molecule tags + single subtle '*' beside the purple borderline dashed edge!
     ax_b3d.text(0.46, 0.99, "KWW #5 (central)", transform=ax_b3d.transAxes, ha="center", va="top",
                 fontsize=7.6, weight="bold", color=BLUE)
     ax_b3d.text(0.01, 0.80, "WKW #29\n(one-sided)", transform=ax_b3d.transAxes, ha="left", va="top",
                 fontsize=7.2, weight="bold", color=ORANGE, linespacing=1.12)
     ax_b3d.text(0.99, 0.80, "WKW #25\n(joint 3-edge)", transform=ax_b3d.transAxes, ha="right", va="top",
                 fontsize=7.2, weight="bold", color="#9E5E10", linespacing=1.12)
-    # Single clean '*' in white air right next to the vertical purple dashed 0.445 nm borderline edge
     ax_b3d.text(0.608, 0.27, "*", transform=ax_b3d.transAxes, ha="left", va="center",
                 fontsize=10.5, weight="bold", color=PURPLE)
 
-    # Exact 3-decimal 2x2 contact matrices beneath the 3D render
     ax_mat = pt_ax(fig, 273, 149, 226, 62)
     ax_mat.set_xlim(0, 226)
     ax_mat.set_ylim(0, 62)
@@ -241,9 +223,6 @@ def main():
 
     frule(4, 216, W_PT - 4, MID, 0.75)
 
-    # =========================================================================
-    # PANEL c (Bottom-left): Paired side difference Delta X2 - Delta Y2
-    # =========================================================================
     ftext(4, 231, "c", weight="bold", fontsize=11.0)
     ftext(16, 231, "Which side gains two-site use?", weight="bold", fontsize=8.7)
     ftext(16, 242, r"$\Delta X_2 - \Delta Y_2$ (X: 24 restrained; Y: 8 unrestrained; contacting pairs)",
@@ -283,9 +262,6 @@ def main():
 
     fig.add_artist(Line2D([258 / W_PT, 258 / W_PT], [1.0 - 454 / H_PT, 1.0 - 222 / H_PT], color=RULE, lw=0.65))
 
-    # =========================================================================
-    # PANEL d (Bottom-right): Joint two-site share Delta M + Welch AA-F minus AA-C
-    # =========================================================================
     ftext(266, 231, "d", weight="bold", fontsize=11.0)
     ftext(278, 231, "Do both peptides use two sites?", weight="bold", fontsize=8.7)
     ftext(278, 242, r"Joint two-site share $\Delta M$ (paired $t$) & model diff. (Welch)", fontsize=7.3, color=MID)
@@ -300,7 +276,6 @@ def main():
     ax_d.axvline(0, color=MID, lw=0.75, ls=(0, (3, 2)), zorder=0)
     ax_d.set_xlabel("Percentage points", labelpad=3, fontsize=7.6)
 
-    # Tighter Welch shaded bands (y_w=72, 158; half-height 6.0) keeping pure white air below AA-F hollow diamonds!
     for y_w in (72, 158):
         ax_d.axhspan(y_w - 6.0, y_w + 6.0, color="#FDF2EC", zorder=0)
         fig.add_artist(Line2D([266 / W_PT, 266 / W_PT],

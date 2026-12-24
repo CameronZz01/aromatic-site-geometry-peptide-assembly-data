@@ -1,9 +1,4 @@
-"""P1 independent audit. Run with python3 -B independent.py.
-
-No trajectory input, production code, or new summary tables. Save a JSON report
-only on success. This checks derivation from cached arrays,
-not the geometry or provenance of an XTC extraction or matching procedure.
-"""
+"""Recompute the tables of the extended runs from the cached arrays with separate code."""
 import csv
 import hashlib
 import json
@@ -46,7 +41,6 @@ def verify(row, values, context):
         elif isinstance(expected, int):
             ok = int(actual) == expected
         else:
-            # P0 frame table rounded to 12 significant digits.
             ok = math.isclose(float(actual), expected, rel_tol=0, abs_tol=1e-10)
         require(ok, f"{context}: {key} observed={actual}, expected={expected}")
 
@@ -162,7 +156,6 @@ def run_audit(seq, start, arm, original, sources, p0_rows):
         table = list(rows(CACHE / f"{run}.f.tsv"))
     require(len(table) == LENGTH, run)
     base = LENGTH if arm in ("A", "H") and not original else 0
-    # One fixed start per 50 ns, plus terminal pair without a third frame.
     probes = {(i, lag) for lag in LAGS for i in [*range(0, LENGTH, 50), LENGTH-1-lag]}
     keep = {i+k*lag for i, lag in probes for k in (0, 1, 2) if i+k*lag < LENGTH}
     frames, series = {}, []

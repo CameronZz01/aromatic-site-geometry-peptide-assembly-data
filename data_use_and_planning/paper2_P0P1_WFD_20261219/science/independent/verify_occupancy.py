@@ -1,4 +1,4 @@
-"""Rebuild direct occupancy using integer counts and exact rational weights."""
+"""Rebuild the direct occupancy from integer counts and exact rational weights."""
 from collections import defaultdict
 from fractions import Fraction
 from itertools import product

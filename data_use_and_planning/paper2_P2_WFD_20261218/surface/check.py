@@ -1,4 +1,4 @@
-"""Read back canonical frame counts and contrast tables without importing the reducer."""
+"""Check frame counts and contrast tables with separate code."""
 from surface import D, np, T, R, json, sha
 import csv
 

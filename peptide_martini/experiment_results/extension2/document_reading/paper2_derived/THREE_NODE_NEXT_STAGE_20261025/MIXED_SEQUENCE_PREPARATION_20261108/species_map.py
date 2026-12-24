@@ -1,11 +1,4 @@
-"""Index-only preparation for KWW/WKW mixtures; not a production MD reader.
-
-Inputs are per-molecule sequence identities, the existing topology() specs, and
-full-system atom labels. Peptides must be the leading contiguous molecule block.
-Aromatic site 1/2 follows aromatic residue order along each peptide, not bead ID
-across different species. phi_a/phi_b remain the chain-position SC-BB-BB-SC
-torsions. No contacts, MD, or scientific statistics are calculated here.
-"""
+"""Assign molecules and aromatic sites in the mixed boxes."""
 from dataclasses import dataclass
 from typing import Mapping, Sequence
 
@@ -44,12 +37,7 @@ def build_species_map(
     trailing_atom_count: int,
     target_id: int = 0,
 ) -> SpeciesMap:
-    """Validate a leading peptide block and return zero-based global indices.
-
-    atom_labels must describe the actual TPR/GRO atom order, not be manufactured
-    from the proposed sequences during real deployment. Labels are (resname,
-    beadname). trailing_atom_count is the explicit solvent/ion atom count.
-    """
+    """Validate a leading peptide block and return zero-based global indices."""
     sequences = tuple(sequences)
     if len(sequences) < 2 or not 0 <= target_id < len(sequences):
         raise ValueError("target_domain")
@@ -104,11 +92,6 @@ def build_species_map(
 
 
 def aromatic_positions(xyz, mapping: SpeciesMap):
-    """Return ordered site bead positions suitable for the existing (5,5) kernel.
-
-    This only selects coordinates. Per-molecule whole()/local_observables()
-    must still use that molecule's own sequence spec in a production adapter.
-    """
     if len(xyz) != mapping.total_atom_count:
         raise ValueError("coordinate_count_mismatch")
     if any(len(row) != 3 for row in xyz):

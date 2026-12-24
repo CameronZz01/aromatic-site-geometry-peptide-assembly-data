@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Portable source-only adapter to the original N600 G4 graph/R mathematics.
-
-All six source/graph/null bindings close before decoding. No MD, retries,
-new thresholds, edited legacy code or old trajectory reads.
-"""
+"""Contact graphs and partner retention of the H and H' runs."""
 import argparse
 import ast
 import concurrent.futures
@@ -23,7 +19,7 @@ import types
 
 HERE = Path(__file__).resolve().parent
 sys.dont_write_bytecode = True
-OLD_SHA = '792d0aebfaaaed016f7c1b11fbe94eecc8dc6b6ea5163e4869d183ac44704e67'
+OLD_SHA = 'fb6d2a864c057ff01718619c45184cd03a20ffc2555b78e73c613b97befd2aff'
 FUNCTIONS = ('require','site_layout','site_center_distances','compute_sites_frame','aggregate','scanner_namespace','emit','is_sha256','read_small','read_bound','stable','canonical','receipt_digest','boot_id','concentration_mM','parse_itp_atoms','aromatic_selection','parse_gro_prefix','gro_peptide_atoms','check_xtc_header','current_niceness','gro_composition','load_frozen_graph_code','sequence_graph','bind_graph','graph_frame_edges','site_partner_sets','crosslayer_frame','xsummarize','partner_keys_frame','isin_sorted','grid_runs','retention_invariant','retention_start','acc_new','acc_add','acc_out','retention_window','summarize','window_layer','lsummarize','decode_g4')
 CONSTANTS = ('N','MODEL','MODEL_LABEL','SITE_TABLE','AA3','PKG_ROOT','CODE','CODE_LIST_SHA','RULE','GRAPH_INPUTS','NULL_0_60','NULL_CONTEXT_DIGEST','NULL_EVALUATION_DIGEST','LAGS_NS','N_STARTS','STRATA','MISSING','XTC_FRAMES','STEP_DELTA','TIME_DELTA_PS','LAST_STEP','LAST_PS','WANTED','QC_FRAME','WINDOW_SLICES','WINDOW_NS','SCAN_SOURCE','SCANNER_SHA','KERNEL_SHA')
 ORDER = tuple(f'KWW_slo{i}_{a}' for i in (1,2,3) for a in ('H','HPRIME'))
@@ -86,8 +82,6 @@ def load_math(*, xdr=False):
     mapping = {r['path']:dict(path=str(HERE/r['package_relpath']),size=r['size'],sha256=r['sha256']) for r in inventory['rows']}
     for r in mapping.values():
         load_pin(r)
-    # Only file locators change. Their old SHA/size and original paths remain
-    # in ASSET_INVENTORY; no null/context content or module byte is edited.
     values['CODE'] = [mapping[r['path']] for r in values['CODE']]
     values['PKG_ROOT'] = str(HERE/'graph_pkg')
     values['NULL_0_60'] = {k:mapping[r['path']] for k,r in values['NULL_0_60'].items()}

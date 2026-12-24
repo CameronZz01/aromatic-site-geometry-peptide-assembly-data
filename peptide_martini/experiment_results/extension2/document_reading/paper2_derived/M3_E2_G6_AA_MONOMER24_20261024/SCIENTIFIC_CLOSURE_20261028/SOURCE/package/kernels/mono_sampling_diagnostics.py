@@ -1,18 +1,5 @@
 #!/usr/bin/env python3
-"""Pure-array sampling diagnostics for the mono-peptide AA/CG protocol.
-
-This module implements the numerical interface between a future trajectory
-reader and :mod:`mono_distribution_statistics`.  It never reads a trajectory,
-defines states from observed results, pools microframes across runs, or issues
-an execution decision.  Six physical runs remain fixed and equally weighted.
-
-The IAT convention is ``tau_frames = 0.5 + sum(rho[k], k>=1)``.  Its Geyer
-initial-monotone estimator pairs ``P[k] = rho[2k] + rho[2k+1]`` from lag zero
-and evaluates ``tau_frames = -0.5 + sum(P[k])``.  This is half the Stan
-``tau_hat = -1 + 2*sum(P[k])`` convention.  It preserves legitimate
-antithetic IATs below 0.5 rather than clipping them.  A constant or too-short
-series is explicitly unestimable.
-"""
+"""Sampling diagnostics of the single-peptide runs."""
 from __future__ import annotations
 
 import argparse
@@ -58,7 +45,7 @@ FIELD_CONTRACT = {
 
 
 class SamplingDiagnosticsError(ValueError):
-    """Raised when a pure-array diagnostic input violates its contract."""
+    pass
 
 
 def _require(ok: bool, reason: str) -> None:
@@ -116,12 +103,6 @@ def estimate_iat(
     series_kind: str = "continuous",
     min_frames: int = MIN_IAT_FRAMES,
 ) -> dict[str, Any]:
-    """Estimate a scalar IAT without ever encoding failure as ``tau=0``.
-
-    ``series_kind`` is either ``continuous`` or ``state_indicator``.  The
-    latter must contain only 0/1 values and has its own constant-series status.
-    """
-
     dt = _positive_float(dt_ns, "dt_ns")
     _require(type(min_frames) is int and min_frames >= 8, "min_frames_invalid")
     _require(series_kind in {"continuous", "state_indicator"}, "series_kind_invalid")
@@ -151,8 +132,6 @@ def estimate_iat(
         return _unknown_iat("IAT_UNESTIMABLE", kind=series_kind, n_frames=n_frames,
                             detail="nonpositive_or_nonfinite_variance")
     rho = acov / variance
-    # Geyer (1992): P[k] = rho[2k] + rho[2k+1], starting with rho[0].
-    # Stan writes tau_hat = -1 + 2*sum(P); this module reports tau_hat/2.
     pair_sums: list[float] = []
     lag = 0
     while lag + 1 < n_frames:
@@ -224,8 +203,6 @@ def estimate_periodic_angle_iat(
 def apply_fixed_discard(
     runs: object, *, pipeline: str, dt_ns: object
 ) -> dict[str, Any]:
-    """Apply the protocol-fixed AA/CG discard without equalizing run lengths."""
-
     _require(pipeline in DISCARD_NS, "pipeline_must_be_AA_or_CG")
     dt = _positive_float(dt_ns, "dt_ns")
     _require(isinstance(runs, Sequence) and not isinstance(runs, (str, bytes))
@@ -342,13 +319,6 @@ def assess_s1_start_memory(
     n_bootstrap: int,
     seed: int,
 ) -> dict[str, Any]:
-    """Run the frozen s1/s3/s5 versus s2/s4/s6 comparison at b and 2b.
-
-    The two three-run plans are separate inputs by construction; a six-run
-    block plan cannot be reused.  Their larger calibrated block is used for
-    the paired comparison so both halves satisfy their own IAT lower bound.
-    """
-
     _require(isinstance(encoded_runs, Sequence) and len(encoded_runs) == EXPECTED_RUNS,
              "s1_runs_count_ne_6")
     plans = (odd_block_plan, even_block_plan)
@@ -411,12 +381,6 @@ def assess_s1_start_memory(
 
 
 def validate_state_contract(contract: object) -> dict[str, Any]:
-    """Validate a caller-supplied binding to an externally frozen state contract.
-
-    This pure-array module cannot verify the external file itself.  It records
-    that limitation and never creates state labels by clustering observed data.
-    """
-
     _require(isinstance(contract, Mapping), "state_contract_not_mapping")
     _require(set(contract) == {"schema", "contract_sha256", "state_ids", "definition_origin"},
              "state_contract_keys_ne")
@@ -467,15 +431,11 @@ def _equal_run_state_populations(runs: Sequence[np.ndarray], state_ids: Sequence
 def assess_s2_state_exchange(
     state_runs: object, *, state_contract: object, dt_ns: object
 ) -> dict[str, Any]:
-    """Assess frozen-state coverage and sustained direct major-state entries."""
-
     dt = _positive_float(dt_ns, "dt_ns")
     runs, binding = _state_runs(state_runs, state_contract)
     populations = _equal_run_state_populations(runs, binding["state_ids"])
     major = [state for state in binding["state_ids"]
              if populations[state] >= MAJOR_STATE_MIN_POPULATION]
-    # n sampled frames span (n-1)*dt.  Therefore a 0.1 ns residence needs one
-    # more frame than the number of required sampling intervals.
     sustain_intervals = int(math.ceil(MIN_SUSTAIN_NS / dt - 1e-12))
     sustain_frames = sustain_intervals + 1
     rows = []
@@ -515,8 +475,6 @@ def assess_s2_state_exchange(
 def assess_s3_population_drift(
     state_runs: object, *, state_contract: object
 ) -> dict[str, Any]:
-    """Assess four contiguous blocks using equal run weights in every block."""
-
     runs, binding = _state_runs(state_runs, state_contract)
     _require(all(len(run) >= 4 for run in runs), "state_run_too_short_for_four_blocks")
     full_pop = _equal_run_state_populations(runs, binding["state_ids"])

@@ -1,56 +1,5 @@
 #!/usr/bin/env python3
-"""Reading of the conformational intervention in two stages (r3, 2026-11-21): geometry first, direction afterwards.
-
-  read_intervention.py geometry  --collected DIR --contract RUNS.json --locks DIR --out DIR
-  read_intervention.py direction --collected DIR --contract RUNS.json --locks DIR --gate GEOMETRY_DIR --gate-sha256 HEX --out DIR
-  read_intervention.py --self-test [--replay]
-
---collected DIR holds one sub-folder per planned run, as the registered raw reader wrote it:
-<run id>/READ_TECHNICAL.json and <run id>/SCIENCE/SITE_FRAMES_100PS.npz (with IDENTITY.json).
-
-geometry  (design section 5; no direction or layout share of a restrained run is opened or written here)
-  Opens only: time, species, the intramolecular ring-centre distance and ring-plane angle of every peptide, and the MEMBERSHIP
-  of hetero contact records (a WFD and a WDF molecule in contact at a sampled time; the contact mask is reduced to "non-zero").
-  Two populations, kept apart: (1) all WFD molecule-frames; (2) hetero contact records, each carrying the r_cc of its WFD.
-  Every run is normalised first, then the six runs of a configuration get equal weight. Fixed 0.05-nm cells from 0.30 to
-  1.50 nm with an underflow and an overflow cell, so the full probability mass is kept. Per arm, window and population:
-    mean difference between the configurations <= 0.02 nm; overlap coefficient (sum of the smaller cell shares) >= 0.85;
-    share more than 0.02 nm beyond the target interval <= 1 % in EVERY run (listed run by run, never averaged away).
-  Arm verdict in a window: COMPARABLE (all three, both populations), NOT_COMPARABLE, PLAN_INCOMPLETE (a planned run of the
-  arm is absent) or NOT_ESTIMABLE (a run has no hetero contact record in the window). The primary window carries the
-  verdict used later; the two halves of the primary window and the shifted window are listed next to it and never merged.
-  WDF distances, ring-plane angles and contact frequencies are reported in full and are not part of the gate.
-  The gate concerns one intramolecular distance of WFD only; it is not conformational equivalence of the two boxes.
-
-  Fixed at the end of this stage, before any direction of a restrained run is read (design section 8):
-    * the number of hetero contact records of every run in every distance cell (the full registered pool, including the
-      underflow and overflow cells);
-    * per arm and window, the common-support cells (every one of the twelve runs of the arm has at least 200 records in the
-      cell; 200 is a computability line, not 200 independent samples) and the common distance weights on them (mean of the
-      twelve runs' record shares inside the common support);
-    * the conditional prediction: the cell responses of the registered, already unblinded C parents (reference file, sha256
-      pinned below) weighted with the cell populations of each restrained run. It takes the realised geometry of the
-      restrained run as input; it is not a pre-production prediction.
-  The stage writes GEOMETRY_GATE.json and GEOMETRY_FIXED.json (the sha256 of the former). The direction stage must be given
-  that sha256 and checks it before it opens anything.
-
-direction  (design sections 6 to 8; refused without the fixed geometry output of the same arrays)
-  Per run and window the registered counting and reading functions are called unchanged (hetero_tables.build,
-  hetero_readout.window_readings / successor / species_O of the C pack; sha256 pinned below). Half windows use the same
-  primitives on a narrower time selection. The values then go to intervention_entry.py (tau, H, J; ROOT section 3).
-  Distance-resolved table (report only, no label, no interval): per run and cell the records, the WDF-dual records (masks
-  3, 12) and the WFD-dual records (masks 5, 10); all cells together reproduce the registered counts exactly. Three steps are
-  listed side by side: all records; the common-support cells without re-weighting; the same records with the common weights.
-  The conditional prediction fixed in the geometry stage is compared with the observed value on the same cells.
-  Prediction contrasts retain their configuration-specific reference supports and coverage; they do not replace full-pool
-  G or tau. The six parent leave-one-out residuals are a descriptive reference, not a prediction interval or a decision rule.
-
-Locks (written by ROOT, never by this program): SCIENCE_LOCK.json {status: FROZEN, design_sha256, package_manifest_sha256} and
-READER_REGISTRATION.json {status: FINAL, science_lock_sha256, design_sha256, package_manifest_sha256, contract_sha256,
-reader_sha256: {read_intervention.py, intervention_entry.py, hetero_tables.py, hetero_readout.py, C_REFERENCE_CELLS.json,
-read_hetaa.py, hetero_adapter.py, SOURCE_LOCK.json}}. Fields are compared. The last three are the registered raw reader of the C
-pack; every array must carry them in its IDENTITY.json.
-"""
+"""Read the conformational intervention in two stages: geometry, then direction."""
 import argparse
 import hashlib
 import importlib.util
@@ -63,20 +12,20 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 D2 = HERE.parents[1]
 C_PACK = D2 / 'PARATERA_CLUSTER_20261023/HETERO_WFDWDF_AA24_20261114'
-REGISTERED = {'hetero_tables.py': 'e902cfbee083a5875c8e75e00c9ba19daeef30116f2bb1cae266329758e6f87c',
-              'hetero_readout.py': '6d0baec223e7e7eef360d7f09cb12ac47370216e8ece692365a582674fb94505'}
-RAW_READER = {'read_hetaa.py': 'bc210c8307d169829e6c821e6f0afcb0a4aee17110faed732b124c4fb70e06f9',          # the registered raw reader of the C pack,
-              'hetero_adapter.py': 'ffb9f815eb019f38e21f93b292d0107a54c0ea29abad89dda8c9134c01f45213',      # which writes the arrays of the
-              'SOURCE_LOCK.json': 'bcf9f1dfed8723e381c885c136cfc16eb3e44d20c1f216680ba187e030c9abee'}       # restrained runs unchanged
+REGISTERED = {'hetero_tables.py': 'b8011b91d0b46a17836ad68030de45fb6034e7b73df166d78e2c0a6a1b709aef',
+              'hetero_readout.py': '426fb25c1e7033e83ca77f5e16620dd18b13fac84b7751898de4743e118ec5a3'}
+RAW_READER = {'read_hetaa.py': '5311ce970a9f3deda0c8b61eec4db3142d5f5bf78c66fedcedcf572f8b35009d',
+              'hetero_adapter.py': '9384e86e231adba69dadcb4edf231f8ed26eb47361ac5e5216da9677acd1468a',
+              'SOURCE_LOCK.json': '9ac958181071001093d3b501e977752d8fdb67fe4f9794b4a44a2955e3a324ed'}
 REFERENCE = HERE / 'reference' / 'C_REFERENCE_CELLS.json'
-REFERENCE_SHA = '7f5f3d33cfe8f7ee223a946d312563f6263da0a1dfee37752c2a3e486a7fd5c7'
+REFERENCE_SHA = '024fedeb6f64ff09905fe6d4411523dd077a321fe48890aaa50eefc19c4cc739'
 GATE_SCHEMA = 'ci-geometry-gate-v1'
 TARGET = {'near': (None, 0.60), 'far': (0.70, 0.95)}
 TOLERANCE_NM, MAX_MEAN_DIFF_NM, MIN_OVERLAP, MAX_SEVERE = 0.02, 0.02, 0.85, 0.01
-EDGES = [round(0.30 + 0.05 * i, 2) for i in range(25)]                 # 24 cells of 0.05 nm; cell 0 = below 0.30, cell 25 = 1.50 and above
+EDGES = [round(0.30 + 0.05 * i, 2) for i in range(25)]
 N_CELLS = len(EDGES) + 1
 MIN_CELL_RECORDS = 200
-Y_DUAL, X_DUAL = (3, 12), (5, 10)                                      # WFD focal, WDF partner: PARTNER2 and FOCAL2 of the registered classes
+Y_DUAL, X_DUAL = (3, 12), (5, 10)
 WINDOWS = {'main': (10000.0, 299000.0), 'main_h1': (10000.0, 154400.0), 'main_h2': (154500.0, 299000.0), 'main_shift300': (310000.0, 599000.0)}
 REGISTERED_WINDOWS = ('main', 'main_shift300')
 CONFIGS, ARMS, X, Y = ('AA-C', 'AA-F'), ('near', 'far'), 'WFD', 'WDF'
@@ -123,8 +72,6 @@ def load_reference(path=REFERENCE, pin=None):
     return ref
 
 
-# ---------------------------------------------------------------- plan, locks, receipts
-
 def plan(contract):
     doc = json.loads(Path(contract).read_text())
     rows = {}
@@ -163,7 +110,6 @@ def current_readers():
 
 
 def receipt_ok(folder, row):
-    """The array of this run is the full-length output of the raw reader for this run (same field names as the C check)."""
     rec_path, sites, ident_path = folder / 'READ_TECHNICAL.json', folder / 'SCIENCE' / 'SITE_FRAMES_100PS.npz', folder / 'SCIENCE' / 'IDENTITY.json'
     if not (rec_path.is_file() and sites.is_file() and ident_path.is_file()):
         return None, 'not read'
@@ -180,7 +126,7 @@ def receipt_ok(folder, row):
     return digest, None
 
 
-# ---------------------------------------------------------------- geometry: array-level functions
+# geometry: array-level functions
 
 def cell_index(np, r):
     """0 = below 0.30 nm, 1..24 = the 0.05-nm cells from 0.30 nm, 25 = 1.50 nm and above."""
@@ -192,7 +138,6 @@ def cell_label(b):
 
 
 def histogram(np, r):
-    """Shares in the 26 cells. They sum to 1."""
     r = np.asarray(r, float).ravel()
     req(len(r) > 0 and np.isfinite(r).all(), 'empty or non-finite distance sample')
     return np.bincount(cell_index(np, r), minlength=N_CELLS) / len(r)
@@ -208,7 +153,7 @@ def population(np, r, arm):
 
 
 def compare(np, per_config):
-    """per_config[configuration] = list of six per-run population records. Run-normalised, six runs equal weight."""
+    """per_config[configuration] = list of six per-run population records."""
     mean = {c: float(np.mean([p['mean_nm'] for p in per_config[c]])) for c in CONFIGS}
     hist = {c: np.mean([p['histogram'] for p in per_config[c]], axis=0) for c in CONFIGS}
     severe = {c: [p['severe_share'] for p in per_config[c]] for c in CONFIGS}
@@ -225,7 +170,6 @@ def split_species(species):
 
 
 def run_geometry(np, H, sites_path, row):
-    """Everything the geometry stage takes from one array file: distances, angles and contact membership."""
     with np.load(sites_path, allow_pickle=False) as z:
         chem = np.asarray(z['chemical_geometry'], float)
     t, L3, species, _, _ = H.load_inputs(np, 'AA', sites_path, None, False)
@@ -233,7 +177,7 @@ def run_geometry(np, H, sites_path, row):
     r, ang = chem[:, :, 0], chem[:, :, 1]
     ang = np.where(ang > 90, 180 - ang, ang)
     ix, iy = split_species(species)
-    contact = L3[:, ix][:, :, iy] != 0                      # membership only: frame x WFD x WDF
+    contact = L3[:, ix][:, :, iy] != 0
     arm, out = row['intervention'], {}
     for win, bounds in WINDOWS.items():
         sel = H.window_indices(np, t, bounds, 0)
@@ -260,7 +204,6 @@ def planned_by_arm(rows, arm):
 
 
 def arm_verdicts(np, runs, rows):
-    """runs[run_id] = geometry record (absent when the run was not read). Returns arms[arm][window]."""
     arms = {}
     for arm in ARMS:
         arms[arm] = {}
@@ -288,10 +231,8 @@ def arm_verdicts(np, runs, rows):
     return arms
 
 
-# ---------------------------------------------------------------- distance-resolved table: what is fixed before any direction is read
-
 def support_plan(np, cells_by_run):
-    """cells_by_run[run_id] = 26 record counts of the twelve runs of one arm and window. Common-support cells and common weights."""
+    """cells_by_run[run_id] = 26 record counts of the twelve runs of one arm and window."""
     ids = sorted(cells_by_run)
     n = np.array([cells_by_run[r] for r in ids], float)
     req(n.shape == (len(ids), N_CELLS), 'cell counts do not have 26 cells per run')
@@ -305,7 +246,6 @@ def support_plan(np, cells_by_run):
 
 
 def predict(np, cells, reference_window):
-    """Conditional prediction of one run: reference cell responses weighted with this run's records in the reference-supported cells."""
     n, keep, response = np.asarray(cells, float), reference_window['supported_cells'], reference_window['response']
     total = n[keep].sum() if keep else 0.0
     if n.sum() == 0 or total == 0:
@@ -314,8 +254,6 @@ def predict(np, cells, reference_window):
 
 
 def reference_leave_one_out(np, reference):
-    """Yardstick for the prediction: each unrestrained parent predicted from the cell values of the OTHER five parents of its
-    configuration (same cells, same formula), minus what that parent shows on those cells."""
     out = {}
     for win in REGISTERED_WINDOWS:
         out[win] = {}
@@ -336,7 +274,6 @@ def reference_leave_one_out(np, reference):
 
 
 def fixed_before_direction(np, runs, rows, reference):
-    """Common-support plan per arm and window, and the conditional prediction per run; from record counts only."""
     plans, prediction = {}, {}
     for arm in ARMS:
         plans[arm] = {}
@@ -359,7 +296,6 @@ def fixed_before_direction(np, runs, rows, reference):
 
 
 def geometry_stage(np, H, rows, arrays, reference):
-    """arrays[run_id] = (path of SITE_FRAMES_100PS.npz, sha256); runs absent from it were not read."""
     runs = {}
     for rid, (path, digest) in sorted(arrays.items()):
         row = rows[rid]
@@ -377,8 +313,6 @@ def geometry_stage(np, H, rows, arrays, reference):
                        'the common-support plan and the conditional prediction use record counts and the reference table only; they cannot replace the gate'])
 
 
-# ---------------------------------------------------------------- direction: registered functions, unchanged
-
 def static_table(np, H, t, L3, species, bounds):
     typ, off = H.type_matrix(np, species, 32)
     sub = L3[H.window_indices(np, t, bounds, 0)]
@@ -389,7 +323,6 @@ def static_table(np, H, t, L3, species, bounds):
 
 
 def cell_counts(np, H, t, L3, r, species, bounds):
-    """Per distance cell of the WFD: hetero contact records, WDF-dual records, WFD-dual records (WFD focal, WDF partner)."""
     ix, iy = split_species(species)
     sel = H.window_indices(np, t, bounds, 0)
     sub = L3[sel][:, ix][:, :, iy]
@@ -449,15 +382,12 @@ def direction_stage(np, H, R, rows, arrays, gate):
     return per_run, dict(schema='ci-values-v1', runs=values), cells
 
 
-# ---------------------------------------------------------------- distance-resolved table (report only)
-
 def summary(np, values):
     v = np.asarray(values, float)
     return dict(values=[float(x) for x in v], mean=float(v.mean()), min=float(v.min()), max=float(v.max()))
 
 
 def three_steps(np, cells, keep, weights):
-    """All records; common-support cells without re-weighting; the same records with the common weights."""
     n, y, x = (np.asarray(cells[k], float) for k in ('n', 'y_dual', 'x_dual'))
     full = (y.sum() - x.sum()) / n.sum()
     on = (y[keep].sum() - x[keep].sum()) / n[keep].sum()
@@ -466,7 +396,6 @@ def three_steps(np, cells, keep, weights):
 
 
 def distance_resolved(np, rows, cells, gate, reference, full_delta):
-    """cells[run_id][window] = counts by cell; full_delta[run_id][window] = the registered-function Delta' of the run."""
     fixed = gate['distance_resolved']
     out = dict(schema='ci-distance-resolved-v1', role='report only: values, means and ranges; no label and no interval',
                rule=fixed['rule'], min_cell_records=fixed['min_cell_records'], reference_sha256=fixed['reference_sha256'], cells=[cell_label(b) for b in range(N_CELLS)],
@@ -592,8 +521,6 @@ def resolved_markdown(d):
     return '\n'.join(L)
 
 
-# ---------------------------------------------------------------- command line
-
 def collect(rows, collected):
     arrays, absent = {}, {}
     for rid, row in rows.items():
@@ -634,7 +561,7 @@ def main(argv=None):
         locks = check_locks(a.locks, a.contract, manifest)
         reference = load_reference()
         rows = plan(a.contract)
-        if a.stage == 'direction':                               # the fixed geometry output is checked before anything is opened
+        if a.stage == 'direction':
             req(a.gate is not None and (a.gate / 'GEOMETRY_GATE.json').is_file() and (a.gate / 'GEOMETRY_FIXED.json').is_file(),
                 'the direction stage needs --gate, the output folder of the geometry stage (GEOMETRY_GATE.json and GEOMETRY_FIXED.json)')
             fixed = json.loads((a.gate / 'GEOMETRY_FIXED.json').read_text())
@@ -681,10 +608,8 @@ def main(argv=None):
         return 3
 
 
-# ---------------------------------------------------------------- reference table of the registered C parents
-
 def reference_responses(np, per_run):
-    """per_run[parent] = {'configuration', 'windows': {window: counts by cell}}. Supported cells and responses per configuration."""
+    """per_run[parent] = {'configuration', 'windows': {window: counts by cell}}."""
     out = {}
     for c in CONFIGS:
         out[c] = {}
@@ -699,7 +624,6 @@ def reference_responses(np, per_run):
 
 
 def reference_cells_of_parents(np, H, R):
-    """Counts by cell of the twelve registered parents, with the identity checks against the registered reading."""
     registered = json.loads((C_PACK / 'DEPLOY/READ_C_AA/readout_AA/RESULTS.json').read_text())
     reg = {r['run_id']: r for r in registered['runs'] if r['identity']['composition'] == 'X24Y08'}
     req(len(reg) == 12, 'the registered C reading does not hold twelve X24Y08 runs')
@@ -719,8 +643,6 @@ def reference_cells_of_parents(np, H, R):
     req(worst < 1e-15, 'the cells of the parents do not reproduce the registered Delta')
     return per_run, worst
 
-
-# ---------------------------------------------------------------- self-test
 
 def synthetic_rows():
     rows = {}
@@ -749,7 +671,6 @@ def self_test(replay):
         return False
 
     rng = np.random.default_rng(20261120)
-    # 1. cells keep the full mass, including what lies outside 0.30-1.50 nm
     h = histogram(np, [0.10, 0.29, 0.30, 0.3499, 0.60, 1.4999, 1.50, 2.0])
     ok('cells: full mass with underflow and overflow', abs(h.sum() - 1) < 1e-15 and abs(h[0] - 2 / 8) < 1e-15 and abs(h[-1] - 2 / 8) < 1e-15 and abs(h[1] - 2 / 8) < 1e-15
        and abs(h[7] - 1 / 8) < 1e-15 and abs(h[24] - 1 / 8) < 1e-15 and len(h) == N_CELLS == 26)
@@ -758,7 +679,6 @@ def self_test(replay):
     ok('near arm: severe share counts only more than 0.02 nm beyond 0.60', p['severe_share'] == 0.5 and p['inside_share'] == 0.25)
     p = population(np, [0.67, 0.69, 0.70, 0.94, 0.96, 0.98], 'far')
     ok('far arm: severe share on both sides', abs(p['severe_share'] - 2 / 6) < 1e-15 and abs(p['inside_share'] - 2 / 6) < 1e-15)
-    # 2. each run is normalised before the six runs are averaged: unequal exposure must not weight the comparison
     def runs_with(counts, centre_small, centre_big):
         return [population(np, rng.normal(centre_big if k == 0 else centre_small, 0.01, n), 'far') for k, n in enumerate(counts)]
     same = {c: runs_with([200000, 2000, 2000, 2000, 2000, 2000], 0.80, 0.90) for c in CONFIGS}
@@ -771,7 +691,6 @@ def self_test(replay):
     one_bad = {'AA-C': runs_with([3000] * 6, 0.80, 0.80), 'AA-F': runs_with([3000] * 5, 0.80, 0.80) + [population(np, np.r_[rng.normal(0.80, 0.01, 2900), np.full(100, 1.05)], 'far')]}
     c3 = compare(np, one_bad)
     ok('one run beyond the target fails the per-run criterion although the average is small', not c3['criteria']['severe_every_run'] and np.mean(c3['severe_share_by_run']['AA-F']) < 0.01)
-    # 3. verdict logic on synthetic geometry records: comparable, missing run, zero contact
     rows = synthetic_rows()
 
     def record(rid, centre, zero=False):
@@ -795,7 +714,6 @@ def self_test(replay):
     arms = arm_verdicts(np, off, rows)
     ok('different in-interval position gives NOT_COMPARABLE while the target is held', arms['far']['main']['verdict'] == 'NOT_COMPARABLE' and arms['far']['main']['target_held_every_run'])
     ok('gate verdicts carry no direction field', not any(k in json.dumps(arms) for k in ('delta', 'dual', 'FOCAL2', 'PARTNER2')))
-    # 4. the molecule-frame part on the collected rehearsal (pull distances, 10-15 ns, k = 50000): ROOT's preview numbers
     r2 = HERE.parent / 'ROOT_REVIEW' / 'runs'
     if r2.is_dir():
         got = {}
@@ -813,15 +731,14 @@ def self_test(replay):
         ok('rehearsal severe shares equal ROOT', all(abs(100 * got[k]['severe_share'] - v) < 5e-6 for k, v in want.items()))
     else:
         ok('rehearsal files present', False)
-    # 5. distance-resolved table on hand-made counts: cells, common support, common weights, prediction
-    class Fake:                                                    # the two registered primitives this function uses, on a 3-frame toy
+    class Fake:
         @staticmethod
         def window_indices(np_, t, bounds, step):
             return np_.nonzero((t >= bounds[0]) & (t <= bounds[1]))[0]
     species = [X] * 2 + [Y] * 2
     L3 = np.zeros((3, 4, 4), np.uint8)
-    L3[0, 0, 2], L3[0, 1, 3], L3[1, 0, 2], L3[1, 0, 3], L3[2, 1, 2] = 5, 3, 12, 1, 10          # X-dual, Y-dual, Y-dual, one edge, X-dual
-    L3[0, 0, 1] = 15                                                                          # an X-X contact: not a hetero record
+    L3[0, 0, 2], L3[0, 1, 3], L3[1, 0, 2], L3[1, 0, 3], L3[2, 1, 2] = 5, 3, 12, 1, 10  # X-dual, Y-dual, Y-dual, one edge, X-dual
+    L3[0, 0, 1] = 15
     r_cc = np.array([[0.20, 0.52, 9, 9], [0.52, 0.80, 9, 9], [0.80, 1.60, 9, 9]], float)
     c = cell_counts(np, Fake, np.array([0., 1., 2.]), L3, r_cc, species, (0., 2.))
     b = lambda v: int(cell_index(np, v))
@@ -834,8 +751,8 @@ def self_test(replay):
             want_x[b(rr)] += 1
     ok('cell counts: hetero records only, WFD distance, both dual kinds, underflow and overflow kept', c == dict(n=want_n, y_dual=want_y, x_dual=want_x) and c['n'][0] == 1 and c['n'][25] == 1)
     cells = lambda n5, y5, x5: {k: [0] * 5 + list(v) + [0] * (26 - 5 - len(v)) for k, v in (('n', n5), ('y_dual', y5), ('x_dual', x5))}
-    a_run = cells([1000, 1000, 150], [100, 300, 60], [300, 100, 0])               # cell responses -0.2, +0.2, +0.4; third cell thin
-    b_run = cells([400, 1600, 500], [40, 480, 200], [120, 160, 0])                # the same responses in the first two cells, other distances
+    a_run = cells([1000, 1000, 150], [100, 300, 60], [300, 100, 0])  # cell responses -0.2, +0.2, +0.4; third cell thin
+    b_run = cells([400, 1600, 500], [40, 480, 200], [120, 160, 0])  # the same responses in the first two cells, other distances
     plan_ = support_plan(np, {'a': a_run['n'], 'b': b_run['n']})
     ok('common support drops a cell that is thin in one run', plan_['status'] == 'FIXED' and plan_['cells'] == [5, 6] and abs(sum(plan_['weights']) - 1) < 1e-15
        and abs(plan_['weights'][0] - (0.5 + 0.2) / 2) < 1e-15 and abs(plan_['coverage']['a'] - 2000 / 2150) < 1e-15 and abs(plan_['coverage']['b'] - 2000 / 2500) < 1e-15)
@@ -855,9 +772,7 @@ def self_test(replay):
     toy = dict(runs={'%s_%d' % (c, k): dict(configuration=c, windows={w: cells([1000, 1000, 0], [100 + 100 * k, 300, 0], [300, 100, 0]) for w in REGISTERED_WINDOWS})
                      for c in CONFIGS for k in range(3)}, configurations={c: {w: dict(supported_cells=[5, 6]) for w in REGISTERED_WINDOWS} for c in CONFIGS})
     loo = reference_leave_one_out(np, toy)['main'][CONFIGS[0]]
-    # cell 5 values: -0.2, -0.1, 0.0; cell 6 value 0.2 in all; equal records, so observed = mean of the two cells and predicted uses the other two parents
     ok('leave-one-out yardstick: each parent against the other parents of its configuration', all(abs(a - b) < 1e-15 for a, b in zip(loo['observed_minus_predicted'], [(-0.2 - -0.05) / 2, (-0.1 - -0.1) / 2, (0.0 - -0.15) / 2])))
-    # 6. the pinned reference table and (with --replay) its re-derivation from the registered arrays
     try:
         reference = load_reference()
         ok('reference table is the pinned file', True)

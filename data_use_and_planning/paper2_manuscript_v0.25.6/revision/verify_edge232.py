@@ -1,4 +1,4 @@
-"""Independent v0.23.2 check, local cache only. Run with Python -B."""
+"""Check the edge analysis from the local cache with separate code."""
 import csv
 import json
 import math
@@ -35,7 +35,6 @@ def graph(codes):
 
 
 def delete_one(g, edge):
-    """Remove one edge, recount every component and restore before the next test."""
     g.remove_edge(*edge)
     try:
         return list(nx.connected_components(g))
@@ -68,7 +67,6 @@ def recount(g, run, t, old):
 
 
 def identity(connected):
-    """Fix the split at 517.5 ns, then test the exact members at all connected frames."""
     anchor = connected[517.5]
     edge, = nx.bridges(anchor)
     a, b = sorted(delete_one(anchor, edge), key=len)

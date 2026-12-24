@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Check the display graphs rebuilt from coordinates against the registered frame arrays (where those exist).
-
-  python3 -I -B validate.py        prints one line per run and frame compared; writes VALIDATION.json
-Compared per frame: the set of qualified association links, the largest-component fraction, and the aromatic site keys
-folded to molecule pairs with their layout masks.
-"""
+"""Check the display graphs rebuilt from coordinates against the stored frame arrays."""
 import json
 import sys
 from pathlib import Path

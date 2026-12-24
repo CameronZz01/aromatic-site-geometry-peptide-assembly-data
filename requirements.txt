@@ -1,4 +1,4 @@
-# Versions with which reproduce.py re-created every output of this repository (Python 3.13.7)
+# tested with Python 3.13.7
 numpy==2.4.3
 scipy==1.17.1
 matplotlib==3.10.8

@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Thin E9 integration: existing run readouts -> method 18.30 arithmetic.
-
-No trajectory reading, scheduling, new statistical qualification or ROOT acceptance.
-Incomplete collection prints WAIT and does not write scientific output.
-"""
+"""Combine the readings of the E9 runs."""
 import argparse
 import ast
 import copy
@@ -15,7 +11,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 LOW = HERE.parents[1] / 'SMALLBOX_CG32_20261017/SCIENCE_READ_20261018'
 LOW_PINS = {
-    'audit_and_tables.py': '54c92113adccff31680d1ae2fea5f6ad94192c5a959494e95c5b6f71b8433f0a',
+    'audit_and_tables.py': '527f11bc2d82c4d18ed539014fd888ca065941e48e2e42b85de09cbe287f7086',
     'SCIENCE_TABLES.json': 'e4914120e6a1230a28497784b61fa602ea3757f850cc6f9fc7e268dd3a32f224',
     'ROOT_COMPLETE36_SCIENCE_ACCEPTANCE.json': 'd575fa3162410ce11703a9df76fb56d34457740f046c00b9fcf1f0a7a34fb7b5',
 }
@@ -41,7 +37,6 @@ def read(path):
 
 
 def accepted_arithmetic(low=LOW):
-    """Load only original avg/separation/KEYS, without running its array audit."""
     for name, expected in LOW_PINS.items():
         require(digest(low / name) == expected, 'accepted_low_source_changed:' + name)
     tree = ast.parse((low / 'audit_and_tables.py').read_text())
@@ -55,7 +50,6 @@ def accepted_arithmetic(low=LOW):
 
 
 def stat(values, avg):
-    # Preserve the three-run denominator: undefined O is not zero or silently dropped.
     require(len(values) == 3, 'exact_three_run_values')
     defined = all(x is not None and math.isfinite(x) for x in values)
     return {'values': values, 'mean': avg(values) if defined else None,
@@ -96,7 +90,7 @@ def collect_high(here, keys, avg):
     ledger = read(here / 'package/SEED_LEDGER.json')['runs']
     require(len(ledger) == 24 and {r['run_id'] for r in ledger} == EXPECTED, 'exact_high_ledger24')
     ledger = {r['run_id']: r for r in ledger}
-    candidate = digest(here / 'package/science/CANDIDATE.json')  # actual final version, not hard-coded
+    candidate = digest(here / 'package/science/CANDIDATE.json')
     runs = []
     for rid in sorted(EXPECTED):
         p = paths[rid]; r = read(p); source_path = root / 'science_sources' / (rid + '.json'); source = read(source_path)

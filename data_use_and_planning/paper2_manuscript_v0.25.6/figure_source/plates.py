@@ -1,18 +1,5 @@
 #!/usr/bin/env python3
-"""v0.22.1: the six main-text figures as single full-width plates (178 mm, the A4 text width of the build),
-and SI Figures S3 and S6 re-rendered as their own two-panel figures.
-
-Nothing is re-estimated. Every number comes from the same pinned sources and the same loader functions that
-v0.22 used (mixture_counts.py, figure5_physical.py, n200_and_transfer.py and the scripts under
-../../paper2_core_figures/source/); the molecular renders are the panel images written by plate_panels.py and
-snapshot_panels.py. What changes is the drawing: one width, one type scale, one colour code, lower-case bold
-panel letters at a fixed offset, and a new schematic (Figure 1g) that shows which contact layouts each
-reported quantity counts.
-
-  python3 -B plates.py              # all
-  python3 -B plates.py --only 3     # one of 1 2 3 4 5 6 S3 S6
-Outputs: ../figures/<stem>.{pdf,svg,png}; alignment reports in qa/.
-"""
+"""Main-text plates (178 mm wide) and SI Figures S3 and S6."""
 from pathlib import Path
 from statistics import mean
 import argparse
@@ -40,18 +27,18 @@ from PIL import Image
 
 from audit_panel_alignment import require_matplotlib_panel_alignment
 
-W_IN = 178 / 25.4                      # A4 minus the 16 mm side margins of build_pdf.py
+W_IN = 178 / 25.4
 INK, MUTED, GRID, FRAME, PALE = "#203347", "#546778", "#dbe2e7", "#8d9aa6", "#edf1f4"
-MODEL = {"AA-C": ("#0072ad", "o"), "AA-F": ("#b34e11", "s")}        # the two atomistic configurations
-PURPLE, GREEN = "#804799", "#08786b"                                   # biased peptide, unrestrained partner
-CG = "#596876"                                                         # coarse-grained models
+MODEL = {"AA-C": ("#0072ad", "o"), "AA-F": ("#b34e11", "s")}  # the two atomistic configurations
+PURPLE, GREEN = "#804799", "#08786b"  # biased peptide, unrestrained partner
+CG = "#596876"  # coarse-grained models
 ARM = {"A": ("#203347", "-"), "H": ("#a23b72", (0, (5, 1.8))), "OFF": ("#8a6d00", (0, (1.3, 1.3)))}
 SITE, SITE_BG, NEUTRAL_BG = "#23567d", "#e8f2fa", "#f0f1f3"
 DASH = (0, (2.4, 2.4))
 
 
 def style():
-    matplotlib.rcdefaults()          # the imported v0.22 loaders set their own rcParams; start from the defaults every time
+    matplotlib.rcdefaults()
     plt.rcParams.update({
         "font.family": "sans-serif", "font.sans-serif": ["DejaVu Sans", "Arial"],
         "font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8,
@@ -91,13 +78,11 @@ def letter(ax, code, title="", dx=0.0, dy=6.0, gap=12.0):
 
 
 def rows_axis(ax):
-    """Horizontal dot plot: categories on y, no y axis line."""
     ax.spines["left"].set_visible(False)
     ax.tick_params(axis="y", length=0)
 
 
 def gate(fig, stem, checks):
-    """Render-time alignment gate. `checks` is a list of (suffix, require_labels, options)."""
     QA.mkdir(exist_ok=True)
     fig.canvas.draw()
     for suffix, labels, options in checks:
@@ -123,7 +108,6 @@ def picture(name, crop=None):
 
 
 def content_box(names, margin):
-    """One crop (hence one scale) for a set of renders: the union of their non-background pixels plus a margin."""
     boxes = []
     for name in names:
         with Image.open(PANELS / name) as im:
@@ -146,10 +130,8 @@ def place(ax, array, left, bottom, width):
     return height
 
 
-# ------------------------------------------------------------------------------------------------ Figure 1
-
-EDGE_BITS = {1: (0, 0), 2: (0, 1), 4: (1, 0), 8: (1, 1)}       # mask bit -> (ring of X, ring of Y), 0 = first ring
-CLASSES = (                                                    # order chosen so that every quantity is one bar
+EDGE_BITS = {1: (0, 0), 2: (0, 1), 4: (1, 0), 8: (1, 1)}  # mask bit -> (ring of X, ring of Y), 0 = first ring
+CLASSES = (
     ("one\nedge", (1, 2, 4, 8)),
     ("partner\nonly", (3, 12)),
     ("two\ndisjoint", (9, 6)),
@@ -199,7 +181,6 @@ def _ring(ax, coords, doubles, hetero=None, trims=(0.0, 0.0)):
 
 
 def phenyl(ax, x, y):
-    """Benzyl side chain; same geometry as the v0.22 design panel."""
     r = 0.31
     points = [(x + r * np.cos(i * np.pi / 3), y + r * np.sin(i * np.pi / 3)) for i in range(6)]
     _ring(ax, points, (0, 2, 4))
@@ -209,8 +190,6 @@ def phenyl(ax, x, y):
 
 
 def indole(ax, x, y):
-    """Indol-3-ylmethyl side chain; same geometry as the v0.22 design panel. The two bonds to N stop short of
-    the NH label instead of running under a white mask."""
     p5 = [(x - 0.12, y + 0.19), (x - 0.40, y + 0.28), (x - 0.56, y + 0.04), (x - 0.40, y - 0.20), (x - 0.12, y - 0.16)]
     p6 = [p5[0], (x + 0.14, y + 0.34), (x + 0.40, y + 0.19), (x + 0.40, y - 0.16), (x + 0.14, y - 0.31), p5[4]]
     _ring(ax, p5, (1,), hetero=3, trims=(0.135, 0.165))
@@ -243,7 +222,6 @@ def figure1():
             side.set(visible=True, linestyle=(0, (3, 2)), linewidth=0.6, edgecolor=FRAME)
         return ax
 
-    # a: the four tripeptides and their aromatic sites (drawing units of 0.6114 in, as in the v0.22 design panel)
     unit = half / 5.6
     a = box(x0, top1, half, h1, units=(5.6, h1 / unit))
     letter(a, "a", "Aromatic sites", dx=5, dy=-15)
@@ -265,7 +243,6 @@ def figure1():
     a.text(0.34, 0.56, "K   –(CH₂)₄–NH₃⁺", fontsize=7.5, va="center")
     a.text(0.34, 0.24, "D   –CH₂–COO⁻", fontsize=7.5, va="center")
 
-    # b: 24 biased + 8 unrestrained molecules and the two distance bands of each mixture (units: inches)
     b = box(x0 + half + gut, top1, half, h1)
     letter(b, "b", "Ring-distance restraints", dx=5, dy=-15)
     b.add_patch(Rectangle((0.42, 1.05), 2.58, 0.80, lw=0.8, edgecolor="#6f7b88", facecolor="#f8fafc"))
@@ -289,7 +266,6 @@ def figure1():
         b.text(1.16, y, near, fontsize=7.5, va="center")
         b.text(2.16, y, far, fontsize=7.5, va="center")
 
-    # c-f: renders written by plate_panels.py; one crop per pair of images keeps one scale within c,d and within e,f
     crop_cd = content_box(("conformer_separated.png", "conformer_near.png"), 30)
     crop_ef = content_box(("pair_wdf_two_to_one.png", "pair_joint_three_edges.png"), 30)
     tiles = (("c", f'Separated, {context["conformers"]["separated"]["ring_center_distance_nm"]:.2f} nm',
@@ -326,7 +302,6 @@ def figure1():
         g.text((left + x) / 2, y_head, name, ha="center", va="center", fontsize=7.5, linespacing=1.05)
         x += group_gap
     assert abs(x - group_gap - (W_IN - 2 * x0 - 0.10)) < 0.02
-    # key
     g.plot(0.20, 1.97, marker="o", ms=4.8, mfc=PURPLE, mec=PURPLE, ls="none")
     g.text(0.36, 1.97, "X: biased peptide", fontsize=7.5, va="center")
     g.plot(0.20, 1.80, marker="s", ms=4.3, mfc=GREEN, mec=GREEN, ls="none")
@@ -375,8 +350,6 @@ def figure1():
     save(p.fig, "figure1")
 
 
-# ------------------------------------------------------------------------------------------------ Figure 2
-
 def figure2():
     import core_figures as cf
     binding = cf.load(cf.CI / "ROOT_SCIENTIFIC_ACCEPTANCE_20261124.json")["result_sha256"]
@@ -400,7 +373,7 @@ def figure2():
             arm[key] = [rows[n]["windows"]["main"]["delta_prime"] for n in starts]
         tau = main["question1"][conf]["tau"]
         assert np.allclose(np.subtract(arm["near"], arm["far"]), tau, atol=1e-14) and max(tau) < 0
-        for off, s, n in zip(offsets, arm["far"], arm["near"]):                # the same parent start in both arms
+        for off, s, n in zip(offsets, arm["far"], arm["near"]):  # the same parent start in both arms
             ax.plot([1 + off, 2 + off], [s, n], color=colour, lw=0.55, alpha=0.55, zorder=2)
         for x, row in enumerate((natural, arm["far"], arm["near"])):
             ax.plot(x + offsets, row, ls="none", marker=marker, ms=3.4, mfc="white", mec=colour, mew=0.8, zorder=3)
@@ -430,8 +403,6 @@ def figure2():
     save(p.fig, "figure2")
 
 
-# ------------------------------------------------------------------------------------------------ Figure 3
-
 def figure3():
     from mixture_counts import FORCEFIELDS, PAIRS, STARTS, interval, paired_effects, read_local
     arms, _ = read_local()
@@ -458,7 +429,7 @@ def figure3():
             assert -14 < min(v) and max(v) < 34
             mu, lo, hi = interval(v)
             colour, marker = MODEL[cfg]
-            for i, x in enumerate(v):                                  # fixed start order, not sorted by outcome
+            for i, x in enumerate(v):
                 ax.plot(x, y - 0.13 + (i - 2.5) * 0.034, marker=marker, ms=3.2, ls="none", mfc="white", mec=colour, mew=0.75)
             ax.errorbar(mu, y + 0.15, xerr=[[mu - lo], [hi - mu]], color=colour, fmt=marker, ms=4.6, elinewidth=1.2,
                         capsize=2.0, capthick=0.9, zorder=3)
@@ -476,8 +447,6 @@ def figure3():
                                             column_groups=[["a", "c"], ["b", "d"]]))])
     save(p.fig, "figure3")
 
-
-# ------------------------------------------------------------------------------------------------ Figure 4
 
 def figure4():
     from mixture_counts import BINS, FORCEFIELDS, STARTS, natural_points, read_local
@@ -521,12 +490,10 @@ def figure4():
     save(p.fig, "figure4")
 
 
-# ------------------------------------------------------------------------------------------------ Figure 5
-
 def figure5():
     import figure5_physical as f5
     e7, kw = f5.tables()
-    style()                                             # figure5_physical sets its own rcParams when imported
+    style()
     p = Plate(2.86)
     left, top, height = 0.98, 0.33, 2.04
     gut_ab, gut_bc = 0.93, 0.22
@@ -543,7 +510,7 @@ def figure5():
         offsets = (-0.10, 0, 0.10) if len(vals) == 3 else (-0.225, -0.135, -0.045, 0.045, 0.135, 0.225)
         base, summit = (-0.13, 0.14) if len(vals) == 3 else (-0.18, 0.23)
         grow = 1.15 if shape == "h" else 1.0
-        for v, off in zip(vals, offsets):              # open starts and filled mean on separate rows
+        for v, off in zip(vals, offsets):  # open starts and filled mean on separate rows
             ax.plot(v, y + base + off, marker=shape, ls="none", ms=3.3 * grow, mfc="white", mec=colour, mew=0.75)
         ax.plot(mean(vals), y + summit, marker=shape, ls="none", ms=5.0 * grow, mfc=colour, mec=colour)
 
@@ -580,16 +547,12 @@ def figure5():
     save(p.fig, "figure5")
 
 
-# ------------------------------------------------------------------------------------------------ Figure 6
-
 def figure6():
     from matplotlib.offsetbox import AnnotationBbox, HPacker, TextArea
     import formation as fm
     import n200_and_transfer as n2
     root = next(path for path in PAPER.parents if (path / n2.REL).is_dir())
     rows = n2.data(root / n2.REL)
-    # The two disjoint-edge layouts (SAME, CROSS) also use both sites on
-    # both molecules. Keep the original three- or four-edge subset visible.
     archive = json.loads(n2.pinned(root / n2.REL / "RESULTS.json", n2.PINS["RESULTS.json"]))
     part, = [q for q in archive["parts"] if "earlier WFD term-operation four-cell design" in q["label"]]
     all_cells = {(r["cell"], r["batch"], r["metric"]): r["values"]
@@ -603,7 +566,6 @@ def figure6():
         if len(fields) != 6 or fields[1] not in cellmap:
             continue
         printed.setdefault(cellmap[fields[1]], []).append(fields[2:])
-    # Table S4a prints every arm twice: the four exclusive multi-edge classes, then the totals M, X2, Y2.
     assert set(printed) == set(cellmap.values()) and all(len(v) == 2 for v in printed.values())
     for c, (classes, totals) in printed.items():
         for idx, b in enumerate(("A","B")):
@@ -626,9 +588,9 @@ def figure6():
     style()
     crop = content_box([f"cg_{seq}_{arm}.png" for seq in ("KWW", "WFD") for arm in fm.ARMS], 18)
     # geometry (inches from the top-left corner)
-    icon_dx, icon_dy, icon_pitch = 0.052, 0.042, 0.215     # layout icons between the row labels of a and its axes
+    icon_dx, icon_dy, icon_pitch = 0.052, 0.042, 0.215  # layout icons between the row labels of a and its axes
     icon_w = 2 * icon_pitch + 2 * icon_dx + 0.08
-    label_w = 1.31                                          # rows are named by the sites each molecule of a contact uses
+    label_w = 1.31  # rows are named by the sites each molecule of a contact uses
     f_left, f_gut, f_h = label_w + icon_w, 0.26, 0.86
     f_w = (W_IN - f_left - 0.10 - f_gut) / 2
     f_tops = (0.50, 0.50 + f_h + 0.24)
@@ -636,7 +598,7 @@ def figure6():
     s_left, s_gap = t_left + t_w + 0.28, 0.05
     tile_w = (W_IN - 0.03 - s_left - 2 * s_gap) / 3
     tile_h = tile_w * (crop[3] - crop[1]) / (crop[2] - crop[0])
-    key_pt = 12.0                       # one line for the A / H / OFF key between the title of b and its axes
+    key_pt = 12.0
     r_top = f_tops[1] + f_h + 0.80 + key_pt / 72
     r_tops = (r_top, r_top + tile_h + 0.36)
     p = Plate(r_tops[1] + tile_h + 0.46)
@@ -662,8 +624,6 @@ def figure6():
         for batch, off, shape, fill in (("A", 0.13, "o", INK), ("B", -0.13, "^", "white")):
             ax.plot(rows[cell, batch], [3 + off, 2 + off, 1 + off, off], ls="none", marker=shape, ms=4.3, mfc=fill, mec=INK, mew=0.8,
                     zorder=4)
-    # one layout of every class a row counts, drawn as in Figure 1g (circles: sites of the target; squares: sites of a
-    # neighbour). The two joint rows share their first two icons: all joint use = three or four edges + two disjoint edges.
     row_masks = {3: (5,), 2: (3,), 1: (11, 15), 0: (11, 15, 9)}
     for top in f_tops:
         ov = p.axes(f_left - icon_w - 0.07, top, icon_w, f_h)
@@ -716,7 +676,6 @@ def figure6():
             im = p.axes(s_left + c * (tile_w + s_gap), r_tops[r], tile_w, tile_h)
             im.imshow(picture(f"cg_{seq}_{arm}.png", crop), interpolation="antialiased")
             im.set_axis_off()
-            # each frame names its own arm (in the colour of its curve) and the size of its largest component
             tag = HPacker(children=[TextArea(arm, textprops=dict(color=ARM[arm][0], fontweight="bold", fontsize=7.5)),
                                     TextArea(f"{counts[seq, arm]}/600", textprops=dict(color=INK, fontsize=7.5))],
                           align="baseline", pad=0, sep=3)
@@ -738,8 +697,6 @@ def figure6():
     gate(p.fig, "figure6", [("", True, lettered), (".grid", False, grid)])
     save(p.fig, "figure6")
 
-
-# ------------------------------------------------------------------------------------------------ SI Figures S3, S6
 
 def _transfer():
     import transfer as tr

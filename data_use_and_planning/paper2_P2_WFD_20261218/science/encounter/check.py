@@ -1,7 +1,6 @@
-"""Boundary tests and independent edge-history checks, no additional trajectory reads."""
+"""Boundary tests and separate checks of the edge histories."""
 from trace import *
 def brute(x,b,a,c):
-    # direct enumeration with independent combinatorial ordering
     pairs=[]
     for u in a:
         for v in c:
@@ -44,8 +43,6 @@ def tests():
     check(cross(np.array([[3,9,1],[2,8,0],[0,7,0]]),lab,8,0)=={(9,3):1,(8,2):0},'direction')
     print('brute force, eligibility, identity, threshold and orientation tests passed')
 def verify():
-    # Recount all reported contacts directly from stored graph edges, using
-    # the sets of IDs in comp[t] rather than the trace routine's labels.
     total=count=0
     inputs={}
     for z in audit():

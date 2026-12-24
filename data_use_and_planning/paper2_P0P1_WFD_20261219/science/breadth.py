@@ -1,4 +1,4 @@
-"""Post-read accounting, not a new experiment. U-I is a count, not 1-O."""
+"""Composition of partner counts in the WFD runs (post hoc); U - I is a count."""
 from pathlib import Path
 from statistics import mean
 import csv

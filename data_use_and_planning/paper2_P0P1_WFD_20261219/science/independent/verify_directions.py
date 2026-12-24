@@ -1,4 +1,4 @@
-"""Check 300-frame main window from exported tables, including the old adapted frame records."""
+"""Check the 300-frame main window from the exported tables."""
 import csv
 import hashlib
 import json

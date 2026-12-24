@@ -1,13 +1,7 @@
-"""What happens when two clusters meet? Reads the membership files of cluster_labels.py; writes one compressed file.
+"""Contacts between clusters: what happens when two clusters meet (input from cluster_labels.py).
 
-  python cluster_contacts.py LABEL_DIR OUT.npz MIN_SIZE      MIN_SIZE: percent of the box ("5") or peptides ("6p")
-
-For every frame t and every pair of clusters A, B of at least MIN_SIZE present in it, S(s) is the probability that a random
-member of A and a random member of B are in the same cluster in frame s (0 at t).
-  apart     frames since S was last >= 0.5 (21 = not within the previous 20 frames)
-  contact   S >= 0.5 at t+1
-For each contact with apart > 5 the pair is followed: S for 50 frames and N, the number of direct links between the
-members of A and of B, for 20 frames; links lost in the next frame and links gained since the last, by N."""
+Usage: python cluster_contacts.py LABEL_DIR OUT.npz MIN_SIZE   (5 = percent of the box, 6p = peptides)
+"""
 import sys
 from multiprocessing import Pool
 from pathlib import Path
@@ -17,13 +11,13 @@ SMALL = {("TA", "PA"): "unmodified", ("TOFF", "PA"): "both terms, one peptide", 
 MEMORY, FOLLOW, LINKS = 20, 50, 20
 
 
-def name(stem):                            # beads, peptides, sequence, change, packing
+def name(stem):
     if stem.startswith("original_"): _, i, a = stem.split("_"); return "original", 600, "WFD", ARM[a], i[-1]
     if stem.startswith("N200@"): _, q, t, p, i = stem.split("@")[1].split("__"); return "adapted", 200, q, SMALL[t, p], i
     q, i, a = stem.split("_"); return "adapted", 1200 if q in ("KFF", "FFK", "FKF") else 600, q, ARM[a], i[-1]
 
 
-def shared(lab, groups, n):                # S for all pairs of groups in one frame
+def shared(lab, groups, n):  # S for all pairs of groups in one frame
     H = np.zeros((len(groups), n))
     for i, g in enumerate(groups): H[i] = np.bincount(lab[g], minlength=n) / len(g)
     return H @ H.T

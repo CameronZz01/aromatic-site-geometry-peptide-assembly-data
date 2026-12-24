@@ -1,4 +1,4 @@
-"""Compare frozen arm, packing and all-stratum table arithmetic; primary tables in percentage units."""
+"""Compare the arm, packing and stratum tables of the two implementations (percentages)."""
 from reduce_ind import *
 TOP=BASE.parent
 modes=dict(nearest='index',patch='neighborhood',groups='group')

@@ -1,7 +1,4 @@
-"""Render the two main-text quantitative figures from the included TSVs.
-
-Use Python with Matplotlib, Arial, PyMuPDF and the figure QA scripts on PYTHONPATH.
-"""
+"""Draw Figures 4 and 8 from the TSV files."""
 from pathlib import Path
 import csv
 import itertools

@@ -1,18 +1,4 @@
-"""Result-blind preregistration for the adapted-M3 technical smoke inputs.
-
-This module has two deliberately separate jobs:
-
-* freeze and independently re-derive the twelve GGG/DWW technical seeds, including
-  physical-source bindings for the formal M3 1368-seed ledger and the frozen M2
-  684-production + 10-technical seed domains; and
-* describe the single immutable source package that a later read-only capture must
-  fill before ``M3_SMOKE_AUTH`` can exist.
-
-It performs no subprocess, network, GROMACS, filesystem mutation, HOLD/AUTH, or
-simulation action.  The checked-in package is intentionally UNBOUND: the unique
-renderer, packing entry, their recursive closure manifest, and eight exact MDP rows do
-not yet have physical bytes.  ``assert_source_package_bound`` therefore refuses it.
-"""
+"""Seeds and input sources of the two short test runs."""
 from __future__ import annotations
 
 from decimal import Decimal, InvalidOperation
@@ -27,7 +13,7 @@ import wp2_m3_bundle_plan_v0_1 as m3_plan
 
 
 class SmokeSourcePackageError(Exception):
-    """Fail-closed refusal in smoke seed/source preregistration."""
+    pass
 
 
 SEED_SCHEMA = "adapted-m3-smoke-seed-preregistration-v0.1"
@@ -39,8 +25,6 @@ SOURCE_PACKAGE_PHYSICAL_JIT_PASS = "M3_SMOKE_SOURCE_PACKAGE_PHYSICAL_JIT_PASS"
 RECURSIVE_CLOSURE_SCHEMA = "adapted-m3-smoke-recursive-source-closure-v0.1"
 RUNNER_SOURCE_CLOSURE_SCHEMA = "adapted-m3-smoke-source-closure-v0.1"
 
-# Minted with os.urandom(32) before any M3 smoke result existed.  This is a
-# technical-only root: it is never a production root and never authorizes a run.
 SMOKE_SEED_ROOT_HEX = "8eeda23991994411baf2326be05b9fd0626174963023c6c912983aa080bd0bf6"
 SMOKE_SEED_DOMAIN = "wp2-adapted-m3-smoke-technical-only-v0.1"
 SMOKE_IDENTITIES = ("GGG", "DWW")
@@ -50,9 +34,6 @@ SIGNED31_MIN = 1
 SIGNED31_MAX = (1 << 31) - 1
 EXPECTED_SEED_EVIDENCE_DIGEST = "d9ab2988b4ec6cf99625595171a91e5e85bf34154cfdecc087fa63abd572a3fd"
 
-# One claim on the M3 data mount is the sole resource-epoch exclusion point.
-# The live observer must inspect this path and GPU compute processes; a caller
-# supplied "opposite epoch inactive" boolean is not an authority input.
 M3_SMOKE_RESOURCE_EPOCH = "M3_SMOKE_EXCLUSIVE"
 GLOBAL_RESOURCE_EPOCH_CLAIM_PATH = "<node>/.wp2_resource_epoch.claim"
 OPPOSITE_EPOCH_OBSERVATION_POLICY = "GLOBAL_CLAIM_OR_GPU_COMPUTE_PROCESS_PHYSICAL_PROBE"
@@ -129,22 +110,21 @@ def _source_row(relpath, size, sha256):
 M3_PRODUCTION_SEED_SOURCE = _source_row(
     "peptide_martini/analysis/morphology/wp2/wp2_m3_bundle_plan_v0_1.py",
     25861,
-    "60507118744fd895205d841aae2de7c00b0d9da823216e2fbc063b4398fca4e4",
+    "1e16c69decd6a9588b3ee7128af17a2773b978b765f0e91309614ae924f252e0",
 )
 M2_REFERENCE_SEED_SOURCE = _source_row(
     "peptide_martini/analysis/morphology/wp2/wp2_b2_reference_construction_contract_v0_2.py",
-    14484,
-    "4b5ee2786025c4f5702c8987466387851a41db0f6b04e677f8b98020754bff1f",
+    10269,
+    "8844f502041dfcd68b7cc484ba6693c0082a6fe534f92a44ad2e5d89d9a2f814",
 )
 M2_PRODUCTION_SEED_SOURCE = _source_row(
     "peptide_martini/analysis/morphology/wp2/wp2_b2_execution_plan.py",
     16980,
-    "c6093939e06f2f81f48f227e529afd6c2cb93abc29f65dd9ea15d8399286b303",
+    "8d3bd4ed5f871872410a809eaef31c7d80227d6e3ace7641c55b716a3f7c869a",
 )
 
 
 def derive_smoke_seed(root_hex, identity, role):
-    """C2-style domain separation mapped to strict-positive signed-31-bit."""
     _require(isinstance(root_hex, str) and _HEX64.fullmatch(root_hex), "smoke_seed_root_not_hex64")
     _require(identity in SMOKE_IDENTITIES, "smoke_seed_identity_not_frozen")
     _require(role in SMOKE_SEED_ROLES, "smoke_seed_role_not_frozen")
@@ -198,7 +178,6 @@ def _verify_local_source(row, reader):
 
 
 def _build_seed_preregistration(reader):
-    """Build the complete result-blind seed evidence from physically located local sources."""
     for source in (M3_PRODUCTION_SEED_SOURCE, M2_REFERENCE_SEED_SOURCE, M2_PRODUCTION_SEED_SOURCE):
         _verify_local_source(source, reader)
     rows = _smoke_seed_rows()
@@ -258,7 +237,6 @@ def _build_seed_preregistration(reader):
 
 
 def _validate_seed_preregistration(evidence, reader):
-    # The function is intentionally written without trusting a caller-submitted exclusion set.
     _exact_keys(evidence, ("schema", "status", "authority", "root_provenance", "domain",
                            "derivation", "root_hex",
                            "signed31_min", "signed31_max", "identities", "roles", "seeds",
@@ -326,12 +304,10 @@ def _validate_seed_preregistration(evidence, reader):
 
 
 def build_seed_preregistration():
-    """Public builder with the physical local-source reader fixed by this module."""
     return _build_seed_preregistration(_local_reader)
 
 
 def validate_seed_preregistration(evidence):
-    """Public validator with no caller-supplied physical-source reader."""
     return _validate_seed_preregistration(evidence, _local_reader)
 
 
@@ -396,8 +372,6 @@ STAGE2_IDENTITY_ROWS = {
     },
 }
 
-# Exactly one row has role=force_field because the public smoke runner binds that
-# row to the activated Stage-2 FF.  Ions/solvents are includes; water is packing.
 FORCEFIELD_ROWS = {
     "martini": _known_row("force_field", "forcefield/martini_v3.0.0.itp",
                           STAGE2_CONTROL_ROOT + "/source/martini3/martini_v3.0.0.itp",
@@ -454,7 +428,6 @@ def _unbound_execution_sources():
 
 
 def _seed_materialization_contract():
-    """Expose all twelve seeds at the two exact byte-producing boundaries."""
     seeds = _smoke_seed_rows()
     return {
         "packing_entry_roles": ["insert", "genion"],
@@ -674,7 +647,6 @@ def validate_source_package_structure(package):
 
 
 def _validate_local_source_authorities(package, reader):
-    """Physically bind the four checked-in M3 FF assets to their cluster package rows."""
     validate_source_package_structure(package)
     _require(frozenset(package["local_forcefield_sources"]) == frozenset(_FORCEFIELD_ROLES)
              and frozenset(package["forcefield"]) == frozenset(_FORCEFIELD_ROLES),
@@ -696,12 +668,10 @@ def _validate_local_source_authorities(package, reader):
 
 
 def validate_local_source_authorities(package):
-    """Public local-asset boundary with the byte reader fixed by this module."""
     return _validate_local_source_authorities(package, _local_reader)
 
 
 def bind_execution_sources(package, *, wrapper_renderer, packing_entry, recursive_closure_manifest, mdps):
-    """Fill only the preregistered source slots; rebinding or partial binding is forbidden."""
     validate_source_package_structure(package)
     _require(package["status"] == SOURCE_PACKAGE_UNBOUND, "source_package_not_unbound_template")
     _require(frozenset(mdps) == frozenset(_MDP_SCOPES),
@@ -769,7 +739,7 @@ def build_recursive_closure_manifest(entries):
 def validate_recursive_closure_manifest(raw, reader, observer, primary_relpaths):
     try:
         manifest = json.loads(bytes(raw).decode("utf-8"))
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         raise SmokeSourcePackageError("recursive_closure_json_invalid:%s" % exc) from exc
     _exact_keys(manifest, ("schema", "entries", "manifest_digest"), "recursive_closure")
     _require(manifest["schema"] == RECURSIVE_CLOSURE_SCHEMA, "recursive_closure_schema_ne")
@@ -891,7 +861,7 @@ def _fixed_physical_observer(path):
 def _parse_json(raw, where):
     try:
         value = json.loads(raw.decode("utf-8"))
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         raise SmokeSourcePackageError("%s_json_invalid:%s" % (where, exc)) from exc
     _require(isinstance(value, dict), "%s_json_not_object" % where)
     return value
@@ -944,7 +914,6 @@ def _mdp_int(values, key, where):
 
 
 def _validate_seed_bound_mdps(package, raw_by_relpath):
-    """Bind the six identity-specific dynamics MDPs to the preregistered twelve-seed ledger."""
     execution = package["execution_sources"]
     for role in _SHARED_MDP_ROLES:
         _parse_mdp(raw_by_relpath[execution["mdps"]["shared"][role]["relpath"]])
@@ -1028,7 +997,6 @@ def _validate_radii_closure(package, raw_by_relpath, activation):
 
 
 def _verify_source_package_physical_jit(package, reader, observer):
-    """Re-read immutable bytes/modes and return a JIT receipt; the package itself stays PENDING."""
     _require(validate_source_package_structure(package) == SOURCE_PACKAGE_FILLED,
              "source_package_not_filled_for_physical_jit")
     rows = _all_primary_rows(package)
@@ -1085,23 +1053,14 @@ def _verify_source_package_physical_jit(package, reader, observer):
 
 
 def verify_source_package_physical_jit(package):
-    """Public physical boundary: reader and lstat observer are fixed, not caller supplied."""
     return _verify_source_package_physical_jit(package, _fixed_file_reader, _fixed_physical_observer)
 
 
 def assert_source_package_bound(package):
-    """Compatibility spelling: returns only after the fixed physical JIT receipt passes."""
     return verify_source_package_physical_jit(package)
 
 
 def compile_runner_source_closure(package, recursive_rows):
-    """Flatten all runtime source inputs into the public smoke runner's closure interface.
-
-    GGG/DWW topology inputs stay in the runner's activation/auth boundary.  The two
-    Stage-2 radii authorities are also runtime packing inputs, so the closure includes
-    them alongside FF/includes/water, raw radii, renderer, the unique executable packing
-    entry, recursive dependencies, and eight exact MDPs.
-    """
     _require(validate_source_package_structure(package) == SOURCE_PACKAGE_FILLED,
              "compile_source_package_unbound")
     _require(isinstance(recursive_rows, list), "compile_recursive_rows_not_list")
@@ -1128,7 +1087,6 @@ def compile_runner_source_closure(package, recursive_rows):
 
 
 def runner_mdp_closure_for_identity(source_closure, identity):
-    """Select two shared + three identity-specific MDPs for exactly one smoke bundle."""
     _require(identity in SMOKE_IDENTITIES, "runner_mdp_identity_not_frozen")
     _exact_keys(source_closure, ("schema", "files", "closure_digest"), "runner_source_closure")
     _require(source_closure["schema"] == RUNNER_SOURCE_CLOSURE_SCHEMA
@@ -1146,15 +1104,12 @@ def runner_mdp_closure_for_identity(source_closure, identity):
 
 
 def runner_packing_seed_bindings(package, identity):
-    """Return the only two packing seeds for one identity from the frozen package contract."""
     _require(identity in SMOKE_IDENTITIES, "runner_packing_identity_not_frozen")
     validate_source_package_structure(package)
     return {role: package["seed_materialization"]["packing_entry_seeds"][identity][role]
             for role in ("insert", "genion")}
 
 
-# Import-time seed invariants are pure and cheap.  Physical source rehashing is
-# intentionally performed only by build/validate_seed_preregistration.
 _IMPORT_SEEDS = [derive_smoke_seed(SMOKE_SEED_ROOT_HEX, identity, role)
                  for identity in SMOKE_IDENTITIES for role in SMOKE_SEED_ROLES]
 if len(_IMPORT_SEEDS) != 12 or len(set(_IMPORT_SEEDS)) != 12:

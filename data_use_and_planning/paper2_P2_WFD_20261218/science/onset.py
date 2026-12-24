@@ -1,4 +1,4 @@
-"""C. Count original unordered component-pair opportunities without a proximity filter."""
+"""Count the opportunities of unordered component pairs without a proximity filter."""
 from setup_io import *
 import numpy as np
 from collections import Counter,defaultdict

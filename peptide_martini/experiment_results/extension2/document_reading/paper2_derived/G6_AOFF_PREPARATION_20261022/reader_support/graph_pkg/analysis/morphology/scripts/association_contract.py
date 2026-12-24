@@ -1,26 +1,5 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""Minimal association, D/F/P and dwell contract kernel for Gate 0c / Gate 1.
-
-This module deliberately does not modify the already frozen ``morphology_engine_v21``. It reuses
-``PeriodicCoordinates`` and fixed-s winding, and only adds one layer of result-blind semantics:
-
-* ``G_prox``: any bead contact within 0.600 nm, permanently used only for ⑦A compatibility/QC;
-* ``G_assoc`` primary rule: maximum matching number of the intermolecular contact bipartite graph within 0.600 nm >= 2;
-* sole fallback: maximum matching number >= 2 after projecting the bead contacts onto residue pairs.
-
-Here association is an [operational geometric definition] at the Martini contact scale, not free-energy
-binding, gelation or mature morphology. Martini types and the force-field SHA belong to provenance; v0.1 does not
-filter edges post hoc by epsilon/type.
-
-The static matched null only calibrates per-frame geometric rarity:
-
-* whether the P-null is degenerate;
-* whether the largest associated component of non-P frames exceeds the sequence-null.
-
-It cannot calibrate the time-correlated run-level false persistent-event rate. dwell is a separately preregistered operational definition,
-applied only once after the raw state sequence, without overwriting the raw states.
-"""
+"""Association graph, states D, F and P, and dwell times."""
 from __future__ import annotations
 
 from collections import defaultdict
@@ -49,7 +28,7 @@ RULES = (PRIMARY_RULE, BACKUP_RULE)
 
 
 class AssociationContractError(RuntimeError):
-    """fail-hard when the contract, the inputs or the support domain are not satisfied."""
+    pass
 
 
 def sha256_file(path: os.PathLike[str] | str, chunk_size: int = 8 << 20) -> str:
@@ -81,12 +60,7 @@ def _section_name(line: str) -> str | None:
 def parse_martini_nonbond_params(
     path: os.PathLike[str] | str,
 ) -> dict[tuple[str, str], dict[str, float]]:
-    """Parse C6/C12, sigma and epsilon of GROMACS ``[ nonbond_params ]``.
-
-    GROMACS Martini 2.1 uses ``C12/r^12 - C6/r^6``, so
-    ``sigma=(C12/C6)^(1/6)``, ``epsilon=C6^2/(4*C12)``. The parsed result is used for
-    provenance/support-domain audits; v0.1 does not automatically turn epsilon into an edge-selection degree of freedom.
-    """
+    """Parse C6/C12, sigma and epsilon of GROMACS ``[ nonbond_params ]``."""
     section = None
     params: dict[tuple[str, str], dict[str, float]] = {}
     with open(path, "r", encoding="utf-8") as handle:
@@ -272,12 +246,7 @@ def build_association_frame(
     rule: str = PRIMARY_RULE,
     cutoff_nm: float = PROX_CUTOFF_NM,
 ) -> dict[str, Any]:
-    """Build ``G_assoc`` from the same frame and compute the fixed-s winding.
-
-    An edge between molecule nodes is built only when the contact bipartite graph satisfies the frozen matching rule. All
-    qualifying bead contacts of one molecule pair must give the same corrected shift; otherwise the unique-image support domain is violated,
-    fail-hard; never pick one edge and continue.
-    """
+    """Build ``G_assoc`` from the same frame and compute the fixed-s winding."""
     if rule not in RULES:
         raise AssociationContractError(f"association_rule_unknown:{rule}")
     if not (math.isfinite(cutoff_nm) and 0.0 < cutoff_nm <= PROX_CUTOFF_NM):
@@ -328,7 +297,6 @@ def build_association_frame(
             q = np.round(delta / box).astype(int)
             mic = delta - box * q
             distance = float(np.linalg.norm(mic))
-            # cKDTree's boundary contract is uniformly <=; points beyond the ULP must not be admitted a second time.
             if distance > float(cutoff_nm):
                 continue
             shift = offsets[bead_a] - offsets[bead_b] - q
@@ -450,7 +418,6 @@ def clopper_pearson_upper(
 def geometric_exceedance_p(
     observed_largest_n: int, null_largest_n: Sequence[int]
 ) -> float:
-    """Conservative Monte-Carlo exceedance: ties are counted in the tail, avoiding quantile interpolation drift."""
     observed = int(observed_largest_n)
     null = np.asarray(null_largest_n)
     if null.ndim != 1 or len(null) == 0:
@@ -504,7 +471,6 @@ def select_global_rule(
     max_upper: float = 0.01,
     confidence: float = 0.95,
 ) -> dict[str, Any]:
-    """Only [uniform across all 38] primary→fallback is allowed; per-sequence choice is forbidden."""
     if set(primary_counts) != set(backup_counts) or not primary_counts:
         raise AssociationContractError("rule_selection_sequence_set_mismatch")
 
@@ -548,11 +514,6 @@ def qualifying_state_episodes(
     expected_step_ps: float,
     time_tolerance_ps: float = 0.5,
 ) -> list[dict[str, Any]]:
-    """Find consecutive raw-state episodes; no gap filling, no voting, no overwriting of raw.
-
-    ``duration_ps=end_time-start_time``, so a 5 ns dwell on the 1 ns grid needs at least 6
-    consecutive observation points. An NA or a time gap breaks the episode directly.
-    """
     times = np.asarray(times_ps, dtype=float)
     states = list(states)
     if len(times) != len(states) or len(times) == 0:
@@ -608,8 +569,6 @@ def qualifying_state_episodes(
                 <= time_tolerance_ps
             )
             if not contiguous:
-                # a gap must first seal the left episode before starting the right one; the old implementation silently dropped
-                # a valid episode that reached dwell exactly before the gap.
                 finalize(start, index - 1)
                 start = None
         if state == target_state:
@@ -631,16 +590,6 @@ def summarize_first_passage(
     expected_step_ps: float,
     time_tolerance_ps: float = 0.5,
 ) -> dict[str, Any]:
-    """Explicit censoring classification of the first arrival of a persistent state.
-
-    This is not a survival model, only an event ledger that Gate 1 downstream can safely consume:
-
-    * ``observed``: the time grid before detection is complete and has no technical NA;
-    * ``left_censored``: the first observation point is already in the final qualifying episode; the true onset is unknown;
-    * ``right_censored``: no qualifying episode observed in the complete window; never written as ``absent``;
-    * ``not_estimable_gap``: a time gap/technical NA before detection (or anywhere in a window without events),
-      the event occurring in the gap cannot be excluded; it must not be disguised as an exact first-passage or ordinary right censoring.
-    """
     times = np.asarray(times_ps, dtype=float)
     state_list = list(states)
     episodes = qualifying_state_episodes(

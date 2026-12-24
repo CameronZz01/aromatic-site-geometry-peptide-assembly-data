@@ -1,22 +1,5 @@
 #!/usr/bin/env python3
-"""1b, G6 part: per-frame arrays of the WFD/WDF operation arms on bj1 (WFD A/H/H'/OFF, WDF A/OFF; 18 runs).
-
-Same array names and meanings as the G4 extractor.  All physics and graph code is the accepted G6 math: read_single.py's
-load_math()/bind_graph()/topology_selection() with its three pinned frozen sources, and the frozen graph_frame_edges.
-Component membership and winding ranks are captured from the frozen evaluate_graph_frame call it already makes; no
-graph function is changed.
-
---mode cache  1 ns grid (0.5 ... 349.5 ns, 350 frames) from the accepted per-frame caches of the signed read
-              (SCIENCE/arrays/frame_%03d.npz and graph_%03d.json).  Every frame must reproduce the cached site-kernel
-              row, P, largest-component fraction and cross-layer row exactly; every cache file must match its index,
-              and the run's READ_COMPLETE / SMALL_RESULTS must match the copies collected for the signed acceptance.
---mode early  0-50 ns every 100 ps (501 frames) decoded from md.xtc.  The 50 frames shared with the cache arrays
-              (0.5 ... 49.5 ns) must be identical in every array.
-
-Raw arrays only; no window statistic.  Opens md.xtc and the caches read-only; writes only under --out.
-usage: org_arrays_g6.py --mode cache|early --base org_arrays_extract_v2.py --plan PLAN_G6.json
-                        --out OUT [--ref CACHE_OUT] [--runs RID,..] [--workers N] [--smoke K]
-"""
+"""Per-frame arrays of the WFD and WDF runs with modified dihedrals (18 runs)."""
 import argparse
 import concurrent.futures
 import datetime
@@ -31,7 +14,7 @@ import time
 from pathlib import Path
 
 SCHEMA = 'p2-org-arrays-g6-v1'
-BASE_SHA256 = '210afb70242c4e7485147d6c40107434d73bb035feca8abb5b0b19a84ae02bcd'
+BASE_SHA256 = '13e30fc50e7eabbbd92655f6ed6ff8ce3b2e6affaa4e86fa7c6904c9421db2cc'
 N, BPP, SITE_COUNTS = 600, 12, (5, 3)
 FIXED = ('frame_index', 'time_ps', 'box_nm', 'P', 'lcc', 'comp_label', 'd_nm', 'n_site0', 'n_site1', 'n_shared', 'phi_deg')
 RAGGED = (('comp_ptr', ('comp_size', 'comp_rank', 'comp_finite')), ('eg_ptr', ('eg_u', 'eg_v')), ('sk_ptr', ('sk_key',)))
@@ -58,7 +41,7 @@ def extract(job):
     need(os.nice(0) >= 19, 'child_not_nice19')
     for key in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMEXPR_NUM_THREADS'):
         need(os.environ.get(key) == '1', 'one_thread:' + key)
-    sys.path.insert(0, r['reader_dir'])            # the reader as it ran for the signed read: identity digests carry its paths
+    sys.path.insert(0, r['reader_dir'])
     RS = module(Path(r['reader_dir']) / r['reader_file'], 'g6_signed_reader', r['reader_sha256'])
     import numpy as np
     t_start = time.monotonic()
@@ -86,7 +69,6 @@ def extract(job):
         return value
     G['null'].evaluate_graph_frame = capture
 
-    # ---- the frame source -------------------------------------------------------------------
     if mode == 'cache':
         index = json.loads((sci / 'FRAME_INDEX.json').read_bytes())
         gindex = json.loads((sci / 'GRAPH_INDEX.json').read_bytes())

@@ -1,8 +1,6 @@
 """Two WFD conformers for Figure 1a, adapted beads, same frame as the boxes (packing 2, 200.5 ns).
 
-Rule: among the 600 peptides, take the one whose site spacing d and SC1-BB-BB-SC1 torsion are jointly closest to the
-condition (d to its 50.5-349.5 ns mean, torsion to the circular median of the frame), each scaled by its spread.
-  python conformers.py PROJECT_ROOT
+Usage: python conformers.py PROJECT_ROOT
 """
 import json, sys
 from pathlib import Path
@@ -35,7 +33,6 @@ for arm in "AH":
     m = int(score.argmin())
     out[arm] = dict(peptide=m, d_nm=float(d[m]), torsion_deg=float(phi[m]), frame_mean_d=float(d.mean()), circular_mean_deg=float(centre))
     y = x[m] - x[m, quad[1:3]].mean(0)
-    # common view: N-to-C along +x, Trp side chain up, so that the Phe side shows the change in orientation
     e1 = y[quad[2]] - y[quad[1]]; e1 /= np.linalg.norm(e1)
     t = y[trp].mean(0); e2 = t - (t @ e1) * e1; e2 /= np.linalg.norm(e2); e3 = np.cross(e1, e2)
     y = y @ np.c_[e1, e2, e3]

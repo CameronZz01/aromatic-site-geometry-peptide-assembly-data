@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""ROOT independent check of the two recovered E5 AA-F runs and of the two complete six-start units (read-only).
-
-New runs: 400 ns terminal, technical/MD receipt cross-pins, reader and state-definition identity, small-output SHA,
-and an independent replay of RUN_SUMMARY windows from ARRAYS.npz with the frozen reader's own summary_windows.
-Units: SKWWS and SWKWS (6 starts each = 5 accepted old + 1 new) diagnosed with the frozen reader's diagnose_group;
-SWWKS stays 5/6 (s2 failed its single small-step EM recheck; no further attempt). Outputs go only to this folder.
-"""
+"""Check the two recovered AA-F pentapeptide runs and the two complete six-start sets."""
 from pathlib import Path
 import datetime,hashlib,importlib.util,json,math,os,sys
 for k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS'):os.environ[k]='1'

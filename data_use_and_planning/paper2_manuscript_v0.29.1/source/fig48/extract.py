@@ -1,7 +1,6 @@
 """Rebuild data for the two figures from full-precision archived summaries.
 
-Usage: python extract.py /path/to/summary_tables /path/to/supporting_information.md
-No plotting or MD analysis. Output tables are retained for standalone redraws.
+Usage: python extract.py SUMMARY_TABLES SUPPORTING_INFORMATION.md
 """
 from pathlib import Path
 import csv

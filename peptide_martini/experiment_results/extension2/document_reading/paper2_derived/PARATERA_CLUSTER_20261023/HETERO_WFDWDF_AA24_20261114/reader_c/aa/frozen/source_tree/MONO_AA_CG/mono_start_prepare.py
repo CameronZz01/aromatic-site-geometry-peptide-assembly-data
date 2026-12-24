@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""Fixed heavy-atom monomer starts; preparation only, never MD or GROMACS.
-
-The six-start table is from protocol v2 section 3. Geometry is constructed with
-the inspected PeptideBuilder 1.1.0 interface, then measured from coordinates.
-No AA force-field name enters coordinate construction. Protonation, solvent,
-mapping and simulation input validation are deliberately subsequent steps.
-"""
+"""Build the starting conformers of the single peptides with PeptideBuilder."""
 from __future__ import annotations
 
 import argparse
@@ -101,7 +95,6 @@ def build_structure(sequence: str, label: str):
     import PeptideBuilder
     from PeptideBuilder import Geometry
     spec = start_spec(sequence, label)
-    # Fail closed if the inspected API is not present; no fallback defaults.
     environment_evidence()
     structure = None
     for residue in spec["residues"]:
@@ -182,7 +175,6 @@ def structural_diagnostics(structure, sequence: str) -> dict:
             indexed_atoms[(i + 1, atom.name)] = atom
         n, c, cb = (r[name].coord - r["CA"].coord for name in ("N", "C", "CB"))
         volume = float(np.dot(np.cross(n, c), cb))
-        # For the actual inspected PB L-residue ordering N,C,CB this is positive.
         chirality.append({"resid": i + 1, "signed_volume_A3_N_C_CB": volume,
                           "L_gate": volume > 1.0})
         pairs = [("N", "CA", 1.46), ("CA", "C", 1.52), ("C", "O", 1.23),
@@ -209,8 +201,6 @@ def structural_diagnostics(structure, sequence: str) -> dict:
             actual = float(np.linalg.norm(previous["C"].coord - r["N"].coord))
             bonds.append({"a": [i, "C"], "b": [i + 1, "N"], "distance_A": actual,
                           "builder_reference_A": 1.33, "within_0_10_A": abs(actual - 1.33) <= 0.10})
-    # Exclude graph distances 1 and 2. Close nonbonded pairs are preparation
-    # diagnostics, not a claim of an equilibrated or force-field-valid start.
     adjacency = {key: set() for key in indexed_atoms}
     for b in bonds:
         a, z = tuple(b["a"]), tuple(b["b"])
@@ -282,7 +272,6 @@ def prepare_one(sequence: str, label: str) -> tuple[bytes, dict]:
 
 
 def generate(out: Path, protocol: Path, protocol_sha: str, authorization: Path) -> dict:
-    """Fresh-root-only preparation, requiring a root-reviewed explicit PREP GO."""
     if out.exists():
         raise ValueError("output_root_already_exists")
     protocol_actual = sha256(protocol.read_bytes())
@@ -296,7 +285,6 @@ def generate(out: Path, protocol: Path, protocol_sha: str, authorization: Path) 
                 "output_root": str(out.resolve()), "no_md": True, "no_gromacs": True}
     if any(auth.get(key) != value for key, value in expected.items()):
         raise ValueError("preparation_authorization_binding_mismatch")
-    # Build and check all entries in memory before making any output directory.
     prepared = [(s, row[0], *prepare_one(s, row[0])) for s in SEQUENCES for row in START_ROWS]
     manifest = {"status": "HEAVY_ATOM_STARTS_PREPARED_NOT_SIMULATION_INPUTS",
                 "protocol_sha256": protocol_actual, "generator_sha256": own_sha,

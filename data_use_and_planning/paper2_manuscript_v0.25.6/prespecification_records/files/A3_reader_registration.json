@@ -3,25 +3,25 @@
   "status": "FINAL",
   "registered_by": "ROOT",
   "registered_UTC": "2026-11-21T05:22:57Z",
-  "science_lock_sha256": "5321f415f90b36066365876a942680af1963802abbe3eea05ff5612b1ddb7767",
-  "design_sha256": "76f18f640781b69c1c6a94c664fb464f9b29b098b2239061e6d922e8ca5c4a43",
+  "science_lock_sha256": "274acad8f050c62452e06d3ec1a427503d004c735a6995da5e7bbaee2195893b",
+  "design_sha256": "ee5d9bd7d2e4712f98972088228be7e468d9f8c2afc5215765bc1a1e2be1a497",
   "package_manifest_sha256": "ac8af01004ccc61b6aace7546c265abc6692f49803d1f62020772ce63df9e796",
   "contract_sha256": "b19906540a3c3df33b25504fe6eb2224868ba2ac6a611b9fe434593e94cd2e41",
   "reader_sha256": {
-    "read_intervention.py": "41da22e57bf53b3e76c31515a0a24e13fc50e222000f888e55ab1bcc424fe5c6",
-    "intervention_entry.py": "54c40ca4cf01d7d057ad6b782fdd3a5795c11b53f6fa1f59a201c2a4ff4f0122",
-    "hetero_tables.py": "e902cfbee083a5875c8e75e00c9ba19daeef30116f2bb1cae266329758e6f87c",
-    "hetero_readout.py": "6d0baec223e7e7eef360d7f09cb12ac47370216e8ece692365a582674fb94505",
-    "C_REFERENCE_CELLS.json": "7f5f3d33cfe8f7ee223a946d312563f6263da0a1dfee37752c2a3e486a7fd5c7",
-    "read_hetaa.py": "bc210c8307d169829e6c821e6f0afcb0a4aee17110faed732b124c4fb70e06f9",
-    "hetero_adapter.py": "ffb9f815eb019f38e21f93b292d0107a54c0ea29abad89dda8c9134c01f45213",
-    "SOURCE_LOCK.json": "bcf9f1dfed8723e381c885c136cfc16eb3e44d20c1f216680ba187e030c9abee"
+    "read_intervention.py": "583d8e4406a34618da683b5e319975497ba58a6d62c8d1e0b42b001308d41c29",
+    "intervention_entry.py": "4b5ffd6cf390b380fb0932fa45e72eedbc551452f939a3bcd3128271fc61d011",
+    "hetero_tables.py": "b8011b91d0b46a17836ad68030de45fb6034e7b73df166d78e2c0a6a1b709aef",
+    "hetero_readout.py": "426fb25c1e7033e83ca77f5e16620dd18b13fac84b7751898de4743e118ec5a3",
+    "C_REFERENCE_CELLS.json": "024fedeb6f64ff09905fe6d4411523dd077a321fe48890aaa50eefc19c4cc739",
+    "read_hetaa.py": "5311ce970a9f3deda0c8b61eec4db3142d5f5bf78c66fedcedcf572f8b35009d",
+    "hetero_adapter.py": "9384e86e231adba69dadcb4edf231f8ed26eb47361ac5e5216da9677acd1468a",
+    "SOURCE_LOCK.json": "9ac958181071001093d3b501e977752d8fdb67fe4f9794b4a44a2955e3a324ed"
   },
   "engineering_sha256": {
     "production/accept/collect_ci.sh": "6cda0ea99d6a933c3dc88a028dcdeec1ed70d237b3679f6f50158c0c09a9f4fb",
     "production/accept/accept_ci.py": "e5835ca3fb2aac633de7179d77abe8b076faf7601f96fc923af216bb888800a7",
-    "production/postread/postread_ci.py": "d1d44b7310b557f03098a276d779871f641fb2b1bd2c24129a960458a974ca5c",
-    "production/postread/postread_ci.sbatch": "541e29a9774e89cce583420381838c4e48f654927127c0ef3063af631cc125aa"
+    "production/postread/postread_ci.py": "beb0a069ea2c2de4358b293b27320cd1952dcc184d0e4a8e83a08a77124f9092",
+    "production/postread/postread_ci.sbatch": "d6d8b4f992285fcb8ac12a1f0b1e3287651e13f3179714054f852981d2ae67f3"
   },
   "tests": {
     "file": "readout/TEST_RECORD_20261121_r3.txt",

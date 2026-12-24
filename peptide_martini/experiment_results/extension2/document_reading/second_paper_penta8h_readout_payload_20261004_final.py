@@ -1,41 +1,4 @@
-"""Thin read-only payload: second paper, penta8h = the eight pentapeptides at the high condition package (N = 1200), 0-600 ns (2026-10-04).
-
-Defined by the penta8h pre-read note paper2_eight_pentapeptides_high_concentration_preread_note_2026-10-04.md (bound by sha at render; the executor writes it from the draft
-paper2_eight_pentapeptides_high_concentration_preread_note_draft_2026-10-04.md before any penta8h data) and the production configuration
-paper2_derived/PENTA8H_source_20261004/PRODUCTION_CONFIG.md (25f550d1...), under the user's own words of 2026-10-04 (paper1_batch_derived/rulings/
-AUTHOR_INPUT_20261004f_expand_parallel_8penta_highlow.md, 266f0a8b...: :33 'eight pentapeptides, high concentration | 96 | prepare now, start after wiring acceptance'; :52 condition package).
-This file is not a GO. Derived from the penta5x payload second_paper_penta5x_readout_payload_20261004.py (3dc3ff33..., not modified; itself
-derived from the G4 payload 4056481f...) by the explicit replacement table of derive_penta8h_readout.py (record derive_penta8h_readout.record.json).
-The REMOTE program text after the constants block is pentag4's and penta5x's byte for byte (the self-test builds both programs and compares):
-the low-concentration payload's remote text (second_paper_lowconc_sites_readout_payload_20260928.py, 194234b6..., by ast), the frozen site
-kernel, scanner and scanner_namespace wrapper, and penta3's one remote override (aromatic_selection residue-count guard = sequence length).
-Only the constants of a program change: N = 1200 (the low payload's N = 600 is not used), sequences and sites, seed-ledger digest, bindings,
-node / host, scope, definitions text. Local changes: one program per ARM (twelve), because the tentative layout puts an M2 and an M3 arm on one
-node (xb1n, xb3n) and a program is model-specific (as the WWK payload, 10-04): files remote_program_<ARM>.py, and the transport's program key is
-the arm (executed_<ARM>.claim, readout_<ARM>.jsonl, stderr_<ARM>.log; one execution per arm; arms on one node read one at a time).
-The transport is the WFD sibling's (0a4a6d8c..., by ast: control master, pre-claim probe with niceness >= 19, one claim, one ssh -T run, O_EXCL
-streams, exit codes 0/1/3/4, no re-execution path); the remote command runs under nice -n 19 (and ionice -c3 -t when present), single thread.
-Scope: SKFFS / SFKFS / SFFKS (G1), SKWWS / SWKWS / SWWKS (G4), SWDFS / SWFDS (G6) x M2 / M3 x A (r1-r3) / B (r4-r6) = 96 runs in twelve arms
-M{2,3}_PENTA8H_{G1,G4,G6}_HIGH_{A,B} (9 / 9 / 6 runs), each arm with its own runs root <node>/second_paper_penta8h_m{2,3}_runs_high_<G>_<A|B>_v0_1.
-The arm -> node table defaults to PRODUCTION_CONFIG §5 (tentative, two arms per node) and is set at render (and dry check) with --arm-node FILE
-(JSON, all twelve arms; each node known and able to run the arm's model, §5 :159); the candidate records it. Bindings come from the two frozen
-penta8h seed manifests (M2 runs from the M2 sidecar, prep run_id runs_penta8h/cg_<SEQ>_martini21_path_<rep>, sidecar digest in M2 receipts; M3
-runs from the main manifest, main digest in M3 receipts), physical directories by the production formulas, and the launch records of the run
-part (the arm's two wave lists, sha-pinned, must list exactly its bound run directories; wave 1 = A r1 / B r4 of each sequence = the --only of
-the first-wave dry check). Receipt check unchanged (first-paper-b3-run-receipt-v0.1, B3_RUN_TECHNICAL_PASS, 30001 frames at 20 ps to 600000 ps,
-n_molecules_actual = N = 1200). Sites (pre-read notes of penta3 §2, G4 §2 and penta5x §2; re-checked by the self-test on the real E
-ITPs of the three topology receipts the PENTA8H M3 configs read): PHE SC1-SC3 in both models; TRP M2 SC1-SC4 / adapted-M3 SC1-SC5 (SC3 = zero-mass
-virtual site, kept); aromatic residues SKFFS F3,F4 / SFKFS F2,F4 / SFFKS F2,F3 / SKWWS W3,W4 / SWKWS W2,W4 / SWWKS W2,W3 / SWDFS W2,F4 /
-SWFDS W2,F3; slot 0 = the N-terminal aromatic residue. Local only, in the candidate: per-run concentration facts for the pre-read note §3
-(factors 2 / 5 / beads of c; expected masses M2 918 / 1008 / 891, M3 864 / 828 / 792 g/mol (G1 / G4 / G6) pending the production TPR check;
-NA / CL from the receipt's packing.molecule_counts through a local receipt copy bound by the readout's receipt sha256; expected NA - CL =
--1200 q, q = +1 G1 / G4, -1 G6; salt pairs 723).
-
-  --self-test [--tmp DIR]     local checks only (no SSH, no real trajectories)
-  --dry-check ARM [--arm-node FILE] [--only RUNS]   print the read-only remote check program (bindings, receipts, GROs, ITP, XTC header); not run
-  --render --note FILE [--arm-node FILE] [--exclude FILE]   write the twelve programs + candidate.json into a NEW dir (O_EXCL)
-  --execute ARM --adopted-sha SHA    pre-claim probe, one claim, one ssh run (exit codes as the WFD sibling)
-"""
+"""Read the eight pentapeptides at high concentration (1,200 peptides, 0-600 ns)."""
 from __future__ import annotations
 import argparse, ast, hashlib, json, os, re, struct, subprocess, sys, datetime, atexit
 from pathlib import Path
@@ -47,8 +10,8 @@ LOW_PAYLOAD = HERE / "second_paper_lowconc_sites_readout_payload_20260928.py"
 WFD_PAYLOAD = HERE / "second_paper_lowconc_wfd_ext_readout_payload_20261002.py"
 KERNEL = HERE / "second_paper_aromatic_sites_kernel_20260910.py"
 DEFS_DECL = HERE / "paper2_preread_statement_2026-09-10.md"
-NOTE = HERE / "paper2_eight_pentapeptides_high_concentration_preread_note_2026-10-04.md"      # the penta8h pre-read note: final file written by the executor from the draft (O_EXCL, 0444)
-NOTE_SHA = "60691579c94889cece52a962cfee479a3b2cf88e9c45c3ae69425f2eb1510b6f"      # "__NOTE_SHA__" until the note is final (render refuses); filled by re-derivation (derive_penta8h_readout.py --note-sha)
+NOTE = HERE / "paper2_eight_pentapeptides_high_concentration_preread_note_2026-10-04.md"
+NOTE_SHA = "60691579c94889cece52a962cfee479a3b2cf88e9c45c3ae69425f2eb1510b6f"
 SCANNER = ROOT / "analysis/morphology/wp2/wp2_m3_xtc_physical_grid_v0_1.py"
 M3_READER = HERE / "second_paper_m3_xtc_grid_readonly_20260907.py"
 PKG = HERE / "paper2_derived" / "PENTA8H_source_20261004"
@@ -60,18 +23,17 @@ TOPO_RECEIPTS = {"G1": HERE / "paper2_derived" / "PENTA_EC_topology_20260930" / 
 TOPO_RECEIPT_SHA = {"G1": "40fad7aaf9732e0cfdb7fa7643cc3d7109351a217050b6c47b07ef347f738d36",
                     "G4": "2f9e212bc0991eab5be2e852c70ed1b0a01fa8c21a8acddc8d3293a2880a70fb",
                     "P5X": "a6da8b8f806eb3ec3bab93cd51291a5773b1b8f1f71e4df89373b349b74165a8"}
-#            the three topology receipts the PENTA8H M3 configs read (bin/penta8h_m3_configs.py :67-74); ITPs at <receipt dir>/<SEQ>/{m2_E/PEP_A.itp, m3_E/PEP_0.itp}
 TOPO_OF = {"SKFFS": "G1", "SFKFS": "G1", "SFFKS": "G1", "SKWWS": "G4", "SWKWS": "G4", "SWWKS": "P5X", "SWDFS": "P5X", "SWFDS": "P5X"}
 PINS = {LOW_PAYLOAD: "194234b618ba63b23a2b11cdc6259b43596f88427eed1276fe70fae203ba99f2",
         WFD_PAYLOAD: "0a4a6d8ce4c99c75f93ea939513230414ae6766b7c7ace093bf6828a1d6111c0",
         KERNEL: "c54821fad477b61fd335f9a70d34808b5b1c0ce4c30f806079242b24a67bf416",
-        SCANNER: "521420be1e07c4136e92095c59857978171241f6c8a99eeca933ccd6bd9289b3",
-        M3_READER: "4c45f5d369f43a64f5565a6bb8746ef05665fa5d5e44ce7bede7b0476b61745c",
+        SCANNER: "6f80a5484631dcc8a7b07027d0cb40f721595d81864a6c4fda84d002a40e276c",
+        M3_READER: "5b54f1e048d8edaef70cd2e72721c3de74c19c1fcef4947177c1f59118d62893",
         DEFS_DECL: "745b124e2ccfe6b23aae9563acb51a42c95051aace55ea69751f794433ab1b31",
         MAIN_MANIFEST: "7fcbbe0b0bf8817c248993119c455bc44004e93ce4bfdc34b1f40251951f1ac6",
         M2_SIDECAR: "9de5626ad6e77f6fb95a668a646c90668fc47278462a4057ad69d45867173a8b"}
-DIGEST = {"M3": "494ab32d9cb3b4d325f9d92a3434d71bf87e58ca192cfd372a2ae84e894774ab",     # main manifest (M3 receipts)
-          "M2": "c650a08bd40fa2eb05405ac422ddd72ccc4dd678f6223a0ff8c67096a3621580"}     # M2 sidecar (M2 receipts; bin/penta8h_node_drive.sh :119-122)
+DIGEST = {"M3": "494ab32d9cb3b4d325f9d92a3434d71bf87e58ca192cfd372a2ae84e894774ab",
+          "M2": "c650a08bd40fa2eb05405ac422ddd72ccc4dd678f6223a0ff8c67096a3621580"}
 E_ITP_SHA = {("SKFFS", "M2"): "dedbb27af50fea474b6a9b09c0c1355a0c7dfb9e0b07efd6af4959e66e92b3e0",
              ("SKFFS", "M3"): "c79ffddc783ef4a93c62c6555991587540ff1c249185df30a8eac571853e45f9",
              ("SFKFS", "M2"): "29b83d053ae3ac270baf52ef39531837c45bec960c37a2ed0770ef437b609233",
@@ -88,7 +50,6 @@ E_ITP_SHA = {("SKFFS", "M2"): "dedbb27af50fea474b6a9b09c0c1355a0c7dfb9e0b07efd6a
              ("SWDFS", "M3"): "b13901619772e80c1e79d691121eb4a565e7867fec42b2951164d59f164220dc",
              ("SWFDS", "M2"): "2277ebc22cc42c7a9e41601119a928292544dc464f8983f5e75e91202faeccfc",
              ("SWFDS", "M3"): "4b51ee77405a613e76c8338ada7cef91335dfa53eb911b87a266a07f594ee44b"}
-#            E topology ITPs of the three receipts (rows[].encodings.E.m2.itp / .m3.adapted_itp), full sha256; the M3 run ITP is this PEP_0.itp byte for byte
 M2_RUN_ITP_SHA = {"SKFFS": "307319c0bc60a494347a40d638064866081afd98e9d38cdac3adfb3dd450c1c9",
                   "SFKFS": "8b54ce9d14574b5fd2e354081765444b43c576bfc4c8a96311dad47840fece85",
                   "SFFKS": "f28b9e5157e6eee3803c27b0427b5697033225bc21cf74b4cd7545dd5ca44494",
@@ -97,12 +58,11 @@ M2_RUN_ITP_SHA = {"SKFFS": "307319c0bc60a494347a40d638064866081afd98e9d38cdac3ad
                   "SWWKS": "069b9b5fed130b465b687c63e28b9f8f763b655570a5d3cbd4d9759c29e54bf0",
                   "SWDFS": "c8bedcfaf15a728a4222005ab255474d730f1ac07bded946f5985e2a8ad095ea",
                   "SWFDS": "abd49431e3a57ca9a9fc9dbf5a9f7b0517a802a5ed8a039625407c07a7a25412"}
-#            M2 ITP regenerated in-run: predicted sha (PRODUCTION_CONFIG §4 :104-113), equal to the E ITP with comments stripped (self-test)
-G4_PAYLOAD = HERE / "second_paper_pentag4_readout_payload_20261003_final.py"     # self-test only: the remote tail must equal pentag4's ...
+G4_PAYLOAD = HERE / "second_paper_pentag4_readout_payload_20261003_final.py"
 G4_PAYLOAD_SHA = "4056481f2e5deeebc02298047d8ac0fa05f9dfb6a75a9315619efeb74a29240b"
-P5X_PAYLOAD = HERE / "second_paper_penta5x_readout_payload_20261004.py"            # ... and penta5x's (the derivation source; self-test only)
+P5X_PAYLOAD = HERE / "second_paper_penta5x_readout_payload_20261004.py"
 P5X_PAYLOAD_SHA = "3dc3ff3376eba8c016b38eb94542c735b79f928e6f3d2aee692bc4773175eb43"
-CFG, DEPLOY, DRIVER, WAVES = PKG / "PRODUCTION_CONFIG.md", PKG / "run" / "DEPLOY_MANIFEST.md", PKG / "bin" / "penta8h_node_drive.sh", PKG / "run" / "WAVES.md"   # self-test only
+CFG, DEPLOY, DRIVER, WAVES = PKG / "PRODUCTION_CONFIG.md", PKG / "run" / "DEPLOY_MANIFEST.md", PKG / "bin" / "penta8h_node_drive.sh", PKG / "run" / "WAVES.md"
 CFG_SHA = {CFG: "25f550d193bb1b9e9f1f1c11d277213d36403579079620d42006253083bda377",
            DEPLOY: "ed68e557147f69bc1924681226f485efadd14e0d1bb68a183e4b1f35d3c7401a",
            DRIVER: "d06f02405c0d4e9449a142179286b66b1f7d15106283d6e0cc8b1e33f3ce523c",
@@ -117,7 +77,6 @@ def check_pins():
 
 
 def _constants(path, names):
-    """Module-level literal assignments of a pinned file by ast: string constants and '+' concatenations of earlier ones."""
     tree = ast.parse(Path(path).read_text(encoding="utf-8")); env = {}
 
     def ev(n):
@@ -143,17 +102,16 @@ check_pins()
 LOW = _constants(LOW_PAYLOAD, ("N", "SITES", "AA3", "RECEIPT_SCHEMA", "ITP_NAME", "MODEL_LABEL", "SSH", "REMOTE_PY", "PLACEHOLDER",
                                "REMOTE_IMPORTS", "REMOTE_REQUIRE", "REMOTE_FUNCS", "REMOTE_DECODE", "REMOTE_MAIN", "REMOTE_DRY"))
 N_LOW, SITES, AA3, ITP_NAME, MODEL_LABEL, SSH, PLACEHOLDER = (LOW[k] for k in ("N", "SITES", "AA3", "ITP_NAME", "MODEL_LABEL", "SSH", "PLACEHOLDER"))
-N = 1200      # penta8h: the high condition package, 1200 peptides per box (PRODUCTION_CONFIG §1 :28); the low payload's N (600) is not used
+N = 1200
 _py = LOW["REMOTE_PY"]
 REMOTE_PY = (f"if command -v ionice >/dev/null 2>&1; then exec ionice -c3 -t nice -n 19 env P2_IONICE=c3 {_py}; "
              f"else exec nice -n 19 env P2_IONICE=none {_py}; fi")
 MUX = True
 STDERR_TAIL, STREAM_HEAD = 16384, 512
-PROBE = _constants(WFD_PAYLOAD, ("PROBE",))["PROBE"]      # the WFD sibling's probe text: reports niceness, which its probe() requires (>= 19)
+PROBE = _constants(WFD_PAYLOAD, ("PROBE",))["PROBE"]
 
 
 def aromatic_override():
-    """The low payload's aromatic_selection with ONLY its residue-count guard generalized to the sequence length."""
     funcs = LOW["REMOTE_FUNCS"]
     i = funcs.index("def aromatic_selection(seq, template):"); j = funcs.index("\ndef ", i + 1)
     orig = funcs[i:j]
@@ -168,38 +126,33 @@ def aromatic_override():
 
 AROMATIC_OVERRIDE = aromatic_override()
 
-SEQS = ("SKFFS", "SFKFS", "SFFKS", "SKWWS", "SWKWS", "SWWKS", "SWDFS", "SWFDS")     # written order (PRODUCTION_CONFIG §1 :25)
+SEQS = ("SKFFS", "SFKFS", "SFFKS", "SKWWS", "SWKWS", "SWWKS", "SWDFS", "SWFDS")
 GROUP = {"SKFFS": "G1", "SFKFS": "G1", "SFFKS": "G1", "SKWWS": "G4", "SWKWS": "G4", "SWWKS": "G4", "SWDFS": "G6", "SWFDS": "G6"}
 GROUP_SEQS = {g: tuple(s for s in SEQS if GROUP[s] == g) for g in ("G1", "G4", "G6")}
 AROM_RESIDUES = {"SKFFS": (3, 4), "SFKFS": (2, 4), "SFFKS": (2, 3), "SKWWS": (3, 4), "SWKWS": (2, 4), "SWWKS": (2, 3), "SWDFS": (2, 4), "SWFDS": (2, 3)}
-#            penta3 note §2 :37-39, G4 note §2 :47-50, penta5x note (cf8934d2...) §2 :35-37; slot 0 = the N-terminal aromatic residue
 BEADS = {"M2": {"SKFFS": 15, "SFKFS": 15, "SFFKS": 15, "SKWWS": 17, "SWKWS": 17, "SWWKS": 17, "SWDFS": 15, "SWFDS": 15},
-         "M3": {"SKFFS": 15, "SFKFS": 15, "SFFKS": 15, "SKWWS": 19, "SWKWS": 19, "SWWKS": 19, "SWDFS": 16, "SWFDS": 16}}      # §1 :32 (M3 incl. virtual sites)
+         "M3": {"SKFFS": 15, "SFKFS": 15, "SFFKS": 15, "SKWWS": 19, "SWKWS": 19, "SWWKS": 19, "SWDFS": 16, "SWFDS": 16}}
 MASS_EXPECTED = {"M2": {"SKFFS": 918.0, "SFKFS": 918.0, "SFFKS": 918.0, "SKWWS": 1008.0, "SWKWS": 1008.0, "SWWKS": 1008.0, "SWDFS": 891.0, "SWFDS": 891.0},
-                 "M3": {"SKFFS": 864.0, "SFKFS": 864.0, "SFFKS": 864.0, "SKWWS": 828.0, "SWKWS": 828.0, "SWWKS": 828.0, "SWDFS": 792.0, "SWFDS": 792.0}}   # :33
-CHARGE = {"SKFFS": 1, "SFKFS": 1, "SFFKS": 1, "SKWWS": 1, "SWKWS": 1, "SWWKS": 1, "SWDFS": -1, "SWFDS": -1}     # :34 net charge per peptide
-ION_KEYS = {"M2": ("NA+", "CL-"), "M3": ("NA", "CL")}      # [ molecules ] names in a receipt's packing.molecule_counts (bin/penta8h_tpr_check.py :72)
-N_SALT_PAIRS = 723                                         # min(NA, CL) at 8000 nm3 x 0.15 M (bin/penta8h_tpr_check.py :67; §1 :35); judge reports it
-WAVE1_REP = {"A": "r1", "B": "r4"}                         # first wave = one run per sequence (PRODUCTION_CONFIG §5 :178)
+                 "M3": {"SKFFS": 864.0, "SFKFS": 864.0, "SFFKS": 864.0, "SKWWS": 828.0, "SWKWS": 828.0, "SWWKS": 828.0, "SWDFS": 792.0, "SWFDS": 792.0}}
+CHARGE = {"SKFFS": 1, "SFKFS": 1, "SFFKS": 1, "SKWWS": 1, "SWKWS": 1, "SWWKS": 1, "SWDFS": -1, "SWFDS": -1}
+ION_KEYS = {"M2": ("NA+", "CL-"), "M3": ("NA", "CL")}
+N_SALT_PAIRS = 723
+WAVE1_REP = {"A": "r1", "B": "r4"}
 HALVES = {"A": ("r1", "r2", "r3"), "B": ("r4", "r5", "r6")}
 ARMS = tuple(f"{m}_PENTA8H_{g}_HIGH_{h}" for m in ("M2", "M3") for g in ("G1", "G4", "G6") for h in ("A", "B"))
 ARM_INFO = {a: {"model": a[:2], "group": a.split("_")[2], "half": a[-1], "seqs": GROUP_SEQS[a.split("_")[2]], "n_runs": 3 * len(GROUP_SEQS[a.split("_")[2]])}
-            for a in ARMS}                                 # §1 :31 (9 / 9 / 6 runs per arm)
+            for a in ARMS}
 HOSTS = {"m2.1": "<node-host>", "bj2": "<node-host>",
          "bj1": "<node-host>", "m3": "<node-host>",
          "xb1n": "<node-host>", "xb3n": "<node-host>"}
-#            run/DEPLOY_MANIFEST.md §3 :254-259
-CAPABLE = {"M2": ("m2.1", "bj2", "xb1n", "xb3n"), "M3": ("bj1", "m3", "xb1n", "xb3n")}      # PRODUCTION_CONFIG §5 :159
+CAPABLE = {"M2": ("m2.1", "bj2", "xb1n", "xb3n"), "M3": ("bj1", "m3", "xb1n", "xb3n")}
 ARM_NODE_DEFAULT = {"M2_PENTA8H_G1_HIGH_A": "m2.1", "M2_PENTA8H_G1_HIGH_B": "bj2", "M2_PENTA8H_G4_HIGH_A": "xb1n", "M2_PENTA8H_G4_HIGH_B": "xb3n",
                     "M2_PENTA8H_G6_HIGH_A": "m2.1", "M2_PENTA8H_G6_HIGH_B": "bj2", "M3_PENTA8H_G1_HIGH_A": "bj1", "M3_PENTA8H_G1_HIGH_B": "m3",
                     "M3_PENTA8H_G4_HIGH_A": "xb1n", "M3_PENTA8H_G4_HIGH_B": "xb3n", "M3_PENTA8H_G6_HIGH_A": "bj1", "M3_PENTA8H_G6_HIGH_B": "m3"}
-#            §5 :163-170 (tentative; two arms per node, run one after the other)
 ARM_NODE = {}
 
 
 def set_arm_node(mapping):
-    """The arm -> node table (render time): all twelve arms, each on a known node able to run the arm's model (PRODUCTION_CONFIG §5 :159); a
-    node may carry several arms (one program and one execution per arm; arms on one node are read one at a time)."""
     assert isinstance(mapping, dict) and set(mapping) == set(ARMS), f"arm table ne the twelve penta8h arms: {sorted(mapping)}"
     bad = {a: n for a, n in mapping.items() if n not in HOSTS or n not in CAPABLE[a[:2]]}
     assert not bad, f"arm table names a node unknown or not able to run the arm's model: {bad}"
@@ -216,11 +169,11 @@ def model_of(arm): return ARM_INFO[arm]["model"]
 
 
 def runs_root(arm):
-    i = ARM_INFO[arm]; return f"<node>/second_paper_penta8h_m{i['model'][1]}_runs_high_{i['group']}_{i['half']}_v0_1"      # driver :25-27
+    i = ARM_INFO[arm]; return f"<node>/second_paper_penta8h_m{i['model'][1]}_runs_high_{i['group']}_{i['half']}_v0_1"
 
 
-LAUNCH_ROOT = "<node>/second_paper_penta8h_launch_v0_1"      # driver L (bin/penta8h_node_drive.sh :21): <arm>.state, wave lists
-WAVE_DIR = PKG / "run" / "waves"                                          # the lists placed in LAUNCH_ROOT (local copies; run/WAVES.md §4)
+LAUNCH_ROOT = "<node>/second_paper_penta8h_launch_v0_1"
+WAVE_DIR = PKG / "run" / "waves"
 WAVE_SHA = {("M2_PENTA8H_G1_HIGH_A", "wave1"): "3cd2092e19b2742fe2c81ddf5dda6460ed7f41592cf0b6b433869f8fa6c3895e",
             ("M2_PENTA8H_G1_HIGH_A", "rest"): "f8ed791e6c8ac21caf0457f557d0936eceaf922a92c54048bf1c797e3ecb32c8",
             ("M2_PENTA8H_G1_HIGH_B", "wave1"): "3f4e2edfff2d2769c08b243a0ebe7dbb293c7785b8f47fd145df5a28a8d34cf5",
@@ -263,7 +216,6 @@ def scanner_wrapper():
 
 
 def bindings(arm, exclude=None, only=None):
-    """exclude: run -> quoted upstream status (runs without a PASS receipt are not bound; pre-read note §5); only: first-wave dry check."""
     exclude = exclude or {}; info = ARM_INFO[arm]; model, half = info["model"], info["half"]
     main = json.loads(MAIN_MANIFEST.read_text(encoding="utf-8")); side = json.loads(M2_SIDECAR.read_text(encoding="utf-8"))
     assert main["manifest_digest"] == DIGEST["M3"] and side["manifest_digest"] == DIGEST["M2"] and side["source_manifest_digest"] == DIGEST["M3"]
@@ -296,9 +248,6 @@ def bindings(arm, exclude=None, only=None):
 
 
 def concentration_facts(b, arm):
-    """Per-run facts for the concentration and composition columns of the pre-read note §3, fixed before any data. Local only: the remote
-    program reports the per-frame molecular c (N counted in the bound GRO, frame volume); the judge derives the rest from c, the production
-    TPR check receipts and the receipt copies."""
     seq = b["sequence"]; model = model_of(arm); na, cl = ION_KEYS[model]
     return {"n_nominal": N, "residues_per_peptide": len(seq), "aromatic_residues_per_peptide": 2, "beads_per_peptide": BEADS[model][seq],
             "factors_of_c": {"aromatic_residue": 2, "residue": len(seq), "bead": BEADS[model][seq]},
@@ -314,8 +263,6 @@ def concentration_facts(b, arm):
 
 
 def launch_records(arm, binds=None):
-    """The arm's launch records as the penta8h run part writes them (bin/penta8h_node_drive.sh :21-29; run/WAVES.md §4): its two wave lists
-    (sha-pinned) must list exactly the arm's bound run directories; wave 1 = one run per sequence (A r1 / B r4)."""
     binds = bindings(arm) if binds is None else binds
     out = {"arm": arm, "node": node_of(arm), "launch_root": LAUNCH_ROOT, "state": f"{LAUNCH_ROOT}/{arm}.state",
            "pass_preps": f"{LAUNCH_ROOT}/{arm}.runs.txt", "waves": {}}
@@ -381,8 +328,6 @@ def write_once(path, text, mode=0o444):
 
 
 def render(note, outdir=OUTDIR, excluded=None, arm_node=None):
-    """excluded: arm -> {run: quoted upstream status}, built from the production records (runs without a PASS receipt); arm_node: the arm ->
-    node table of the actual deployment (default PRODUCTION_CONFIG §5)."""
     check_pins(); excluded = excluded or {}
     set_arm_node(dict(arm_node) if arm_node is not None else dict(ARM_NODE_DEFAULT))
     note = Path(note).resolve(); assert note == NOTE.resolve() and sha(note) == NOTE_SHA, "render needs the final pre-read note (pinned sha)"
@@ -421,19 +366,14 @@ def render(note, outdir=OUTDIR, excluded=None, arm_node=None):
     print(json.dumps({"candidate": str(cpath), "candidate_sha256": sha(cpath), "arm_node": dict(ARM_NODE), "runs": counts}, ensure_ascii=False))
 
 
-# the transport's first argument (called 'node' in its text) is the program key, here the ARM (as the WWK payload): candidate programs, claim
-# executed_<ARM>.claim, stream readout_<ARM>.jsonl, stderr_<ARM>.log; the alias and host come from the candidate (the arm's node)
-# transport: the WFD sibling's functions taken by ast (bound to this module's globals: SSH, MUX, REMOTE_PY, PLACEHOLDER, PROBE, OUTDIR, ...)
 _TRANSPORT = _functions(WFD_PAYLOAD, ("_transport_opts", "_mux_check", "_mux_close", "_mux_open", "probe", "_stream_line", "_corrupt_record",
                                       "_stderr_facts", "_end_child", "_console", "execute"))
 for _name, _src in _TRANSPORT.items(): exec(compile(_src, f"<{WFD_PAYLOAD.name}:{_name}>", "exec"), globals())
 
 
-# ---------------------------------------------------------------- self-test (local, synthetic)
 def _remote_ns(model):
     consts = {"MODEL": model, "N": N, "ITP_NAME": ITP_NAME[model], "SITE_TABLE": SITES[model], "AA3": AA3, "RECEIPT_SCHEMA": LOW["RECEIPT_SCHEMA"],
               "SEED_MANIFEST_DIGEST": DIGEST[model]}
-    # local namespace as in the WFD sibling's self-test: the remote helper text without the MDAnalysis import (not needed to bind or select)
     src = ("import hashlib,json\n" + "".join(f"{k}={v!r}\n" for k, v in consts.items())
            + "import os, sys, datetime, time, struct, socket\nfrom pathlib import Path\nimport numpy as np\nfrom scipy.spatial import cKDTree\n"
            + LOW["REMOTE_REQUIRE"] + LOW["REMOTE_FUNCS"])
@@ -482,8 +422,7 @@ def self_test(tmp_root):
               ("SKFFS", "M3"): [6, 7, 8, 10, 11, 12], ("SFKFS", "M3"): [3, 4, 5, 10, 11, 12], ("SFFKS", "M3"): [3, 4, 5, 7, 8, 9],
               ("SKWWS", "M3"): [6, 7, 8, 9, 10, 12, 13, 14, 15, 16], ("SWKWS", "M3"): [3, 4, 5, 6, 7, 12, 13, 14, 15, 16],
               ("SWWKS", "M3"): [3, 4, 5, 6, 7, 9, 10, 11, 12, 13], ("SWDFS", "M3"): [3, 4, 5, 6, 7, 11, 12, 13], ("SWFDS", "M3"): [3, 4, 5, 6, 7, 9, 10, 11]}
-    #   local 0-based site indices as printed in the penta3 note §2 :37-39, the G4 note §2 :47-50 and the penta5x note §2 :35-37
-    wmass = {"M2": [None] * 4, "M3": [36.0, 36.0, 0.0, 36.0, 36.0]}      # ITP mass column per TRP; M3 SC3 = the zero-mass virtual site (kept)
+    wmass = {"M2": [None] * 4, "M3": [36.0, 36.0, 0.0, 36.0, 36.0]}
     ns_of = {}
     for model, sub, name, key in (("M2", "m2_E", "PEP_A.itp", "itp"), ("M3", "m3_E", "PEP_0.itp", "adapted_itp")):
         ns, orig = _remote_ns(model); ns_of[model] = ns
@@ -506,7 +445,7 @@ def self_test(tmp_root):
            **{(s, "M3"): [5, 5] for s in GROUP_SEQS["G4"]}, **{(s, "M2"): [4, 3] for s in GROUP_SEQS["G6"]}, **{(s, "M3"): [5, 3] for s in GROUP_SEQS["G6"]}})
     strip = lambda t: [ln.split(";", 1)[0].rstrip() for ln in t.split("\n")]
 
-    def m2_run_itp(seq):     # the in-run PEP_A.itp predicted by PRODUCTION_CONFIG §4: E text, comment line 3 '-f ../aa_<SEQ>.pdb' -> '-f aa_<SEQ>.pdb'
+    def m2_run_itp(seq):
         lines = (TOPO_RECEIPTS[TOPO_OF[seq]].parent / seq / "m2_E" / "PEP_A.itp").read_text(encoding="utf-8").split("\n")
         assert lines[2].startswith(";") and lines[2].count(f"-f ../aa_{seq}.pdb") == 1, seq
         lines[2] = lines[2].replace(f"-f ../aa_{seq}.pdb", f"-f aa_{seq}.pdb"); return "\n".join(lines)
@@ -537,7 +476,6 @@ def self_test(tmp_root):
     finally:
         set_arm_node(ARM_NODE_DEFAULT)
     ok("arm_node_table_set_at_render_same_bindings_bad_tables_refused", alt_ok and bad_maps and node_of("M3_PENTA8H_G1_HIGH_A") == "bj1")
-    # receipt check accepts a synthetic receipt built from a binding (both models, N = 1200) and refuses mutations
     for a in ("M2_PENTA8H_G6_HIGH_B", "M3_PENTA8H_G4_HIGH_A"):
         ns = ns_of[model_of(a)]; bb = b[a][0]
         rc = {"schema": LOW["RECEIPT_SCHEMA"], "status": "B3_RUN_TECHNICAL_PASS", "arm": bb["arm"], "pipeline": model_of(a), "sequence": bb["sequence"],
@@ -558,7 +496,6 @@ def self_test(tmp_root):
     th = Path(tempfile.mkdtemp(prefix="penta8h_payload_selftest_h_", dir=tmp_root))
 
     def synth_run(a, bb, itp_text, n_copies=N):
-        # synthetic run directory: real ITP, GRO with n_copies peptides (ITP labels) + W + ions, XTC frame-0 header, receipt bound by sha
         model = model_of(a); tpl = ns_of[model]["parse_itp_atoms"](itp_text); na, cl = ION_KEYS[model]
         run = th / "bind" / a / bb["physical_dir"]; run.mkdir(parents=True, exist_ok=True)
         rows = [f"{(m + 1) % 100000:5d}{t['residue_name']:<5s}{t['bead_name']:>5s}{(m * len(tpl) + i + 1) % 100000:5d}{0.015 * m:8.3f}{0.1 * i:8.3f}{0.3:8.3f}"
@@ -597,7 +534,6 @@ def self_test(tmp_root):
     nb = BEADS["M3"][bb["sequence"]]
     ok("bind_run_real_itps_twelve_arms_one_run_per_sequence_and_1201_copies_rejected",
        raises(lambda: ns_of["M3"]["bind_run"](b2), f"gro_peptide_atoms_ne_N_copies:{(N + 1) * nb}:{N * nb}"))
-    # node programs: compile, override after the original, N = 1200, and the remote tail is pentag4's and penta5x's byte for byte
     mods = {}
     for key, path in (("g4", G4_PAYLOAD), ("p5x", P5X_PAYLOAD)):
         spec = importlib.util.spec_from_file_location(f"_{key}_payload_for_penta8h_selftest", path)
@@ -614,7 +550,6 @@ def self_test(tmp_root):
         assert all(s not in dry for s in ("compute_sites_frame", "decode_and_compute(", "_scan_stream"))
         assert full.count(LOW["REMOTE_IMPORTS"]) == 1 and all(tail(full) == tail(ref_full[k]) and tail(dry) == tail(ref_dry[k]) for k in ref_full), a
     ok("programs_compile_N_1200_and_remote_tail_byte_identical_to_pentag4_final_and_penta5x", True)
-    # exclusions (runs without a PASS receipt are not bound), the first-wave dry check and the launch records
     ex = bindings("M3_PENTA8H_G1_HIGH_B", {"SFFKS_r5": "B3_RUN_TECHNICAL_FAIL"}); one = bindings("M2_PENTA8H_G4_HIGH_A", None, ["SWWKS_r1", "SKWWS_r1", "SWKWS_r1"])
     ok("exclusion_and_only", len(ex) == 8 and "SFFKS_r5" not in {x["run"] for x in ex} and [x["run"] for x in one] == ["SKWWS_r1", "SWKWS_r1", "SWWKS_r1"]
        and raises(lambda: bindings("M2_PENTA8H_G6_HIGH_B", {"SWWKS_r4": "x"}), "exclusion names a run not in M2_PENTA8H_G6_HIGH_B"))
@@ -640,7 +575,6 @@ def self_test(tmp_root):
        and drv[26] == "else RR=<node>/second_paper_penta8h_m3_runs_${COND}_${GRP}_${BAT}_v0_1; fi"
        and all(any(ln == f"| `waves/{a}.{w}.txt` | {n} | `{WAVE_SHA[(a, w)]}` |" for ln in wav)
                for a in ARMS for w, n in (("wave1", len(ARM_INFO[a]["seqs"])), ("rest", 2 * len(ARM_INFO[a]["seqs"])))))
-    # render: refused under the placeholder NOTE_SHA; renders under a stand-in note with the default and with a deployment arm table
     nt = th / "note_standin.md"; nt.write_text("stand-in pre-read note for the render self-test only\n", encoding="utf-8")
     saved = (NOTE, NOTE_SHA)
     try:
@@ -672,7 +606,6 @@ def self_test(tmp_root):
        and calt["programs"]["M3_PENTA8H_G1_HIGH_A"]["host"] == HOSTS["xb1n"] and calt["programs"]["M3_PENTA8H_G1_HIGH_A"]["node"] == "xb1n"
        and calt["excluded_not_bound"] == {"M2_PENTA8H_G6_HIGH_B": {"SWFDS_r6": "B3_RUN_TECHNICAL_FAIL"}})
     ok("probe_text_reports_niceness", '"niceness":os.nice(0)' in PROBE)
-    # transport wiring: stub ssh that runs the REAL probe text through the REAL low-priority command (no network); the program key is an arm
     td = Path(tempfile.mkdtemp(prefix="penta8h_payload_selftest_", dir=tmp_root)); stub = td / "stub_ssh.py"; stub.write_text(_STUB_SSH)
     fake = td / "fakemods" / "MDAnalysis" / "lib" / "formats"; fake.mkdir(parents=True)
     (td / "fakemods" / "MDAnalysis" / "__init__.py").write_text("__version__ = 'stub'\n")

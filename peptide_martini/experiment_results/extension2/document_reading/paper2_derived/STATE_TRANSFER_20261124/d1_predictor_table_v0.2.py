@@ -1,27 +1,5 @@
 #!/usr/bin/env python3
-"""Deliverable 1 (ROOT-reviewed v0.2, 2026-11-24): predictors of the restrained arms scored against one common target.
-
-  d1_predictor_table_v0.2.py --self-test
-  d1_predictor_table_v0.2.py --run --fixed ROOT_RECORD.json --out NEW_DIR
-
-Report only: values, errors, means and ranges per configuration, arm and window. No label, no interval, no win count in the
-text output. Inputs (read only, both pinned by sha256): the accepted DISTANCE_RESOLVED.json of the intervention reading and
-the frozen natural reference C_REFERENCE_CELLS.json. No trajectory and no science array is opened.
-
-Target of a restrained run (configuration c, arm a, start s, window w), both listed:
-  on_support   delta-prime on the reference-supported cells of (c, w)      (the target of the registered prediction)
-  all_records  delta-prime on all hetero contact records of the run
-Predictors (every one is scored against BOTH targets; the same window w is used for the natural table):
-  parent_value      whole-pool delta-prime of the run's own unrestrained parent              (one trajectory, no state information)
-  six_parent_mean   mean of the whole-pool values of the six parents of c                    (six trajectories, no state information)
-  layer_mean        mean over the six parents of the delta-prime inside the DESIGNED distance window of the arm
-                    (near: every cell below 0.60 nm; far: the cells 0.70-0.95 nm); needs no input from a restrained run
-  registered        the conditional prediction fixed in the geometry stage: six-parent cell responses on the reference
-                    support, weighted with the realised cell records of the restrained run
-History to be stated with the table: the four layer means of the primary window were written down on 2026-11-23, before any
-restrained reading; choosing layer_mean as the displayed simple predictor and scoring it next to the others was done after
-the direction reading. It is not the confirmatory test of the frozen design.
-"""
+"""Errors of the predictors of the restrained arms against one common target."""
 import argparse
 import hashlib
 import json
@@ -34,7 +12,7 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 CI = HERE.parent / 'CONF_INTERVENTION_WFDWDF_20261119'
 INPUTS = {'resolved': (CI / 'readout/READ_20261124/direction/DISTANCE_RESOLVED.json', '1aa0d6c73cc0e36839e8ea7ce3954fde3a8853d1a6f74abb3056e1eb5b0770c8'),
-          'reference': (CI / 'readout/reference/C_REFERENCE_CELLS.json', '7f5f3d33cfe8f7ee223a946d312563f6263da0a1dfee37752c2a3e486a7fd5c7')}
+          'reference': (CI / 'readout/reference/C_REFERENCE_CELLS.json', '024fedeb6f64ff09905fe6d4411523dd077a321fe48890aaa50eefc19c4cc739')}
 NOTE = HERE / 'DEFINITION_ROOT_v0.2_2026-11-24.md'
 CANDIDATE_NOTE = HERE / 'DEFINITION_candidate_v0.1_2026-11-24.md'
 CANDIDATE_SHA256 = '1d4100fe67fc5840202360672833689c3f2f4749d3fbff37934ed9753a4ed848'
@@ -59,7 +37,6 @@ def need(ok, why):
 
 
 def layer_cells(edges, arm):
-    """Cells of the designed window: cell 0 = below edges[0]; cell i = [edges[i-1], edges[i]); the last cell = edges[-1] and above."""
     lo, hi = DESIGN_WINDOW_NM[arm]
     cells = [i for i in range(1, len(edges)) if (lo is None or edges[i - 1] >= lo - 1e-9) and edges[i] <= hi + 1e-9]
     return ([0] if lo is None else []) + cells
@@ -115,7 +92,7 @@ def table(resolved, ref):
                                         record_counts={t: count_summary(v) for t, v in record_counts.items()},
                                         target={t: stats(v) for t, v in target.items()}, predictors={k: stats(v) for k, v in pred.items()}, errors=err)
         contrast = {}
-        for conf, _ in CONFIGS:                          # near minus far, start by start
+        for conf, _ in CONFIGS:  # near minus far, start by start
             g = block[conf]
             item = {t: stats([a - b for a, b in zip(g['near']['target'][t]['values'], g['far']['target'][t]['values'])]) for t in ('on_support', 'all_records')}
             item['predictors'] = {k: stats([a - b for a, b in zip(g['near']['predictors'][k]['values'], g['far']['predictors'][k]['values'])]) for k in PREDICTORS}
@@ -126,7 +103,7 @@ def table(resolved, ref):
     return out
 
 
-NAMES_ZH = {'parent_value': 'parent run value carried over', 'six_parent_mean': 'constant mean of the six parent runs', 'layer_mean': 'layer mean (design distance window only)', 'registered': 'registered conditional prediction'}
+NAMES_LABEL = {'parent_value': 'parent run value carried over', 'six_parent_mean': 'constant mean of the six parent runs', 'layer_mean': 'layer mean (design distance window only)', 'registered': 'registered conditional prediction'}
 
 
 def markdown(t, output_dir=None):
@@ -143,7 +120,7 @@ def markdown(t, output_dir=None):
         w = t['windows'][win]
         for tname, tzh in (('on_support', 'observed on reference support'), ('all_records', 'observed on all records')):
             L += ['## %s; target: %s' % ('original primary window' if win == 'main' else 'shifted window', tzh), '',
-                  '| Configuration | Arm | Observed mean | ' + ' | '.join('%s: forecast / mean error / RMS' % NAMES_ZH[k] for k in PREDICTORS) + ' | Coverage | contact record counts: on support / full-pool range |', '|---|---|---|' + '---|' * (len(PREDICTORS) + 2)]
+                  '| Configuration | Arm | Observed mean | ' + ' | '.join('%s: forecast / mean error / RMS' % NAMES_LABEL[k] for k in PREDICTORS) + ' | Coverage | contact record counts: on support / full-pool range |', '|---|---|---|' + '---|' * (len(PREDICTORS) + 2)]
             for conf, _ in CONFIGS:
                 for arm in ARMS:
                     g = w['groups'][conf][arm]
@@ -157,11 +134,11 @@ def markdown(t, output_dir=None):
         for conf, _ in CONFIGS:
             c = w['near_minus_far'][conf]
             L.append('- %s near − separated: observed (on support) %+.4f, all records %+.4f; ' % (conf, c['on_support']['mean'], c['all_records']['mean'])
-                     + '; '.join('%s %+.4f' % (NAMES_ZH[k], c['predictors'][k]['mean']) for k in PREDICTORS))
+                     + '; '.join('%s %+.4f' % (NAMES_LABEL[k], c['predictors'][k]['mean']) for k in PREDICTORS))
         for arm in ARMS:
             g = w['configuration_difference'][arm]
             L.append('- %s arm configuration difference (AA-F mean − AA-C mean): observed (on support) %+.4f, all records %+.4f; ' % (arm, g['target']['on_support'], g['target']['all_records'])
-                     + '; '.join('%s %+.4f' % (NAMES_ZH[k], g['predictors'][k]) for k in PREDICTORS))
+                     + '; '.join('%s %+.4f' % (NAMES_LABEL[k], g['predictors'][k]) for k in PREDICTORS))
         L.append('')
     L += ['Note: besides whether they use state information, the four forecasting methods also differ in support bins and aggregation weights (the layer mean takes all bins in the design window, weighted by the within-layer records of each parent run, then the mean of six; the registered conditional prediction takes the mean of six on the reference-support bins, weighted by the actual records of the restrained run); '
           'close errors are not an equivalence test, and 24 starts are not 24 independent verifications. The conditional prediction and the layer mean are both conditional on the contact having formed and do not forecast contact frequency. '

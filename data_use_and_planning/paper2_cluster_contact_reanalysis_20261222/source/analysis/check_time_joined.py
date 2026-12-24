@@ -1,6 +1,7 @@
-"""Second implementation of the time joined and the contact frequency, written from the Methods text (36 matched pairs, 5% limit).
+"""Second implementation of the time joined and the contact frequency (36 matched pairs, 5% limit).
 
-  python check_time_joined.py LABEL_DIR ../data/cluster_contacts_runs.tsv      LABEL_DIR from cluster_labels.py; 22 Dec 2026: 60 runs, largest difference 2e-16"""
+Usage: python check_time_joined.py LABEL_DIR ../data/cluster_contacts_runs.tsv
+"""
 import csv, glob, os, re, sys
 import numpy as np
 O = sys.argv[2]

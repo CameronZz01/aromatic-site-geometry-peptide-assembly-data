@@ -1,4 +1,4 @@
-"""Secondary within-frame check. No change to P0."""
+"""Local measures compared within the same frame."""
 from replay import *
 from scipy.sparse import csr_matrix
 signal.alarm(300)

@@ -1,10 +1,4 @@
-"""Local saved-key identity closure of the original bj5 G4 AA-F p3.
-
-The accepted E10 scientific kernel is not changed. Only its source root is
-mapped to a SHA-verified collector mirror. The independent replay imports the
-previously accepted audit implementation, not the producing scientific kernel.
-No SSH, trajectories, MD, new threshold, or ROOT acceptance is implemented.
-"""
+"""Partner-identity events of the original KWW/WKW AA-F run p3."""
 from __future__ import annotations
 
 import os

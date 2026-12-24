@@ -1,29 +1,4 @@
-"""WP2 B2 v0.10 reference-construction contract v0.2 (complete narrow package validator) -- M2-R0.
-
-Does NOT overwrite v0.1 (imports it). Provides the SINGLE complete v0.2 package validator
-`validate_package_manifest_v0_2` and the v0.2 outer anchor `derive_manifest_anchor_v0_2`. The
-validator runs the full v0.1 manifest validation of the embedded `base_manifest` AND CROSS-BINDS
-every v0.2 addendum field back to that base, so a real package cannot pass while the addendum
-merely *declares* values in parallel:
-
- 1. Role seeds are RECOMPUTED from the base seed root
-    (`base_manifest.payload.contract.seed_contract.root_hex`) via `build_role_seed_ledger`; the
-    submitted `role_seed_ledger` must equal that recomputation OBJECT-FOR-OBJECT (and additionally
-    be mutually unique + disjoint from the frozen 684 M2.1-B2 production seeds, which the contract
-    extracts itself from the execution-plan ledger, digest 8bb42f2a...). An arbitrary seed that
-    merely avoids the 684 no longer passes.
- 2. EDR cross-bind labels are BOUND TO THE BASE MENUS, not just declared: the addendum labels must
-    be the fixed set AND the base run's actual nvt/npt energy/temperature/pressure labels must equal
-    that same fixed set. The addendum assembled n_atoms/order_digest must equal the SAME base run's
-    values, and each identity-source record is per-run path bound (a KWW identity carrying a GGG
-    path STOPs); GGG and KWW assembled identities stay distinct.
- 3. The v0.2 envelope carries its own canonical payload_digest/manifest_self_digest over
-    `{base_manifest, role_seed_ledger, runs_addendum}`, so the new fields enter the outer anchor.
-    `derive_manifest_anchor_v0_2(manifest_bytes)` hashes exact canonical bytes and returns
-    `(package_manifest_file_sha256, payload_digest)`; a mutated-but-unsealed manifest STOPs.
-
-Pure in-memory validation: no GROMACS, no subprocess, no science read, no HOLD/AUTH.
-"""
+"""Check the layout of the reference construction package of the second batch (v0.2)."""
 from __future__ import annotations
 
 import hashlib
@@ -62,7 +37,6 @@ MONOMER_IDENTITY_SOURCE = "monomer_em.gro"
 _PHASE_A_IDENTITY_KEYS = ("relpath", "size", "sha256", "n_atoms", "order_digest")
 
 
-# ---------- fix 1: fixed EDR cross-bind labels ----------
 def validate_edr_labels(stage, labels):
     if stage not in FIXED_EDR_CROSS_BIND_LABELS:
         raise ReferenceContractError(f"edr_labels_unknown_stage:{stage!r}")
@@ -72,7 +46,6 @@ def validate_edr_labels(stage, labels):
     return dict(expected)
 
 
-# ---------- fix 2: five role seeds disjoint from the FROZEN 684 (contract extracts them itself) ----------
 def derive_role_seed(root_hex, run_id, role):
     C1._require_sha(root_hex, "technical_seed_root_hex")
     if run_id not in C1.RUN_IDS:
@@ -89,11 +62,8 @@ def build_role_seed_ledger(root_hex):
 
 
 def frozen_production_seeds():
-    """Extract the 684 M2.1-B2 production seeds from the FROZEN execution-plan ledger; the ledger is
-    rebuilt deterministically and its golden digest (8bb42f2a...) is enforced, so this set cannot be
-    weakened by a caller-supplied subset."""
     ledger = XP._build_seed_ledger()
-    XP.validate_seed_ledger(ledger)                                   # raises unless golden digest matches
+    XP.validate_seed_ledger(ledger)
     if ledger.get("seed_ledger_digest") != XP.EXPECTED_SEED_LEDGER_DIGEST:
         raise ReferenceContractError("production_seed_ledger_digest_ne")
     seeds = set()
@@ -106,8 +76,6 @@ def frozen_production_seeds():
 
 
 def validate_role_seed_ledger(ledger):
-    """Exactly two runs x five roles; 10 strict-positive-31bit seeds, all unique, DISJOINT from the
-    contract-extracted frozen 684 production seeds."""
     C1._exact_keys(ledger, C1.RUN_IDS, "role_seed_ledger")
     seen = []
     for run_id in C1.RUN_IDS:
@@ -125,7 +93,6 @@ def validate_role_seed_ledger(ledger):
     return {"n_seeds": len(seen), "disjoint_from_frozen_684": True}
 
 
-# ---------- fix 3: per-run identity source binding ----------
 def _validate_run_identity_record(record, *, run_id, basename, where):
     C1._exact_keys(record, _PHASE_A_IDENTITY_KEYS, where)
     C1._safe_relpath(record["relpath"], f"{where}_relpath")
@@ -159,11 +126,7 @@ def validate_ggg_kww_distinct(ggg_assembled, kww_assembled):
     return {"distinct_n_atoms": True, "distinct_order_digest": True}
 
 
-# ---------- cross-bind: addendum labels must equal the ACTUAL base-run menu labels ----------
 def _bind_base_menu_labels(run_id, stage, base_menu):
-    """The base run's own nvt/npt menu labels (not just the addendum's declaration) must equal the
-    fixed cross-bind set. Closes the bypass where base uses `NVT-Term-00` while addendum says
-    `Total Energy` and the package still passes."""
     if not isinstance(base_menu, dict):
         raise ReferenceContractError(f"base_menu_missing:{run_id}:{stage}")
     expected = dict(FIXED_EDR_CROSS_BIND_LABELS[stage])
@@ -175,12 +138,7 @@ def _bind_base_menu_labels(run_id, stage, base_menu):
     return actual
 
 
-# ---------- the SINGLE complete v0.2 validator: v0.1 full check + cross-bind + own anchor ----------
 def validate_package_manifest_v0_2(manifest):
-    """Validate the complete v0.2 package. Runs v0.1's full validation of the embedded
-    `base_manifest`, then cross-binds every addendum field to that base (seeds recomputed from the
-    base root; addendum + base menu labels both fixed; assembled identity bound to the same base
-    run), and finally verifies the v0.2 envelope's own payload/self digests. No bypass path."""
     C1._exact_keys(manifest, ("manifest_self_digest", "payload", "payload_digest", "schema"),
                    "manifest_v0_2")
     if manifest["schema"] != SCHEMA_V0_2:
@@ -190,15 +148,13 @@ def validate_package_manifest_v0_2(manifest):
                    "manifest_v0_2_payload")
 
     base = payload["base_manifest"]
-    C1.validate_package_manifest(base)                               # full v0.1 validation (real call-through)
+    C1.validate_package_manifest(base)
 
-    # --- fix 1: role seeds RECOMPUTED from the base seed root, object-for-object equal ---
     root_hex = base["payload"]["contract"]["seed_contract"]["root_hex"]
     if payload["role_seed_ledger"] != build_role_seed_ledger(root_hex):
         raise ReferenceContractError("role_seed_ledger_ne_recomputed_from_base_root")
-    validate_role_seed_ledger(payload["role_seed_ledger"])          # + unique + disjoint-from-684
+    validate_role_seed_ledger(payload["role_seed_ledger"])
 
-    # v0.1 validation guarantees run_ids == RUN_IDS in IDENTITIES order, so this lookup is safe
     base_runs = {run["run_id"]: run for run in base["payload"]["runs"]}
     base_menus = {run_id: {stg["stage"]: stg["edr_menu"] for stg in run["stages"]
                            if stg["stage"] in FIXED_EDR_CROSS_BIND_LABELS}
@@ -210,11 +166,9 @@ def validate_package_manifest_v0_2(manifest):
         add = payload["runs_addendum"][run_id]
         C1._exact_keys(add, ("edr_labels", "phase_a_identity"), f"runs_addendum:{run_id}")
         C1._exact_keys(add["edr_labels"], ("nvt", "npt"), f"edr_labels:{run_id}")
-        # --- fix 2a: addendum labels fixed AND base run's own menu labels == same fixed set ---
         for stage in ("nvt", "npt"):
             validate_edr_labels(stage, add["edr_labels"][stage])
             _bind_base_menu_labels(run_id, stage, base_menus[run_id][stage])
-        # --- fix 2b/2c: per-run identity paths, then assembled bound to the SAME base run ---
         validate_identity_sources(run_id, add["phase_a_identity"])
         asm, base_run = add["phase_a_identity"]["assembled"], base_runs[run_id]
         if asm["n_atoms"] != base_run["n_atoms"]:
@@ -224,7 +178,6 @@ def validate_package_manifest_v0_2(manifest):
         assembled[run_id] = asm
     validate_ggg_kww_distinct(assembled[C1.RUN_IDS[0]], assembled[C1.RUN_IDS[1]])
 
-    # --- fix 3: v0.2 envelope's own canonical anchor over {base, seeds, addendum} ---
     C1._require_sha(manifest["payload_digest"], "manifest_v0_2_payload_digest")
     if manifest["payload_digest"] != C1.payload_digest(payload):
         raise ReferenceContractError("manifest_v0_2_payload_digest_ne")
@@ -236,9 +189,6 @@ def validate_package_manifest_v0_2(manifest):
 
 
 def derive_manifest_anchor_v0_2(manifest_bytes):
-    """Validate exact canonical bytes of a v0.2 package manifest and derive its only admitted outer
-    anchor. No caller-asserted SHA: the file SHA is hashed from the supplied bytes, and the v0.2
-    payload digest is recomputed inside `validate_package_manifest_v0_2`."""
     if not isinstance(manifest_bytes, bytes):
         raise ReferenceContractError("manifest_v0_2_bytes_must_be_bytes")
     try:

@@ -1,4 +1,4 @@
-"""Audit pair set and maximum capacities by an independent grid and path search."""
+"""Check the pair set and the maximum capacities with a separate grid and path search."""
 from scan import OUT,io,sha,js,need,np,now
 from pathlib import Path
 from collections import defaultdict

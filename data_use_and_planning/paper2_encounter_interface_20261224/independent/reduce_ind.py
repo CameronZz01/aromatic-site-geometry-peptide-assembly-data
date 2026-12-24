@@ -1,4 +1,4 @@
-"""Reconcile every branch and the six packing endpoints; fixed SCOPE only."""
+"""Reduce every branch and the six packing end points with separate code."""
 from bind import *
 from collections import Counter,defaultdict
 from statistics import fmean,stdev

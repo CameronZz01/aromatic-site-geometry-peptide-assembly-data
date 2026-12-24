@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Array-only original E5-C18 closure; frozen diagnosis, no new gates or MD."""
+"""Combine the AA-C pentapeptide runs from saved arrays."""
 import os
 for key in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS'):
     os.environ[key] = '1'

@@ -1,4 +1,4 @@
-"""AA-F residue-name representation adapter; original chemical math is unchanged."""
+"""Map the terminal residue names of the AA-F files to the names the reader expects."""
 import hashlib
 import json
 
@@ -31,7 +31,6 @@ def normalize_atoms(atoms, sequence):
         if any(names.count(name) != 1 for name in required):
             raise ValueError('AA_F_exact_ring_atom_inventory:' + str(resid))
     normalized = [{**a, 'resname': mapping[a['resid']]['canonical']} for a in atoms]
-    # Every other field, native order and each atom dictionary remain exact.
     if [{k: v for k, v in a.items() if k != 'resname'} for a in normalized] != [
             {k: v for k, v in a.items() if k != 'resname'} for a in atoms]:
         raise ValueError('AA_F_alias_changed_non_name_fields')
@@ -43,8 +42,6 @@ def install(reader, sequence, progress):
     cache, events = {}, []
 
     def adapted(atoms, whole):
-        # Original reader holds each bound native-template object for the whole
-        # unit. Cache only the verified metadata copy, never coordinates/results.
         key = id(atoms)
         if key not in cache:
             normalized, mapping = normalize_atoms(atoms, sequence)

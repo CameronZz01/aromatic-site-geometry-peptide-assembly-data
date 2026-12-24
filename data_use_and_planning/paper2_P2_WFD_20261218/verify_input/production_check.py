@@ -1,9 +1,4 @@
-"""Local-only static preflight. python3 -B verify_input/production_check.py
-
-Does not import the package generator. Reuses the independent pilot reader audit.py.
-All four grompp checks start from the packed GRO. Outputs live only in a temporary
-directory, cannot be used for production, and are not evidence of phase handoff.
-"""
+"""Check the production inputs with grompp."""
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
@@ -67,7 +62,6 @@ def inputs(sid, k, label, record, base, pilot, pack):
             and all(not (folder/f).is_symlink() for f in FILES), job)
     hashes = {f: sha(folder/f) for f in FILES}
     require(hashes == record["hashes"] and record["k"] == k and record["r0"] == centre, job)
-    # These source hashes bind all new terms to already-audited pilot branches.
     anchor = pilot[f"p1_k{k}_{label}"]["hashes"]
     require(all(hashes[f] == anchor[f] for f in ("PEP_0.itp","center.itp")), "pilot Hamiltonian")
     require(all(hashes[f] == sha(base/f) for f in a.FF), "force-field changes")

@@ -1,4 +1,4 @@
-"""Independent, read-only regression of the final files against the archived plate."""
+"""Compare the final figure files with the archived plate."""
 from pathlib import Path
 import hashlib
 import json
@@ -23,7 +23,6 @@ def direct_lines(ax):
 
 
 def contact_pct(ax):
-    # Independent x calibration from ticks 0 and 30. Marker order is A then B.
     ticks = [float(g.find(".//{*}use").get("x")) for g in ax.iterfind(".//{*}g")
              if g.get("id", "").startswith("xtick_")]
     assert len(ticks) == 4
@@ -34,7 +33,6 @@ def contact_pct(ax):
 
 
 def plotted_traces(ax):
-    # Each path has only M/L coordinates. The two exports differ by translation.
     paths = [g.find("{*}path") for g in direct_lines(ax) if g.find("{*}path") is not None]
     assert len(paths) == 13  # 9 starts, 3 means and the vertical time reference
     for path in paths:

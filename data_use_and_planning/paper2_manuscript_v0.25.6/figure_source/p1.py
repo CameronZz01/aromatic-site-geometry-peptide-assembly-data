@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 6. Discrete WFD coefficient series and extended WFD/KWW sampling.
-
-Run python3 -B figure_source/p1.py. All values are full-window or block
-averages; the three starts carry equal weight, including across 350 ns.
-"""
+"""WFD coefficient series and extended WFD and KWW sampling; the three starts carry equal weight."""
 import csv
 from pathlib import Path
 
@@ -64,7 +60,6 @@ def inputs():
     def starts(seq, k, lo, hi):
         return np.array([runs[seq, k, lo, hi, s] for s in STARTS])
 
-    # Check the full ledger, in the original units, including unplotted windows.
     mean_keys = set()
     for r, values in records("means", 92):
         key = (r["seq"], r["k"], r["lo"], r["hi"])
@@ -107,7 +102,6 @@ def categorical(ax, data, ticks, limits):
     x = np.arange(len(LEVELS))
     ax.set(xlim=(-.50, 3.53), xticks=x, xticklabels=("75 (full)", "25", "5", "0 (off)"), yticks=ticks, ylim=limits)
     ax.tick_params(axis="x", length=0, pad=4)
-    # One glyph for one run. The line estimates the centre and is not a fourth run.
     for j, values in enumerate(data):
         ax.plot([j-.32, j+.32], [values.mean()]*2, color=MEAN, lw=2.1,
                 solid_capstyle="butt", zorder=2)

@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Fixed G4 N32 AA bridge successor: frozen projection, chunks, small summaries.
-
-The adapter is unchanged. This file only selects the approved fixed windows,
-transports frames with resumable chunks, and summarizes the resulting arrays.
-All time units are ps. No sampling or AA-CG compatibility PASS is produced.
-"""
+"""Read the 32-peptide atomistic KWW and WKW runs in chunks and summarise them (ps)."""
 from __future__ import annotations
 
 import argparse
@@ -27,7 +22,7 @@ sys.path.insert(0, str(ADAPTER_PATH.parent))
 import aa_bridge_read as adapter
 
 BIN_PATH = ADAPTER_PATH.parent.parent / "MONO_AA_CG/mono_bin_contract.py"
-BIN_SHA = "3498379738871f0ffa443ae3f87f2f63a919a2ea14607172688e6af897ce978f"
+BIN_SHA = "716e2fda4e46215f8f54bb4c7d4d5c4f8eec2f1383a3fef3c615984b11a64138"
 N = 32
 CUTOFFS = (0.60, 0.55, 0.65)
 WINDOWS = {
@@ -92,7 +87,6 @@ def independent_random_expectation(a, b):
 
 
 def independent_sites(sites, keys, offsets):
-    """Rebuild partner identities from residue-pair keys, without frozen math."""
     frame_count = len(sites)
     require(sites.shape == (frame_count, N, 7), "independent_sites_shape")
     max_error = 0.
@@ -124,7 +118,6 @@ def independent_sites(sites, keys, offsets):
 
 
 def transport(reader, xtc, output, identity, chunk_frames=128):
-    """Resume only committed complete chunks; preserve unfinished evidence."""
     from MDAnalysis.lib.formats.libmdaxdr import XTCFile
     output.mkdir(parents=True, exist_ok=True)
     index_path = output / "READ_RESULT.json"
@@ -168,8 +161,6 @@ def transport(reader, xtc, output, identity, chunk_frames=128):
                 data[stem + "_residue_key_offsets"] = np.cumsum([0] + [len(r[1]) for r in records])
                 data[stem + "_residue_keys"] = np.concatenate([r[1] for r in records])
         target = output / f"frames_{len(index['chunks']):05d}.npz"
-        # An uncommitted last file can result from interruption between the NPZ
-        # rename and index commit. Preserve it before recomputing that chunk.
         if target.exists():
             target.rename(target.with_name(target.name + ".uncommitted_" + str(time.time_ns())))
         atomic_npz(target, data)
@@ -221,7 +212,6 @@ def finite_average(values):
 
 
 def distribution_support(counts, column, grid, bins):
-    """Expose frozen under/overflow bins rather than silently renormalizing."""
     contract = bins._contract(grid)
     lower = upper = 0
     if column.name == "d":
@@ -237,7 +227,6 @@ def distribution_support(counts, column, grid, bins):
 
 
 def summarize(arrays, output, index, sequence, configuration, source_identity):
-    """Independent key reconstruction and descriptive, equal-frame summaries."""
     bins = bins_module()
     output.mkdir(parents=True, exist_ok=True)
     acc = {}
@@ -423,7 +412,6 @@ def summarize(arrays, output, index, sequence, configuration, source_identity):
               "distributions": {"path": "DISTRIBUTIONS.npz", "sha256": sha(output / "DISTRIBUTIONS.npz"),
                   "keys": len(hist), "conditional_readout_scope": "empirical counts/sums in frozen geometry bins, no causal mediation"},
               "sources": "SOURCE_IDENTITY.json", "array_check": "ARRAY_CHECK.json"}
-    # This is the only completion marker, committed after every small result.
     atomic_json(output / "RUN_SUMMARY.json", result)
     return result
 
@@ -439,7 +427,6 @@ def run(gro, peptide_itp, xtc, out, sequence, configuration, source_manifest=Non
     try:
         fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
     except FileExistsError:
-        # Reclaim a dead local process lock; never run two readers on one output.
         existing = json.loads(lock.read_text())
         try:
             os.kill(existing["pid"], 0)

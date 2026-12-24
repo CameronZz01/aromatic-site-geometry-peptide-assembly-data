@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Six independent processes around the immutable G4 source adapter.
-
-Only orchestration differs from the prepared sequential six-run reader.
-All source checks close before any new coordinate is decoded.
-"""
+"""Read the six H and H' runs in parallel processes."""
 import argparse,concurrent.futures,hashlib,json,os,pathlib,sys
 sys.dont_write_bytecode=True
 HERE=pathlib.Path(__file__).resolve().parent

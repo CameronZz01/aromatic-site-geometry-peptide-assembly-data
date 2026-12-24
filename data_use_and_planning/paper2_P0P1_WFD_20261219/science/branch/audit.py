@@ -1,4 +1,4 @@
-"""Independent arithmetic replay from per-frame A/B edge lists and measured water/thermal arrays."""
+"""Recompute the branch results from per-frame edge lists and the measured water and thermal arrays."""
 from inputs import D,sha,js,write,stamp,tsv,table,need,pins
 from collections import defaultdict
 from statistics import mean,stdev

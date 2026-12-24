@@ -1,4 +1,4 @@
-"""Post-read comparison of existing summaries and derived counts only."""
+"""Compare existing summaries and derived counts across analyses (post hoc)."""
 from pathlib import Path
 from statistics import mean,stdev
 import csv,os,json,hashlib,re
@@ -35,14 +35,12 @@ out=[]
 def row(k,scope,model,seq,arm,window,denom,nominal='NA',**values):
     out.append(dict(scope=scope,model=model,sequence=seq,setting=arm,window_ns_step_ps=window,
                     denominator=denom,nominal_mM=nominal,**values,source_path='../../'+source[k]))
-# Reference monomers, *mapped* not chemical d; compare within a representation.
 for seq in ['WFD','WDF']:
     for aa in ['AA-C','AA-F']:
         s=next(l for l in f('monAA').read_text().splitlines() if l.startswith('|'+aa+'/'+seq+'/M3|'))
         row('monAA','free1',aa,seq,'M3_projection','10-400/10','6 starts',mapped_d_nm=float(s.split('|')[4]))
     s=next(l for l in f('monCG').read_text().splitlines() if l.startswith('| '+seq+' | M3-k75'))
     row('monCG','free1','M3-A',seq,'k75','50-200/20','6 starts',mapped_d_nm=float(s.split('|')[3]))
-# Pure 32, equal batch weights. Never pair sequence identities.
 e4=js(f('AA'))['groups']
 e3=js(f('CG'))['groups']
 for m in ['AA-C','AA-F','M3-A','M3-OFF','M2']:
@@ -64,7 +62,6 @@ for m in ['AA-C','AA-F','M3-A','M3-OFF','M2']:
             batches.append(dict(mapped_d_nm=get('d_all' if aa else 'd'),O_pct=100*get('O'),I=get('I_site'),U=get('U'),measured_mM=conc))
         for label,vals in zip(['A','B','AB'],batches+[{k:mean(z[k] for z in batches) for k in batches[0]}]):
             row('AA' if aa else 'CG','pure32',m,seq,label,'10-300/10' if aa else '0.5-299.5/1000','all targets I,U,d; O frame-normalized U>0',147,**vals)
-# Existing AA mixed molecule-time counts: joint identity indicator is not O.
 for aa in ['AA-C','AA-F']:
     z=js(f('mix'))['t2|all|main|CI|X|'+aa]
     for arm in ['far','near']:
@@ -81,7 +78,6 @@ for arm,ta,pa in [('Neither','A','A'),('Target only','OFF','A'),('Neighbours onl
     group=[z for z in tsv(f('pair')) if z['sequence']=='WFD' and z['terms_off_on']==arm]
     need(len(group)==6)
     row('pair','contact200','M3','WFD','OFF: '+arm,'0.5-298.5/1000','target-contact pairs, 299 time points; equal starts',M_pct=average('M')*100,X2_pct=average('X2')*100)
-# P2a: recompute the AA S14-like shared+extra statistic from archived I,U arrays.
 d=f('p2').parent
 pins={z['arm']:z['digest'] for z in js(d/'core/checks.json')['sources']}
 arms=[]; per={}
@@ -113,7 +109,6 @@ for k in ['5','25','mean']:
         v=[mean(per[j,t,'N'][m]-per[j,t,'F'][m] for t in (['5','25'] if k=='mean' else [k])) for j in range(1,7)]
         delta=mean(v);e=2.570581835636305*stdev(v)/np.sqrt(6)
         contrasts.append(dict(k=k,metric=m,mean=delta,lo=delta-e,hi=delta+e,**dict(zip(['s'+str(j) for j in range(1,7)],v))))
-# S35: keep weighting schemes and concentration x batch separate.
 for s in f('SI').read_text().split('**Table S35.')[1].split('WFD met the descriptive')[0].splitlines():
     if not re.match(r'^\| W[FD]{2} \|',s): continue
     seq,cond,raw,low,c,ff=[t.strip().replace('−','-') for t in s.strip('|').split('|')]

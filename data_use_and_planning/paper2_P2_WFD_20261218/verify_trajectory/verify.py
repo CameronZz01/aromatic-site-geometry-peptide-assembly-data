@@ -1,4 +1,4 @@
-"""Offline cross-check only. No writes, no launching or accepting MD."""
+"""Check the trajectories with separate code."""
 import argparse
 import hashlib
 import json
@@ -71,7 +71,7 @@ def tpr_order(text,n):
 
 
 def compare(xtc,trr,n,chains=600,last=17500000):
-    """The CLI always uses 600 chains and 350 ns. Short grids are for test fixtures."""
+    """The CLI always uses 600 chains and 350 ns."""
     need(last%25000==0 and n>13*chains,"layout")
     hx,ht=hashlib.sha256(),hashlib.sha256()
     end=last//1000
@@ -101,7 +101,6 @@ def compare(xtc,trr,n,chains=600,last=17500000):
             if i%25:
                 continue
             j=i//25
-            # Current production: GROMACS TRR, xyz only, with box. Both 32/64-bit reals.
             ident,l1,l2,title,*sizes,nt,st,_=struct.unpack(">3i12s13i",read(ft,ht,76))
             width=sizes[2]//9
             need((ident,l1,l2,title)==(1993,13,12,b"GMX_trn_file") and nt==n and width in (4,8)

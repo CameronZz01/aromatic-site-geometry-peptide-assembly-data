@@ -1,4 +1,4 @@
-"""Probe geometry on local XTC. Run from a fresh copy of this directory."""
+"""Probe access: open straight approach paths of rigid probe molecules to the aromatic residues."""
 import sys,ctypes as ct
 from pathlib import Path
 Q=Path(__file__).resolve().parent

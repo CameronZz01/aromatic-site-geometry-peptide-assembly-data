@@ -1,4 +1,4 @@
-"""P0c: stdlib-only algebra on frozen summaries. No simulation or pose generation."""
+"""Check the arithmetic of stored summaries (standard library only)."""
 from collections import Counter
 import csv
 from hashlib import sha256
@@ -133,7 +133,6 @@ for pair, (name, left, right, scope) in PAIRS.items():
                     close(actual, 100*previous)
             summary.append(hdr + [q, s, *ci, sum(x>0 for x in vec), len(vec)])
 
-# Check all six S20 table rows and the seven interval triplets in the two paragraphs.
 sec = SI.read_text(encoding="utf8").split("## S20. ")[1].split("## S21. ")[0].replace("−","-")
 rows = [line for line in sec.splitlines() if line.startswith("| ")][1:]
 assert len(rows) == 6

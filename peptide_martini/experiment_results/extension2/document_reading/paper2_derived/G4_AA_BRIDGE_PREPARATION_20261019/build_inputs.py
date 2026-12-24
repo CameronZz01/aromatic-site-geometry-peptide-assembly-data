@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare and, optionally, build G4 AA candidate inputs; never calls mdrun.
-
-Uses four captured, hydrogen-complete pdb2gmx monomers as fixed mother inputs.
-No molecule is selected from an AA trajectory. N32 is an engineering reference,
-not an approved AA production size. No production duration is assigned here.
-"""
+"""Prepare the inputs of the atomistic KWW and WKW boxes."""
 from __future__ import annotations
 
 import argparse
@@ -54,7 +49,6 @@ def require(ok, message):
 
 
 def save(path, text):
-    """Input generation is repeatable but does not overwrite different bytes."""
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists():
         require(path.read_text() == text, "existing_input_differs:" + str(path))
@@ -95,8 +89,6 @@ def atoms_of(segment):
 
 
 def mother_gro_atoms(text):
-    # pdb2gmx mother boxes are not necessarily cubic; only identity is needed
-    # before insert-molecules assigns the new, explicitly declared candidate box.
     lines = text.splitlines()
     n = int(lines[1])
     require(len(lines) == n + 3, "mother_gro_count")
@@ -152,7 +144,6 @@ def prepare():
                        f'#include "{library / (settings["water"] + ".itp")}"\n'
                        f'#include "{library / settings["ions"]}"\n\n[ system ]\nG4 AA input candidate only\n\n[ molecules ]\nProtein_chain_A 32\n')
                 save(out / "topol.initial.top", top)
-                # These are input-building commands only; no dynamics launcher.
                 commands = [
                     {"stage": "packing", "argv": ["insert-molecules", "-ci", "peptide.gro", "-nmol", "32", "-box", *([f"{BOX_NM:.9f}"] * 3), "-seed", str(seed(identity, "packing")), "-try", "1000", "-rot", "xyz", "-o", "packed.gro"]},
                     {"stage": "solvation", "argv": ["solvate", "-cp", "packed.gro", "-cs", "bound_water.gro", "-o", "solvated.gro", "-p", "topol.top"]},

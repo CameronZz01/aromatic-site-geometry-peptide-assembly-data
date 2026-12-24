@@ -1,4 +1,4 @@
-"""N32 CG scientific adapter; production trajectory opens only after ROOT READ GO."""
+"""Read the 32-peptide coarse-grained runs."""
 import argparse,concurrent.futures,hashlib,json,math,os,sys,time
 from functools import lru_cache
 from pathlib import Path

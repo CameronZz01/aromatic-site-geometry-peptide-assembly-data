@@ -1,23 +1,5 @@
 #!/usr/bin/env python3
-"""1b, G4 part: per-frame arrays of the KWW/WKW operation arms, regressed exactly on the signed reads.
-
-Runs on the node that holds the trajectories (m3: KWW/WKW A and OFF; xb3n: KWW H and H').  All physics and graph code
-is the original: the functions and constants of the original reading program, loaded unchanged and SHA-checked by
-graph_R_read.load_math() of the portable package, and the first-paper graph code, SHA-checked by
-load_frozen_graph_code().  This program adds bookkeeping only: it keeps per-frame arrays that the original program
-computed and then discarded (component membership and winding rank, association edges, site-level contact keys,
-per-peptide site partner counts and two-site distance) and adds one geometric quantity, the two scFix SC-BB-BB-SC
-dihedrals of every peptide.
-
-A run's arrays count only if the run reproduces, exactly, the signed frame-identity digest, frame-result digest and
-cross-layer frame digest (the last covers per-frame P and largest-component fraction), the window and block aggregates
-of the site layer, the cross layer and the largest component, and the terminal-frame QC.  md.xtc is opened read-only;
-the frozen scanner checks its sha256 over the whole file.  Writes only under --out.  No statistic beyond the signed
-values is computed here.
-
-usage: org_arrays_extract.py --package PKG --plan PLAN_G4.json --out OUTDIR [--runs RID,RID] [--workers N] [--smoke K]
---smoke K stops after frame 0 and the first K grid frames and skips the regression (code-path test only).
-"""
+"""Per-frame arrays of the KWW and WKW runs with modified dihedrals."""
 import argparse
 import concurrent.futures
 import datetime
@@ -71,7 +53,7 @@ def file_sha(path):
 
 def frozen(package):
     sys.path.insert(0, str(package))
-    import graph_R_read as GR                    # load_math: package pins, original program SHA, function and constant SHAs
+    import graph_R_read as GR
     k = GR.load_math(xdr=True)
     need(k.MODEL == 'M3' and k.N == 600, 'frozen_model_or_N_ne')
     G = k.load_frozen_graph_code(k.CODE)
@@ -109,7 +91,6 @@ def dihedrals_deg(np, per, box, quads):
 
 
 def site_keys(np, k, xyz, box, n, site_counts, cutoff=0.600):
-    """The contact keys of the frozen site_partner_sets, kept instead of folded into partner sets (same lines)."""
     mol, slot, _ = k.site_layout(n, site_counts)
     wrapped = np.mod(xyz, box)
     keys = np.empty(0, dtype=np.int64)
@@ -195,7 +176,6 @@ def extract(job):
          'P': np.empty(T, np.int8), 'lcc': np.empty(T, np.float64), 'comp_label': np.empty((T, N), np.int16),
          'd_nm': np.empty((T, N), np.float32), 'n_site0': np.empty((T, N), np.uint8), 'n_site1': np.empty((T, N), np.uint8),
          'n_shared': np.empty((T, N), np.uint8), 'phi_deg': np.empty((T, N, 2), np.float32)}
-    # ragged per-frame blocks kept as small numpy arrays (the container may have only 2 GiB for every worker together)
     comp_parts, comp_ptr, eg_parts, eg_ptr, sk_parts, sk_ptr = [], [0], [], [0], [], [0]
     t_graph = 0.0
     need(not xtc.is_symlink() and k.stable(xtc.stat()) == k.stable(before), 'xtc_changed_before_decode')
@@ -231,7 +211,6 @@ def extract(job):
                        **result}
                 rows.append(row)
                 row_hash.update(k.canonical(row) + b'\n')
-            # graph: the M3 branch of the frozen graph_frame_edges, same calls and order, keeping the component list
             xyz_full = np.asarray(data.x, dtype=float)
             t_ = time.monotonic()
             gf = G['reader'].reconstruct_m3(xyz_full, box, reg, graph['topology'], G)
@@ -253,7 +232,6 @@ def extract(job):
             comp_ptr.append(comp_ptr[-1] + len(comps))
             eg_parts.append(np.array(sorted(E), dtype=np.int16).reshape(-1, 2))
             eg_ptr.append(eg_ptr[-1] + len(E))
-            # site layer: frozen partner sets, plus the contact keys they were folded from
             R, E_A, part = k.site_partner_sets(coords, lengths, N, sc)
             keys = site_keys(np, k, coords, lengths, N, sc)
             need(len(keys) == R == result['residue_pair_count'], 'site_keys_ne_frozen_residue_pairs')

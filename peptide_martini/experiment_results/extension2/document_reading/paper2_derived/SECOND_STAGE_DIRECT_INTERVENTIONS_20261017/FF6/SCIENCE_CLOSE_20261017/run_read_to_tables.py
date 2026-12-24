@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Single persistent FF6 read -> tables chain; no MD and no automatic retry."""
+"""Run the FF6 reader, then the tables."""
 import argparse
 import hashlib
 import json

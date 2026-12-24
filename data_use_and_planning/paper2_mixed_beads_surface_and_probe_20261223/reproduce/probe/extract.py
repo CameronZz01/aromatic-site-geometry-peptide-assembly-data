@@ -1,4 +1,4 @@
-"""Optional extraction from the 24 archive group-19 trajectories. Default replay does not use MDAnalysis."""
+"""Extract the frames used by the probe analysis from the archived trajectories (optional)."""
 from pathlib import Path
 import csv,sys,hashlib
 import numpy as np

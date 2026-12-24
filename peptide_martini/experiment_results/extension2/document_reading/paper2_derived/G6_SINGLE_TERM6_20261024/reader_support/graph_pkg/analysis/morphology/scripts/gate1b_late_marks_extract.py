@@ -1,41 +1,5 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""Gate 1b B+ — per-frame LATE-window (300-600 ns) MORPHOLOGY mark extractor.
-
-FROZEN pre-registration: GATE1B_LATE_MORPHOLOGY_SCIENCE_SPEC_v0.2.json
-(science_payload_digest 7433cca4...). Blind Phase-2 code: it derives the late
-raw-kappa2 marks on the largest FINITE persistent-F G_assoc component but reads
-NOTHING from the 110 blind late-mark VALUES.
-
-Parallels gate1b_late_extract.py (TOPOLOGY arm) for steps 1-8 (mis-seek STOP /
-box-corruption STOP / atom-count STOP / canonical_wrap / contour-support STOP /
-per-frame support classify -> NA_technical / from_anchor_mic / build_association_frame
-/ derive_raw_state) and then adds the MARK tail. Emits the SAME per-representation
-schema as the frozen MAIN extractor panel114_marks.derive_tables (reuses its frozen
-_flatten_shape / _null_metrics), so the 4-legacy full-4800-row numeric regression and
-the main 4-layer method-identity gate can compare row-by-row.
-
-Contract fidelity (audited fixes vs the earlier draft):
-  * a computable-but-ineligible small cluster (n_molecules < 4) KEEPS its computed
-    kappa2/A/C values; ONLY measurement_analysis_eligible is False (matches frozen
-    derive_tables L651-673). Values are NEVER nulled by eligibility.
-  * eligibility is DECOMPOSED and reported separately: component_size_eligible
-    (n_molecules >= 4), per-representation measurement_computable, per-representation
-    measurement_analysis_eligible (= size AND computable); downstream persistent-F
-    primary eligibility + the 8-state are the reducer's job, never encoded here.
-  * the selected finite component identity (selected_component_id) is emitted.
-  * the per-bead compact molecule index is taken via _bead_mol_index(pc.molecule_ids),
-    the EXACT transform build_association_frame applies, so members/edges and the bead
-    mask share one space by construction (no reliance on pc.molecule_ids being 0..N-1).
-  * any malformed marks / association / unwrap error -> Gate1bLateMarksError (STOP);
-    legitimate out-of-support / structural absence -> NA / null-metric rows (no impute).
-
-gap #1: the frozen main cluster shards do NOT cover 300-600 ns, so the late arm
-RECOMPUTES the association graph per frame (from_anchor_mic -> build_association_frame)
-and takes components / edge_multiset from that LIVE result; the whole unwrap stays in
-the compact molecule-index space. The per-frame science is a pure function; the run
-driver takes an injectable frame_reader. Persistence (joint 0-600) + F-gating + the
-8-state are applied in gate1b_late_marks_reduce, never here."""
+"""Shape marks per frame in the late window (300-600 ns)."""
 from __future__ import annotations
 
 import os
@@ -44,11 +8,11 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import morphology_engine_v21 as E          # from_anchor_mic, contour_support_bound, _bead_mol_index
-import box_dmol_audit as BD                # check_box_frame, canonical_wrap, extent, tie, classify
-import association_contract as A           # build_association_frame, derive_raw_state
-import morphology_marks as MM              # compute_cluster_marks (frozen kappa2 core)
-from panel114_marks import (               # frozen unwrap + rep labels + per-rep flatten schema
+import morphology_engine_v21 as E
+import box_dmol_audit as BD
+import association_contract as A
+import morphology_marks as MM
+from panel114_marks import (
     component_lattice_offsets, REPRESENTATION_MAP, _flatten_shape, _null_metrics,
 )
 
@@ -62,12 +26,10 @@ _REASON = {0: None, 1: 'non_orthorhombic_box', 2: 'half_box_tie_intramolecular',
 
 
 class Gate1bLateMarksError(Exception):
-    """Corruption / contract violation on a late frame -> whole-run STOP (never a silent NA)."""
+    pass
 
 
 def _null_representations(reason, unwrap_status):
-    """The four frozen representations as null-metric rows (same schema as _flatten_shape),
-    each tagged measurement_analysis_eligible=False + an unwrap_status."""
     return {rep: {**_null_metrics(str(reason)),
                   'measurement_analysis_eligible': False,
                   'unwrap_status': str(unwrap_status)}
@@ -75,8 +37,6 @@ def _null_representations(reason, unwrap_status):
 
 
 def _select_largest_finite(components):
-    """Frozen selection rule: among rank==0 (finite) components, pick
-    key=(-n_molecules, component_id)[0]. Returns the component dict or None."""
     finite = [c for c in components if int(c['rank']) == 0]
     if not finite:
         return None
@@ -85,19 +45,11 @@ def _select_largest_finite(components):
 
 def _selected_component_marks(pc, selected, molecule_ids_compact, bead_names, masses_amu,
                               box_matrix_nm):
-    """Unwrap the SELECTED finite component (compact molecule-index space) and compute the
-    four frozen kappa2 representations. Mirrors panel114_marks.derive_tables 624-648 but the
-    components/edges come from the LIVE association result and everything is compact-space.
-
-    Returns cluster_result (the raw morphology_marks.compute_cluster_marks dict); it is NEVER
-    nulled by eligibility. Raises Gate1bLateMarksError on a genuine unwrap/marks corruption
-    (invalid shift, cycle residual, non-finite unwrapped coords, malformed marks input) --
-    these are code/contract bugs, not out-of-support conditions."""
     members = [int(m) for m in selected['members']]
-    edges = selected['edge_multiset']            # compact (u, v, (sx, sy, sz)) within component
+    edges = selected['edge_multiset']  # compact (u, v, (sx, sy, sz)) within component
     try:
         lattice = component_lattice_offsets(members, edges, expected_rank=0)
-    except Exception as exc:                     # frozen Panel114MarksError -> STOP
+    except Exception as exc:
         raise Gate1bLateMarksError(f'component_lattice_offsets:{exc}') from exc
 
     member_set = set(members)
@@ -121,7 +73,7 @@ def _selected_component_marks(pc, selected, molecule_ids_compact, bead_names, ma
             [str(bead_names[i]) for i in bead_index],
             np.asarray(masses_amu, dtype=float)[bead_index],
         )
-    except MM.MorphologyMarksError as exc:       # malformed input -> STOP
+    except MM.MorphologyMarksError as exc:
         raise Gate1bLateMarksError(f'compute_cluster_marks:{exc}') from exc
 
     if int(cluster['n_molecules']) != len(members):
@@ -130,13 +82,11 @@ def _selected_component_marks(pc, selected, molecule_ids_compact, bead_names, ma
 
 
 def _representation_rows(cluster, analysis_eligible):
-    """Flatten the four frozen representations (values ALWAYS preserved), each tagged with its
-    per-representation measurement_analysis_eligible = component-size-eligible AND computable."""
     rows = {}
     for core_name, rep_label in REPRESENTATION_MAP.items():
         try:
             flat = _flatten_shape(cluster['representations'][core_name])
-        except Exception as exc:                 # frozen Panel114MarksError (nonfinite/contract)
+        except Exception as exc:
             raise Gate1bLateMarksError(f'flatten_shape:{core_name}:{exc}') from exc
         rows[rep_label] = {
             **flat,
@@ -149,10 +99,6 @@ def _representation_rows(cluster, analysis_eligible):
 
 def _validate_inputs(sp, molecule_ids, martini_types, residue_indices, bead_names,
                      masses_amu, ncopies, bpm):
-    """Fail-hard (corruption STOP) on any violation of the per-run molecule-grouping
-    contract. The atom count alone is insufficient (e.g. all beads sharing one molecule id
-    would pass). GRO bead-NAME order vs registry sequence identity is the production driver's
-    responsibility; here we enforce the STRUCTURAL grouping only."""
     n = int(ncopies) * int(bpm)
     if sp.ndim != 2 or tuple(sp.shape) != (n, 3):
         raise Gate1bLateMarksError(f'positions_shape:{tuple(sp.shape)}!=({n},3)')
@@ -195,16 +141,7 @@ def classify_late_marks_frame(
     null_largest_n,
     f_alpha=F_ALPHA,
 ):
-    """One late analysis frame -> a mark row (frame fields + 4 representation sub-rows).
-
-    Steps 1-8 mirror gate1b_late_extract.classify_late_frame VERBATIM (raises on
-    corruption/mis-seek/contour STOP; NA_technical row for a legitimate out-of-support
-    frame). In support, derives the D/F/P raw state AND the selected largest-finite-
-    component kappa2 marks for all four representations, KEEPING every computed value and
-    reporting eligibility separately. Never encodes F-persistence, the 8-state, or
-    boundary aggregation (all downstream)."""
-    # NaN/Inf time is CORRUPTION, not a near-miss: abs(nan) > 0.5 is False, so the mis-seek
-    # test alone would silently accept a nan-timed frame as a science result. Guard first.
+    """One late analysis frame -> a mark row (frame fields + 4 representation sub-rows)."""
     if not (np.isfinite(float(planned_time_ps)) and np.isfinite(float(ts_time_ps))):
         raise Gate1bLateMarksError(
             f'nonfinite_time: planned={planned_time_ps} measured={ts_time_ps}')
@@ -236,8 +173,6 @@ def classify_late_marks_frame(
     if not pc.is_usable():
         return _na_marks_row(planned_time_ps, ts_time_ps, lengths,
                              f'pc_{getattr(pc, "reason_code", "NA")}')
-    # malformed association / null-model input is CORRUPTION -> uniform typed STOP (never NA);
-    # a legitimate out-of-support frame is signalled by status != 'ok' and handled as NA.
     try:
         assoc = A.build_association_frame(pc, martini_types, residue_indices, rule=selected_rule)
     except A.AssociationContractError as exc:
@@ -258,13 +193,12 @@ def classify_late_marks_frame(
         selected_id, n_mol, size_eligible = None, 0, False
         reps = _null_representations('no_finite_component', 'not_applicable_no_finite_component')
     else:
-        # EXACT transform build_association_frame applies -> members/edges & bead mask share it.
         mol_index = E._bead_mol_index(np.asarray(pc.molecule_ids))[0]
         cluster = _selected_component_marks(
             pc, selected, mol_index, bead_names, masses_amu, box_matrix_nm)
         selected_id = int(selected['component_id'])
         n_mol = int(cluster['n_molecules'])
-        size_eligible = bool(cluster['analysis_eligible'])   # n_molecules >= 4
+        size_eligible = bool(cluster['analysis_eligible'])  # n_molecules >= 4
         reps = _representation_rows(cluster, size_eligible)
 
     return {
@@ -283,7 +217,6 @@ def classify_late_marks_frame(
 
 
 def _na_marks_row(planned_time_ps, ts_time_ps, lengths, reason):
-    """NA_technical mark row: no state, no kappa2; breaks dwell continuity downstream."""
     return {
         'planned_time_ps': int(planned_time_ps), 'measured_time_ps': float(ts_time_ps),
         'box_x_nm': float(lengths[0]), 'box_y_nm': float(lengths[1]), 'box_z_nm': float(lengths[2]),
@@ -301,14 +234,6 @@ def extract_late_marks_run(
     ncopies, bpm,
     *, selected_rule, p_assoc_enabled, null_largest_n,
 ):
-    """Extract the 300 late morphology-mark frames for one run via the B+ manifest.
-
-    frame_reader(part_label, local_idx) -> (ts_time_ps, box_matrix_nm[3x3],
-    solute_positions_nm[ncopies*bpm, 3]). Stamps run/sequence/replicate/layer='extension'/
-    part_label/source_local_frame_idx/gen and the global keys frame_index =
-    planned_time_ps // SLOT_DT_PS and block_index = (planned_time_ps - LATE_ORIGIN_PS)
-    // BLOCK_PS. Enforces exactly 300 rows and unique frame_index. Joint persistence +
-    F-gating + the 8-state are applied in the reducer, not here."""
     rows = []
     seen_keys = set()
     for a in manifest['analysis_map']:
@@ -320,9 +245,6 @@ def extract_late_marks_run(
             null_largest_n=null_largest_n,
         )
         planned_raw = a['planned_time_ps']
-        # reject a non-integer / off-grid manifest at this layer (the frozen B+
-        # resolve_late_manifest produces integer on-grid 300500+1000*k times; a malformed
-        # manifest -- e.g. a truncatable 300500.5 -- must fail-hard, not be silently int()-ed).
         if float(planned_raw) != int(planned_raw):
             raise Gate1bLateMarksError(f'noninteger_planned_time:{run}:{planned_raw}')
         planned = int(planned_raw)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""N1200 G1 R-only adapter; original G1 decoding and G4 R math stay unchanged."""
+"""Partner retention R of the 1,200-peptide G1 runs."""
 import argparse
 import ast
 import concurrent.futures
@@ -94,7 +94,6 @@ def bind_sources(plan):
     need(plan['schema']=='G1-high-A-OFF-R18-source-v1' and plan['run_ids']==list(ORDER),'source_plan_scope')
     need(socket.gethostname()==plan['host'] and Path('/proc/sys/kernel/random/boot_id').read_text().strip()==plan['boot_id'],'host_boot')
     k,_=load_math();records=baseline();out=[]
-    # All eighteen inexpensive source bindings close before the first decode.
     for rid,old in records.items():
         ident=old['source_identity'];content={}
         for key in ('pass_record','itp','tpr','gro'):
@@ -170,7 +169,6 @@ def main():
     need(os.nice(0)>=19,'parent_nice19')
     emit({'event':'G1_R18_READ_START','utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'pid':os.getpid(),'N':1200,'initial_parallel':3,'subsequent_parallel':6})
     results=[]
-    # No adaptive science, no wall deadline. A measured first wave precedes the fixed six-worker continuation.
     for wave,items in enumerate((prepared[:3],prepared[3:])):
         slots=3 if wave==0 else 6
         if wave:

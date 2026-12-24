@@ -1,8 +1,4 @@
-"""Cubic physical-box whole-molecule and 26-image gate; no fake-box input.
-
-Deliberately fail closed for triclinic/noncubic boxes: the scoped protocol is
-cubic with isotropic c-rescale. Coordinates and lengths are always in nm.
-"""
+"""Whole molecules in a cubic box and a check against the 26 periodic images (nm)."""
 from __future__ import annotations
 
 from collections import deque
@@ -45,7 +41,6 @@ def read_gro(data):
 
 
 def peptide_graph(data):
-    """First molecule only, from a topology with explicit peptide atom section."""
     section = None
     atoms, edges = [], set()
     molecules = 0
@@ -70,7 +65,6 @@ def peptide_graph(data):
         elif section in ("bonds", "constraints") and molecules == 1:
             edges.add(tuple(sorted((int(fields[0]), int(fields[1])))))
         elif section and section.startswith("virtual_sites") and molecules == 1:
-            # Reader for all-atom qualification must not invent virtual edges.
             require(False, "peptide_virtual_sites_require_separate_bound_graph")
     require([a["index"] for a in atoms] == list(range(1, len(atoms) + 1)),
             "top_atom_indices")

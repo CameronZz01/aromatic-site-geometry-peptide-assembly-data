@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Saved-JSON-only G1 layer integration candidate; never grants ROOT admission."""
+"""Combine the saved G1 graph results."""
 import hashlib
 import json
 from pathlib import Path

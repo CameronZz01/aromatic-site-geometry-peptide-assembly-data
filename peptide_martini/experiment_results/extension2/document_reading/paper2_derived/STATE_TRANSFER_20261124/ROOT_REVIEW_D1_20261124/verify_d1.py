@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Independent D1 recount from accepted JSON counts only; stdout is the audit JSON.
-
-Does not import the production D1 program, planning scripts, trajectories or NPZ.
-All reported scientific numbers are already part of the frozen D1 output.
-Run: python3 ROOT_REVIEW_D1_20261124/verify_d1.py
-"""
+"""Recount the predictor table from the stored counts with separate code; prints JSON."""
 import hashlib
 import json
 import math
@@ -26,7 +21,7 @@ FILES = {
 }
 PINS = {
     'resolved': '1aa0d6c73cc0e36839e8ea7ce3954fde3a8853d1a6f74abb3056e1eb5b0770c8',
-    'reference': '7f5f3d33cfe8f7ee223a946d312563f6263da0a1dfee37752c2a3e486a7fd5c7',
+    'reference': '024fedeb6f64ff09905fe6d4411523dd077a321fe48890aaa50eefc19c4cc739',
 }
 STARTS = [f'{batch}__p{p}' for batch in ('A', 'B') for p in (1, 2, 3)]
 WINDOWS = ['main', 'main_shift300']

@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""Independently audit stored geometry statistics, not trajectories or NPZ arrays.
-
-No registered geometry function is imported or called. Recomputes the four-window
-arm gates, shared-support weights and conditional predictions from saved per-run
-statistics. --self-test uses synthetic arithmetic and optionally an OLD C stand-in.
-Formal usage: --gate DIR --collected DIR [--out NEW_JSON]. Without --out print JSON.
-"""
+"""Check the stored geometry statistics: arms, support weights and conditional predictions."""
 import argparse
 import copy
 import hashlib
@@ -29,10 +23,10 @@ EDGES = [round(0.30 + i * 0.05, 2) for i in range(25)]
 N = 26
 EPS = 1e-12
 PINS = {
-    'SCIENCE_LOCK.json': '5321f415f90b36066365876a942680af1963802abbe3eea05ff5612b1ddb7767',
-    'READER_REGISTRATION.json': '9951531bb92902d40b888a65f5446722a613fad8d6a4f8adc96a607163cc74fa',
-    'read_intervention.py': '41da22e57bf53b3e76c31515a0a24e13fc50e222000f888e55ab1bcc424fe5c6',
-    'C_REFERENCE_CELLS.json': '7f5f3d33cfe8f7ee223a946d312563f6263da0a1dfee37752c2a3e486a7fd5c7',
+    'SCIENCE_LOCK.json': '274acad8f050c62452e06d3ec1a427503d004c735a6995da5e7bbaee2195893b',
+    'READER_REGISTRATION.json': '5fcecf26934310f5facf596d7da429860c0c9760178f34fd7f20eaccc7c7ef17',
+    'read_intervention.py': '583d8e4406a34618da683b5e319975497ba58a6d62c8d1e0b42b001308d41c29',
+    'C_REFERENCE_CELLS.json': '024fedeb6f64ff09905fe6d4411523dd077a321fe48890aaa50eefc19c4cc739',
     'MANIFEST.sha256': 'ac8af01004ccc61b6aace7546c265abc6692f49803d1f62020772ce63df9e796',
     'RUNS.json': 'b19906540a3c3df33b25504fe6eb2224868ba2ac6a611b9fe434593e94cd2e41',
 }
@@ -241,7 +235,6 @@ def inspect(gate_dir, collected, contract, locks, standin=False):
             expected = predict(rec['windows'][win]['support']['records_by_WFD_distance_cell'], reference['configurations'][rec['configuration']][win])
             audit.same(dr['conditional_prediction'][rid][win], expected, 'prediction.' + rid + '.' + win)
             prediction_count += 1
-    # Independently reproduce the old-parent leave-one-out numerical yardstick.
     for win in FULL_WINDOWS:
         for config in CONFIGS:
             parents = sorted(r for r, v in reference['runs'].items() if v['configuration'] == config)

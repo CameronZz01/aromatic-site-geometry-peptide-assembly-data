@@ -1,4 +1,4 @@
-"""Retrospective H-A differences on archived small files; never read trajectories."""
+"""H - A differences from archived run summaries (retrospective)."""
 import csv
 import hashlib
 import json
@@ -120,7 +120,6 @@ def phe_runs():
                 item=one(t['member_pairs'],**meta,block=None,quantity=q)
                 eq(v,item[arm])
                 eq(v,one(pairs,**meta,block='',quantity=q)[arm])
-            # C and U are all-peptide means of integer degrees; recover sums for exact arithmetic.
             for field in (FIELDS['A'],FIELDS['U']):
                 v=z['run_mean'][field]*DEN
                 eq(v,round(v),1e-6)
@@ -151,7 +150,6 @@ def phe_runs():
     return result,A
 
 def check_control(local,A):
-    # One archived A-side positive control. Do not substitute this one start for the other five.
     arm='KFF_saz1_A'
     check(CTRL/(arm+'.json'),'638a68150c3a3a7ab556a9cef8b13996ab29ae927cec5fead5e1e86b508b6614')
     meta=js(CTRL/(arm+'.json'))
@@ -231,7 +229,6 @@ def merge():
                     eq(row['delta_'+k],s[key])
                 row.update(I_A_upper=None,delta_I_lower=None,delta_single_upper=None)
             else:
-                # Integer all-peptide totals; no multiplication of mean O by mean U.
                 ca,ua,ih,uh=[round(row[k]*DEN) for k in ['C_A','U_A','I_H','U_H']]
                 assert 0<=ca-ua<=ua
                 min_di=ih-(ca-ua)

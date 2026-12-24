@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent arithmetic replay; no import of reader or table producer."""
+"""Recompute the four-arm tables with separate code."""
 import argparse,hashlib,json,math,pathlib
 FIELDS=('site1_partner_count_sum','site2_partner_count_sum','site_shared_partner_count_sum','site_partner_incidence_sum','aromatic_partner_count_sum','aromatic_residue_contact_count_sum')
 BASE={'O':'O_mean_covered_peptides','d':'distance_mean_nm','A':'residue_contact_degree_all_peptides','U':'aromatic_partner_degree_all_peptides'}

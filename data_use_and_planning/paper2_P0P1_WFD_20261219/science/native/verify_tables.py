@@ -1,4 +1,4 @@
-"""Independent summation from frame TSVs, including prior P1 contrasts at 0.60 nm."""
+"""Sum the per-frame tables with separate code, including the earlier contrasts at 0.60 nm."""
 import csv
 import hashlib
 import json

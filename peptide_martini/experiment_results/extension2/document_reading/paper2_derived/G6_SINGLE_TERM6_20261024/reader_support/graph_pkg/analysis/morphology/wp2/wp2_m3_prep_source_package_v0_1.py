@@ -1,9 +1,4 @@
-"""Result-blind source renderer for all adapted-M3 B1/B2 preparation inputs.
-
-The renderer reuses the smoke-proven packing protocol and equilibration semantics, expands every physical
-GROMACS command into the prep ledger, and renders per-run MDP/config bytes from the already frozen 228-row
-seed plan.  It performs no I/O, subprocess, GROMACS, remote action, HOLD, GO, or AUTH minting.
-"""
+"""Render the MDP files, seeds and commands of all preparation runs."""
 from __future__ import annotations
 
 from decimal import Decimal, InvalidOperation
@@ -17,18 +12,12 @@ import wp2_m3_smoke_wrapper_renderer_v0_1 as smoke_assets
 
 
 class PrepSourcePackageError(Exception):
-    """Fail-closed prep source rendering refusal."""
+    pass
 
 
 SOURCE_PACKAGE_SCHEMA = "adapted-m3-preparation-source-package-v0.1"
 HELPER_RELPATH = "bin/wp2_m3_prep_pack_v0_1.py"
-# The helper imports this module by its bare name.  It must therefore be deployed beside the helper,
-# rather than into an unsearched sibling directory.
 FORMAT_RELPATH = "bin/wp2_m3_prep_physical_formats_v0_1.py"
-# ``wp2_m3_prep_pack_v0_1`` imports the adapter by its bare module name.  Keep
-# the executable helper and both of its project-local imports in one fixed
-# sibling namespace so the deployed helper cannot depend on ambient mechanics
-# ``sys.path`` state.
 ADAPTER_RELPATH = "bin/wp2_m3_topology_adapter_v0_1.py"
 HELPER_INTERPRETER = "<node-conda>/bin/python3"
 MONOMER_EM_RELPATH = "mdp/shared/monomer_condition_em.mdp"
@@ -98,7 +87,7 @@ def render_mdps(sequence, replicate):
     row, seeds = _plan_row(sequence, replicate)
     execution_run_id = "%s_%s" % (sequence, replicate)
     em = smoke_assets.render_mdp("GGG", "full_em")
-    nvt = smoke_assets._NVT_TEMPLATE.format(                         # exact smoke-proven semantics
+    nvt = smoke_assets._NVT_TEMPLATE.format(
         identity=execution_run_id, velocity=seeds["velocity_seed"],
         nvt_ld=seeds["nvt_ld_seed"], insert=seeds["insert_seed"],
         genion=seeds["genion_seed"], npt_ld=seeds["npt_ld_seed"],
@@ -205,7 +194,6 @@ def build_packing_config(*, sequence, replicate, work_root, cg_mono, assets, mdp
               "packing_assets": assets, "topology_includes": topology_includes,
               "mdp_files": mdp_rows, "peptide_atom_facts": peptide}
     config["config_digest"] = _digest(config)
-    # Pure shape validation: physical paths will be rehashed in the helper and public preclaim.
     _require(config["n_peptides"] == 1200
              and peptide["bead_order"] == list(range(1, peptide["n_atoms"] + 1)),
              "prep_config_peptide_order_ne_registry")
@@ -225,7 +213,6 @@ def _command(name, logical, argv, env, cwd, outputs=(), *, rewrites=(), stdin_te
 
 
 def render_subcommands(*, config, config_path, helper_path, gmx_realpath, lane, base_env):
-    """Eighteen exact direct subprocess rows; no GROMACS call is hidden inside the helper."""
     _require(type(lane) is int and lane in (0, 1, 2), "prep_render_lane_invalid")
     cwd, seeds, assets = config["work_root"], config["six_seeds"], config["packing_assets"]
     mdps = config["mdp_files"]
@@ -239,8 +226,6 @@ def render_subcommands(*, config, config_path, helper_path, gmx_realpath, lane, 
     gpu_run = lambda phase: [gmx_realpath, "mdrun", "-deffnm", phase, "-s", phase + ".tpr",
                              "-nb", "gpu", "-bonded", "gpu", "-ntmpi", "1", "-ntomp",
                              str(contract.NTOMP), "-gpu_id", "0", *pin]
-    # Full-system steepest-descent EM is the already exercised smoke CPU seam.  It deliberately
-    # exposes no CUDA device and carries none of the GPU or lane-pinning flags used by NVT/NPT.
     cpu_em_run = [gmx_realpath, "mdrun", "-deffnm", "em", "-s", "em.tpr",
                   "-nb", "cpu", "-reprod", "-ntmpi", "1", "-ntomp", "1"]
     rows = [
@@ -333,7 +318,6 @@ def build_source_package(half, rendered_files, configs):
 
 
 def runtime_dependency_spec():
-    """Non-authorizing closure hints for the later physical source JIT builder."""
     return {"direct_executables": [HELPER_INTERPRETER],
             "helper_has_subprocess": False, "helper_gromacs_calls": 0,
             "runner_direct_gromacs_subcommands": ["editconf", "grompp", "mdrun",

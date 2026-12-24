@@ -1,19 +1,5 @@
 #!/usr/bin/env python3
-"""Stage 2.1: Reproducible extraction of verified 3D structures for Figures 1a, 4a, and 7b.
-
-Fixes all Stage 2 audit items:
-  1. Figure 1c boxes cropped from immutable frozen v0.28.4 figures/figure1.png (never reads overwritten v0.29 file).
-  2. Figure 1a bead roles match production WFD_A.itp & original PEP_0.itp exactly:
-     - Terminal substituted (Q5->Q4): beads 1, 11
-     - Ring substituted (TC5->SC4): ONLY 5 beads: 4 (Trp SC3 vsite), 5 (Trp SC4), 6 (Trp SC5), 9 (Phe SC2), 10 (Phe SC3)
-     - Unchanged aromatic beads: 2 (Trp SC1 = TC4), 3 (Trp SC2 = TN6d), 8 (Phe SC1 = SC4) -> disjoint from the 5 ring subs!
-     - Torsion 2-1-7-8 (SC1_W - BB_W - BB_F - SC1_F) computed with exact IUPAC/GROMACS convention AND cross-checked
-       against `/opt/homebrew/bin/gmx angle -type dihedral` to < 0.1 deg on every exported PDB!
-  3. Figure 4a uses the EXACT frozen 24-trajectory probe library, RNG seed 261219, frame-15 (200.5 ns) rotations/permutations
-     from `paper2_P0P1_WFD_20261219/access/probe.py`, asserting exact whole-frame match (38,185 -> 972) against frames.tsv
-     and exact WFD mol #134 match (66/384 -> 3/384, 63 blocked), plus exports one real frozen rigid probe for the inset key.
-  4. Figure 7b extracts exact verified Section S18 160 ns KWW #5 + WKW #29 + WKW #25 triad with 3-decimal verification.
-"""
+"""Extract the molecular structures shown in Figures 1a, 4a and 7b."""
 import csv
 import ctypes as ct
 import hashlib
@@ -45,16 +31,14 @@ def mic_vec(v, box):
 
 
 def dihedral_deg_iupac(p0, p1, p2, p3):
-    """Exact IUPAC / GROMACS proper dihedral angle (degrees in [-180, +180]) for atoms p0-p1-p2-p3."""
-    b0 = p0 - p1          # j -> i
-    b1 = p2 - p1          # j -> k
-    b2 = p3 - p2          # k -> l
+    b0 = p0 - p1  # j -> i
+    b1 = p2 - p1  # j -> k
+    b2 = p3 - p2  # k -> l
     b1u = b1 / np.linalg.norm(b1)
     v = b0 - np.dot(b0, b1u) * b1u
     w = b2 - np.dot(b2, b1u) * b1u
     x = np.dot(v, w)
     y = np.dot(np.cross(b1u, v), w)
-    # Note: sign convention matching GROMACS gmx angle -type dihedral (verified explicitly below!)
     return float(np.degrees(np.arctan2(y, x)))
 
 
@@ -120,9 +104,6 @@ def write_pdb(path: Path, records):
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-# ---------------------------------------------------------------------------
-# 0. Extract lossless 600-dpi Figure 1c boxes from IMMUTABLE frozen v0.28.4 source
-# ---------------------------------------------------------------------------
 def extract_fig1c_boxes():
     assert V284_FIG1.exists(), f"Missing frozen v0.28.4 Figure 1: {V284_FIG1}"
     im = Image.open(V284_FIG1).convert("RGBA")
@@ -132,7 +113,6 @@ def extract_fig1c_boxes():
     y0, y1 = 1574, 2533
     cols = np.nonzero((gray[y0:y1, :] < 248).sum(axis=0) > 10)[0]
     crop = im.crop((int(cols[0]) - 6, y0, int(cols[-1]) + 6, y1))
-    # Verify top & bottom borders are pure white (zero clipped box pixels, zero leaked labels!)
     rgb = np.asarray(crop.convert("RGB"))
     assert int(rgb[0].min()) >= 250 and int(rgb[-1].min()) >= 250, (
         f"Non-white border pixel detected! top_min={rgb[0].min()}, bottom_min={rgb[-1].min()}"
@@ -142,26 +122,7 @@ def extract_fig1c_boxes():
     print(f"[Fig 1c] Cropped immutable v0.28.4 600-dpi boxes: {crop.size} (top_min={rgb[0].min()}, bot_min={rgb[-1].min()})")
 
 
-# ---------------------------------------------------------------------------
-# 1. Figure 1a: Exact 12-bead WFD mapping (5 substituted ring beads ONLY!)
-#    + GROMACS-verified 2-1-7-8 torsion angle selection
-# ---------------------------------------------------------------------------
 def map_wfd_aa_to_martini3(mol_xyz_nm, rel_atoms):
-    """Project a 59-atom whole WFD molecule to exact 12 Martini 3 beads matching WFD_A.itp & original PEP_0.itp.
-    Bead numbers 1..12:
-      1: TRP BB  (Q5->Q4, TERM_Q)         [torsion bead 2]
-      2: TRP SC1 (TC4, ARO_FIXED)         [torsion bead 1]
-      3: TRP SC2 (TN6d, ARO_FIXED)
-      4: TRP SC3 (TC5->SC4, RING_SUB_VS)  [virtual site of 2,3,5,6]
-      5: TRP SC4 (TC5->SC4, RING_SUB)
-      6: TRP SC5 (TC5->SC4, RING_SUB)
-      7: PHE BB  (P2, MID_BB)             [torsion bead 3]
-      8: PHE SC1 (SC4, ARO_FIXED)         [torsion bead 4]
-      9: PHE SC2 (TC5->SC4, RING_SUB)
-     10: PHE SC3 (TC5->SC4, RING_SUB)
-     11: ASP BB  (Q5->Q4, TERM_Q)
-     12: ASP SC1 (SQ5n, ASP_SC)
-    """
     by_res = {1: {}, 2: {}, 3: {}}
     for idx, (rpos, an) in enumerate(rel_atoms):
         by_res[rpos][an] = idx
@@ -189,20 +150,19 @@ def map_wfd_aa_to_martini3(mol_xyz_nm, rel_atoms):
     d_sc1 = wmean(3, [("CB", 1, 12), ("CG", 1, 12), ("OD1", 1, 16), ("OD2", 1, 16)])
 
     beads = [
-        ("BB", "TRP", 1, bb1, "TERM_Q"),        # 1: Q5->Q4
-        ("SC1", "TRP", 1, w_sc1, "ARO_FIXED"),  # 2: TC4 (unchanged, torsion endpoint!)
-        ("SC2", "TRP", 1, w_sc2, "ARO_FIXED"),  # 3: TN6d (unchanged!)
-        ("SC3", "TRP", 1, w_sc3, "RING_SUB_VS"),# 4: TC5->SC4 (virtual site)
-        ("SC4", "TRP", 1, w_sc4, "RING_SUB"),   # 5: TC5->SC4
-        ("SC5", "TRP", 1, w_sc5, "RING_SUB"),   # 6: TC5->SC4
-        ("BB", "PHE", 2, bb2, "MID_BB"),        # 7: P2
-        ("SC1", "PHE", 2, f_sc1, "ARO_FIXED"),  # 8: SC4 (unchanged, torsion endpoint!)
-        ("SC2", "PHE", 2, f_sc2, "RING_SUB"),   # 9: TC5->SC4
-        ("SC3", "PHE", 2, f_sc3, "RING_SUB"),   # 10: TC5->SC4
-        ("BB", "ASP", 3, bb3, "TERM_Q"),        # 11: Q5->Q4
-        ("SC1", "ASP", 3, d_sc1, "ASP_SC"),     # 12: SQ5n
+        ("BB", "TRP", 1, bb1, "TERM_Q"),
+        ("SC1", "TRP", 1, w_sc1, "ARO_FIXED"),
+        ("SC2", "TRP", 1, w_sc2, "ARO_FIXED"),
+        ("SC3", "TRP", 1, w_sc3, "RING_SUB_VS"),
+        ("SC4", "TRP", 1, w_sc4, "RING_SUB"),
+        ("SC5", "TRP", 1, w_sc5, "RING_SUB"),
+        ("BB", "PHE", 2, bb2, "MID_BB"),
+        ("SC1", "PHE", 2, f_sc1, "ARO_FIXED"),
+        ("SC2", "PHE", 2, f_sc2, "RING_SUB"),
+        ("SC3", "PHE", 2, f_sc3, "RING_SUB"),
+        ("BB", "ASP", 3, bb3, "TERM_Q"),
+        ("SC1", "ASP", 3, d_sc1, "ASP_SC"),
     ]
-    # Assert EXACTLY 5 ring-substituted beads (4, 5, 6, 9, 10) and disjoint from torsion 2-1-7-8!
     sub_idx = {i + 1 for i, b in enumerate(beads) if b[4].startswith("RING_SUB")}
     assert sub_idx == {4, 5, 6, 9, 10}, sub_idx
     assert sub_idx.isdisjoint({2, 1, 7, 8})
@@ -210,7 +170,6 @@ def map_wfd_aa_to_martini3(mol_xyz_nm, rel_atoms):
     w_cent = np.mean([w_sc1, w_sc2, w_sc3, w_sc4, w_sc5], axis=0)
     f_cent = np.mean([f_sc1, f_sc2, f_sc3], axis=0)
     d_site = float(np.linalg.norm(w_cent - f_cent))
-    # Exact IUPAC/GROMACS dihedral 2-1-7-8: w_sc1 - bb1 - bb2 - f_sc1
     dih = dihedral_deg_iupac(w_sc1, bb1, bb2, f_sc1)
     return beads, d_site, dih
 
@@ -240,8 +199,6 @@ def extract_fig1a_wfd(manifest):
     rel_atoms = [(a[0] - r0 + 1, a[2]) for a in sub0]
     res_map = {1: "TRP", 2: "PHE", 3: "ASP"}
 
-    # Search verified unrestrained WFD/WDF AA-F trajectory for an Extended AA conformer
-    # matching BOTH wide separation (~1.05-1.15 nm) AND 2-1-7-8 dihedral near CG reference minimum (-167.7 deg)!
     unrest_p = Path("<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/GEOMETRIC_OPPORTUNITY_20261124/adequacy/cache/hetaa__X24Y08__AA_F__N32__HIGH__A__p1/md.xtc")
     assert unrest_p.exists()
 
@@ -256,7 +213,6 @@ def extract_fig1a_wfd(manifest):
                 xm = x[m]
                 whole = xm[:1] + mic_vec(xm - xm[:1], box)
                 beads, d_site, dih = map_wfd_aa_to_martini3(whole, rel_atoms)
-                # Circular angular distance from -167.7 deg (CG retained minimum!)
                 ang_err = abs(wrap180(dih - (-167.7)))
                 # Require near -167.7 deg (<= 15 deg) and wide separation (~1.08-1.15 nm)
                 sc = abs(d_site - 1.12) * 12.0 + 0.08 * ang_err
@@ -266,7 +222,6 @@ def extract_fig1a_wfd(manifest):
                     best_ext_sc = sc
                     best_ext = (whole.copy(), beads, d_site, dih, float(fr.time), m + 1, "hetaa__X24Y08__AA_F__N32__HIGH__A__p1/md.xtc")
 
-    # Search verified near-arm AA-F trajectory for a Compact AA conformer (~0.60 nm, same-side, far from -167.7 deg)
     best_cmp, best_cmp_sc = None, 1e9
     with XTCFile(near_row["xtc_path"], "r") as xf:
         for idx in range(1000, 30000, 250):
@@ -278,7 +233,6 @@ def extract_fig1a_wfd(manifest):
                 xm = x[m]
                 whole = xm[:1] + mic_vec(xm - xm[:1], box)
                 beads, d_site, dih = map_wfd_aa_to_martini3(whole, rel_atoms)
-                # Same-side: |dih| < 35 deg (far from -167.7 deg!), d_site ~ 0.60 nm, Asp well separated
                 w_c = np.mean([beads[k][3] for k in range(1, 6)], axis=0)
                 f_c = np.mean([beads[k][3] for k in range(7, 10)], axis=0)
                 d_asp = min(np.linalg.norm(beads[11][3] - w_c), np.linalg.norm(beads[11][3] - f_c))
@@ -306,7 +260,6 @@ def extract_fig1a_wfd(manifest):
         cg_recs = [(bn, rn, "B", ri, pt, role_bfac[role], "C") for bn, rn, ri, pt, role in beads_r]
         write_pdb(cg_pdb, cg_recs)
 
-        # INDEPENDENT GROMACS DIHEDRAL VERIFICATION!
         gmx_dih = gmx_verify_dihedral(cg_pdb, (2, 1, 7, 8))
         py_dih = dihedral_deg_iupac(beads_r[1][3], beads_r[0][3], beads_r[6][3], beads_r[7][3])
         diff_deg = abs(wrap180(py_dih - gmx_dih))
@@ -333,10 +286,6 @@ def extract_fig1a_wfd(manifest):
     (ASSETS / "fig1a_meta.json").write_text(json.dumps(meta1a, indent=2) + "\n")
 
 
-# ---------------------------------------------------------------------------
-# 2. Figure 4a: EXACT frozen 24-trajectory probe library from probe.py!
-#    Asserts whole-frame 38,185 -> 972 AND mol #134 exact 66/384 -> 3/384 (63 blocked)!
-# ---------------------------------------------------------------------------
 def extract_fig4a_frozen_probe():
     sys.path.insert(0, str(P2_SCI))
     from setup_io import arms, path as arm_path
@@ -346,7 +295,6 @@ def extract_fig4a_frozen_probe():
     A_beads = np.array([1, 2, 3, 4, 5, 7, 8, 9], dtype=np.int32)
     T_all = (np.arange(600)[:, None] * 12 + A_beads).ravel().astype(np.int32)
 
-    # Reconstruct the EXACT 48-conformer probe library from frame 0 (50.5 ns) of all 24 production arms (probe.py lines 48-55)
     lib = []
     for a in arms_order:
         xtc = arm_path(a) / "md.xtc"
@@ -362,7 +310,6 @@ def extract_fig4a_frozen_probe():
     lib = np.array(lib, dtype=np.float64)
     assert lib.shape == (48, 12, 3)
 
-    # Exact RNG sequence (seed 261219) advancing through frames j = 0..15 (j=15 is 200.5 ns!)
     rng = np.random.default_rng(261219)
     jj = np.arange(48)
     z = (2 * jj + 1) / 48.0 - 1.0
@@ -402,13 +349,11 @@ def extract_fig4a_frozen_probe():
     all_open = (y[:, :, 3] >= 2).reshape(600, 8, 48)
     tot_self, tot_all = int(self_open.sum()), int(all_open.sum())
 
-    # Cross-check against frozen frames.tsv!
     frows = list(csv.DictReader((P0_ACCESS / "frames.tsv").open(), delimiter="\t"))
     fref = next(r for r in frows if r["arm"] == "s1_k5_N" and int(r["j"]) == 15 and r["probe"] == "WFD" and float(r["cut_nm"]) == 0.40)
     assert tot_self == int(fref["self_open"]) == 38185, (tot_self, fref["self_open"])
     assert tot_all == int(fref["all_open"]) == 972, (tot_all, fref["all_open"])
 
-    # Exact registered target molecule: mol #134 (0-based index 133)
     best_m = 133
     m_self = int(self_open[best_m].sum())
     m_all = int(all_open[best_m].sum())
@@ -416,7 +361,6 @@ def extract_fig4a_frozen_probe():
     assert (m_self, m_all, m_blk) == (66, 3, 63), (m_self, m_all, m_blk)
     print(f"[Fig 4a FROZEN] Frame 200.5 ns exact match: whole-frame {tot_self} -> {tot_all}; WFD #134: {m_self}/384 ({100*m_self/384:.1f}%) -> {m_all}/384 ({100*m_all/384:.1f}%), {m_blk} blocked!")
 
-    # Orient local frame around WFD #134 identically to Stage 2
     mols = x.reshape(600, 12, 3)
     mols_w = mols[:, :1, :] + mic_vec(mols - mols[:, :1, :], L)
     mols_com = mols_w.mean(axis=1)
@@ -459,7 +403,6 @@ def extract_fig4a_frozen_probe():
             rid_counter += 1
     write_pdb(ASSETS / "fig4a_neighbors.pdb", nb_recs)
 
-    # Export all 66 frozen self-open rays (3 surviving + 63 neighbor-blocked)
     rays = []
     for bi_idx, b_global in enumerate(A_beads):
         b_pos = tgt_loc[b_global]
@@ -475,15 +418,11 @@ def extract_fig4a_frozen_probe():
                 ))
     assert len(rays) == 66 and sum(r["survives_all"] for r in rays) == 3
 
-    # Also export ONE real frozen rigid WFD probe (from trial surv_items[0]) oriented cleanly in its own inset frame!
     _, di0 = surv_items[0]
     anc0 = int(anchors_15[di0])
-    # r_15[di0] has bead index 0 = anchor bead anc0, then (anc0+k)%12
-    # Restore canonical 0..11 bead ordering shifted so anchor sits at origin
     probe_canon = np.zeros((12, 3), dtype=np.float64)
     for k in range(12):
         probe_canon[(anc0 + k) % 12] = r_15[di0, k]
-    # Rotate probe nicely so its approach direction (0,0,0)->(-1,0,0) runs horizontally left-to-right!
     u_pr = u_15[di0]
     p_ex = u_pr / np.linalg.norm(u_pr)
     p_tmp = probe_canon[11] - probe_canon[0]
@@ -492,7 +431,6 @@ def extract_fig4a_frozen_probe():
     p_ez = np.cross(p_ex, p_ey)
     R_pr = np.stack([p_ex, p_ey, p_ez], axis=0)
     pr_rot = probe_canon @ R_pr.T
-    # Mark anchor bead distinctly with bfac=99.0!
     pr_recs = [(bead_names[i], bead_res[i], "P", bead_rid[i], pr_rot[i], 99.0 if i == anc0 else bead_bfac[i], "C") for i in range(12)]
     write_pdb(ASSETS / "fig4a_probe_inset.pdb", pr_recs)
 
@@ -509,10 +447,6 @@ def extract_fig4a_frozen_probe():
     (ASSETS / "fig4a_rays.json").write_text(json.dumps(meta4a, indent=2) + "\n")
 
 
-# ---------------------------------------------------------------------------
-# 3. Figure 7b: Verified Section S18 160 ns triad (unchanged exact coordinates,
-#    checked to 4 decimals against s18_160ns_dual_check.json)
-# ---------------------------------------------------------------------------
 def extract_fig7b_triad(manifest):
     s18_row = next(r for r in manifest
                    if r["system"] == "KWW/WKW" and r["config"] == "AA-F"

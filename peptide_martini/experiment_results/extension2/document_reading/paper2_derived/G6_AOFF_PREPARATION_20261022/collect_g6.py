@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Finite G6 small-result collector; remote read-only, standard library only."""
+"""Collect the small result files of the G6 runs from the compute node."""
 import argparse
 import base64
 from datetime import datetime, timezone
@@ -56,7 +56,6 @@ def candidate_identity():
 
 
 def fetch():
-    # All names are fixed here. Never inspect trajectories, arrays, arbitrary globs, or other nodes.
     script = r'''
 import base64, datetime, hashlib, json, pathlib
 root=pathlib.Path(ROOT).resolve()
@@ -150,7 +149,6 @@ def validate_run(rid, records, raw):
         row['issues'].append('small_source_or_graph_status')
         row['state'] = 'NOT_ACCEPTED_SNAPSHOT'
         return row
-    # Preserve run-level values as emitted. Do not derive ratios, paired effects, or scientific PASS.
     try:
         row['windows'] = {w: dict(basic=basic['base_layers'][w]['run_mean'],
             partner_counts=basic['partner_count_layers'][w]['run_mean'],

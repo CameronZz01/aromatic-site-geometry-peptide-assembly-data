@@ -1,4 +1,4 @@
-"""Bounded saved-array E2-C400 closure, with no MD or trajectory decoding."""
+"""Combine the free WFD and WDF runs (AA-C, 400 ns) from saved arrays."""
 from __future__ import annotations
 
 import ast

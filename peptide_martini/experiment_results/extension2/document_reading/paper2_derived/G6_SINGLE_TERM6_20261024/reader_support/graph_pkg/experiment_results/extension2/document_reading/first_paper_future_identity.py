@@ -1,21 +1,4 @@
-"""Future run/frame identity and a thin adapter to the original run statistics.
-
-No historical production gate is patched or impersonated. Names below describe
-new analysis specifications, NOT permission to make trajectories or read parents.
-The caller binds actual production receipts, TPR, seeds, segments and null bytes.
-In particular continuation8 must additionally pass validate_parent_binding().
-
-Sampling is exactly 500 + 1000*i ps; endpoints such as 0/600000 are not invented
-observations. Physical segments and their clock offsets are independent of the
-four 300 ns statistical windows. Duration is never part of independent run ID.
-
-Statistics: original PM main-only F5/F10; later windows use the frozen joint-F5
-kernel on the history ending at THAT window, never subsequent observations.
-The original six-block run reducer consumes a private time-coordinate projection
-only. Public identities/windows remain real; projected rows are never published
-as main-window measurements. No ICC/bootstrap, changed thresholds, mass mapping,
-geometry calculation, graph calculation or scientific admission is performed.
-"""
+"""Run and frame identities, passed to the run statistics."""
 from __future__ import annotations
 
 from collections import Counter
@@ -165,7 +148,6 @@ def _validate_segments(segments, duration):
 def make_spec(*, cohort_id, cohort_kind, pipeline, condition, sequence, replicate,
               seed_namespace, seed_manifest_sha256, cohort_sequences=None,
               duration_ps=600000, segments=None, replicate_labels=None, parent_run_id=None):
-    """Construct explicit identity metadata; never infer a physical production locator."""
     original, models = _metadata()
     require(_identifier(cohort_id) and cohort_kind in KINDS, "cohort_id_or_kind_invalid")
     require(pipeline in models and condition in ("low", "high"), "pipeline_or_condition_invalid")
@@ -238,12 +220,6 @@ def validate_spec(spec):
 
 
 def validate_parent_binding(spec, parent_identity):
-    """Caller projects this from independently byte-bound parent receipts, never from spec itself.
-
-    Required fields: run_id, pipeline, arm, condition, sequence, replicate,
-    n_molecules, seed_namespace, seed_manifest_sha256. Extra receipt fields may
-    stay present. Byte authentication remains the reader's separate responsibility.
-    """
     spec = validate_spec(spec)
     require(spec["cohort_kind"] == "continuation8", "parent_binding_only_for_continuation8")
     require(type(parent_identity) is dict, "parent_identity_not_dict")
@@ -259,7 +235,6 @@ def validate_parent_binding(spec, parent_identity):
 
 
 def validate_batch_specs(specs):
-    """Reject duplicate independent sampling and accidental new-cohort seed namespace reuse."""
     checked = [validate_spec(spec) for spec in specs]
     require(bool(checked) and len({s["run_id"] for s in checked}) == len(checked),
             "batch_duplicate_or_empty_run_ids")
@@ -346,13 +321,6 @@ def _ordered_observations(rows, spec, representations):
 
 
 def summarize_observations(rows, *, spec):
-    """Real run-only adaptation; no old arm alias, simulated production seal or new statistic.
-
-    Each row: identity, state_raw, component_is_finite, n_molecules (selected
-    finite object), representations={original four names: {measurement_computable,
-    kappa2}}, optional technical_reason. Geometry/null/source admission belongs
-    to the upstream reader. Compact output retains every state and every window.
-    """
     spec = validate_spec(spec)
     PM, MM, FROZEN, RF, REDUCER = _kernels()
     representations = tuple(PM.REPRESENTATION_MAP.values())
@@ -402,8 +370,6 @@ def summarize_observations(rows, *, spec):
                 eligible = (row["component_is_finite"] and row["n_molecules"] >= MM.ANALYSIS_MIN_MOLECULES
                             and shape["measurement_computable"])
                 gate = state == "F" and f5 and eligible
-                # A private coordinate projection, exactly the strategy of wp2_late_arm;
-                # never export these rows or rewrite public analysis_window/real time.
                 projected.append({"layer": "main", "is_qc": False, "representation": rep,
                                   "system_topology_state_raw": state, "persistent_F_5ns": f5,
                                   "persistent_F_10ns": f10, "largest_component_is_finite": row["component_is_finite"],

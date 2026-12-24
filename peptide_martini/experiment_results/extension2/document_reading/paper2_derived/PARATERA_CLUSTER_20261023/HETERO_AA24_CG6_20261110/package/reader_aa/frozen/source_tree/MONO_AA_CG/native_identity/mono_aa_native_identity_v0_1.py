@@ -1,14 +1,4 @@
-"""Bound native-identity input contract for the 12 captured AA contexts.
-
-This module deliberately stops before AA preparation.  It reads only identity
-columns from the captured GRO/topology files and named atom inventories from
-the already captured force-field sources.  Coordinates, charges, masses and
-scientific observables are outside this contract.
-
-The contract is intentionally configuration- and residue-position-specific:
-Amber NRES/CRES names are never inferred by stripping an N/C prefix, and the
-CHARMM OT1/OT2 pair is kept unresolved with respect to canonical O/OXT.
-"""
+"""Check the identity of the 12 atomistic input sets."""
 
 from __future__ import annotations
 
@@ -29,7 +19,6 @@ SEQUENCES = ("KFF", "FKF", "FFK", "KWW", "WKW", "WWK")
 CONFIGURATIONS = ("AA-C", "AA-F")
 RESNAME = {"K": "LYS", "F": "PHE", "W": "TRP"}
 
-# This matrix is a source-backed identity table, not a general prefix rule.
 AMBER_NATIVE_RESNAME = {
     (1, "K"): "NLYS",
     (1, "F"): "NPHE",
@@ -72,7 +61,7 @@ EXPECTED_SOURCE_SHA256 = {
 
 
 class NativeIdentityError(RuntimeError):
-    """The captured identity input is not the exact bound 12-context set."""
+    pass
 
 
 def _sha256(data: bytes) -> str:
@@ -534,8 +523,6 @@ def _validate_contract_bytes(data: bytes, root: Path) -> dict[str, Any]:
 
 
 def validate_contract_bytes(data: bytes) -> dict[str, Any]:
-    """Validate exact contract bytes against the fixed local 12-context inputs."""
-
     return _validate_contract_bytes(data, BASE)
 
 
@@ -545,8 +532,6 @@ def load_validated_contract() -> dict[str, Any]:
 
 
 def native_identity_for(configuration: str, sequence: str) -> dict[str, Any]:
-    """Return one validated context; this grants no preparation authority."""
-
     contract = load_validated_contract()
     matches = [
         row
@@ -576,8 +561,6 @@ def native_identity_for(configuration: str, sequence: str) -> dict[str, Any]:
 
 
 def heavy_projection_for(configuration: str, sequence: str) -> dict[str, Any]:
-    """Expose proven heavy rows and unresolved pairs without guessing aliases."""
-
     context = native_identity_for(configuration, sequence)
     proven = [
         {

@@ -1,4 +1,4 @@
-"""Track two labelled sets, not rank identities. All probabilities descriptive, windows never crossed."""
+"""Follow two labelled sets of peptides through time (descriptive; windows are not crossed)."""
 from extract_graphs import *
 import itertools
 import pandas as pd
@@ -31,7 +31,6 @@ def get_frames(run,phase,bit):
         a.append(arm)
     return a
 def co(lab,a,b):
-    """≥80% from each old component in one now, independently of shared nodes' contact."""
     j=np.bincount(lab[a]);q=j.argmax()
     return int(5*j[q]>=4*len(a) and 5*np.sum(lab[b]==q)>=4*len(b))
 def cross(z,left,right):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Thin single-run read interface; invoke within an authorized compute allocation."""
+"""Read one run of the 32-peptide boxes."""
 import argparse
 import json
 from pathlib import Path

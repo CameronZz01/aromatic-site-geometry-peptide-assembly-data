@@ -1,29 +1,7 @@
 #!/usr/bin/env python3
-"""v0.22.10: how the layout classes of the 200-peptide experiments respond to modifying the target at
-each setting of its 199 neighbours, and how the two responses differ at matched starts (post hoc).
+"""Response of the contact layouts to modifying the target at each setting of its 199 neighbours (post hoc).
 
-No trajectory is read. Inputs: the signed integer layout counts behind Table S4a (loaded and pinned by
-v0229_n200_site_use.py) and, for Table S53 only, three accepted tables of the earlier four-cell reads
-(pinned below).
-
-What is counted. A record is the designated target and one of its 199 neighbours (the partner) with at
-least one edge at one of 299 sampled times of a window. A share is a class count divided by the records
-of that run, in percent; "per sampled time" divides the count by 299 instead. A batch value is the equal
-mean of its three runs. The four arms of a start share its initial coordinates.
-
-    response      = arm with the target modified - arm with the target unmodified, at one setting of the
-                    neighbours (unmodified: Target only - Neither; modified: Both - Neighbours only)
-    separated     = the three run values of one arm all lie above, or all below, those of the other
-                    (the three matched-start differences then share one sign); a description of three
-                    runs per arm, not an interval estimate. The article reserves "resolved" for a paired
-                    95% interval that excludes zero; where both are quoted they are named separately.
-    difference of responses = response with modified neighbours - response with unmodified neighbours,
-                    start by start; separated when the three responses at one setting all lie above, or
-                    all below, those at the other
-
-    python3 -I -B tables/v02210_target_response.py                 write the tables and the long TSV
-    python3 -I -B tables/v02210_target_response.py --check         compare the article and the SI with the counts
-    python3 -I -B tables/v02210_target_response.py --cross-check   compare with the separately written audit tables
+Usage: python v02210_target_response.py [--check | --cross-check]
 """
 import csv
 import hashlib
@@ -32,7 +10,7 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import v0229_n200_site_use as base          # noqa: E402  (pins and loads the signed counts; Table S4a)
+import v0229_n200_site_use as base
 
 PAPER = HERE.parent
 SEQS = ("WFD", "KWW")
@@ -47,7 +25,7 @@ T975_DF5 = 2.5705818366147395
 DERIVED = next(p / "peptide_martini/experiment_results/extension2/document_reading/paper2_derived" for p in PAPER.parents
                if (p / "peptide_martini/experiment_results/extension2/document_reading/paper2_derived").is_dir())
 KWW_READ = "THREE_NODE_NEXT_STAGE_20261025/G4_N200_FOURCELL/BJ4_EXECUTION_20261028/UNIFORM_RESET25_20261103"
-EARLIER = {   # accepted tables of the earlier reads, pinned
+EARLIER = {
     KWW_READ + "/READ_20261104/INTEGRATION/PAIRED_RESPONSE_SUMMARY.tsv":
         "03eecb79dbf1db34cf5a2f17895a2701718f41db8eabece7bed93218b85b8f83",
     "BJ5_ORIGINAL_AAF4_20261029/WFD_EXECUTION_20261101/NUMERICAL_RECHECK_20261101/ATOMCOUNT_RECOVERY_20261101/"
@@ -58,10 +36,9 @@ EARLIER = {   # accepted tables of the earlier reads, pinned
 }
 
 
-# ---------------------------------------------------------------------------------------------- numbers
 def value(seq, arm, box, key, basis="share", window="primary"):
     r = RUNS[window][seq, arm, box]
-    if key == "E1":      # one-edge contacts: the remainder of the four exclusive multi-edge classes
+    if key == "E1":
         return 100 * (1 - sum(r[k] for k in EXCLUSIVE)) if basis == "share" else r["REC"] - sum(r[k + "_t"] for k in EXCLUSIVE)
     return 100 * r[key] if basis == "share" else r[key + "_t"]
 
@@ -80,7 +57,6 @@ def separated(first, second):
 
 
 def describe(seq, hi, lo, key, basis="share", window="primary"):
-    """Arm hi minus arm lo, per batch: mean of the three matched-start differences, how many share its sign, separated."""
     out = {}
     for batch in BATCHES:
         h = [value(seq, hi, box, key, basis, window) for box in base.BOXES[batch]]
@@ -121,7 +97,6 @@ def t_interval(values):
     return mean, mean - half, mean + half
 
 
-# ------------------------------------------------------------------------------------------- formatting
 def sg(v, digits=1):
     return f"{v:+.{digits}f}".replace("-", "−")
 
@@ -140,7 +115,6 @@ def pair(cells, digits):
     return " / ".join(marked(c, digits) for c in cells)
 
 
-# ----------------------------------------------------------------------------------------------- tables
 S50_KEYS = ("T21", "DIS", "E34", "M", "X2")
 
 
@@ -186,7 +160,6 @@ def table_s52():
 
 
 def earlier():
-    """The two earlier readouts, by sequence and by the setting of the side held fixed: six matched-start differences."""
     def pinned(rel):
         raw = (DERIVED / rel).read_bytes()
         assert hashlib.sha256(raw).hexdigest() == EARLIER[rel], rel
@@ -219,9 +192,7 @@ def table_s53():
     return "\n".join(rows)
 
 
-# ------------------------------------------------------------------------------------------------- text
 def numbers():
-    """Every number of the new text, formatted, with the qualitative statements asserted."""
     n = {}
     u, m = "unmodified", "modified"
     tr = lambda key, setting, **kw: four(target_response, setting, key, **kw)
@@ -233,15 +204,14 @@ def numbers():
     x2 = tr("X2", u) + tr("X2", m)
     assert all(resolved(x2)) and all(v > 0 for v in starts(x2))
     n["x2"] = size(mean(x2))
-    # the class in which only the target uses two sites
     t_u, t_m = tr("T21", u), tr("T21", m)
     assert all(resolved(t_u + t_m)) and all(v > 0 for v in starts(t_u + t_m))
     n["t21_u"], n["t21_m"] = size(mean(t_u)), size(mean(t_m))
-    assert all(a["mean"] > b["mean"] for a, b in zip(t_u, tr("X2", u)))          # gained more than X2 itself
+    assert all(a["mean"] > b["mean"] for a, b in zip(t_u, tr("X2", u)))  # gained more than X2 itself
     # M at each setting
     m_u, m_m = tr("M", u), tr("M", m)
     assert all(v < 0 for v in mean(m_u)) and resolved(m_u) == [True, True, False, False]
-    assert resolved(tr("M", u, basis="per time")) == [True, True, False, False]      # the same per sampled time
+    assert resolved(tr("M", u, basis="per time")) == [True, True, False, False]  # the same per sampled time
     assert all(resolved(m_m)) and all(v > 0 for v in starts(m_m))
     n["m_wfd_a"], n["m_wfd_b"], n["m_kww_a"], n["m_kww_b"] = (sg(v) for v in mean(m_u))
     n["m_m"] = size(mean(m_m))
@@ -250,11 +220,11 @@ def numbers():
     assert list(odd) == ["A3"]
     n["kww_a3"] = sg(odd["A3"], 2)
     mu, lo, hi = t_interval(starts(m_u[2:]))
-    assert lo < 0 < hi                                   # KWW: the six-start paired 95% interval contains zero
+    assert lo < 0 < hi  # KWW: the six-start paired 95% interval contains zero
     n["m_kww_mean"] = sg(mu)
     n["m_kww_t"] = f"{sg(lo)} to {sg(hi)}"
     mu, lo, hi = t_interval(starts(m_u[:2]))
-    assert hi < 0                                        # WFD: it lies below zero; the two rules give one verdict per sequence
+    assert hi < 0
     n["m_wfd_mean"] = sg(mu)
     n["m_wfd_t"] = f"{sg(lo)} to {sg(hi)}"
     share = [100 * a["mean"] / b["mean"] for a, b in zip(m_m, tr("X2", m))]
@@ -275,7 +245,6 @@ def numbers():
             for box, v in zip(base.BOXES[b], c["starts"]) if v <= 0]
     assert [d[:2] for d in down] == [("KWW", "A1"), ("KWW", "B1")] and all(v > 0 for v in starts(e_m))
     n["e34_down"] = f"A1, {sg(down[0][2], 2)}; B1, {sg(down[1][2], 2)} points"
-    # denominators
     for key in S50_KEYS:
         for setting in (u, m):
             assert all((a > 0) == (b > 0) for a, b in zip(mean(tr(key, setting)), mean(tr(key, setting, basis="per time")))), key
@@ -291,7 +260,7 @@ def numbers():
     assert resolved(y_u) == [True, True, True, False] and resolved(y_m) == [False, False, True, False]
     n["y2_u"] = f"WFD {pair(y_u[:2], 1)}; KWW {pair(y_u[2:], 1)}"
     n["y2_m"] = f"WFD {pair(y_m[:2], 2)}; KWW {pair(y_m[2:], 2)}"
-    for cells_y, cells_d in zip(y_u, tr("DIS", u)):      # the fall of Y2 is no larger than that of the two-disjoint class plus P12
+    for cells_y, cells_d in zip(y_u, tr("DIS", u)):
         assert cells_d["mean"] < 0 and cells_y["mean"] < 0
     y_t = tr("Y2", m, basis="per time")
     assert resolved(y_t) == [True, False, False, False]
@@ -321,7 +290,7 @@ def numbers():
     assert resolved(d_x_t) == [True, False, False, False]
     n["did_x_wfd_a_t"] = sg(d_x_t[0]["mean"], 2)
     lev = [level(s, "Both", b, "X2") - level(s, "Target only", b, "X2") for s in SEQS for b in BATCHES]
-    assert all(v > 0 for v in lev) and f"{min(lev):.1f}–{max(lev):.1f}" == "0.4–6.4"     # the level contrast of the preceding SI paragraph
+    assert all(v > 0 for v in lev) and f"{min(lev):.1f}–{max(lev):.1f}" == "0.4–6.4"
     for seq, cells in (("wfd", d_x[:2]), ("kww", d_x[2:])):
         lo, hi = t_interval(starts(cells))[1:]
         n[f"did_x_t_{seq}"] = f"{sg(lo)} to {sg(hi)}"
@@ -339,7 +308,6 @@ def numbers():
     assert all(resolved(nb_mod)) and resolved(nb_un) == [False, False, False, True]
     n["nb_mod"] = size(mean(nb_mod))
     n["nb_un_wfd"], n["nb_un_kww"] = " / ".join(sg(c["mean"]) for c in nb_un[:2]), " / ".join(sg(c["mean"]) for c in nb_un[2:])
-    # ratio scale
     ratio = {s: {box: value(seq, SETTINGS[s][0], box, "M") / value(seq, SETTINGS[s][1], box, "M") for seq in SEQS for box in STARTS}
              for s in (u, m)}
     per_seq = lambda s, seq: [value(seq, SETTINGS[s][0], box, "M") / value(seq, SETTINGS[s][1], box, "M") for box in STARTS]
@@ -361,24 +329,20 @@ def numbers():
     assert sep == 2
     n["e34_base_m"] = size([level(s, "Neighbours only", b, "E34") for s in SEQS for b in BATCHES])
     n["e34_base_u"] = size([level(s, "Neither", b, "E34") for s in SEQS for b in BATCHES])
-    # late window
     late_u, late_m = tr("M", u, window="late"), tr("M", m, window="late")
     assert resolved(late_u) == [True, True, True, False] and all(resolved(late_m)) and all(v > 0 for v in mean(late_m))
     n["late_u_res"] = ", ".join(sg(c["mean"]) for c in late_u[:3]).replace(", " + sg(late_u[2]["mean"]), " and " + sg(late_u[2]["mean"]))
     n["late_u_kww_b"], n["late_m"] = sg(late_u[3]["mean"]), size(mean(late_m))
     late_d = four(difference, "M", window="late")
     n["late_did_wfd"], n["late_did_kww"] = " / ".join(sg(c["mean"]) for c in late_d[:2]), " / ".join(sg(c["mean"]) for c in late_d[2:])
-    # WFD batch A carries the upper ends
     n["m_u_top"], n["m_u_rest"] = f"{-mean(m_u)[0]:.1f}", size(mean(m_u)[1:])
     n["did_top"], n["did_rest"] = f"{mean(d_m_)[0]:.1f}", size(mean(d_m_)[1:])
     assert mean(d_m_)[0] == max(mean(d_m_))
-    # the note on the product of two batch means (Table S4a)
     shown_share = round(100 * base.mean("KWW", "Both", "B", "X2"), 1)
     shown_rec = round(base.mean("KWW", "Both", "B", "REC"), 2)
     n["product"] = f"{shown_share:.1f}% × {shown_rec:.2f} = {shown_share * shown_rec / 100:.2f}"
     n["by_run"] = f"{base.mean('KWW', 'Both', 'B', 'X2_t'):.2f}"
     assert n["product"].endswith("3.15") and n["by_run"] == "3.12"
-    # the earlier readouts
     share, keep = earlier()
     means_o = [sum(v) / 6 for v in share.values()]
     means_k = [sum(v) / 6 for v in keep.values()]
@@ -573,7 +537,6 @@ def si_block():
     ])
 
 
-# ---------------------------------------------------------------------------------------------- outputs
 ABSENT = {"manuscript.md": ("KWW gave the same contrast", "Does counting all joint contacts", "on its 199 partners", "0.199–0.231",
                             "0.036–0.226", "from 16.0% to 5.3%"),
           "supporting_information.md": ("multiplied by a percentage", "Target/background", "moved in opposite directions in both sequences and both batches. Three-",
@@ -603,7 +566,6 @@ def check():
 
 
 def cross_check():
-    """Against the audit tables written separately (other code, same signed counts)."""
     folder = next(p / "paper2_figure6a_target_response_audit_20261208" for p in PAPER.parents if (p / "paper2_figure6a_target_response_audit_20261208").is_dir())
     rows = list(csv.DictReader((folder / "AUDIT_TABLES.tsv").open(), delimiter="\t"))
     seen = 0

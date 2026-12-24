@@ -3526,17 +3526,17 @@
   "source_pins": [
     {
       "path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/G1_HIGH_AOFF_R_READ_20261018/GRAPH_PREPARATION_20261019/g1_graph_read.py",
-      "sha256": "aa780b26704f0ad6c4a6924231f2dd3ff7855d8b0dea1458e9276f70a4db9525",
-      "size": 16837
+      "sha256": "1345c2193fa3051ce1a36ab24b5d4bb74c60e6e7a2621a22d7d21cb6a4d9ca76",
+      "size": 16360
     },
     {
       "path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/G1_HIGH_AOFF_R_READ_20261018/GRAPH_PREPARATION_20261019/g1_graph_audit.py",
-      "sha256": "ac84d1dfb06edf8ae045e38354ecb93774c827cfbd93b68041361c81d6f41b78",
-      "size": 4539
+      "sha256": "baa0d7f6fa0d1509bb8b6b2f8ee2d6d923c810f420dd51693c79a806a9580346",
+      "size": 4526
     },
     {
       "path": "<project>/peptide_martini/experiment_results/extension2/document_reading/paper2_derived/G1_HIGH_AOFF_R_READ_20261018/GRAPH_PREPARATION_20261019/ASSETS.json",
-      "sha256": "e69a2d9a1c511e77aaeb23190c091970c50f013f00ebe60ad1a4284e8bb71c06",
+      "sha256": "fee8770e8dd1b731c6de4fb2c365fc8491ebffd422f410fef67e81c1b7722de6",
       "size": 97021
     },
     {

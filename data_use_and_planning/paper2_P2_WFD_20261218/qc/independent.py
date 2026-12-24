@@ -1,8 +1,4 @@
-"""Offline P2a cross-check. No imports of the primary reader, no assembly observables.
-
-python3 -B independent.py --self-test
-python3 -B independent.py --root DIR --geometry DIR/geometry.json --out DIR
-"""
+"""Check the geometry of the WFD runs with separate code."""
 import argparse
 import hashlib
 import json
@@ -29,8 +25,6 @@ def require(value, message):
         raise ValueError(message)
 
 
-# Exact P1 functions archived here to keep offline replay independent of workspace layout.
-# frozen_counts_source.py:75-97
 def site_center_distances(xyz, box, n_molecules, site_counts):
     """Distance between the two aromatic residues' equal-weight site centres within each peptide."""
     n = int(n_molecules); s0, s1 = (int(site_counts[0]), int(site_counts[1])); total = s0 + s1
@@ -56,7 +50,6 @@ def site_center_distances(xyz, box, n_molecules, site_counts):
     return distances
 
 
-# org_arrays_extract.py:98-108
 def dihedrals_deg(np, per, box, quads):
     out = np.empty((per.shape[0], len(quads)), dtype=np.float64)
     for q, (i, j, k, l) in enumerate(quads):
@@ -71,8 +64,6 @@ def dihedrals_deg(np, per, box, quads):
 
 
 def measure(per, lengths):
-    # Reconstruct F13 with W atom 4 (TRP SC3, zero-mass) as the periodic origin.
-    # This is independent of the P1 five-site averaging route below.
     def relative(indices):
         delta = per[:, indices] - per[:, 3:4]
         return delta - np.floor(delta / lengths + .5) * lengths
@@ -134,7 +125,6 @@ def summarize(d, phi, limits, rest):
                           ("radial_force", "kj_mol_nm", force)):
         harmonic[f"{name}_mean_{unit}"] = float(x.mean())
         harmonic[f"{name}_p99_{unit}"] = float(np.percentile(x, 99))
-    # The closed +/-30-degree interval straddles the angular seam.
     angle_in = (phi >= 162.3) | (phi <= -137.7)
     return dict(frames=d.shape[0], n_peptide_frames=d.size, d_mean_nm=float(d.mean()),
                 d_quantiles_nm=np.percentile(d, np.array(Q)*100).tolist(),
@@ -171,7 +161,6 @@ def discrepancy(d4, d5, w4_error):
 
 
 def check(actual, expected, where, diagnostics):
-    """Exact counts, absolute tolerance only for floating-point summaries."""
     if isinstance(actual, dict) and isinstance(expected, dict):
         if set(actual) != set(expected):
             diagnostics["mismatch"].append(where + ": different fields")
@@ -269,8 +258,6 @@ def self_test():
         xtc = Path(tmp) / "synthetic.xtc"
         box = np.diag([12., 14., 16.]).astype("f")
         x = np.zeros((600, 12, 3))
-        # Before compression, W4 exactly matches the COM of its four 36-unit supports.
-        # Rounding to .001 nm moves its x coordinate relative to the recorded supports.
         x[:, 1:6, 0] = [.0002, .0008, .00049, .0002, .00076]
         x[:, 1:6, 1] = .3
         x[:, 6:10, 0] = [.8, .8, .9, .7]

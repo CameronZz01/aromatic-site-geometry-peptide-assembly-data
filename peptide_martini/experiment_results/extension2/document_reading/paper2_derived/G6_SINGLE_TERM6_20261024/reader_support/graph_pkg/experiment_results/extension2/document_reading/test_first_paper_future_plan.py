@@ -1,4 +1,4 @@
-"""Synthetic manifests and files only; never read real trajectories or execute a reader."""
+"""Tests of first_paper_future_plan.py."""
 from contextlib import redirect_stderr, redirect_stdout
 from copy import deepcopy
 import io
@@ -153,7 +153,6 @@ class FuturePlanTests(unittest.TestCase):
         first = self.render()
         with self.assertRaisesRegex(P.PlanError, "duplicate"):
             P.merge_plans([first, first])
-        # Preserve first job's bound spec/binding bytes while rendering another run.
         self.spec_file = self.root / "spec_s8.json"
         self.binding_file = self.root / "bindings_s8.json"
         self.reset_spec("s8")

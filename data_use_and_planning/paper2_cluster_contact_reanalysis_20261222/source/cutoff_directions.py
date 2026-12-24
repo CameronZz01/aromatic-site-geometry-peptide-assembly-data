@@ -1,6 +1,4 @@
-"""The 23 comparisons of directions.py at contact cutoffs of 0.55, 0.60 and 0.65 nm, all counted from the archived 1 ns frames.
-
-Writes data/cutoff_directions.tsv and prints, for each cutoff, how often every local measure follows the largest cluster."""
+"""The 23 comparisons of directions.py at contact cutoffs of 0.55, 0.60 and 0.65 nm."""
 import csv
 import numpy as np
 import directions as D, holding as H

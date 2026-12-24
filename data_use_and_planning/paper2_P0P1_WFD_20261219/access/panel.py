@@ -1,4 +1,4 @@
-"""Post-read robustness check: different conformers, directions and poses."""
+"""Probe access for other probe conformers, directions and poses (post hoc)."""
 import probe as p
 from probe import *
 from check import check
@@ -8,7 +8,6 @@ if __name__=='__main__':
         p.data=dict(zip(arms_order,pool.map(readarm,arms_order)))
         x,L=p.data['s1_k5_N'][0]
         u,r=patterns(p.data)[0]
-        # Explicitly cover successful peptide sweeps at the most restrictive threshold.
         y=probe(x,L,T,u,r)
         z=np.argwhere(y[...,3]==3)
         need(len(z)>=24,'positive tests')
@@ -17,8 +16,6 @@ if __name__=='__main__':
             check(x,L,T[i:i+1],u[j:j+1],r[j:j+1])
             cases.append((int(T[i]),int(j)))
         record(Q/'positive.json',dict(cases=cases,sample='s1_k5_N, first 24 successful WFD placements at 0.45 in j=0, zero-based target & trial',agreement='exact',kernel=sha(Q/'sweep.dylib'),source=sha(Q/'panel.py')))
-        # Swap in peptide 3 & 4 from 340.5 ns; rotate the direction
-        # panel, and independently rotate each complete probe pose.
         other={a:[(rows[-1][0][24:48],rows[-1][1])] for a,rows in p.data.items()}
         rng=np.random.default_rng(261220)
         p.pat=[(Rotation.random(random_state=rng).apply(u),r@Rotation.random(48,random_state=rng).as_matrix()) for u,r in patterns(other)]

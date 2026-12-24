@@ -1,12 +1,5 @@
 #!/usr/bin/env python3
-"""Layout analysis counts (definitions in READING_NOTE_v2.md, fixed before computation). CG and AA share the layout definitions and counting code.
-
-Per run × window × lag: T05[old layout 16, d bin 42, O bin 6, new layout 16] (primary grid) and T10[old layout 16, d bin 22, new layout 16] (sensitivity grid).
-Old layout code = T1P1·1 + T1P2·2 + T2P1·4 + T2P2·8. O bin = min(4, ⌊5I/U⌋), U=0 is bin 5 (occurs only at starts without contact).
-Stops at any regression mismatch; COUNTS.npz is written only after passing: the folded 4×4 per time pair equals the signed-off state_transitions; I, U restored from the layouts equal the saved values;
-P_shared equals the signed-off p(shared→shared); the sum of the nine entry proportions equals the signed-off p(single-site→shared).
-Reads only signed-off small files; does not read trajectories or run MD. Usage: python3 -B -I layout_count.py (output written exclusively)
-"""
+"""Counts of contact layouts at the two ends of a time lag, per run, window and lag."""
 import csv
 import hashlib
 import importlib.util
@@ -29,8 +22,8 @@ PIN = dict(NOTE='c64e54d18377734691d2fd6044cdb72fe4203c258b103bfcd12d743fa381b8b
            CG_OPP_ROOT='8179422c53c40bfddae13c4b10b717b109fc2e6aef526571921200e342787d8a',
            ROOT22='e90640823ef6409184a921ed8f43095b52c97bba618eb67ea11b5618064d8929',
            ROOT2='97641973b708ae2fe333fc4632fedaa2411d1dc84045877774e47a0052f3e3ec',
-           COMMON='858d6c26de241e898868688c274ef660b0c488858e595005549c657f4624c243',
-           BIN='3498379738871f0ffa443ae3f87f2f63a919a2ea14607172688e6af897ce978f')
+           COMMON='9122da61a61c87c23ee374a66fc2acaba59757c9a8e84c7ec1f7cd5059ce20c1',
+           BIN='716e2fda4e46215f8f54bb4c7d4d5c4f8eec2f1383a3fef3c615984b11a64138')
 F13 = ['d', 'phi_a', 'phi_b', 'theta_BBB', 'n1', 'n2', 'I_site', 'U', 'A', 'O', 'n1_only', 'n2_only', 'random_E_Jaccard']
 LAGS = {'tau1000ps': 1000, 'tau10000ps': 10000}
 ND05, ND10, NO = 42, 22, 6
@@ -70,7 +63,6 @@ def load_bins():
 
 
 def tally(rid, L, D05, D10, OB, to_all, tn_all, tr_all, idx_old, step, windows, npairs, lag, expected):
-    """L, D05, D10, OB have the same shape (frame, record); returns T05, T10 of the two windows at this lag."""
     out = {}
     for win, (lo, hi) in windows.items():
         sel = (to_all >= lo) & (tn_all <= hi)

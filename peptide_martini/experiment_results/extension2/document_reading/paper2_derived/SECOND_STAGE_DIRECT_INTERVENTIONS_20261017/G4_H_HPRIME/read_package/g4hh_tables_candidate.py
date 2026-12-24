@@ -1,4 +1,4 @@
-"""Four-arm raw linear responses; no significance, equivalence or new PASS class."""
+"""Responses of the four arms to removing one or both dihedrals."""
 import math
 STARTS=('slo1','slo2','slo3');ARMS=('A','H','HPRIME','OFF')
 COUNT_NAMES={'n1':'site1_partner_count_sum','n2':'site2_partner_count_sum','I_site':'site_shared_partner_count_sum','S_count':'site_partner_incidence_sum'}
@@ -18,7 +18,6 @@ def summary(v):
  if len(v)!=3 or any(x is None for x in v):return {'status':'UNAVAILABLE_NOT_THREE_STARTS','n_available':sum(x is not None for x in v),'mean':None}
  return {'status':'DESCRIPTIVE_THREE_STARTS','n_available':3,'values':v,'mean':math.fsum(v)/3,'min':min(v),'max':max(v),'directions':[1 if x>0 else -1 if x<0 else 0 for x in v]}
 def build_tables(new_records,old_records):
- """Inputs are accepted existing sources plus source-bound new raw readouts."""
  allowed={f'KWW_{s}_{a}'for s in STARTS for a in ('H','HPRIME')}
  if not set(new_records)<=allowed:raise ValueError('new_run_outside_exact_six')
  if set(old_records)!={f'{seq}_{s}_{a}'for s in STARTS for seq in ('KWW','WKW')for a in ('A','OFF')}:raise ValueError('old_reference_not_exact_12')

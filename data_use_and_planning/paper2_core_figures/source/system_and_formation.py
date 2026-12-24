@@ -1,12 +1,5 @@
 #!/usr/bin/env python3
-"""Chemistry and matched-frame plates for Paper 2. No trajectory decoding.
-
-The chemistry plate states a common tripeptide backbone and explicit residue
-side groups. The 32 markers in its box are counts, not Cartesian coordinates.
-The CG plate uses all A, H and OFF arms at 150.5 ns for the available matched
-start-2 time-series frames, fixing IDs/times by inventory before inspecting any
-image. Those scenes are already present and independently graph-validated.
-"""
+"""Panels showing the peptide chemistry and matched simulation frames."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -131,8 +124,6 @@ def draw_phenyl(ax, x, y):
 
 
 def draw_indole(ax, x, y):
-    # Indol-3-ylmethyl. Shared bond is between 3a and 7a; side group is
-    # linked to C3 (not N1). Single and double lines encode connectivity only.
     p5 = [(x-.12,y+.19),(x-.40,y+.28),(x-.56,y+.04),
           (x-.40,y-.20),(x-.12,y-.16)]
     p6 = [p5[0],(x+.14,y+.34),(x+.40,y+.19),(x+.40,y-.16),(x+.14,y-.31),p5[4]]
@@ -222,7 +213,7 @@ def chemistry():
 def matched_scenes():
     index=ROOT/"build"
     manifest_path=MORPHO/"MANIFEST.json"
-    assert sha(manifest_path)=="d385bb42c03834a1fab6c2cefd2603ac82a0a3552dfe0d272ce552b7bbbbce85"
+    assert sha(manifest_path)=="41b0a13ead558da8b2303dcb1327a03cc23916468e84419f0941077268735fe6"
     with manifest_path.open() as f:
         manifest=json.load(f)
     renderer=MORPHO/"scripts/render_scene.py"

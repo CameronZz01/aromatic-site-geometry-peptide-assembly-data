@@ -1,20 +1,5 @@
 #!/usr/bin/env python3
-"""Render frozen C directions and D1 same-target errors, without trajectory reads.
-
-Outputs: build/03_transfer.svg (live text) and build/03_transfer.png.
-Scientific contract:
-  A/B: all 24 natural-mixture primary-window observations, separate compositions;
-       original configuration and joint-rule labels, never a pooled vote.
-  C/D: saved D1 RMSE against the SAME support-restricted observation per group;
-       primary and shifted windows remain separate. Six starts, no new intervals.
-  P2 emphasis/scoring is post hoc. P3 uses realized intervention contact populations;
-       neither panel is a claim of an end-to-end pre-production forecast.
-  D2 is not plotted: its composition constants use a different target population.
-
-The custom strip/dodged-dot grammar preserves raw starts and avoids implying
-paired comparisons between configurations or between natural compositions.
-Only canonical JSON outputs are loaded. Arithmetic below validates saved values.
-"""
+"""Panels on transfer: directions in the WFD/WDF mixtures and errors of the predictors."""
 
 from pathlib import Path
 import hashlib
@@ -35,8 +20,8 @@ DERIVED = PROJECT / "peptide_martini/experiment_results/extension2/document_read
 BUILD = HERE.parent / "build"
 C_PATH = DERIVED / "PARATERA_CLUSTER_20261023/HETERO_WFDWDF_AA24_20261114/DEPLOY/READ_C_AA/readout_AA/RESULTS.json"
 D1_PATH = DERIVED / "STATE_TRANSFER_20261124/RUN_D1_20261124/PREDICTOR_TABLE.json"
-C_SHA = "da173bb015b3faa5e61cd8459e73a4fd1d837b22bf58ae154b542f13d01aacc1"
-D1_SHA = "d58094d7ff05b99ab49ca0191291ce50026de56b4bb9e51884d4f62e20751396"
+C_SHA = "940e15e590dc9c5e11bb23bdb3d3ab40b7a31e5f0326daeffbbdb17e405ad968"
+D1_SHA = "0768165f139fb7a0e62a395640a02b797271fb594c9976f053d6b29c8bd22c44"
 COLORS = {"AA-C": "#0072B2", "AA-F": "#D55E00"}
 CONFIGS = ("AA-C", "AA-F")
 GROUPS = (("AA-C", "near"), ("AA-C", "far"), ("AA-F", "near"), ("AA-F", "far"))

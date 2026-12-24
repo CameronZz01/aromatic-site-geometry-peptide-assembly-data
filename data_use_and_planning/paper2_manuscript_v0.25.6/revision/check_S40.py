@@ -1,4 +1,4 @@
-"""Cross-check and print SI S40 tables from archived per-packing ledgers."""
+"""Check and print the tables of SI Section S40 from the per-packing counts."""
 import csv
 from pathlib import Path
 from statistics import fmean

@@ -1,14 +1,4 @@
-"""Fail-closed pre-read candidate; no MD/scientific decoder and no production CLI.
-
-live_documents() reads JSON/manifest/scripts only (not tar/TPR/XTC). When the
-turn has a complete, independently pinned official summary, plan_batch() may
-return candidate descriptors for an all-pass batch. The pin must come from a
-reviewed external release record, NEVER calculated ad hoc by the caller. Mixed
-or deficient dispositions go to human review; this is intentionally stricter
-than the scientific protocol. verify_streams() is a future read-time adapter,
-only exercised on synthetic bytes here. It consumes the *same* open descriptors
-the decoder will use, returns them rewound, opens no path, and reads no layouts.
-"""
+"""Match the tar members of a batch to the run list."""
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
@@ -30,14 +20,12 @@ class Refusal(ValueError):
 
 
 class _PinnedJSON(dict):
-    """Retain exact serialized bytes for revalidation at the handoff."""
     def __init__(self, raw):
         super().__init__(doc(raw))
         self.raw=raw
 
 
 class _SealedRoster:
-    """Immutable metadata handoff; available only after joint gate validation."""
     __slots__=("rows",)
 
     def __init__(self, rows):
@@ -67,7 +55,6 @@ def doc(data):
 
 
 def live_documents(root):
-    """Load only official, known-named metadata; existence is NOT attestation."""
     root=Path(root)
     def safe(base,name):
         path=base/name
@@ -113,7 +100,6 @@ def _time_grid(a):
 
 
 def plan_batch(lock,index,receipts,summary_bytes=None,expected_summary_sha=None):
-    """Pure metadata gate; never invokes a sampler or science callback."""
     ck(set(receipts)<=CAPS,"foreign capsule")
     if set(receipts)!=CAPS:
         return dict(status="PENDING_ALL_DISPOSITIONS",missing=sorted(CAPS-set(receipts)),streams=())
@@ -215,7 +201,6 @@ def _stream_hash(f):
 
 
 def verify_streams(plan, slot, archive,tpr,xtc):
-    """No seek or read before the full reviewed and complete batch gate."""
     seal=plan.get("_seal")
     ck(isinstance(seal,_SealedRoster) and
        plan.get("status")=="CANDIDATE_METADATA_ONLY_NOT_SCIENCE_RELEASE" and
@@ -225,11 +210,6 @@ def verify_streams(plan, slot, archive,tpr,xtc):
 
 
 def _verify_bytes(binding,archive,tpr,xtc):
-    """Checks seekable *opaque bytes* against signed-batch chain; no decoding.
-
-    The caller must use the same immutable/snapshotted descriptors afterward
-    (not reopen by pathname). No real production binary passed in tests.
-    """
     archive.seek(0,2)
     ck(archive.tell()==binding["archive_size"] and _stream_hash(archive)==binding["archive_sha"],
        "sealed archive size/hash")

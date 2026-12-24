@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare or verify Figure 3/4 source tables against two immutable archived JSONs.
-
-python mixture_counts.py --archive /path/to/derived-data --refresh   # authoring
-python mixture_counts.py --archive /path/to/derived-data            # verify
-Plotting uses only the two local per-run integer tables; no trajectory is read.
-"""
+"""Prepare or check the source tables of the mixture figures from two archived JSON files."""
 import argparse
 import csv
 import hashlib
@@ -18,9 +13,9 @@ HERE = Path(__file__).resolve().parent
 TABLES = HERE.parent / "tables"
 FILES = {
     "wf": ("CONF_INTERVENTION_WFDWDF_20261119/JOINT_LAYOUT_AUDIT_20261125/RECOUNT.json",
-           "23015e8490f5b68f317320dbaaf62544a9cc8cb0c8c857bc82e9143ede6350e4"),
+           "e21f5dd6247cc5db868e01cfcdbefec08fdf7348a1cce928889d7ef27fc11796"),
     "kw": ("KW_PRODUCTION_20261130/readout_preparation/READ_20261202_FROZEN_BATCH/FROZEN_BATCH_READOUT.json",
-           "11bedb6d796b5d1197d73baafb8af5315d919d01464bceff595bb0621e426c0c"),
+           "809c6bff97b65e411db7669d805c5120ff82fb3e390b27694cf66f6c8b8a826c"),
 }
 STARTS = ("A1", "A2", "A3", "B1", "B2", "B3")
 FORCEFIELDS = ("AA-C", "AA-F")
