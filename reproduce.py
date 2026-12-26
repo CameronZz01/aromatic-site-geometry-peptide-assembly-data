@@ -5,7 +5,7 @@
 
 PDF and SVG files count as equal if they differ only in dates, element identifiers, font subsets (same page image) or
 the last digit of SVG coordinates. All other files must be byte-identical. --with-pymol also re-renders the molecular
-panels of Figures S13 and S23 (PyMOL 3.1.8).
+panels of Figures 1a, 7b, S13 and S23 (PyMOL 3.1.8; environment variable PAPER2_PYMOL if it is not in /Applications).
 """
 import argparse
 import hashlib
@@ -20,46 +20,53 @@ HERE = Path(__file__).resolve().parent
 MS = 'data_use_and_planning/paper2_manuscript_v0.25.6'
 DER = 'peptide_martini/experiment_results/extension2/document_reading/paper2_derived'
 M29 = 'data_use_and_planning/paper2_manuscript_v0.29.1'
-M26 = 'data_use_and_planning/paper2_manuscript_v0.26'
+F147 = M29 + '/source/figures1_4_7'
 RING = 'data_use_and_planning/paper2_ring_atom_and_context_analyses_20261224'
 AUDIT = 'third_party/nature_figure_scripts'
+PYMOL = os.environ.get('PAPER2_PYMOL') or '/Applications/PyMOL.app/Contents/MacOS/PyMOL'
 FOLDERS = ('data_use_and_planning', 'peptide_martini', 'third_party')
-# name, script, arguments, requirement; job names from 'figure1' on keep the figure numbers of manuscript version 0.25.6
+# name, script, arguments, requirement; figure numbers are those of the article
 JOBS = [
-    ('v0291_figure1', RING + '/08_stage2_figures/build_figure1.py', [], ''),
-    ('v0291_figure2', M29 + '/source/f2/render.py', [], ''),
-    ('v0291_figure3', M26 + '/plot23/figures23.py', [], ''),
-    ('v0291_figure4', RING + '/08_stage2_figures/build_figure4.py', [], ''),
-    ('v0291_figures5_6', M29 + '/source/fig56/render.py', [], ''),
-    ('v0291_figure7', RING + '/08_stage2_figures/build_figure7.py', [], ''),
-    ('v0291_figures8_9', M29 + '/source/fig48/render.py', [], ''),
-    ('v0291_figureS14', M26 + '/plot4.py', [], ''),
-    ('v0291_figureS15', M29 + '/source/s15/render.py', [], ''),
-    ('v0291_figureS16', M29 + '/source/s16/plot.py', [], ''),
-    ('v0291_figureS17', M29 + '/source/s17/render.py', [], ''),
-    ('v0291_figureS27', RING + '/08_stage2_figures/build_figureS27.py', [], ''),
-    ('v0291_figures_S3_S9', M29 + '/checks/check_s3_s9.py', [], ''),
-    ('v0291_table1', M29 + '/numerical_supplement/source/rev291/sites/recount.py', [], ''),
-    ('v0291_chain_context', RING + '/03_chain_context/compile_chain_context.py', [], ''),
-    ('v0291_surface_tables', M29 + '/source/surface/check_tables.py', [], ''),
-    ('v0291_numerical', M29 + '/numerical_supplement/verify.py', [], ''),
-    ('plate_panels', MS + '/figure_source/plate_panels.py', [], 'pymol'),
-    ('snapshot_panels', MS + '/figure_source/snapshot_panels.py', [], 'pymol'),
-    ('figure1', MS + '/revision/plate252/transfer252.py', [], ''),
-    ('figure2', MS + '/revision/fig26_256/figure2.py', [], ''),
-    ('figure3', MS + '/figure_source/network.py', [], ''),
-    ('figure4_S12', MS + '/revision/fig4_256/render.py', [], ''),
-    ('figure5_S13', MS + '/revision/fig5_256/split.py', [], ''),
-    ('figures6_7', MS + '/revision/fig26_256/figures67.py', [], ''),
-    ('figures8_9', MS + '/figure_source/v0241/plates.py', [], ''),
-    ('figureS1', MS + '/figure_source/v0241/s1.py', [], ''),
-    ('figureS10', MS + '/revision/wfd25/figure.py', [], ''),
-    ('figureS11', MS + '/revision/si254/blocks254.py', [], ''),
-    ('plates', MS + '/figure_source/plates.py', [], ''),
-    ('figureS4', MS + '/figure_source/figureS4_chain_scope.py', [], ''),
-    ('figureS7', MS + '/figure_source/figureS7_denominators.py', [], ''),
+    ('figure1', F147 + '/build_figure1.py', [], ''),
+    ('figure2', M29 + '/source/f2/render.py', [], ''),
+    ('figure3', M29 + '/source/plot23/figures23.py', [], ''),
+    ('figure4', F147 + '/build_figure4.py', [], ''),
+    ('figure5', M29 + '/source/fig56/draw5.py', [], ''),
+    ('figure6', M29 + '/source/fig56/draw6.py', [], ''),
+    ('figure7', F147 + '/build_figure7.py', [], ''),
+    ('figures8_9', M29 + '/source/fig48/render.py', [], ''),
+    ('figureS3', M29 + '/source/si_vectors/s3.py', [], ''),
+    ('figureS9', M29 + '/source/si_vectors/s9.py', [], ''),
+    ('figureS14', M29 + '/source/si_vectors/s14.py', [], ''),
+    ('figureS15', M29 + '/source/s15/render.py', [], ''),
+    ('figureS16', M29 + '/source/s16/plot.py', [], ''),
+    ('figureS17', M29 + '/source/s17/render.py', [], ''),
+    ('figureS27', M29 + '/source/si_vectors/s27.py', [], ''),
+    ('other_SI_figures', M29 + '/source/si_plates/assemble.py', [], ''),
+    ('values_S3_S9', M29 + '/checks/check_s3_s9.py', [], ''),
+    ('table1', M29 + '/numerical_supplement/source/rev291/sites/recount.py', [], ''),
+    ('table_S26', M29 + '/source/table_S26/s26_ref.py', [], ''),
+    ('chain_context', RING + '/03_chain_context/compile_chain_context.py', [], ''),
+    ('surface_tables', M29 + '/source/surface/check_tables.py', [], ''),
+    ('numerical_supplement', M29 + '/numerical_supplement/verify.py', [], ''),
+    ('molecules_1a_7b', F147 + '/render_pymol_scenes.py', [], 'pymol -r'),
+    ('molecules_S23', MS + '/figure_source/plate_panels.py', [], 'pymol'),
+    ('snapshots_S13', MS + '/figure_source/snapshot_panels.py', [], 'pymol'),
+    ('plate_S18', MS + '/revision/plate252/transfer252.py', [], ''),
+    ('plate_S19', MS + '/revision/fig26_256/figure2.py', [], ''),
+    ('plate_S20', MS + '/figure_source/network.py', [], ''),
+    ('plates_S12_S21', MS + '/revision/fig4_256/render.py', [], ''),
+    ('plates_S13_S22', MS + '/revision/fig5_256/split.py', [], ''),
+    ('plates_S23_S24', MS + '/revision/fig26_256/figures67.py', [], ''),
+    ('plates_S25_S26', MS + '/figure_source/v0241/plates.py', [], ''),
+    ('plate_S1', MS + '/figure_source/v0241/s1.py', [], ''),
+    ('plate_S10', MS + '/revision/wfd25/figure.py', [], ''),
+    ('plate_S11', MS + '/revision/si254/blocks254.py', [], ''),
+    ('plate_S6', MS + '/figure_source/plates.py', [], ''),
+    ('plate_S4', MS + '/figure_source/figureS4_chain_scope.py', [], ''),
+    ('plate_S7', MS + '/figure_source/figureS7_denominators.py', [], ''),
     ('p1', MS + '/figure_source/p1.py', [], ''),
-    ('interface', MS + '/figure_source/interface.py', [], ''),
+    ('plate_S8', MS + '/figure_source/interface.py', [], ''),
     ('mixture_figures', MS + '/figure_source/mixture_figures.py', [], ''),
     ('mixture_counts', MS + '/figure_source/mixture_counts.py', ['--archive', '{DER}'], ''),
     ('figure5_physical', MS + '/figure_source/figure5_physical.py', ['--rebind', '{DER}'], ''),
@@ -78,8 +85,8 @@ JOBS = [
     ('check_S76_S78', MS + '/revision/check_S40.py', [], ''),
     ('check_S79_S82', MS + '/revision/check_S41.py', [], ''),
     ('check_S83_S85', MS + '/revision/check_S42.py', [], ''),
-    ('figureS2', 'data_use_and_planning/paper2_manuscript_v0.18/figures/S18_pair/plate.py', [], ''),
-    ('figureS5', DER + '/SITE_SPACING_AND_BACKBONE_20261206/figure.py', [], ''),
+    ('plate_S2', 'data_use_and_planning/paper2_manuscript_v0.18/figures/S18_pair/plate.py', [], ''),
+    ('plate_S5', DER + '/SITE_SPACING_AND_BACKBONE_20261206/figure.py', [], ''),
     ('ci_render_sheets', DER + '/CI_RENDER_20261125/make_sheets.py', ['{DER}/CI_RENDER_20261125'], ''),
 ]
 
@@ -144,12 +151,14 @@ def main():
     logs.mkdir()
     failed = []
     for name, script, args, need in JOBS:
-        if need == 'pymol' and not a.with_pymol:
+        if need and not a.with_pymol:
             print(f'{name:26s} skipped (needs --with-pymol)')
             continue
         s = out / script
         env = environment(out, script)
         cmd = [sys.executable, '-B', str(s)] + [x.replace('{DER}', str(out / DER)) for x in args]
+        if need == 'pymol -r':
+            cmd = [PYMOL, '-cq', '-r', str(s)]
         with open(logs / f'{name}.log', 'w') as lf:
             rc = subprocess.run(cmd, cwd=s.parent, env=env, stdout=lf, stderr=subprocess.STDOUT).returncode
         print(f'{name:26s} rc={rc}')

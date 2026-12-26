@@ -1,4 +1,4 @@
-"""Draw Figure S15 and check its layout; needs the nature-figure scripts on PYTHONPATH."""
+"""Draw Figure S15."""
 from pathlib import Path
 import sys
 import json
@@ -20,7 +20,7 @@ from data import HERE, ROOT, cells, groups, counts, seq, size, bins, curves, aud
 out=ROOT/"figures"
 qa=HERE/"qa"
 qa.mkdir(exist_ok=True)
-W,H=504,444
+W,H=504,426
 ink="#23384c"
 green="#087f70"
 mid="#506275"
@@ -42,7 +42,7 @@ def text(x,y,s,align="left",size=8.3,color=ink,bold=False):
 
 def head(x,y,letter,title):
     text(x,y,letter,size=11,bold=True)
-    text(x+12,y,title,size=9.2,bold=True)
+    # Quantities are identified by axis labels.
 
 def line(x,y,u,v,color=rule,lw=.5):
     fig.add_artist(Line2D([x/W,u/W],[1-y/H,1-v/H],transform=fig.transFigure,color=color,lw=lw,zorder=.1))
@@ -51,18 +51,16 @@ top=35
 pitch=12.6
 height=17*pitch
 A=133
-B=322
-wid=146
+B=326
+wid=165
 a,b=[axis(x,top,wid,height) for x in (A,B)]
 head(A,10,"a","Post-contact connectivity")
 head(B,10,"b","New contact rate")
-text(A,24,"Removed − retained (percentage points)",size=8,color=mid)
-text(B,24,"Removed / retained (log scale)",size=8,color=mid)
-for x in (A,B):
-    text(x+wid+17,24,"Lower","center",size=8,bold=True)
+text(A+wid/2,23,"Δ Post-contact connectivity (pp)","center",size=8.5)
+text(B+wid/2,23,"Contact rate ratio (log scale)","center",size=8.5)
 text(5,24,"Removal",bold=True)
 text(91,24,"Box",align="center",bold=True)
-text(5,10,"Adapted beads",bold=True,size=9.2)
+
 a.set(xlim=(-72,72),xticks=[-60,-30,0,30,60])
 assert all(r["ratio"] > 0 for _,_,_,rows in cells for r in rows)
 b.set_xscale("log")
@@ -115,7 +113,7 @@ for j,(g,q,n,rs) in enumerate(cells):
         assert min(values)>ax.get_xlim()[0] and max(values)<ax.get_xlim()[1]
         ax.plot(values,j+.5+stagger(ax,values),ls="none",marker="o",ms=3.75,
                 mfc=green,mec="white",mew=.35,zorder=4)
-        text(x+wid+17,cy,f"{counts(rs)[k]}/{len(rs)}","center",size=8)
+
 
 head(5,283,"c","Connectivity (%)")
 head(126,283,"d","Direct links between the original groups")
@@ -128,7 +126,8 @@ for x,(color,ls,face),label in zip((337,420),sty,("Retained","Removed")):
 lower=311
 h=78
 c=axis(24,lower,82,h)
-text(65,300,"By initial size","center",bold=True,color=mid)
+text(65,300,"Connected pairs (%)","center",size=8.3)
+text(227,283,"Direct links (count)","center",size=8.3)
 c.set(xlim=(-.31,2.31),ylim=(0,100),yticks=[0,50,100],xticks=[0,1,2],
       xticklabels=[s.replace("-","–") for s in bins])
 c.tick_params(axis="x",labelsize=8)
@@ -152,12 +151,8 @@ for j,(q,n) in enumerate(seq):
             ax.plot(range(20),ys,color=color,ls=ls,lw=.6,alpha=.41,zorder=2)
         ax.plot(range(20),values.mean(0),color=color,ls=ls,lw=1.55,markevery=[0,10,19],
                 marker="o",ms=3.6,mfc=face,mec=color,mew=.9,zorder=4,clip_on=False)
-        zero=audit["links"][f"{q} {t}"]["mean_zero_19"]
-        text(x+36.5+(-6 if t==ret else 6),432,f"{zero:.0%}",
-             "right" if t==ret else "left",color=color,bold=True)
-    text(x+36.5,432,"/","center",color=mid)
 text(320,415,"Time since contact (ns)","center")
-text(152,432,"Events with no direct link at 19 ns:","right",size=8,bold=True)
+
 fig.canvas.draw()
 require_matplotlib_panel_alignment(fig,axes=[a,b,c]+lower_axes,
     panel_ids=["a","b","c","d1","d2","d3","d4"],
@@ -167,10 +162,10 @@ require_matplotlib_panel_alignment(fig,axes=[a,b,c]+lower_axes,
     json_out=qa/"alignment.json",overlay_svg=qa/"alignment.svg",
     strict=True,tolerance_pt=1.5,gutter_tolerance_pt=1.5)
 
-pdf=out/"si_s15.pdf"
+pdf=out/"figureS15.pdf"
 fig.savefig(pdf,metadata={"CreationDate":None})
-fig.savefig(out/"si_s15.svg",metadata={"Date":None})
-fig.savefig(out/"si_s15.png",dpi=600)
+fig.savefig(out/"figureS15.svg",metadata={"Date":None})
+fig.savefig(out/"figureS15.png",dpi=600)
 plt.close(fig)
 scripts=Path(audit_panel_alignment.__file__).parent
 codes=[]
@@ -183,7 +178,7 @@ for name,opts in (("audit_figure_collisions",[pdf,"--json-out",qa/"collisions.js
     print(report)
     codes.append(result.returncode)
 collision=json.loads((qa/"collisions.json").read_text())
-collision["pdf"]="figures/si_s15.pdf"
+collision["pdf"]="figures/figureS15.pdf"
 (qa/"collisions.json").write_text(json.dumps(collision,indent=2))
 write_overlay_pdf(pdf,qa/"overlay.pdf",collision["findings"])
 with pymupdf.open(pdf) as doc:
@@ -191,7 +186,7 @@ with pymupdf.open(pdf) as doc:
     assert pg.rect.width==W and pg.rect.height==H
     pg.get_pixmap(matrix=pymupdf.Matrix(2.5,2.5)).save(qa/"proof.png")
     pg.get_pixmap(matrix=pymupdf.Matrix(4/3,4/3)).save(qa/"print.png")
-with Image.open(out/"si_s15.png") as im:
+with Image.open(out/"figureS15.png") as im:
     assert im.width==4200 and abs(im.info["dpi"][0]-600)<.01
-assert len(list(ET.parse(out/"si_s15.svg").iter("{http://www.w3.org/2000/svg}text")))>90
+assert len(list(ET.parse(out/"figureS15.svg").iter("{http://www.w3.org/2000/svg}text")))>90
 assert not any(codes),codes

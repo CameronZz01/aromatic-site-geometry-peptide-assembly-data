@@ -1,4 +1,4 @@
-"""Draw Figure S16: alternatives based on solvent exposure and graph size."""
+"""Draw Figure S16."""
 from pathlib import Path
 import csv,json
 import numpy as np
@@ -37,16 +37,13 @@ ink='#23384C'; accent='#B24129'; rule='#C5D0D6'; grey='#596C7D'
 mpl.rcParams.update({'font.family':'Arial','font.size':8.5,'svg.fonttype':'none','pdf.fonttype':42,
  'axes.spines.top':False,'axes.spines.right':False,'axes.spines.left':False,'axes.linewidth':.6,'axes.edgecolor':grey,
  'text.color':ink,'xtick.color':ink,'savefig.facecolor':'white','figure.facecolor':'white','svg.hashsalt':'s16'})
-W,H=504,362
+W,H=504,316
 fig=plt.figure(figsize=(W/72,H/72))
 def label(x,y,t,sz=8.4,ha='left',c=ink,bold=False):
     return fig.text(x/W,1-y/H,t,fontsize=sz,ha=ha,va='center',color=c,weight='bold' if bold else 'normal')
 def ruleline(y):
     fig.add_artist(plt.Line2D([5/W,499/W],[1-y/H]*2,transform=fig.transFigure,lw=.65,color=rule,zorder=-3))
-label(5,11,'Removing torsional terms',10,bold=True)
-label(496,11,'Orange diamonds: opposite directions',8.5,ha='right',c=accent,bold=True)
-ruleline(24)
-left=(80,296); top=62; width=123; bottom=317
+left=(99,305); top=14; width=187; bottom=269
 axs=[]
 for j,(x,title,lim,ticks) in enumerate(zip(left,['Aggregation propensity','Largest cluster (%)'],[(-1,.65),(-80,80)],[[-1,-.5,0,.5],[-80,-40,0,40,80]])):
     ax=fig.add_axes([x/W,1-bottom/H,width/W,(bottom-top)/H]);axs.append(ax)
@@ -54,14 +51,10 @@ for j,(x,title,lim,ticks) in enumerate(zip(left,['Aggregation propensity','Large
     ax.set(yticks=[],xticks=ticks,xticklabels=[f'{v:g}'.replace('-','−') for v in ticks],xlim=lim,ylim=(bottom,top))
     ax.tick_params(axis='x',length=2.5,pad=3)
     ax.axvline(0,lw=.8,color='#8197A5',zorder=0)
-    label(x-2,36,'ab'[j],11,bold=True);label(x+11,36,title,9.3,bold=True)
-    label(x+width/2,53,'Paired change',8.2,'center',grey,True)
-    label(x+width+42,53,'Retained     Off',8.2,'center',grey,True)
-    ax.set_xlabel(['Change in ratio','Change (percentage points)'][j],color=ink,labelpad=5.5)
-label(6,53,'Sequence',8.2,c=grey,bold=True)
-ruleline(62)
+    label(x-2,8,'ab'[j],11,bold=True)
+    ax.set_xlabel(['Change in aggregation propensity','Change in largest-cluster fraction (pp)'][j],color=ink,labelpad=5.5)
 for idx,(k,keys) in enumerate([('Aromatic term only',['original WFD','WFD','KWW','KFF','FFK']),('Both terms',['WFD','KWW','KFF','FFK','WDF','WKW','FKF'])]):
-    y0=[74,190][idx]
+    y0=[26,142][idx]
     label(6,y0,k,8.8,bold=True)
     for i,key in enumerate(keys):
         seq=key.split()[-1]
@@ -77,15 +70,12 @@ for idx,(k,keys) in enumerate([('Aromatic term only',['original WFD','WFD','KWW'
             a.plot([min(changes),max(changes)],[y,y],lw=1.25,color=col,solid_capstyle='round')
             a.plot([min(changes),max(changes)],[y,y],marker='|',ms=4.2,mew=.85,linestyle='none',color=col)
             a.plot(t1-t0,y,marker='D' if diff else 'o',ms=4.7,ls='none',mew=.55,mec='white',mfc=col)
-            label(x+width+34,y,f'{t0:.{d}f}',8.25,'right',col)
-            label(x+width+46,y,'→',8.5,'center',col)
-            label(x+width+77,y,f'{t1:.{d}f}',8.25,'right',col,bold=diff)
-ruleline(178)
+ruleline(130)
 fig.canvas.draw()
 require_matplotlib_panel_alignment(fig,axes=axs,panel_ids=['a','b'],row_groups=[['a','b']],
     require_panel_labels=False,strict=True,tolerance_pt=1.5,gutter_tolerance_pt=1.5,
     json_out=here/'s16.align.json',overlay_svg=here/'s16.align.svg')
-dst=root/'figures'/'figureS_ap'
+dst=root/'figures'/'figureS16'
 fig.savefig(dst.with_suffix('.pdf'),metadata={'CreationDate':None})
 fig.savefig(dst.with_suffix('.svg'),metadata={'Date':None})
 fig.savefig(dst.with_suffix('.png'),dpi=600)
