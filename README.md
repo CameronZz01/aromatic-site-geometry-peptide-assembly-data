@@ -1,10 +1,10 @@
 # Data and code for: Aromatic Side-Chain Geometry, Molecular Packing, and Connectivity in Peptide Self-Assembly
 Zhang, Zhi; Zhu, Chunrui
 
-Version 1.3.2 (release [`v1.3.2`](https://github.com/CameronZz01/aromatic-site-geometry-peptide-assembly-data/releases/tag/v1.3.2), 2026-12-26).
-The figures and their scripts are those printed in the article and its Supporting Information (SI). Data and results are
-the same as in version 1.3.1, which the article cites; new are the 36 run means of the single-peptide coarse-grained rows
-of SI Table S26 (`free_penta_cg.tsv`) and the final layouts of the figures.
+Version 1.3.1 (release [`v1.3.1`](https://github.com/CameronZz01/aromatic-site-geometry-peptide-assembly-data/releases/tag/v1.3.1), updated 2026-12-26).
+The figures and their scripts are those printed in the article and its Supporting Information (SI). The update added the
+final layouts of the figures and the 36 run means of the single-peptide coarse-grained rows of SI Table S26
+(`free_penta_cg.tsv`); data and results are those first published as version 1.3.1 on 2026-12-24.
 
 Figure images and the scripts that draw them, tables and the scripts that compute or check them, the result files
 these scripts read, the programs that wrote those files, the records that fixed the prespecified comparisons, and a
@@ -90,4 +90,4 @@ Third-party layout-check scripts: Apache License 2.0. See `LICENSES_README.md`.
 ## Citation
 
 Zhang, Z.; Zhu, C. Data and code for: Aromatic Side-Chain Geometry, Molecular Packing, and Connectivity in Peptide
-Self-Assembly, version 1.3.2. https://github.com/CameronZz01/aromatic-site-geometry-peptide-assembly-data/releases/tag/v1.3.2
+Self-Assembly, version 1.3.1. https://github.com/CameronZz01/aromatic-site-geometry-peptide-assembly-data/releases/tag/v1.3.1
