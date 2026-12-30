@@ -1,0 +1,92 @@
+{
+  "run_id": "wfdn200__WFD__TOFF__POFF__B1",
+  "data_type": "residue contacts, not coordinates",
+  "id_base": 0,
+  "rows_target": [
+    "W1",
+    "F2"
+  ],
+  "columns_partner": [
+    "W1",
+    "F2"
+  ],
+  "SC_beads_per_site": [
+    5,
+    3
+  ],
+  "contact": "any aromatic SC bead pair, minimum-image distance <= 0.60 nm",
+  "selection": "first joint frame in 0.5:1:298.5 ns, else first per class; lowest partner ID",
+  "joint_frames": 163,
+  "examples": [
+    {
+      "class": "ROW2",
+      "time_ns": 3.5,
+      "target_id": 0,
+      "partner_id": 29,
+      "eligible_ids": [
+        29
+      ],
+      "matrix": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "mask": 5,
+      "box_nm": [
+        13.17030143737793,
+        13.17030143737793,
+        13.17030143737793
+      ],
+      "target_internal_W1_F2_COG_distance_nm": 0.4954239596650106,
+      "residue_keys": [
+        58,
+        458
+      ]
+    },
+    {
+      "class": "E3",
+      "time_ns": 3.5,
+      "target_id": 0,
+      "partner_id": 55,
+      "eligible_ids": [
+        55
+      ],
+      "matrix": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "mask": 13,
+      "box_nm": [
+        13.17030143737793,
+        13.17030143737793,
+        13.17030143737793
+      ],
+      "target_internal_W1_F2_COG_distance_nm": 0.4954239596650106,
+      "residue_keys": [
+        110,
+        510,
+        511
+      ]
+    }
+  ],
+  "verified": {
+    "target_partner_states": 119400,
+    "primary_transitions": 59501
+  },
+  "coordinate_reference_only": {
+    "original_xtc_sha256": "42f5e69f43806a4bc9534a4e813ce07d01e73f23727260524457073cf9cb3414",
+    "E1_member": "cg_n200_term_intervention_and_substitution/wfd_n200_fourcell24_20261029/NUMERICAL_RECHECK_20261101/ATOMCOUNT_RECOVERY_20261101/EXECUTION/work/runs/wfdn200__WFD__TOFF__POFF__B1/E1_peptide_1ns_grid.xtc",
+    "E1_sha256": "d5413c4cef18c345821bf43c2b03b5f0659750e2e6bd98239eeea5cc09c3d888"
+  }
+}

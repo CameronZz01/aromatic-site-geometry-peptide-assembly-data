@@ -1,0 +1,3 @@
+term	pair_ns	joins	complete	direct_complete	no_exposure	no_joins	no_complete	ten_pair_ns	ten_joins	ten_complete	ten_direct_complete	ten_no_exposure	ten_no_joins	ten_no_complete	matched_ten_complete
+retained	8788	144	144	113	0	0	0	7826	90	90	79	1	1	1	90
+removed	56780	300	294	277	0	0	0	56747	300	294	277	0	0	0	254

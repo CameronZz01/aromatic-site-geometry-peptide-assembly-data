@@ -1,0 +1,2028 @@
+{
+  "start_utc": "2026-12-30T07:42:41.609520+00:00",
+  "end_utc": "2026-12-30T07:42:50.547773+00:00",
+  "program": "gmx",
+  "version": [
+    "GROMACS version:     2026.2-Homebrew",
+    "Precision:           mixed",
+    "MPI library:         thread_mpi",
+    "GPU support:         disabled",
+    "SIMD instructions:   ARM_NEON_ASIMD"
+  ],
+  "command": "gmx mdrun -s <same packing target>/md.tpr -rerun <source>/md.gro -nt 1 -deffnm point",
+  "extraction": "gmx energy -f point.edr -o <id>.xvg -dp; match labels by legend; one record",
+  "inputs": {
+    "KWW_slo1_A": {
+      "directory": "configurations/KWW_slo1_A",
+      "sha256": {
+        "md.gro": "70708f2589d14e300bcd6052f142724f1ee9d020a791b06e9d5f8690951569a7",
+        "md.tpr": "2987b88b434763cf77f48eb99b9c5dd34236064f9808df3cf3c0cd3adaecc6c8",
+        "system.gro": "88f1df83dc2a8fdd2693c9519594fcb633ea7d2be539f48ee1aa18f074379ba9",
+        "index.ndx": "551f7665a8700f05e1bd962cd0b9388a1d2cba06227a48a6280131d6ecfbb873",
+        "topol.top": "3837999b8cf200202cca934756167be435705bb1a5efd2e7d1c48613192818e1",
+        "PEP_0.itp": "bdb1763cd5f065b8c7dbf16330106f943319b32e2c2fe4d17349640a0a74eadf"
+      },
+      "full_order_sha": "7797e0dec8541d2c8c270685a5a0e5d5434a732cb3f83e4b1bcf443873155969",
+      "box_nm": [
+        18.93755,
+        18.93755,
+        18.93755
+      ],
+      "atoms": 63953,
+      "r": 1,
+      "ring": "SC4",
+      "arm": "A",
+      "tpr": {
+        "version": "2026.0-conda_forge (single precision)",
+        "rlist_nm": "1.283",
+        "seed": "1067784699",
+        "torsions_1based_deg_kJ_mol": [
+          [
+            [
+              2,
+              1,
+              4,
+              5
+            ],
+            9.2,
+            75.0
+          ],
+          [
+            [
+              5,
+              4,
+              10,
+              11
+            ],
+            16.5,
+            75.0
+          ]
+        ],
+        "all_81_LJ_checked": true,
+        "other_bonded_sha": "4ead548fa009d5d605fe6002b7cdff6713cb67bafef27f970b09d1445c786a35",
+        "exclusions_sha": "271e459f08f90420fd95c6403b31738b5b622ce4a868b4648dcdd6a77427133d"
+      }
+    },
+    "KWW_slo1_H": {
+      "directory": "configurations/KWW_slo1_H",
+      "sha256": {
+        "md.gro": "d0f8116b487ec0e78ff7274fbf29eb5e7b689b14456bcc4ba516b559cc1c0b8c",
+        "md.tpr": "3a86f0685b28260c93817e746e9ed5d45d70f116e187c524c05eadfd609a835b",
+        "system.gro": "88f1df83dc2a8fdd2693c9519594fcb633ea7d2be539f48ee1aa18f074379ba9",
+        "index.ndx": "551f7665a8700f05e1bd962cd0b9388a1d2cba06227a48a6280131d6ecfbb873",
+        "topol.top": "3837999b8cf200202cca934756167be435705bb1a5efd2e7d1c48613192818e1",
+        "PEP_0.itp": "13254d7f9b5263ca3a7b4f4828d74933ebba1ff3a2b0bc3f03464fc3c0d8d6fa"
+      },
+      "full_order_sha": "7797e0dec8541d2c8c270685a5a0e5d5434a732cb3f83e4b1bcf443873155969",
+      "box_nm": [
+        18.92874,
+        18.92874,
+        18.92874
+      ],
+      "atoms": 63953,
+      "r": 1,
+      "ring": "SC4",
+      "arm": "H",
+      "tpr": {
+        "version": "2026.0-conda_forge (single precision)",
+        "rlist_nm": "1.283",
+        "seed": "1067784699",
+        "torsions_1based_deg_kJ_mol": [
+          [
+            [
+              2,
+              1,
+              4,
+              5
+            ],
+            9.2,
+            75.0
+          ]
+        ],
+        "all_81_LJ_checked": true,
+        "other_bonded_sha": "4ead548fa009d5d605fe6002b7cdff6713cb67bafef27f970b09d1445c786a35",
+        "exclusions_sha": "271e459f08f90420fd95c6403b31738b5b622ce4a868b4648dcdd6a77427133d"
+      }
+    },
+    "KWW_Q4_TC5_r1_A": {
+      "directory": "configurations/KWW_Q4_TC5_r1_A",
+      "sha256": {
+        "md.gro": "6ff4bd440c7de497eeff8710ff9cdf1d631be16750d240ace10bcd9ecb329752",
+        "md.tpr": "da1470f41119b65b6b449c0965a4299aa23093f0e3be186a351ee8022f432867",
+        "system.gro": "88f1df83dc2a8fdd2693c9519594fcb633ea7d2be539f48ee1aa18f074379ba9",
+        "index.ndx": "551f7665a8700f05e1bd962cd0b9388a1d2cba06227a48a6280131d6ecfbb873",
+        "topol.top": "3837999b8cf200202cca934756167be435705bb1a5efd2e7d1c48613192818e1",
+        "PEP_0.itp": "e75f51a4d69887e98a72b55b9657637908e1be3ed4f2f913018ea71d5264c8c4"
+      },
+      "full_order_sha": "7797e0dec8541d2c8c270685a5a0e5d5434a732cb3f83e4b1bcf443873155969",
+      "box_nm": [
+        18.87275,
+        18.87275,
+        18.87275
+      ],
+      "atoms": 63953,
+      "r": 1,
+      "ring": "TC5",
+      "arm": "A",
+      "tpr": {
+        "version": "2026.0-conda_forge (single precision)",
+        "rlist_nm": "1.283",
+        "seed": "1067784699",
+        "torsions_1based_deg_kJ_mol": [
+          [
+            [
+              2,
+              1,
+              4,
+              5
+            ],
+            9.2,
+            75.0
+          ],
+          [
+            [
+              5,
+              4,
+              10,
+              11
+            ],
+            16.5,
+            75.0
+          ]
+        ],
+        "all_81_LJ_checked": true,
+        "other_bonded_sha": "4ead548fa009d5d605fe6002b7cdff6713cb67bafef27f970b09d1445c786a35",
+        "exclusions_sha": "271e459f08f90420fd95c6403b31738b5b622ce4a868b4648dcdd6a77427133d"
+      }
+    },
+    "KWW_Q4_TC5_r1_H": {
+      "directory": "configurations/KWW_Q4_TC5_r1_H",
+      "sha256": {
+        "md.gro": "c6b79726e622acb4680b33ae84541dc6799fcb1e02ef374346a8f4f4d2bfa733",
+        "md.tpr": "5420e433c94f0b117ef94c1379b89385fbf6f5c71398115a251d1d4f251ef874",
+        "system.gro": "88f1df83dc2a8fdd2693c9519594fcb633ea7d2be539f48ee1aa18f074379ba9",
+        "index.ndx": "551f7665a8700f05e1bd962cd0b9388a1d2cba06227a48a6280131d6ecfbb873",
+        "topol.top": "3837999b8cf200202cca934756167be435705bb1a5efd2e7d1c48613192818e1",
+        "PEP_0.itp": "1115bff452d96deff32ec66ed30f0382a963365bc53b3a2cf9d332a1c7fc406b"
+      },
+      "full_order_sha": "7797e0dec8541d2c8c270685a5a0e5d5434a732cb3f83e4b1bcf443873155969",
+      "box_nm": [
+        18.88378,
+        18.88378,
+        18.88378
+      ],
+      "atoms": 63953,
+      "r": 1,
+      "ring": "TC5",
+      "arm": "H",
+      "tpr": {
+        "version": "2026.0-conda_forge (single precision)",
+        "rlist_nm": "1.283",
+        "seed": "1067784699",
+        "torsions_1based_deg_kJ_mol": [
+          [
+            [
+              2,
+              1,
+              4,
+              5
+            ],
+            9.2,
+            75.0
+          ]
+        ],
+        "all_81_LJ_checked": true,
+        "other_bonded_sha": "4ead548fa009d5d605fe6002b7cdff6713cb67bafef27f970b09d1445c786a35",
+        "exclusions_sha": "271e459f08f90420fd95c6403b31738b5b622ce4a868b4648dcdd6a77427133d"
+      }
+    },
+    "KWW_slo2_A": {
+      "directory": "configurations/KWW_slo2_A",
+      "sha256": {
+        "md.gro": "3e909e8c3d7c4b53d451bc44750b475cadc8d1d5e69426d761106a483f37a1cc",
+        "md.tpr": "f7fa9214522a9a5c9fd80352e6c168f0475c8fea82eade70d9fb23f99fa95fb8",
+        "system.gro": "7d5965c9c85ae631ffd374b325e81e90347ff20e966f169a6495bfb916fe8260",
+        "index.ndx": "a115cbdba88ec50d95373f22eeec2f5f09c976657bd178842951e8a0ddb65963",
+        "topol.top": "b3a4e19ed5c9f66c27b8eca52c0cfcaebaed6ac734ff838cc7aba5af92f300f3",
+        "PEP_0.itp": "bdb1763cd5f065b8c7dbf16330106f943319b32e2c2fe4d17349640a0a74eadf"
+      },
+      "full_order_sha": "9f8fb421710a19b0c13b8fe6dd172e320aee55dd6aeb63631ccfd4204be45ef1",
+      "box_nm": [
+        18.9269,
+        18.9269,
+        18.9269
+      ],
+      "atoms": 63886,
+      "r": 2,
+      "ring": "SC4",
+      "arm": "A",
+      "tpr": {
+        "version": "2026.0-conda_forge (single precision)",
+        "rlist_nm": "1.283",
+        "seed": "2080219929",
+        "torsions_1based_deg_kJ_mol": [
+          [
+            [
+              2,
+              1,
+              4,
+              5
+            ],
+            9.2,
+            75.0
+          ],
+          [
+            [
+              5,
+              4,
+              10,
+              11
+            ],
+            16.5,
+            75.0
+          ]
+        ],
+        "all_81_LJ_checked": true,
+        "other_bonded_sha": "4ead548fa009d5d605fe6002b7cdff6713cb67bafef27f970b09d1445c786a35",
+        "exclusions_sha": "271e459f08f90420fd95c6403b31738b5b622ce4a868b4648dcdd6a77427133d"
+      }
+    },
+    "KWW_slo2_H": {
+      "directory": "configurations/KWW_slo2_H",
+      "sha256": {
+        "md.gro": "ee80f35fd2da3e28345add2d3f6e05f1fab33fa003998c091cec79ccdf2eb23b",
+        "md.tpr": "e52086904e4cae5a48ca3fda506d685e61f718e72bf5de5e6860ad07c913fa56",
+        "system.gro": "7d5965c9c85ae631ffd374b325e81e90347ff20e966f169a6495bfb916fe8260",
+        "index.ndx": "a115cbdba88ec50d95373f22eeec2f5f09c976657bd178842951e8a0ddb65963",
+        "topol.top": "b3a4e19ed5c9f66c27b8eca52c0cfcaebaed6ac734ff838cc7aba5af92f300f3",
+        "PEP_0.itp": "13254d7f9b5263ca3a7b4f4828d74933ebba1ff3a2b0bc3f03464fc3c0d8d6fa"
+      },
+      "full_order_sha": "9f8fb421710a19b0c13b8fe6dd172e320aee55dd6aeb63631ccfd4204be45ef1",
+      "box_nm": [
+        18.91971,
+        18.91971,
+        18.91971
+      ],
+      "atoms": 63886,
+      "r": 2,
+      "ring": "SC4",
+      "arm": "H",
+      "tpr": {
+        "version": "2026.0-conda_forge (single precision)",
+        "rlist_nm": "1.283",
+        "seed": "2080219929",
+        "torsions_1based_deg_kJ_mol": [
+          [
+            [
+              2,
+              1,
+              4,
+              5
+            ],
+            9.2,
+            75.0
+          ]
+        ],
+        "all_81_LJ_checked": true,
+        "other_bonded_sha": "4ead548fa009d5d605fe6002b7cdff6713cb67bafef27f970b09d1445c786a35",
+        "exclusions_sha": "271e459f08f90420fd95c6403b31738b5b622ce4a868b4648dcdd6a77427133d"
+      }
+    },
+    "KWW_Q4_TC5_r2_A": {
+      "directory": "configurations/KWW_Q4_TC5_r2_A",
+      "sha256": {
+        "md.gro": "04c4554dae37ea95d49a1b9d2e4de6dd66414eab0c4614a55c02e6b09f58dc28",
+        "md.tpr": "651bc1d95013b306e9be15890dd38d5ad255aa59b3065cef2a7634623fbcdde2",
+        "system.gro": "7d5965c9c85ae631ffd374b325e81e90347ff20e966f169a6495bfb916fe8260",
+        "index.ndx": "a115cbdba88ec50d95373f22eeec2f5f09c976657bd178842951e8a0ddb65963",
+        "topol.top": "b3a4e19ed5c9f66c27b8eca52c0cfcaebaed6ac734ff838cc7aba5af92f300f3",
+        "PEP_0.itp": "e75f51a4d69887e98a72b55b9657637908e1be3ed4f2f913018ea71d5264c8c4"
+      },
+      "full_order_sha": "9f8fb421710a19b0c13b8fe6dd172e320aee55dd6aeb63631ccfd4204be45ef1",
+      "box_nm": [
+        18.85867,
+        18.85867,
+        18.85867
+      ],
+      "atoms": 63886,
+      "r": 2,
+      "ring": "TC5",
+      "arm": "A",
+      "tpr": {
+        "version": "2026.0-conda_forge (single precision)",
+        "rlist_nm": "1.283",
+        "seed": "2080219929",
+        "torsions_1based_deg_kJ_mol": [
+          [
+            [
+              2,
+              1,
+              4,
+              5
+            ],
+            9.2,
+            75.0
+          ],
+          [
+            [
+              5,
+              4,
+              10,
+              11
+            ],
+            16.5,
+            75.0
+          ]
+        ],
+        "all_81_LJ_checked": true,
+        "other_bonded_sha": "4ead548fa009d5d605fe6002b7cdff6713cb67bafef27f970b09d1445c786a35",
+        "exclusions_sha": "271e459f08f90420fd95c6403b31738b5b622ce4a868b4648dcdd6a77427133d"
+      }
+    },
+    "KWW_Q4_TC5_r2_H": {
+      "directory": "configurations/KWW_Q4_TC5_r2_H",
+      "sha256": {
+        "md.gro": "89d0ecf3371a1303a203d4b6bd840cf1aee953247a5a7bf31949bb3bd7b5fa47",
+        "md.tpr": "370c6b873d0f1ac057d7ee76843bc9ae7e843198af0a8de8b71dd32edf54ff1b",
+        "system.gro": "7d5965c9c85ae631ffd374b325e81e90347ff20e966f169a6495bfb916fe8260",
+        "index.ndx": "a115cbdba88ec50d95373f22eeec2f5f09c976657bd178842951e8a0ddb65963",
+        "topol.top": "b3a4e19ed5c9f66c27b8eca52c0cfcaebaed6ac734ff838cc7aba5af92f300f3",
+        "PEP_0.itp": "1115bff452d96deff32ec66ed30f0382a963365bc53b3a2cf9d332a1c7fc406b"
+      },
+      "full_order_sha": "9f8fb421710a19b0c13b8fe6dd172e320aee55dd6aeb63631ccfd4204be45ef1",
+      "box_nm": [
+        18.87342,
+        18.87342,
+        18.87342
+      ],
+      "atoms": 63886,
+      "r": 2,
+      "ring": "TC5",
+      "arm": "H",
+      "tpr": {
+        "version": "2026.0-conda_forge (single precision)",
+        "rlist_nm": "1.283",
+        "seed": "2080219929",
+        "torsions_1based_deg_kJ_mol": [
+          [
+            [
+              2,
+              1,
+              4,
+              5
+            ],
+            9.2,
+            75.0
+          ]
+        ],
+        "all_81_LJ_checked": true,
+        "other_bonded_sha": "4ead548fa009d5d605fe6002b7cdff6713cb67bafef27f970b09d1445c786a35",
+        "exclusions_sha": "271e459f08f90420fd95c6403b31738b5b622ce4a868b4648dcdd6a77427133d"
+      }
+    },
+    "KWW_slo3_A": {
+      "directory": "configurations/KWW_slo3_A",
+      "sha256": {
+        "md.gro": "8ea2828e6110630a5af7555135431b1a58eed322deb76529b9239b982cf6e4ff",
+        "md.tpr": "4c0ba12f3367a9c7f4264e55c0b8218157c13752210cc974d72b8acee844b05f",
+        "system.gro": "16ddd6e2d050cad87fdc1ec756ccf88f2aac5d7b42e8b01e36fc9c29beacb518",
+        "index.ndx": "8d88aab59bc2b139f46d71e15aa648c2fb76a1b997e8c7074556c418084f710d",
+        "topol.top": "f7a2468e7412327ecfade6bc85fcc4870c55344039ec46bde45060e00f2ffed1",
+        "PEP_0.itp": "bdb1763cd5f065b8c7dbf16330106f943319b32e2c2fe4d17349640a0a74eadf"
+      },
+      "full_order_sha": "2387417d6aa649c34e8fcfddcf8fff350d18cc9953a795b162a5df0514bde040",
+      "box_nm": [
+        18.938,
+        18.938,
+        18.938
+      ],
+      "atoms": 63978,
+      "r": 3,
+      "ring": "SC4",
+      "arm": "A",
+      "tpr": {
+        "version": "2026.0-conda_forge (single precision)",
+        "rlist_nm": "1.283",
+        "seed": "512057120",
+        "torsions_1based_deg_kJ_mol": [
+          [
+            [
+              2,
+              1,
+              4,
+              5
+            ],
+            9.2,
+            75.0
+          ],
+          [
+            [
+              5,
+              4,
+              10,
+              11
+            ],
+            16.5,
+            75.0
+          ]
+        ],
+        "all_81_LJ_checked": true,
+        "other_bonded_sha": "4ead548fa009d5d605fe6002b7cdff6713cb67bafef27f970b09d1445c786a35",
+        "exclusions_sha": "271e459f08f90420fd95c6403b31738b5b622ce4a868b4648dcdd6a77427133d"
+      }
+    },
+    "KWW_slo3_H": {
+      "directory": "configurations/KWW_slo3_H",
+      "sha256": {
+        "md.gro": "2e5a600d7e23b8f38067b9acdb35879be2d9e755c6d58d39921276151f303a6e",
+        "md.tpr": "0e456e318f62913779073fe47c24b759e0a8fa353f81657bdc2488f60aa38f33",
+        "system.gro": "16ddd6e2d050cad87fdc1ec756ccf88f2aac5d7b42e8b01e36fc9c29beacb518",
+        "index.ndx": "8d88aab59bc2b139f46d71e15aa648c2fb76a1b997e8c7074556c418084f710d",
+        "topol.top": "f7a2468e7412327ecfade6bc85fcc4870c55344039ec46bde45060e00f2ffed1",
+        "PEP_0.itp": "13254d7f9b5263ca3a7b4f4828d74933ebba1ff3a2b0bc3f03464fc3c0d8d6fa"
+      },
+      "full_order_sha": "2387417d6aa649c34e8fcfddcf8fff350d18cc9953a795b162a5df0514bde040",
+      "box_nm": [
+        18.93014,
+        18.93014,
+        18.93014
+      ],
+      "atoms": 63978,
+      "r": 3,
+      "ring": "SC4",
+      "arm": "H",
+      "tpr": {
+        "version": "2026.0-conda_forge (single precision)",
+        "rlist_nm": "1.283",
+        "seed": "512057120",
+        "torsions_1based_deg_kJ_mol": [
+          [
+            [
+              2,
+              1,
+              4,
+              5
+            ],
+            9.2,
+            75.0
+          ]
+        ],
+        "all_81_LJ_checked": true,
+        "other_bonded_sha": "4ead548fa009d5d605fe6002b7cdff6713cb67bafef27f970b09d1445c786a35",
+        "exclusions_sha": "271e459f08f90420fd95c6403b31738b5b622ce4a868b4648dcdd6a77427133d"
+      }
+    },
+    "KWW_Q4_TC5_r3_A": {
+      "directory": "configurations/KWW_Q4_TC5_r3_A",
+      "sha256": {
+        "md.gro": "9c3480deac2829a24ae499cf6a1818f245676aac00a6d87254c9f6daca5d3679",
+        "md.tpr": "6d8f8794ec5f1c073315e7998a662178dc029898f465cfe4f3a0b4538bc986da",
+        "system.gro": "16ddd6e2d050cad87fdc1ec756ccf88f2aac5d7b42e8b01e36fc9c29beacb518",
+        "index.ndx": "8d88aab59bc2b139f46d71e15aa648c2fb76a1b997e8c7074556c418084f710d",
+        "topol.top": "f7a2468e7412327ecfade6bc85fcc4870c55344039ec46bde45060e00f2ffed1",
+        "PEP_0.itp": "e75f51a4d69887e98a72b55b9657637908e1be3ed4f2f913018ea71d5264c8c4"
+      },
+      "full_order_sha": "2387417d6aa649c34e8fcfddcf8fff350d18cc9953a795b162a5df0514bde040",
+      "box_nm": [
+        18.86936,
+        18.86936,
+        18.86936
+      ],
+      "atoms": 63978,
+      "r": 3,
+      "ring": "TC5",
+      "arm": "A",
+      "tpr": {
+        "version": "2026.0-conda_forge (single precision)",
+        "rlist_nm": "1.283",
+        "seed": "512057120",
+        "torsions_1based_deg_kJ_mol": [
+          [
+            [
+              2,
+              1,
+              4,
+              5
+            ],
+            9.2,
+            75.0
+          ],
+          [
+            [
+              5,
+              4,
+              10,
+              11
+            ],
+            16.5,
+            75.0
+          ]
+        ],
+        "all_81_LJ_checked": true,
+        "other_bonded_sha": "4ead548fa009d5d605fe6002b7cdff6713cb67bafef27f970b09d1445c786a35",
+        "exclusions_sha": "271e459f08f90420fd95c6403b31738b5b622ce4a868b4648dcdd6a77427133d"
+      }
+    },
+    "KWW_Q4_TC5_r3_H": {
+      "directory": "configurations/KWW_Q4_TC5_r3_H",
+      "sha256": {
+        "md.gro": "6defaf9a5add6cc6a318420e85dff0228ba576a0a82fa5b187ea8024df83d5c1",
+        "md.tpr": "c6e228455e359767575858065be6f8217a9a961c5a6a154ca532397fb4c73418",
+        "system.gro": "16ddd6e2d050cad87fdc1ec756ccf88f2aac5d7b42e8b01e36fc9c29beacb518",
+        "index.ndx": "8d88aab59bc2b139f46d71e15aa648c2fb76a1b997e8c7074556c418084f710d",
+        "topol.top": "f7a2468e7412327ecfade6bc85fcc4870c55344039ec46bde45060e00f2ffed1",
+        "PEP_0.itp": "1115bff452d96deff32ec66ed30f0382a963365bc53b3a2cf9d332a1c7fc406b"
+      },
+      "full_order_sha": "2387417d6aa649c34e8fcfddcf8fff350d18cc9953a795b162a5df0514bde040",
+      "box_nm": [
+        18.88012,
+        18.88012,
+        18.88012
+      ],
+      "atoms": 63978,
+      "r": 3,
+      "ring": "TC5",
+      "arm": "H",
+      "tpr": {
+        "version": "2026.0-conda_forge (single precision)",
+        "rlist_nm": "1.283",
+        "seed": "512057120",
+        "torsions_1based_deg_kJ_mol": [
+          [
+            [
+              2,
+              1,
+              4,
+              5
+            ],
+            9.2,
+            75.0
+          ]
+        ],
+        "all_81_LJ_checked": true,
+        "other_bonded_sha": "4ead548fa009d5d605fe6002b7cdff6713cb67bafef27f970b09d1445c786a35",
+        "exclusions_sha": "271e459f08f90420fd95c6403b31738b5b622ce4a868b4648dcdd6a77427133d"
+      }
+    }
+  },
+  "force_field": {
+    "martini_v3.0.0.itp": "0ecbf0ff334b2ec21dc5e3151aca42167b977bc2aed41eb2a44bd8c997754894",
+    "martini_v3.0.0_solvents_v1.itp": "e6a78414b317c38a1a816eded4aee6082a5da1ed229a126359f0cc92314dcb4e",
+    "martini_v3.0.0_ions_v1.itp": "699aba132755b0ef13a0d7b41e6230a27777781bdc8075507413b89499c2be4f"
+  },
+  "all_inputs_rehashed": true,
+  "source_time_ps": 350000,
+  "frame_note": "GRO file has no time stamp; time from completed production logs. Rerun 0 ps marks the single record.",
+  "scope": "Fixed-coordinate implementation check only. No minimization, integration, stability or mechanism inference.",
+  "mixed": "(H-A)SC4 - (H-A)TC5; kJ/mol of boxes, not per peptide",
+  "switch": "other ring minus source ring, holding source arm and frame fixed",
+  "maximum_abs_mixed_potential_kJ_mol": 0.0,
+  "protocol_sha256": "11f470c9a23f73fb12853a58c3bbd7f9af6a930cc4b89bc78b4c23cbcc3d506e",
+  "code_sha256": "57074378211aee060ffae095286502b8eafb7779891b0a1026f37fe2c49bb5da",
+  "table_sha256": {
+    "engine_points.tsv": "35a1373e379e2b8041703b91ce756b498e1e028249a1c630bf73901f384452bc",
+    "engine_checks.tsv": "6a0b4ddb5889f2ef73fe82383358a687f9b494ddedb04149207e545f72ffa727"
+  },
+  "points": [
+    {
+      "source": "KWW_slo1_A",
+      "target": "KWW_slo1_A",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 42 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "3ed4663cb1cc936f9bcb3988175113018732d37dd26ab264aab7d6ebb86fa1a8",
+      "xvg_values": [
+        "0.000000",
+        "1610.303344726562",
+        "-1645019.875000000000",
+        "-38961.316406250000",
+        "-1668173.250000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_slo1_A",
+      "target": "KWW_slo1_H",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.28 for non-bonded 4x4 atom kernels",
+        "NOTE: 44 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "44f5e16b5d1d5b132bf791b9093d591a971625b2f835e609a99707ed96ea716c",
+      "xvg_values": [
+        "0.000000",
+        "736.699829101562",
+        "-1645019.875000000000",
+        "-38961.316406250000",
+        "-1669046.750000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_slo1_A",
+      "target": "KWW_Q4_TC5_r1_A",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 43 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "72008b36be95b818e158c7c21c184e69c48e711a92e0e7f8aeda3b6257ebdacf",
+      "xvg_values": [
+        "0.000000",
+        "1610.303344726562",
+        "-1612558.875000000000",
+        "-38961.316406250000",
+        "-1635712.250000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_slo1_A",
+      "target": "KWW_Q4_TC5_r1_H",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 42 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "7810ffd3b81a779e913571b9269db427a91ec2229f6853710f418d618cf14f9e",
+      "xvg_values": [
+        "0.000000",
+        "736.699829101562",
+        "-1612558.875000000000",
+        "-38961.316406250000",
+        "-1636585.750000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_slo1_H",
+      "target": "KWW_slo1_A",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 40 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "4887c6461e86e9aba86f4b02b5e17592286327536df0706f8ef524d17c7b65de",
+      "xvg_values": [
+        "0.000000",
+        "77017.750000000000",
+        "-1655017.750000000000",
+        "-39149.843750000000",
+        "-1603574.625000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_slo1_H",
+      "target": "KWW_slo1_H",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.28 for non-bonded 4x4 atom kernels",
+        "NOTE: 42 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "854003015262cb807c4f8b9be6c932098a9ebcb399d3dc02f844775380ab7038",
+      "xvg_values": [
+        "0.000000",
+        "764.345886230469",
+        "-1655017.750000000000",
+        "-39149.843750000000",
+        "-1679828.125000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_slo1_H",
+      "target": "KWW_Q4_TC5_r1_A",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 44 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "09cbf59b0365635f9228e896024e0ae6b00ae9c5e58e8a04c86aacfc477f81de",
+      "xvg_values": [
+        "0.000000",
+        "77017.750000000000",
+        "-1620137.625000000000",
+        "-39149.843750000000",
+        "-1568694.500000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_slo1_H",
+      "target": "KWW_Q4_TC5_r1_H",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 41 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "367a7878c19522fb52c8acf0134600d24e6a4f038a883b4abc55390e889d4c0f",
+      "xvg_values": [
+        "0.000000",
+        "764.345886230469",
+        "-1620137.625000000000",
+        "-39149.843750000000",
+        "-1644948.000000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_Q4_TC5_r1_A",
+      "target": "KWW_slo1_A",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 43 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "558b8d9b2617a03fb37a49a75d91598024d9a56dc062208db700881d9fbc519f",
+      "xvg_values": [
+        "0.000000",
+        "1514.080688476562",
+        "-1583957.875000000000",
+        "-36906.457031250000",
+        "-1606147.125000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_Q4_TC5_r1_A",
+      "target": "KWW_slo1_H",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.28 for non-bonded 4x4 atom kernels",
+        "NOTE: 41 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "58d26b2886a8f9883040b8c1724a3857212ac18ec6a1a7200ce6780d172e093a",
+      "xvg_values": [
+        "0.000000",
+        "755.291259765625",
+        "-1583957.875000000000",
+        "-36906.457031250000",
+        "-1606905.875000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_Q4_TC5_r1_A",
+      "target": "KWW_Q4_TC5_r1_A",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 46 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "865e61b3348f3e9480b53223e4c964481560e6ff9e6047c3d955e8e395adb0b1",
+      "xvg_values": [
+        "0.000000",
+        "1514.080688476562",
+        "-1613645.625000000000",
+        "-36906.457031250000",
+        "-1635834.875000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_Q4_TC5_r1_A",
+      "target": "KWW_Q4_TC5_r1_H",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 45 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "a0c9577e039b75bf1cabd147be7b5b0a73291d91c4c8ab81c130a5ac1ac581cb",
+      "xvg_values": [
+        "0.000000",
+        "755.291259765625",
+        "-1613645.625000000000",
+        "-36906.457031250000",
+        "-1636593.625000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_Q4_TC5_r1_H",
+      "target": "KWW_slo1_A",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 41 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "4886d1bb8fdb1aef801dc6097754b6c29b7a842612585f62ef90a4e4f5bcd7d7",
+      "xvg_values": [
+        "0.000000",
+        "62393.136718750000",
+        "-1571048.625000000000",
+        "-37308.472656250000",
+        "-1532439.000000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_Q4_TC5_r1_H",
+      "target": "KWW_slo1_H",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.28 for non-bonded 4x4 atom kernels",
+        "NOTE: 42 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "1b64b348afd4c767542d20d98dee59f67a92a5a1809d528f546b81b003a7dae9",
+      "xvg_values": [
+        "0.000000",
+        "746.266052246094",
+        "-1571048.625000000000",
+        "-37308.472656250000",
+        "-1594085.875000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_Q4_TC5_r1_H",
+      "target": "KWW_Q4_TC5_r1_A",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 45 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "5afd3c109dd2da2cade7f5e35009e48462c6c7a3fe9611c2ebd8ccc6be22874a",
+      "xvg_values": [
+        "0.000000",
+        "62393.136718750000",
+        "-1618343.750000000000",
+        "-37308.472656250000",
+        "-1579734.125000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_Q4_TC5_r1_H",
+      "target": "KWW_Q4_TC5_r1_H",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 42 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "cc6eee139fdd493f2507901597f94fa2cea9f654929217b39e1444e0bd5ad9b3",
+      "xvg_values": [
+        "0.000000",
+        "746.266052246094",
+        "-1618343.750000000000",
+        "-37308.472656250000",
+        "-1641381.000000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_slo2_A",
+      "target": "KWW_slo2_A",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 45 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "2da783dbc2b60a2c3895e7d405e69186a1b5d3ea5a76184e728c51fa785931f5",
+      "xvg_values": [
+        "0.000000",
+        "1664.070312500000",
+        "-1644239.000000000000",
+        "-39336.062500000000",
+        "-1667773.000000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_slo2_A",
+      "target": "KWW_slo2_H",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.28 for non-bonded 4x4 atom kernels",
+        "NOTE: 40 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "76a5b694bb53b665c2bacd276d7678eb0614db93745fe01dd90de48d546f9d49",
+      "xvg_values": [
+        "0.000000",
+        "754.745300292969",
+        "-1644239.000000000000",
+        "-39336.062500000000",
+        "-1668682.250000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_slo2_A",
+      "target": "KWW_Q4_TC5_r2_A",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 43 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "e3069a5570afcce6fbdcb5639c451c3331ae4d493c471bf6cfb708e55901153c",
+      "xvg_values": [
+        "0.000000",
+        "1664.070312500000",
+        "-1611643.375000000000",
+        "-39336.062500000000",
+        "-1635177.500000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_slo2_A",
+      "target": "KWW_Q4_TC5_r2_H",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 45 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "f2a111cb4b2564b302b01c4e7a105c794897bbcc42a75a19bc1fa75840bae6c9",
+      "xvg_values": [
+        "0.000000",
+        "754.745300292969",
+        "-1611643.375000000000",
+        "-39336.062500000000",
+        "-1636086.750000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_slo2_H",
+      "target": "KWW_slo2_A",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 43 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "d021b4f5006bae85d915dab59662f705287b38a4f695e954df5af7a19485310f",
+      "xvg_values": [
+        "0.000000",
+        "76110.250000000000",
+        "-1655167.250000000000",
+        "-38936.820312500000",
+        "-1604621.500000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_slo2_H",
+      "target": "KWW_slo2_H",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.28 for non-bonded 4x4 atom kernels",
+        "NOTE: 43 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "0644800185c28b411df704b3b16100d0db59147f611d2f2834e2b9b4aa424bb9",
+      "xvg_values": [
+        "0.000000",
+        "748.750915527344",
+        "-1655167.250000000000",
+        "-38936.820312500000",
+        "-1679983.000000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_slo2_H",
+      "target": "KWW_Q4_TC5_r2_A",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 43 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "9196259dcecddb807b650e5714a8389f0030c74ea58666e5b2130b8927babaf3",
+      "xvg_values": [
+        "0.000000",
+        "76110.250000000000",
+        "-1620248.625000000000",
+        "-38936.820312500000",
+        "-1569702.875000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_slo2_H",
+      "target": "KWW_Q4_TC5_r2_H",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 43 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "2c142da67f2add56ea6ab046fe8f0bfb2cf13a3ed71ab850259ce3b7935a6df5",
+      "xvg_values": [
+        "0.000000",
+        "748.750915527344",
+        "-1620248.625000000000",
+        "-38936.820312500000",
+        "-1645064.375000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_Q4_TC5_r2_A",
+      "target": "KWW_slo2_A",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 44 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "5f842896efd2e0abf4c9a54f69813cae4cf08503e30706ef6409142fa122ce46",
+      "xvg_values": [
+        "0.000000",
+        "1557.215087890625",
+        "-1588341.000000000000",
+        "-36955.074218750000",
+        "-1610505.625000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_Q4_TC5_r2_A",
+      "target": "KWW_slo2_H",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.28 for non-bonded 4x4 atom kernels",
+        "NOTE: 45 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "6b454f2ddf19e340945df629d5971e4ac3667c881cad90c290057edb4a6965ae",
+      "xvg_values": [
+        "0.000000",
+        "738.187133789062",
+        "-1588341.000000000000",
+        "-36955.074218750000",
+        "-1611324.625000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_Q4_TC5_r2_A",
+      "target": "KWW_Q4_TC5_r2_A",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 45 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "8f28d38223814a74faad6614fa56d936e5b9f9b100f86cb13ecc761ee14f646f",
+      "xvg_values": [
+        "0.000000",
+        "1557.215087890625",
+        "-1613982.750000000000",
+        "-36955.074218750000",
+        "-1636147.375000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_Q4_TC5_r2_A",
+      "target": "KWW_Q4_TC5_r2_H",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 41 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "f763ee2a4d55984787a2ce40cb211f3bfa16f81758f67af01f721b91acfb0e66",
+      "xvg_values": [
+        "0.000000",
+        "738.187133789062",
+        "-1613982.750000000000",
+        "-36955.074218750000",
+        "-1636966.375000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_Q4_TC5_r2_H",
+      "target": "KWW_slo2_A",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 41 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "581b653fad858e2e71a19f77244ea3fbfee75e612391d19d0a9a4778db1c48b8",
+      "xvg_values": [
+        "0.000000",
+        "61712.953125000000",
+        "-1564637.375000000000",
+        "-37453.804687500000",
+        "-1527266.250000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_Q4_TC5_r2_H",
+      "target": "KWW_slo2_H",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.28 for non-bonded 4x4 atom kernels",
+        "NOTE: 44 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "394b33e90154cfb14a8c6964230cd178c94711778289c87f2e91ed8f50f171cc",
+      "xvg_values": [
+        "0.000000",
+        "805.048339843750",
+        "-1564637.375000000000",
+        "-37453.804687500000",
+        "-1588174.250000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_Q4_TC5_r2_H",
+      "target": "KWW_Q4_TC5_r2_A",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 44 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "345a7fee49e8da1c132530bccff9366978c82187db7c838b28e9b252f36cb44a",
+      "xvg_values": [
+        "0.000000",
+        "61712.953125000000",
+        "-1617968.000000000000",
+        "-37453.804687500000",
+        "-1580596.875000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_Q4_TC5_r2_H",
+      "target": "KWW_Q4_TC5_r2_H",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 45 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "af6ecf0ebf14a32a6e37358ef357fa09951cec6152ddbbbb8ca6aada39bbde6b",
+      "xvg_values": [
+        "0.000000",
+        "805.048339843750",
+        "-1617968.000000000000",
+        "-37453.804687500000",
+        "-1641504.875000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_slo3_A",
+      "target": "KWW_slo3_A",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 42 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "e55e9a3c2f68a39829d0df6182c0c3efa7a8a9ea36f848e9cde3491b9caf83cd",
+      "xvg_values": [
+        "0.000000",
+        "1508.211425781250",
+        "-1647092.375000000000",
+        "-38996.003906250000",
+        "-1670636.125000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_slo3_A",
+      "target": "KWW_slo3_H",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 44 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 3.69 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "2b86f6b905c2e4d6173b8cd97f8fc4edb24b077b5dbca52168d562368b02e075",
+      "xvg_values": [
+        "0.000000",
+        "685.228637695312",
+        "-1647092.375000000000",
+        "-38996.003906250000",
+        "-1671459.000000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_slo3_A",
+      "target": "KWW_Q4_TC5_r3_A",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 43 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "86cf987535a45a31a18a7e3d8755f9fa5771b98f5302f954c7c8eb9e3023087f",
+      "xvg_values": [
+        "0.000000",
+        "1508.211425781250",
+        "-1614166.625000000000",
+        "-38996.003906250000",
+        "-1637710.375000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_slo3_A",
+      "target": "KWW_Q4_TC5_r3_H",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 43 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "8c0e4c4b5f6fe6fa9695fadee23bf1580d8212ff3dd00803032d9c81f22d92c0",
+      "xvg_values": [
+        "0.000000",
+        "685.228637695312",
+        "-1614166.625000000000",
+        "-38996.003906250000",
+        "-1638533.250000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_slo3_H",
+      "target": "KWW_slo3_A",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 42 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "0255ac121ded1c3b6e1d592bdceb1fb191aa0c080e415e411e6963056981fc69",
+      "xvg_values": [
+        "0.000000",
+        "76234.015625000000",
+        "-1657674.750000000000",
+        "-38721.847656250000",
+        "-1606651.125000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_slo3_H",
+      "target": "KWW_slo3_H",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 43 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 3.69 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "f08f587e48043a4918b86db6feb51f6fb62ef50c8bb69f1da9090ba0a504d4cd",
+      "xvg_values": [
+        "0.000000",
+        "779.553222656250",
+        "-1657674.750000000000",
+        "-38721.847656250000",
+        "-1682105.625000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_slo3_H",
+      "target": "KWW_Q4_TC5_r3_A",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 43 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "2d60d24cf4f9f39667f41729fb6bf141aa6b268ad5fdb9f3566b51d42e330c92",
+      "xvg_values": [
+        "0.000000",
+        "76234.015625000000",
+        "-1622784.875000000000",
+        "-38721.847656250000",
+        "-1571761.250000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_slo3_H",
+      "target": "KWW_Q4_TC5_r3_H",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 44 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "08e8f834871eac2b3dc612cead52ab1316e0d7d76acd06dc02b576676ded1f16",
+      "xvg_values": [
+        "0.000000",
+        "779.553222656250",
+        "-1622784.875000000000",
+        "-38721.847656250000",
+        "-1647215.750000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_Q4_TC5_r3_A",
+      "target": "KWW_slo3_A",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 44 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "685f8052dc3b7cb83d1e715fa85d5b9f58478bc78acebfde54e80e313c505094",
+      "xvg_values": [
+        "0.000000",
+        "1677.243041992188",
+        "-1584723.750000000000",
+        "-37346.585937500000",
+        "-1606764.625000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_Q4_TC5_r3_A",
+      "target": "KWW_slo3_H",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 44 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 3.69 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "0a0e454ecc48d3e5e60346544534ffcd4fcf82e6362b0d6f392baf9e5064fcba",
+      "xvg_values": [
+        "0.000000",
+        "822.272277832031",
+        "-1584723.750000000000",
+        "-37346.585937500000",
+        "-1607619.500000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_Q4_TC5_r3_A",
+      "target": "KWW_Q4_TC5_r3_A",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 43 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "4d08ee21dfda1af8502c3a38e87911012ae06a1d5a72c2ad2765b0fdd3b230d2",
+      "xvg_values": [
+        "0.000000",
+        "1677.243041992188",
+        "-1615908.875000000000",
+        "-37346.585937500000",
+        "-1637949.750000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_Q4_TC5_r3_A",
+      "target": "KWW_Q4_TC5_r3_H",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 42 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "b213f24f295f1729f60573b0fb08c6aba5b09e50edb420ccecf90a1fd496bd05",
+      "xvg_values": [
+        "0.000000",
+        "822.272277832031",
+        "-1615908.875000000000",
+        "-37346.585937500000",
+        "-1638804.625000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_Q4_TC5_r3_H",
+      "target": "KWW_slo3_A",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 43 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "cc7cfbf5a3b65891cf07027cb638472d4a95b66c0a38b3f58b4e96b1d546f4bd",
+      "xvg_values": [
+        "0.000000",
+        "64309.167968750000",
+        "-1572955.125000000000",
+        "-37509.375000000000",
+        "-1533011.250000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_Q4_TC5_r3_H",
+      "target": "KWW_slo3_H",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 42 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 3.69 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "6e16d399340fdaaf895de7c2a1380a4f28515692a4dbb92bc933861244f63cbe",
+      "xvg_values": [
+        "0.000000",
+        "744.061096191406",
+        "-1572955.125000000000",
+        "-37509.375000000000",
+        "-1596576.375000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_Q4_TC5_r3_H",
+      "target": "KWW_Q4_TC5_r3_A",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 43 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "fbd7654fa8132e1453b4049b9b7b392022e266542d73d074a7359b3a558093b5",
+      "xvg_values": [
+        "0.000000",
+        "64309.167968750000",
+        "-1622056.750000000000",
+        "-37509.375000000000",
+        "-1582112.875000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    },
+    {
+      "source": "KWW_Q4_TC5_r3_H",
+      "target": "KWW_Q4_TC5_r3_H",
+      "warnings": [],
+      "log_notes": [
+        "Changing rlist from 1.283 to 1.279 for non-bonded 4x4 atom kernels",
+        "NOTE: 42 % of the run time was spent in pair search,",
+        "Note that it is planned that the command gmx mdrun -rerun will be available in a different form in a future version of GROMACS, e.g. gmx rerun -f.",
+        "Rerun does not report kinetic energy, total energy, temperature, virial and pressure.",
+        "Rerun trajectory contains velocities. Rerun does only evaluate potential energy and forces. The velocities will be ignored.",
+        "Simulations has constraints. Rerun does not recalculate constraints.",
+        "The average pressure is off by at most 0.50 bar due to missing LJ interactions",
+        "Update groups can not be used for this system because an incompatible virtual site type is used",
+        "you might want to increase nstlist (this has no effect on accuracy)"
+      ],
+      "edr_sha256": "0e8e617212508ee0fbac47b7c58f954dc5bff57546263713f68afbe4ab67e620",
+      "xvg_values": [
+        "0.000000",
+        "744.061096191406",
+        "-1622056.750000000000",
+        "-37509.375000000000",
+        "-1645678.000000000000"
+      ],
+      "labels": {
+        "0": "Proper Dih.",
+        "1": "LJ (SR)",
+        "2": "Coulomb (SR)",
+        "3": "Potential"
+      }
+    }
+  ]
+}

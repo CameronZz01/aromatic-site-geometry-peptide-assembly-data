@@ -4,11 +4,13 @@
     python3 reproduce.py [--out DIR] [--with-pymol]
 
 PDF and SVG files count as equal if they differ only in dates, element identifiers, font subsets (same page image) or
-the last digit of SVG coordinates. All other files must be byte-identical. --with-pymol also re-renders the molecular
-panels of Figures 1a, 7b, S13 and S23 (PyMOL 3.1.8; environment variable PAPER2_PYMOL if it is not in /Applications).
+the last digit of SVG coordinates, and tables (TSV) if their numbers agree to 1e-12. All other files must be
+byte-identical. --with-pymol also re-renders the molecular panels of Figures 1a, 6b, S13 and S23 (PyMOL 3.1.8;
+environment variable PAPER2_PYMOL if it is not in /Applications).
 """
 import argparse
 import hashlib
+import math
 import os
 import re
 import shutil
@@ -20,21 +22,24 @@ HERE = Path(__file__).resolve().parent
 MS = 'data_use_and_planning/paper2_manuscript_v0.25.6'
 DER = 'peptide_martini/experiment_results/extension2/document_reading/paper2_derived'
 M29 = 'data_use_and_planning/paper2_manuscript_v0.29.1'
-F147 = M29 + '/source/figures1_4_7'
+ART = 'data_use_and_planning/paper2_article_20261230'
+FIG = ART + '/figure_source'
 RING = 'data_use_and_planning/paper2_ring_atom_and_context_analyses_20261224'
 AUDIT = 'third_party/nature_figure_scripts'
 PYMOL = os.environ.get('PAPER2_PYMOL') or '/Applications/PyMOL.app/Contents/MacOS/PyMOL'
 FOLDERS = ('data_use_and_planning', 'peptide_martini', 'third_party')
 # name, script, arguments, requirement; figure numbers are those of the article
 JOBS = [
-    ('figure1', F147 + '/build_figure1.py', [], ''),
-    ('figure2', M29 + '/source/f2/render.py', [], ''),
-    ('figure3', M29 + '/source/plot23/figures23.py', [], ''),
-    ('figure4', F147 + '/build_figure4.py', [], ''),
-    ('figure5', M29 + '/source/fig56/draw5.py', [], ''),
-    ('figure6', M29 + '/source/fig56/draw6.py', [], ''),
-    ('figure7', F147 + '/build_figure7.py', [], ''),
-    ('figures8_9', M29 + '/source/fig48/render.py', [], ''),
+    ('figure1', FIG + '/figure1.py', [], ''),
+    ('figures2_3', FIG + '/figures2_3.py', [], ''),
+    ('figure4', FIG + '/figure4.py', [], ''),
+    ('figure5', ART + '/n200/figure5.py', [], ''),
+    ('figure6', FIG + '/figure6.py', [], ''),
+    ('figures7_S29', FIG + '/figure7_S29.py', [], ''),
+    ('figure8', FIG + '/figure8.py', [], ''),
+    ('figure9', FIG + '/figure9.py', [], ''),
+    ('figure10', FIG + '/figure10.py', [], ''),
+    ('figureS28', FIG + '/figureS28.py', [], ''),
     ('figureS3', M29 + '/source/si_vectors/s3.py', [], ''),
     ('figureS9', M29 + '/source/si_vectors/s9.py', [], ''),
     ('figureS14', M29 + '/source/si_vectors/s14.py', [], ''),
@@ -43,13 +48,26 @@ JOBS = [
     ('figureS17', M29 + '/source/s17/render.py', [], ''),
     ('figureS27', M29 + '/source/si_vectors/s27.py', [], ''),
     ('other_SI_figures', M29 + '/source/si_plates/assemble.py', [], ''),
+    ('KWW_distance_tables', ART + '/kww/tables.py', [], ''),
+    ('KWW_bead_tables', ART + '/kww_beads/tables.py', [], ''),
+    ('KWW_bead_history', ART + '/kww_beads/check_tables.py', [], ''),
+    ('WFD_KWW_bead_table', ART + '/kww_beads/across_sequences.py', [], ''),
+    ('common_probe', ART + '/common_probe/tables.py', [], ''),
+    ('N200_joint_use', ART + '/n200/analyze.py', [], ''),
+    ('N200_second_calculation', ART + '/n200/independent.py', [], ''),
+    ('S55_strata', ART + '/section_S55/conditional.py', [], ''),
+    ('S55_second_calculation', ART + '/section_S55/verify_effects.py', [], ''),
+    ('S55_probe_scope', ART + '/section_S55/scope.py', [], ''),
+    ('S56_chain_context', ART + '/section_S56/rebuild.py', [], ''),
+    ('S57_obstacle_classes', ART + '/section_S57/tables.py', [], ''),
+    ('table_S90b', ART + '/table_S90b/audit.py', [], ''),
     ('values_S3_S9', M29 + '/checks/check_s3_s9.py', [], ''),
     ('table1', M29 + '/numerical_supplement/source/rev291/sites/recount.py', [], ''),
     ('table_S26', M29 + '/source/table_S26/s26_ref.py', [], ''),
     ('chain_context', RING + '/03_chain_context/compile_chain_context.py', [], ''),
     ('surface_tables', M29 + '/source/surface/check_tables.py', [], ''),
     ('numerical_supplement', M29 + '/numerical_supplement/verify.py', [], ''),
-    ('molecules_1a_7b', F147 + '/render_pymol_scenes.py', [], 'pymol -r'),
+    ('molecules_1a_6b', FIG + '/render_pymol_scenes.py', [], 'pymol -r'),
     ('molecules_S23', MS + '/figure_source/plate_panels.py', [], 'pymol'),
     ('snapshots_S13', MS + '/figure_source/snapshot_panels.py', [], 'pymol'),
     ('plate_S18', MS + '/revision/plate252/transfer252.py', [], ''),
@@ -116,9 +134,23 @@ def same_pdf(a, b):
                                         for p, q in zip(x, y))
 
 
+def same_tsv(a, b):
+    a, b = ([row.split('\t') for row in x.decode().splitlines()] for x in (a, b))
+    if [len(r) for r in a] != [len(r) for r in b]:
+        return False
+    for x, y in zip(sum(a, []), sum(b, [])):
+        if x != y:
+            try:
+                if not math.isclose(float(x), float(y), rel_tol=1e-12, abs_tol=1e-12):
+                    return False
+            except ValueError:
+                return False
+    return True
+
+
 def same(a, b, suffix):
     a, b = norm(a, suffix), norm(b, suffix)
-    return a == b or (suffix == '.svg' and same_svg(a, b)) or (suffix == '.pdf' and same_pdf(a, b))
+    return a == b or (suffix == '.svg' and same_svg(a, b)) or (suffix == '.pdf' and same_pdf(a, b)) or (suffix == '.tsv' and same_tsv(a, b))
 
 
 def environment(root, script):
@@ -180,7 +212,7 @@ def main():
                 differ.append(rel)
     extra = sorted(set(after) - set(released))
     report = [f'released files: {len(released)}', f'identical: {identical}',
-              f'PDF or SVG with run-time differences only: {run_time_only}',
+              f'run-time or last-digit differences only: {run_time_only}',
               f'differ: {len(differ)}', f'missing: {len(missing)}', f'new files written by the scripts: {len(extra)}']
     report += ['DIFFER ' + r for r in differ] + ['MISSING ' + r for r in missing] + ['NEW ' + r for r in extra]
     report += ['FAILED ' + n for n in failed]

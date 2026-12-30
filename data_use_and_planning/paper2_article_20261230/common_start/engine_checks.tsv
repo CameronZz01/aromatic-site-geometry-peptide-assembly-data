@@ -1,0 +1,13 @@
+r	source_ring	source_arm	switch_minus_native_potential_kJ_mol	mixed_potential_kJ_mol	switch_minus_native_lj_sr_kJ_mol	mixed_lj_sr_kJ_mol	switch_minus_native_proper_kJ_mol	mixed_proper_kJ_mol	switch_minus_native_coul_sr_kJ_mol	mixed_coul_sr_kJ_mol	lj_max_abs_H_minus_A_kJ_mol	proper_max_abs_SC4_minus_TC5_kJ_mol	coul_range_kJ_mol
+1	SC4	A	32461.0	0.0	32461.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+1	SC4	H	34880.125	0.0	34880.125	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+1	TC5	A	29687.75	0.0	29687.75	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+1	TC5	H	47295.125	0.0	47295.125	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+2	SC4	A	32595.5	0.0	32595.625	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+2	SC4	H	34918.625	0.0	34918.625	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+2	TC5	A	25641.75	0.0	25641.75	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+2	TC5	H	53330.625	0.0	53330.625	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+3	SC4	A	32925.75	0.0	32925.75	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+3	SC4	H	34889.875	0.0	34889.875	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+3	TC5	A	31185.125	0.0	31185.125	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+3	TC5	H	49101.625	0.0	49101.625	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0

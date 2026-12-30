@@ -1,0 +1,464 @@
+{
+  "method": "periodic cell list, raw GRO, unshifted LJ, both peptide endpoints",
+  "RT_kJ_mol": 2.519282173300432,
+  "radius_nm": 0.6,
+  "ff_sha256": "0ecbf0ff334b2ec21dc5e3151aca42167b977bc2aed41eb2a44bd8c997754894",
+  "rows": [
+    {
+      "source": "KWW_Q4_TC5_r1_A",
+      "rep": 1,
+      "arm": "A",
+      "from": "TC5",
+      "gro_sha256": "6ff4bd440c7de497eeff8710ff9cdf1d631be16750d240ace10bcd9ecb329752",
+      "candidates": 27972,
+      "10": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 407,
+          "peptides": 343
+        }
+      },
+      "20": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 99,
+          "peptides": 134
+        }
+      },
+      "40": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 14,
+          "peptides": 27
+        }
+      }
+    },
+    {
+      "source": "KWW_slo1_A",
+      "rep": 1,
+      "arm": "A",
+      "from": "SC4",
+      "gro_sha256": "70708f2589d14e300bcd6052f142724f1ee9d020a791b06e9d5f8690951569a7",
+      "candidates": 33336,
+      "10": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 0,
+          "peptides": 0
+        }
+      },
+      "20": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 0,
+          "peptides": 0
+        }
+      },
+      "40": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 0,
+          "peptides": 0
+        }
+      }
+    },
+    {
+      "source": "KWW_Q4_TC5_r1_H",
+      "rep": 1,
+      "arm": "H",
+      "from": "TC5",
+      "gro_sha256": "c6b79726e622acb4680b33ae84541dc6799fcb1e02ef374346a8f4f4d2bfa733",
+      "candidates": 33169,
+      "10": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 764,
+          "peptides": 433
+        }
+      },
+      "20": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 274,
+          "peptides": 267
+        }
+      },
+      "40": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 70,
+          "peptides": 114
+        }
+      }
+    },
+    {
+      "source": "KWW_slo1_H",
+      "rep": 1,
+      "arm": "H",
+      "from": "SC4",
+      "gro_sha256": "d0f8116b487ec0e78ff7274fbf29eb5e7b689b14456bcc4ba516b559cc1c0b8c",
+      "candidates": 33940,
+      "10": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 0,
+          "peptides": 0
+        }
+      },
+      "20": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 0,
+          "peptides": 0
+        }
+      },
+      "40": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 0,
+          "peptides": 0
+        }
+      }
+    },
+    {
+      "source": "KWW_Q4_TC5_r2_A",
+      "rep": 2,
+      "arm": "A",
+      "from": "TC5",
+      "gro_sha256": "04c4554dae37ea95d49a1b9d2e4de6dd66414eab0c4614a55c02e6b09f58dc28",
+      "candidates": 27808,
+      "10": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 326,
+          "peptides": 294
+        }
+      },
+      "20": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 60,
+          "peptides": 86
+        }
+      },
+      "40": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 12,
+          "peptides": 24
+        }
+      }
+    },
+    {
+      "source": "KWW_slo2_A",
+      "rep": 2,
+      "arm": "A",
+      "from": "SC4",
+      "gro_sha256": "3e909e8c3d7c4b53d451bc44750b475cadc8d1d5e69426d761106a483f37a1cc",
+      "candidates": 33162,
+      "10": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 0,
+          "peptides": 0
+        }
+      },
+      "20": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 0,
+          "peptides": 0
+        }
+      },
+      "40": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 0,
+          "peptides": 0
+        }
+      }
+    },
+    {
+      "source": "KWW_Q4_TC5_r2_H",
+      "rep": 2,
+      "arm": "H",
+      "from": "TC5",
+      "gro_sha256": "89d0ecf3371a1303a203d4b6bd840cf1aee953247a5a7bf31949bb3bd7b5fa47",
+      "candidates": 33553,
+      "10": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 800,
+          "peptides": 448
+        }
+      },
+      "20": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 301,
+          "peptides": 287
+        }
+      },
+      "40": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 83,
+          "peptides": 123
+        }
+      }
+    },
+    {
+      "source": "KWW_slo2_H",
+      "rep": 2,
+      "arm": "H",
+      "from": "SC4",
+      "gro_sha256": "ee80f35fd2da3e28345add2d3f6e05f1fab33fa003998c091cec79ccdf2eb23b",
+      "candidates": 33915,
+      "10": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 0,
+          "peptides": 0
+        }
+      },
+      "20": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 0,
+          "peptides": 0
+        }
+      },
+      "40": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 0,
+          "peptides": 0
+        }
+      }
+    },
+    {
+      "source": "KWW_Q4_TC5_r3_A",
+      "rep": 3,
+      "arm": "A",
+      "from": "TC5",
+      "gro_sha256": "9c3480deac2829a24ae499cf6a1818f245676aac00a6d87254c9f6daca5d3679",
+      "candidates": 28320,
+      "10": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 436,
+          "peptides": 354
+        }
+      },
+      "20": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 100,
+          "peptides": 142
+        }
+      },
+      "40": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 22,
+          "peptides": 43
+        }
+      }
+    },
+    {
+      "source": "KWW_slo3_A",
+      "rep": 3,
+      "arm": "A",
+      "from": "SC4",
+      "gro_sha256": "8ea2828e6110630a5af7555135431b1a58eed322deb76529b9239b982cf6e4ff",
+      "candidates": 33388,
+      "10": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 0,
+          "peptides": 0
+        }
+      },
+      "20": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 0,
+          "peptides": 0
+        }
+      },
+      "40": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 0,
+          "peptides": 0
+        }
+      }
+    },
+    {
+      "source": "KWW_Q4_TC5_r3_H",
+      "rep": 3,
+      "arm": "H",
+      "from": "TC5",
+      "gro_sha256": "6defaf9a5add6cc6a318420e85dff0228ba576a0a82fa5b187ea8024df83d5c1",
+      "candidates": 33065,
+      "10": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 748,
+          "peptides": 428
+        }
+      },
+      "20": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 297,
+          "peptides": 285
+        }
+      },
+      "40": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 75,
+          "peptides": 113
+        }
+      }
+    },
+    {
+      "source": "KWW_slo3_H",
+      "rep": 3,
+      "arm": "H",
+      "from": "SC4",
+      "gro_sha256": "2e5a600d7e23b8f38067b9acdb35879be2d9e755c6d58d39921276151f303a6e",
+      "candidates": 34233,
+      "10": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 0,
+          "peptides": 0
+        }
+      },
+      "20": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 0,
+          "peptides": 0
+        }
+      },
+      "40": {
+        "background": {
+          "pairs": 0,
+          "peptides": 0
+        },
+        "new": {
+          "pairs": 0,
+          "peptides": 0
+        }
+      }
+    }
+  ]
+}

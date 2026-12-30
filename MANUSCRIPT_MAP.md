@@ -4,6 +4,7 @@ Sources of the figures and tables, numbered as in the article and its Supporting
 
 | Abbreviation | Folder |
 |---|---|
+| `ART` | `data_use_and_planning/paper2_article_20261230/` |
 | `M29` | `data_use_and_planning/paper2_manuscript_v0.29.1/` |
 | `MS` | `data_use_and_planning/paper2_manuscript_v0.25.6/` |
 | `DER` | `peptide_martini/experiment_results/extension2/document_reading/paper2_derived/` |
@@ -16,19 +17,21 @@ that each script reads.
 
 ## Figures
 
-The images are `M29/figures/figure1.png` to `figure9.png` and `figureS1.png` to `figureS27.png`, with PDF and SVG versions
-of the figures in the first table.
+Figures 1–10, S28 and S29 are in `ART/figures/` and Figures S1–S27 in `M29/figures/`; the figures in the first table are also
+there as PDF and SVG.
 
 | Printed | Made by |
 |---|---|
-| Figure 1 | `M29/source/figures1_4_7/build_figure1.py` |
-| Figure 2 | `M29/source/f2/render.py` |
-| Figure 3 | `M29/source/plot23/figures23.py` |
-| Figure 4 | `M29/source/figures1_4_7/build_figure4.py`, `trial_panel.py`, `scene4a.py` |
-| Figure 5 | `M29/source/fig56/draw5.py` |
-| Figure 6 | `M29/source/fig56/draw6.py` |
-| Figure 7 | `M29/source/figures1_4_7/build_figure7.py` |
-| Figures 8, 9 | `M29/source/fig48/render.py` |
+| Figure 1 | `ART/figure_source/figure1.py` |
+| Figures 2, 3 | `ART/figure_source/figures2_3.py`; values checked by `observations.py`, the probe in Figure 3a drawn by `trial_panel.py` and `scene4a.py` |
+| Figure 4 | `ART/figure_source/figure4.py` |
+| Figure 5 | `ART/n200/figure5.py` |
+| Figure 6 | `ART/figure_source/figure6.py` |
+| Figures 7, S29 | `ART/figure_source/figure7_S29.py` |
+| Figure 8 | `ART/figure_source/figure8.py` |
+| Figure 9 | `ART/figure_source/figure9.py` |
+| Figure 10 | `ART/figure_source/figure10.py` |
+| Figure S28 | `ART/figure_source/figureS28.py` |
 | Figure S3 | `M29/source/si_vectors/s3.py`; values checked by `M29/checks/check_s3_s9.py` |
 | Figure S9 | `M29/source/si_vectors/s9.py`; values checked by `M29/checks/check_s3_s9.py` |
 | Figure S14 | `M29/source/si_vectors/s14.py` |
@@ -62,13 +65,13 @@ For the other SI figures `M29/source/si_plates/assemble.py` places the panel lab
 | Figure S25 | `MS/figures/model_spacing.png` | `MS/figure_source/v0241/plates.py` |
 | Figure S26 | `MS/figures/model_checks.png` | `MS/figure_source/v0241/plates.py` |
 
-Molecular panels, in `M29/source/figures1_4_7/`: `render_pymol_scenes.py` renders Figures 1a and 7b and `render4a.py`
-renders Figure 4a (PyMOL) from the coordinates in `pymol_assets/`, which `extract_3d_structures.py` and `extract_trial.py`
-took from the trajectories. A new rendering of Figure 4a differs from the image in the figure by at most 13 of 255
-brightness levels, in fewer than 0.1% of the pixels. The pictures of Figure 6a are in `M29/source/fig25/data/`. Scripts that
-read trajectories (also the render steps of Figures S1, S2 and S8) are included as a record. Figure S2 is written in its own
-folder and copied unchanged into `MS/figures/`. Other images in `MS/` are earlier layouts or intermediate panels kept with
-the scripts that write them.
+Molecular panels, in `ART/figure_source/`: `render_pymol_scenes.py` renders Figures 1a and 6b and `render4a.py` renders
+Figure 3a (PyMOL) from the coordinates in `pymol_assets/`, which `extract_3d_structures.py` and `extract_trial.py` took from
+the trajectories; the file names there keep the panel letters of version 1.3.1. A new rendering of Figure 3a differs from the
+image in the figure by at most 13 of 255 brightness levels, in fewer than 0.1% of the pixels. The pictures of Figure 8a are in
+`M29/source/fig25/data/`. Scripts that read trajectories (also the render steps of Figures S1, S2 and S8) are included as a
+record. Figure S2 is written in its own folder and copied unchanged into `MS/figures/`. Other images in `MS/` are earlier
+layouts or intermediate panels kept with the scripts that write them.
 
 ## Tables and numbers
 
@@ -79,7 +82,7 @@ the scripts that write them.
 |---|---|---|
 | Table 1 | `M29/numerical_supplement/source/rev291/sites/per_run.tsv` | `recount.py` in the same folder; it also recounts the trajectories |
 | Table 2 | `M29/assets/data/directions.tsv` | `data_use_and_planning/paper2_cluster_contact_reanalysis_20261222/source/directions.py` |
-| Table 3; SI Tables S4a, S50–S53 | `MS/tables/v0229_n200_site_use.tsv`, `MS/tables/v02210_target_response.tsv` | `MS/tables/v0229_n200_site_use.py`, `MS/tables/v02210_target_response.py` |
+| SI Tables S4a, S50–S53 | `MS/tables/v0229_n200_site_use.tsv`, `MS/tables/v02210_target_response.tsv` | `MS/tables/v0229_n200_site_use.py`, `MS/tables/v02210_target_response.py` |
 | SI Section S2 | `MS/tables/figure1e_pair_fixture.pdb` | `MS/tables/replay_figure1e_contact.py` |
 | SI Tables S8 (intervals), S33, S33a; SI Section S20 | `MS/tables/v0223_new_numbers.tsv` | `MS/tables/v0223_new_numbers.py` |
 | SI Tables S18–S21 | arm counts in `MS/tables/` | `MS/tables/replay_mean_map.py` |
@@ -98,6 +101,7 @@ the scripts that write them.
 | SI Table S97 | `MS/revision/wfd25/readout/`; `M29/source/fig56/figure6_branches.tsv` | `docs/READER_INDEX.tsv`; checked by `M29/numerical_supplement/verify.py` |
 | SI Table S98 | `MS/tables/v0223_new_numbers.tsv` | `MS/tables/v0223_new_numbers.py` |
 | SI Tables S99, S100 | definitions, no data | |
+| SI Table S90b | `ART/table_S90b/` | `ART/table_S90b/audit.py` |
 | SI Tables S101–S101b | `M29/numerical_supplement/source/rev291/` | `M29/numerical_supplement/rev291.py` |
 | SI Table S102 | `M29/numerical_supplement/earlier/series282/water/` | `M29/numerical_supplement/earlier/series282/verify.py` |
 | SI Table S103 | `M29/numerical_supplement/earlier/series282/aa/paired.tsv` | `M29/numerical_supplement/earlier/series282/verify.py` |
@@ -109,7 +113,17 @@ the scripts that write them.
 | SI Table S119 | `RING/03_chain_context/long_peptides_28.tsv` | `RING/03_chain_context/compile_chain_context.py` |
 | SI Table S120 | `RING/04_pentapeptide_springs/` | `RING/04_pentapeptide_springs/compile_springs.py` |
 | SI Table S121 | `RING/05_CG_concentrations/` | `RING/05_CG_concentrations/compile_cg_molarities.py` |
+| SI Tables S122, S123; Section S55 | `ART/section_S55/` | `ART/section_S55/conditional.py`, `appendix.py`; checked by `verify_effects.py` |
+| SI Tables S56A–S56H2 | `ART/section_S56/` | `ART/section_S56/rebuild.py` |
+| SI Tables S124, S125 | `ART/section_S57/results/` | `ART/section_S57/tables.py`; counted by `measure.py`, checked by `verify.py` |
+| SI Tables S126–S129; Figure 3, KWW | `ART/kww/` | `ART/kww/tables.py`; trajectories: `ART/trajectory_recount/recount.py` |
+| SI Tables S130–S135; Figure 2, KWW | `ART/kww_beads/` | `ART/kww_beads/tables.py`, `check_tables.py`, `across_sequences.py`; trajectories: `ART/trajectory_recount/recount.py` |
+| SI Section S59, static check | `ART/common_start/` | `ART/common_start/engine.py`, `screen.py`, `verification.py` |
+| SI Tables S136–S138; Section S60 | `ART/n200/` | `ART/n200/analyze.py`, `section.py`; checked by `independent.py` |
+| Figure 3c, WFD | `MIX/reproduce/probe/` | `MIX/reproduce/probe/replay.py` |
+| Figures 4c, 4d, S28 | `ART/common_probe/frames.tsv`; `M29/source/surface/frames.tsv.gz` | `ART/common_probe/tables.py`; trajectories: `ART/common_probe/probe.py` |
 
 The four checking scripts in `MS/revision/` read the tables printed in version 0.25.6 from
 `MS/revision/si_tables_S66_S88.md`. In the article only the entries of Tables S68, S68a and S82 named above differ from
-them in value. Programs that read trajectories are not re-run by `reproduce.py`.
+them in value. Programs that read trajectories are not re-run by `reproduce.py`. Those listed in the README under *Recounting from the public
+trajectories* read the files on Zenodo directly.
